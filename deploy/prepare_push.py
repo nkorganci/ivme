@@ -58,6 +58,8 @@ def prepare(project, revision, previous):
                 (project == "prepexpert" and parts[-1].endswith(".pdf")))):
             raise ValueError(f"Private file in release: {name}")
     host = host_alias()
+    if project == "ivme":
+        ssh(host, "sh -s -- check-mail", input=(Path(__file__).with_name("vps.sh")).read_bytes())
     with tempfile.TemporaryDirectory(prefix="tested-release-") as tmp:
         archive = Path(tmp) / "source.zip"
         run("git", "archive", "--format=zip", f"--output={archive}", revision)

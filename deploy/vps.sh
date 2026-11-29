@@ -13,6 +13,15 @@ fail() {
     exit 1
 }
 
+check_signup_mail() {
+    settings="$root/config/app.env"
+    [ -r "$settings" ] || fail "Missing Ivme app.env on the VPS."
+    for key in YKS_BREVO_API_ANAHTARI YKS_KAYIT_BILDIRIM_GONDEREN YKS_SITE_ADRESI; do
+        grep -Eq "^$key=[[:space:]]*['\"]?[^[:space:]'\"]+" "$settings" ||
+            fail "Ivme email configuration missing: $key. Public signup requires a verification email."
+    done
+}
+
 valid_hash() {
     case "$1" in ""|*[!0-9a-f]*) return 1 ;; esac
     [ "${#1}" -eq "$2" ]
@@ -48,6 +57,12 @@ serve() {
     served=$(compose "$1" exec -T app curl -fsS http://127.0.0.1:1010/app-version.txt) || return 1
     [ "$served" = "$1" ]
 }
+
+if [ "$operation" = check-mail ]; then
+    check_signup_mail
+    printf '%s\n' 'Ivme signup mail settings are present.'
+    exit 0
+fi
 
 [ -d "$repo" ] && [ -r "$root/config/compose.env" ] && [ -r "$root/config/db.env" ] \
     && [ -r "$root/config/app.env" ] || fail "Run bootstrap-ubuntu.sh on this VPS first."
@@ -87,7 +102,7 @@ case "$operation" in
             compose "$revision" exec -T db psql -X -U ivme_owner -d ivme -v ON_ERROR_STOP=1
         exit 0
         ;;
-    release) ;;
+    release) check_signup_mail ;;
     *) fail "Unknown operation." ;;
 esac
 
