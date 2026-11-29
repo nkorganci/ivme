@@ -136,7 +136,7 @@ export function AuthProvider({ children }) {
 
   const value = useMemo(() => ({ user, loading, devAutoLogin, activityError, login, register, logout, refreshUser, switchAccount, impersonateStudent, returnToAdmin }),
     [user, loading, devAutoLogin, activityError, login, register, logout, refreshUser, switchAccount, impersonateStudent, returnToAdmin]);
-  return <AuthContext.Provider value={value}>{children}{user && <ActiveTimeRecorder key={user.id} userId={user.id} onError={setActivityError} />}</AuthContext.Provider>;
+  return <AuthContext.Provider value={value}>{children}{user && !user.emailVerificationRequired && <ActiveTimeRecorder key={user.id} userId={user.id} onError={setActivityError} />}</AuthContext.Provider>;
 }
 
 export function useAuth() {

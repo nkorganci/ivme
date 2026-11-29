@@ -10,6 +10,8 @@ import com.hedefyks.notification.EmailVerification;
 import com.hedefyks.user.Role;
 import java.util.UUID;
 import org.junit.jupiter.api.Test;
+import org.springframework.http.MediaType;
+import org.springframework.mock.web.MockHttpSession;
 import org.springframework.test.context.TestPropertySource;
 import org.springframework.test.context.bean.override.mockito.MockitoSpyBean;
 
@@ -20,7 +22,13 @@ class EmailVerificationGateTest extends TestBase {
     @Test
     void existingSessionCanOnlyVerifyUntilTheCurrentAddressIsConfirmed() throws Exception {
         var student = user("pending_email", Role.USER);
-        var session = login(student.getUsername(), "Sifre1234");
+        String credentials = "{\"login\":\"pending_email\",\"password\":\"Sifre1234\"}";
+        var firstSession = login(student.getUsername(), "Sifre1234");
+        mvc.perform(post("/api/auth/logout").session(firstSession).with(csrf())).andExpect(status().isNoContent());
+        var session = new MockHttpSession();
+        mvc.perform(post("/api/auth/login").session(session).with(csrf()).contentType(MediaType.APPLICATION_JSON)
+                        .content(credentials)).andExpect(status().isOk())
+                .andExpect(jsonPath("$.emailVerificationRequired").value(true));
         mvc.perform(get("/api/auth/me").session(session)).andExpect(status().isOk())
                 .andExpect(jsonPath("$.emailVerificationRequired").value(true));
         mvc.perform(get("/api/exams/summary").session(session)).andExpect(status().isForbidden())
@@ -40,5 +48,8 @@ class EmailVerificationGateTest extends TestBase {
                 .andExpect(jsonPath("$.emailVerificationRequired").value(false));
         mvc.perform(get("/api/exams/summary").session(session)).andExpect(status().isOk());
         mvc.perform(post("/api/auth/logout").session(session).with(csrf())).andExpect(status().isNoContent());
+        mvc.perform(post("/api/auth/login").with(csrf()).contentType(MediaType.APPLICATION_JSON)
+                        .content(credentials)).andExpect(status().isOk())
+                .andExpect(jsonPath("$.emailVerificationRequired").value(false));
     }
 }

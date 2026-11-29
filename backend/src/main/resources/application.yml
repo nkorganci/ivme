@@ -60,7 +60,7 @@ app:
     api-key: ${YKS_BREVO_API_ANAHTARI:}
     management-url: ${YKS_KAYIT_BILDIRIM_YONETIM_ADRESI:}
   student-mail:
-    require-existing: ${YKS_MEVCUT_EPOSTA_DOGRULAMA_ZORUNLU:false}
+    require-existing: ${YKS_MEVCUT_EPOSTA_DOGRULAMA_ZORUNLU:true}
     invite-existing: ${YKS_MEVCUT_EPOSTA_DOGRULAMA_ETKIN:${YKS_MEVCUT_EPOSTA_DOGRULAMA_ZORUNLU:false}}
     reports-enabled: ${YKS_OGRENCI_RAPOR_ETKIN:${YKS_MEVCUT_EPOSTA_DOGRULAMA_ZORUNLU:false}}
   csrf-cookie-name: ${YKS_CSRF_COOKIE:XSRF-TOKEN}

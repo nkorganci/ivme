@@ -19,7 +19,7 @@ export const FAMILY_LABELS = { YKS: 'YKS', KPSS: 'KPSS', YURT_DISI: 'Yurt Dış�
 
 export function ExamTrackProvider({ children }) {
   const { user } = useAuth();
-  const student = user?.role === 'USER';
+  const student = user?.role === 'USER' && !user.emailVerificationRequired;
   const [state, setState] = useState({ tracks: [], currentId: null });
   const [loading, setLoading] = useState(student);
   const [error, setError] = useState('');

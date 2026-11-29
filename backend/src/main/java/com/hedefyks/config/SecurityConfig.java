@@ -56,7 +56,7 @@ public class SecurityConfig {
                                     com.hedefyks.user.UserRepository users,
                                     @Value("${server.servlet.session.cookie.secure:false}") boolean secureCookies,
                                     @Value("${app.csrf-cookie-name:XSRF-TOKEN}") String csrfCookieName,
-                                    @Value("${app.student-mail.require-existing:false}") boolean requireEmail)
+                                    @Value("${app.student-mail.require-existing:true}") boolean requireEmail)
             throws Exception {
         CookieCsrfTokenRepository csrfTokens = CookieCsrfTokenRepository.withHttpOnlyFalse();
         csrfTokens.setCookieName(csrfCookieName);

@@ -33,6 +33,7 @@ public class DevLoginController {
     private final SecurityContextRepository contexts;
     private final LoginActivity activity;
     private final String studentLogin;
+    private final boolean requireEmail;
 
     @GetMapping("/dev-review-available")
     public boolean reviewAvailable(HttpServletRequest request) {
@@ -72,11 +73,13 @@ public class DevLoginController {
     }
 
     public DevLoginController(UserRepository users, SecurityContextRepository contexts, LoginActivity activity,
-                              @Value("${app.dev-auto-user:student}") String studentLogin) {
+                              @Value("${app.dev-auto-user:student}") String studentLogin,
+                              @Value("${app.student-mail.require-existing:true}") boolean requireEmail) {
         this.users = users;
         this.contexts = contexts;
         this.activity = activity;
         this.studentLogin = studentLogin;
+        this.requireEmail = requireEmail;
     }
 
     @PostMapping("/dev-login")
@@ -110,7 +113,7 @@ public class DevLoginController {
         SecurityContextHolder.setContext(context);
         contexts.saveContext(context, request, response);
         activity.login(principal.id(), request.getSession(), null);
-        return UserDto.of(student);
+        return UserDto.of(student, false, requireEmail);
     }
 
     private static boolean localRequest(HttpServletRequest request) {

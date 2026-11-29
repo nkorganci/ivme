@@ -58,7 +58,7 @@ public class AuthController {
     public AuthController(UserRepository users, PasswordEncoder encoder, AuthenticationManager authManager,
                           SecurityContextRepository contextRepository, LoginActivity loginActivity,
                           com.hedefyks.notification.EmailVerification emailVerification,
-                          @org.springframework.beans.factory.annotation.Value("${app.student-mail.require-existing:false}") boolean requireEmail,
+                          @org.springframework.beans.factory.annotation.Value("${app.student-mail.require-existing:true}") boolean requireEmail,
                           com.hedefyks.notification.RegistrationNotificationOutbox registrationNotifications) {
         this.users = users;
         this.encoder = encoder;

@@ -9,6 +9,8 @@ spring:
     password: ${YKS_DB_SIFRE:root}
 
 app:
+  student-mail:
+    require-existing: false
   registration-mail:
     worker-enabled: false
     enabled: false
