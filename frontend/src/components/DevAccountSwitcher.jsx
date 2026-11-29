@@ -6,26 +6,27 @@ import { useAuth } from '../auth.jsx';
 const ROLES = [['ADMIN', 'Admin'], ['USER', 'Öğrenci'], ['TEACHER', 'Öğretmen'], ['PARENT', 'Veli']];
 
 export default function DevAccountSwitcher() {
-  const { user, switchAccount } = useAuth();
+  const { user, loading, switchAccount } = useAuth();
   const navigate = useNavigate();
+  const hidden = Boolean(user?.emailVerificationRequired || user?.impersonating);
   const [accounts, setAccounts] = useState([]);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');
   const toolbar = useRef(null);
   useEffect(() => {
-    if (!accounts.length || user?.impersonating) return;
+    if (!accounts.length || hidden) return;
     const update = () => document.documentElement.style.setProperty('--dev-toolbar-height', `${toolbar.current.offsetHeight}px`);
     const observer = new ResizeObserver(update);
     observer.observe(toolbar.current); update();
     return () => { observer.disconnect(); document.documentElement.style.removeProperty('--dev-toolbar-height'); };
-  }, [accounts.length, user?.impersonating]);
+  }, [accounts.length, hidden]);
   useEffect(() => {
-    if (!['localhost', '127.0.0.1', '[::1]'].includes(window.location.hostname)) return;
+    if (loading || hidden || !['localhost', '127.0.0.1', '[::1]'].includes(window.location.hostname)) return;
     let active = true;
     api.get('/api/auth/dev-accounts').then(value => { if (active && Array.isArray(value)) setAccounts(value); }).catch(() => {});
     return () => { active = false; };
-  }, [user?.id]);
-  if (!accounts.length || user?.impersonating) return null;
+  }, [user?.id, loading, hidden]);
+  if (!accounts.length || hidden) return null;
   const select = async role => {
     setBusy(true); setError('');
     try {

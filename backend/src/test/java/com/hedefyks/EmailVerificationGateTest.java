@@ -31,6 +31,8 @@ class EmailVerificationGateTest extends TestBase {
                 .andExpect(jsonPath("$.emailVerificationRequired").value(true));
         mvc.perform(get("/api/auth/me").session(session)).andExpect(status().isOk())
                 .andExpect(jsonPath("$.emailVerificationRequired").value(true));
+        mvc.perform(get("/eposta-dogrula").session(session)).andExpect(status().isOk())
+                .andExpect(forwardedUrl("/index.html"));
         mvc.perform(get("/api/exams/summary").session(session)).andExpect(status().isForbidden())
                 .andExpect(header().string("X-Ivme-Email-Verification", "required"));
         String resend = "/api/auth/email-verification/resend";
