@@ -50,6 +50,7 @@ services:
       PORT: "1010"
       YKS_BIND_ADDRESS: 0.0.0.0
       YKS_COOKIE_SECURE: "true"
+      YKS_MEVCUT_EPOSTA_DOGRULAMA_ZORUNLU: "true"
       YKS_DB_URL: jdbc:postgresql://db:5432/ivme
       YKS_DB_KULLANICI: ivme_app
       YKS_FLYWAY_ETKIN: "false"

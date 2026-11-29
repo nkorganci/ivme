@@ -46,6 +46,7 @@ public class AuthController {
     private final AuthenticationManager authManager;
     private final SecurityContextRepository contextRepository;
     private final LoginActivity loginActivity;
+    private final boolean requireEmail;
     private final com.hedefyks.notification.EmailVerification emailVerification;
     private final com.hedefyks.notification.RegistrationNotificationOutbox registrationNotifications;
 
@@ -57,6 +58,7 @@ public class AuthController {
     public AuthController(UserRepository users, PasswordEncoder encoder, AuthenticationManager authManager,
                           SecurityContextRepository contextRepository, LoginActivity loginActivity,
                           com.hedefyks.notification.EmailVerification emailVerification,
+                          @org.springframework.beans.factory.annotation.Value("${app.student-mail.require-existing:false}") boolean requireEmail,
                           com.hedefyks.notification.RegistrationNotificationOutbox registrationNotifications) {
         this.users = users;
         this.encoder = encoder;
@@ -64,6 +66,7 @@ public class AuthController {
         this.contextRepository = contextRepository;
         this.loginActivity = loginActivity;
         this.emailVerification = emailVerification;
+        this.requireEmail = requireEmail;
         this.registrationNotifications = registrationNotifications;
     }
 
@@ -86,6 +89,30 @@ public class AuthController {
     public ResponseEntity<Void> confirmEmail(@Valid @RequestBody VerificationConfirmation body) {
         emailVerification.confirmExisting(body.token());
         return ResponseEntity.noContent().build();
+    }
+
+    public record ExistingVerificationRequest(
+            @jakarta.validation.constraints.Email @jakarta.validation.constraints.Size(max = 254) String email,
+            @jakarta.validation.constraints.Size(max = 1024) String password) {
+        @Override public String toString() { return "ExistingVerificationRequest[redacted]"; }
+    }
+
+    @PostMapping("/email-verification/resend")
+    @org.springframework.transaction.annotation.Transactional
+    public ResponseEntity<Void> resendEmail(@AuthenticationPrincipal AppUserDetails me,
+            @Valid @RequestBody ExistingVerificationRequest body, HttpServletRequest request) {
+        User user = users.findById(me.id()).orElseThrow();
+        if (StudentImpersonation.managerId(request.getSession(false)) != null || !user.requiresEmailVerification()) throw ApiException.badRequest("E-posta adresin zaten doğrulandı.");
+        String address = body.email() == null || body.email().isBlank() ? user.getEmail() : body.email().trim();
+        if (!address.equalsIgnoreCase(user.getEmail())) {
+            if (body.password() == null || !encoder.matches(body.password(), user.getPasswordHash()))
+                throw ApiException.badRequest("Adresi değiştirmek için mevcut şifreni doğru gir.");
+            if (users.existsByEmail(address)) throw ApiException.badRequest("Bu adres kullanılamıyor.");
+            emailVerification.invalidateAddress(user.getId());
+            user.setEmail(address);
+        }
+        emailVerification.requestExisting(user.getId(), address);
+        return ResponseEntity.accepted().build();
     }
 
     @PostMapping("/register")
@@ -166,7 +193,7 @@ public class AuthController {
         SecurityContextHolder.setContext(context);
         contextRepository.saveContext(context, request, response);
         loginActivity.login(principal.id(), request.getSession(), cloudflareCountry(request));
-        return UserDto.of(signedIn);
+        return UserDto.of(signedIn, false, requireEmail);
     }
 
     @PostMapping("/activity")
@@ -233,6 +260,6 @@ public class AuthController {
     public UserDto me(@AuthenticationPrincipal AppUserDetails me, HttpServletRequest request) {
         return UserDto.of(users.findById(me.id())
                 .orElseThrow(() -> ApiException.notFound("Kullanıcı bulunamadı.")),
-                StudentImpersonation.managerId(request.getSession(false)) != null);
+                StudentImpersonation.managerId(request.getSession(false)) != null, requireEmail);
     }
 }

@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { api } from '../api.js';
 import { Link, Navigate, useLocation } from 'react-router-dom';
 import { useAuth } from '../auth.jsx';
@@ -8,7 +8,7 @@ import { Field } from '../components/Field.jsx';
 import { Alert } from '../components/States.jsx';
 
 export default function Register() {
-  const { user, register } = useAuth();
+  const { user, register, refreshUser } = useAuth();
   usePageTitle('Kayıt');
   const location = useLocation();
   const from = location.state?.from || '/';
@@ -37,9 +37,14 @@ export default function Register() {
     }
   }
 
+  useEffect(() => {
+    if (!existingToken || !submitted || !user) return;
+    refreshUser().catch(() => {});
+  }, [existingToken, submitted, user?.id, refreshUser]);
+
   if (user && !existingToken) return <Navigate to={from} replace />;
   if (!signupToken || existingToken) return (
-    <AuthCard title="E-posta doğrulama" footer={<Link to="/giris">Giriş yap</Link>}>
+    <AuthCard title="E-posta doğrulama" footer={<Link to={user ? "/eposta-dogrula" : "/giris"}>{user ? "Hesabıma dön" : "Giriş yap"}</Link>}>
       {submitted ? <Alert type="success">{existingToken
         ? 'E-posta adresin doğrulandı.'
         : 'Adres yeni kayıt için uygunsa doğrulama bağlantısı e-posta kutuna ulaşacak.'}</Alert>

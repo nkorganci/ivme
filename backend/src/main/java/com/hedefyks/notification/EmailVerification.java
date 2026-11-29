@@ -57,6 +57,21 @@ public class EmailVerification {
                 """).param("token", UUID.randomUUID()).param("email", email).update();
     }
 
+    public void requestExisting(long userId, String email) {
+        if (!ready()) throw new ApiException(HttpStatus.SERVICE_UNAVAILABLE,
+                "Doğrulama e-postası şu anda gönderilemiyor. Daha sonra tekrar dene.");
+        if (!email.matches("^[^ @]+@[^ @]+[.][^ @]+$"))
+            throw ApiException.badRequest("Geçerli bir e-posta adresi gir.");
+        jdbc.sql("""
+                INSERT INTO email_verification_links(token, email, user_id, expires_at)
+                VALUES (:token, :email, :user, now() + interval '7 days')
+                ON CONFLICT (user_id) WHERE user_id IS NOT NULL DO UPDATE SET
+                    token=excluded.token, email=excluded.email, expires_at=excluded.expires_at,
+                    created_at=now(), sent_at=NULL, failed_at=NULL
+                WHERE email_verification_links.created_at <= now() - interval '2 minutes'
+                """).param("token", UUID.randomUUID()).param("email", email).param("user", userId).update();
+    }
+
     public void consumeSignup(String email, UUID token) {
         if (token == null || jdbc.sql("""
                 DELETE FROM email_verification_links WHERE token = :token AND lower(email) = lower(:email)
@@ -85,7 +100,7 @@ public class EmailVerification {
         if (updated != 1) throw ApiException.badRequest("E-posta bağlantısı geçersiz veya süresi dolmuş.");
     }
 
-    @Scheduled(fixedDelayString = "${app.student-mail.verification-delay:60000}")
+    @Scheduled(fixedDelayString = "${app.student-mail.verification-delay:5000}")
     @Transactional
     public void deliverNext() {
         if (!ready()) return;
@@ -94,8 +109,8 @@ public class EmailVerification {
             jdbc.sql("""
                     INSERT INTO email_verification_links (token, email, user_id, expires_at)
                     SELECT gen_random_uuid(), u.email, u.id, now() + interval '7 days' FROM users u
-                    WHERE u.enabled AND u.approved AND u.archived_at IS NULL AND u.email_verified_at IS NULL
-                      AND u.role IN ('USER', 'PARENT', 'TEACHER') AND u.email ~ '^[^ @]+@[^ @]+[.][^ @]+$'
+                    WHERE u.enabled AND u.archived_at IS NULL AND u.email_verified_at IS NULL
+                      AND NOT u.site_manager AND u.role IN ('USER', 'PARENT', 'TEACHER') AND u.email ~ '^[^ @]+@[^ @]+[.][^ @]+$'
                       AND NOT EXISTS (SELECT 1 FROM email_verification_links l WHERE l.user_id = u.id)
                     ORDER BY u.id LIMIT 20 ON CONFLICT DO NOTHING
                     """).update();

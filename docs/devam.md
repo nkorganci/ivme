@@ -20,7 +20,7 @@
 
 ## Etkin ve bekleyen işler
 
-- **YKS-TAKIP:** Hedef, öğrenci ana sayfası, karma test ve e-posta akışları yerel kabulü geçti. 45 arka uç testi, ön yüz derlemesi ve tarayıcı akışları doğrulandı. VPS e-posta ön kontrolünde Brevo anahtarı ve doğrulanmış gönderen eksik. Ayarlar girildikten sonra sentetik bir hesapta doğrulama ve 08.00 raporunun gelen kutusuna ulaşmasıdır. [Ayarlar](sistem/ilerleme.md#yks-öğrenci-ana-sayfası-ve-e-posta-raporları)
+- **YKS-TAKIP:** Hedef, öğrenci ana sayfası, karma test ve e-posta akışları yerel kabulü geçti. Üretimde doğrulamasız normal hesaplar şifre sonrası doğrulama ekranına gider. Ekran yeniden gönderim ve mevcut şifreyle adres düzeltmeyi destekler. 45 arka uç testi, ön yüz derlemesi ve tarayıcı akışları doğrulandı. VPS e-posta ön kontrolünde Brevo anahtarı ve doğrulanmış gönderen eksik. Ayarlar girildikten sonra sentetik bir hesapta doğrulama ve 08.00 raporunun gelen kutusuna ulaşmasıdır. [Ayarlar](sistem/ilerleme.md#yks-öğrenci-ana-sayfası-ve-e-posta-raporları)
 
 - **12.03 VPS:** `net.ivme.dev` Contabo'da V105 ile yayında. Öğrenci verisi, 190.171 medya dosyası, HTTPS, tek tıkla yayın ve ilk günlük yedek doğrulandı. Sırada gerçek telefonda öğrenci oturumu, PDF/QR/video ve aktif süre kabulü var. [İşletim ve yayın tarifi](tarifler/tek-tikla-yayin.md)
 - **Öğretmenlik kaynakları:** 358 PDF `Kaynaklar/Ogretmenlik/ogretmen-AGS` ve `ogretmen-OABT` altında, DB envanteri yazıldı; 240 resmî bağlantının 36'sı yerelde yok ve ÖSYM PDF erişimi engelli (35'i 2025–2026 AGS/ÖABT). Kanıt `Kaynaklar/Ogretmenlik/ARSIV_DURUMU.md`; erişim açıldığında `python -X utf8 veri-hatti/ogretmen-sinavlari/duzenle.py --apply`, ardından `tamamla.py` (üst dizinden). Tam soru bankası aktarımı yapılmadı.

@@ -55,7 +55,8 @@ public class SecurityConfig {
                                     SecurityContextRepository contextRepository,
                                     com.hedefyks.user.UserRepository users,
                                     @Value("${server.servlet.session.cookie.secure:false}") boolean secureCookies,
-                                    @Value("${app.csrf-cookie-name:XSRF-TOKEN}") String csrfCookieName)
+                                    @Value("${app.csrf-cookie-name:XSRF-TOKEN}") String csrfCookieName,
+                                    @Value("${app.student-mail.require-existing:false}") boolean requireEmail)
             throws Exception {
         CookieCsrfTokenRepository csrfTokens = CookieCsrfTokenRepository.withHttpOnlyFalse();
         csrfTokens.setCookieName(csrfCookieName);
@@ -80,7 +81,7 @@ public class SecurityConfig {
                     }
                 })
                 .addFilterAfter(new CsrfCookieFilter(), BasicAuthenticationFilter.class)
-                .addFilterBefore(new AccountStatusFilter(users),
+                .addFilterBefore(new AccountStatusFilter(users, requireEmail),
                         org.springframework.security.web.access.intercept.AuthorizationFilter.class)
                 .authorizeHttpRequests(auth -> auth
                         .requestMatchers("/actuator/health/liveness", "/actuator/health/readiness").permitAll()
@@ -92,7 +93,7 @@ public class SecurityConfig {
                         .requestMatchers("/api/admin/stats").hasRole("ADMIN")
                         .requestMatchers("/api/admin/**").denyAll()
                         .requestMatchers("/api/operator/**").hasRole("OPERATOR")
-                        .requestMatchers("/api/auth/me", "/api/auth/logout", "/api/auth/activity", "/api/auth/impersonation/stop", "/api/auth/dev-review-available", "/api/account/**").authenticated()
+                        .requestMatchers("/api/auth/me", "/api/auth/email-verification/resend", "/api/auth/logout", "/api/auth/activity", "/api/auth/impersonation/stop", "/api/auth/dev-review-available", "/api/account/**").authenticated()
                         .requestMatchers(HttpMethod.GET, "/api/questions/*/image", "/api/questions/*/solution-image")
                             .hasAnyRole("USER", "OPERATOR")
                         .requestMatchers("/api/**").hasRole("USER")

@@ -17,7 +17,7 @@ export default function Login() {
   const [busy, setBusy] = useState(false);
 
   // Giriş yapılınca (ya da zaten açık oturum varsa) geldiği adrese dön.
-  if (user) return <Navigate to={from} replace />;
+  if (user) return <Navigate to={user.emailVerificationRequired ? "/eposta-dogrula" : from} replace />;
 
   const set = (key) => (e) => setForm((f) => ({ ...f, [key]: e.target.value }));
 

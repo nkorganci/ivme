@@ -9,6 +9,7 @@ import Register from './pages/Register.jsx';
 import { Loading } from './components/States.jsx';
 import StudentTrackingPortal from './pages/StudentTrackingPortal.jsx';
 import { useAuth } from './auth.jsx';
+import VerifyAccountEmail from './pages/VerifyAccountEmail.jsx';
 import ExamTrackGate from './components/ExamTrackGate.jsx';
 
 const AdultHome = lazy(() => import('./pages/AdultHome.jsx'));
@@ -94,6 +95,7 @@ export default function App() {
     <><DevAccountSwitcher /><Suspense fallback={<Loading text="Sayfa yükleniyor…" />}><Routes>
       <Route path="/giris" element={<Login />} />
       <Route path="/kayit" element={<Register />} />
+      <Route path="/eposta-dogrula" element={<VerifyAccountEmail />} />
 
       <Route element={<RequireAuth />}>
         {/* Sınav ekranı kendi üst çubuğunu kullanır, sol menüsü yoktur. */}

@@ -10,6 +10,7 @@ export default function RequireAuth({ admin = false, operator = false, student =
 
   if (loading) return <Loading text="Oturum kontrol ediliyor…" />;
   if (!user) return <Navigate to="/giris" replace state={{ from: location.pathname + location.search }} />;
+  if (user.emailVerificationRequired) return <Navigate to="/eposta-dogrula" replace />;
   if (user.role === 'USER' && !user.contactComplete && location.pathname !== '/hesap') {
     return <Navigate to="/hesap" replace state={{ from: location.pathname + location.search }} />;
   }

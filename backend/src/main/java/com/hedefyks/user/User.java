@@ -29,6 +29,11 @@ public class User {
     private String email;
     private Instant emailVerifiedAt;
 
+    public boolean requiresEmailVerification() {
+        return emailVerifiedAt == null && (role == Role.USER || role == Role.PARENT || role == Role.TEACHER)
+                && !siteManager;
+    }
+
     @Column(length = 16)
     private String phone;
 

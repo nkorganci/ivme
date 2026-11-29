@@ -14,7 +14,12 @@ import org.springframework.web.filter.OncePerRequestFilter;
 /** Revoke existing sessions on the next API request after blocking or account deletion. */
 final class AccountStatusFilter extends OncePerRequestFilter {
     private final UserRepository users;
-    AccountStatusFilter(UserRepository users) { this.users = users; }
+    private final boolean requireEmail;
+
+    AccountStatusFilter(UserRepository users, boolean requireEmail) {
+        this.users = users;
+        this.requireEmail = requireEmail;
+    }
 
     @Override protected boolean shouldNotFilter(HttpServletRequest request) {
         return !request.getRequestURI().startsWith("/api/");
@@ -43,6 +48,25 @@ final class AccountStatusFilter extends OncePerRequestFilter {
             response.getWriter().write("{\"hata\":\"Hesap değişti. Sayfayı yenileyip tekrar dene.\"}");
             return;
         }
+        String path = request.getRequestURI();
+        if (requireEmail && managerId == null && current != null
+                && current.getPrincipal() instanceof AppUserDetails principal
+                && !allowedBeforeVerification(path)
+                && users.findById(principal.id()).map(user -> user.requiresEmailVerification()).orElse(false)) {
+            response.setStatus(403);
+            response.setHeader("X-Ivme-Email-Verification", "required");
+            response.setContentType("application/json;charset=UTF-8");
+            response.getWriter().write("{\"hata\":\"Devam etmek için e-posta adresini doğrula.\"}");
+            return;
+        }
         chain.doFilter(request, response);
+    }
+
+    private static boolean allowedBeforeVerification(String path) {
+        return switch (path) {
+            case "/api/auth/me", "/api/auth/logout", "/api/auth/login",
+                 "/api/auth/email-verification/confirm", "/api/auth/email-verification/resend" -> true;
+            default -> false;
+        };
     }
 }

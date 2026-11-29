@@ -79,6 +79,9 @@ async function request(method, path, body) {
       window.location.reload();
       throw new ApiError(409, 'Hesap değişti. Sayfa yenileniyor.');
     }
+    if (res.headers.get('X-Ivme-Email-Verification') === 'required' && window.location.pathname !== '/eposta-dogrula') {
+      window.location.replace('/eposta-dogrula');
+    }
     if (res.status === 401 && onUnauthorized && !path.startsWith('/api/auth/')) {
       // Oturum gerçekten düştüyse (me de 401 dönüyorsa) kullanıcıyı çıkış durumuna al.
       fetch('/api/auth/me', { credentials: 'same-origin' })
