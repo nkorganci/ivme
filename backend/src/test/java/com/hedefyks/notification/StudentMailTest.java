@@ -7,6 +7,7 @@ import static org.mockito.Mockito.*;
 import com.hedefyks.TestBase;
 import com.hedefyks.tracking.StudentStudyDashboard;
 import com.hedefyks.user.Role;
+import com.hedefyks.user.User;
 import java.time.Instant;
 import java.time.LocalDate;
 import java.util.UUID;
@@ -38,9 +39,11 @@ class StudentMailTest extends TestBase {
         var tx = new TransactionTemplate(transactionManager);
         tx.executeWithoutResult(ignored -> verification.requestSignup("new@example.com"));
         tx.executeWithoutResult(ignored -> verification.requestSignup("new@example.com"));
+        tx.executeWithoutResult(ignored -> verification.requestSignup(User.SHARED_ROLE_EMAIL));
         for (int i = 0; i < 3; i++) tx.executeWithoutResult(ignored -> verification.deliverNext());
 
-        verify(mail).send(any(UUID.class), eq("new@example.com"), anyString(), contains("/kayit#kayit="));
+        verify(mail).send(any(UUID.class), eq("new@example.com"), anyString(),
+                org.mockito.AdditionalMatchers.and(contains("/kayit#kayit="), contains("yönetici onayı")));
         verify(mail).send(any(UUID.class), eq("student@example.com"), anyString(), contains("/kayit#dogrula="));
         verifyNoMoreInteractions(mail);
         assertThat(users.existsByEmail("new@example.com")).isFalse();

@@ -43,7 +43,8 @@ public interface UserRepository extends JpaRepository<User, Long> {
     Optional<User> lockById(@Param("id") Long id);
 
     // Küçük/büyük harf duyarsız; veritabanındaki lower(...) tekil indekslerle uyumlu
-    @Query("select u from User u where lower(u.username) = lower(:login) or lower(u.email) = lower(:login)")
+    @Query("select u from User u where lower(u.username) = lower(:login)"
+            + " or (lower(u.email) = lower(:login) and lower(u.email) <> '" + User.SHARED_ROLE_EMAIL + "')")
     Optional<User> findByLogin(@Param("login") String login);
 
     @Query("select count(u) > 0 from User u where lower(u.username) = lower(:username)")

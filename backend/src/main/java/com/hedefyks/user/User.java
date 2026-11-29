@@ -21,6 +21,12 @@ import lombok.Setter;
 @NoArgsConstructor
 public class User {
 
+    public static final String SHARED_ROLE_EMAIL = "nkorganci@gmail.com";
+
+    public static boolean isSharedRoleEmail(String email) {
+        return SHARED_ROLE_EMAIL.equalsIgnoreCase(email);
+    }
+
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;

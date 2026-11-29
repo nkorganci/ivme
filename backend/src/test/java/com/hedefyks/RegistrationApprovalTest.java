@@ -1,6 +1,7 @@
 package com.hedefyks;
 
 import static org.assertj.core.api.Assertions.assertThat;
+import static org.assertj.core.api.Assertions.assertThatThrownBy;
 import static org.springframework.security.test.web.servlet.request.SecurityMockMvcRequestPostProcessors.csrf;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.*;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.*;
@@ -9,9 +10,42 @@ import com.hedefyks.user.AppUserDetails;
 import com.hedefyks.user.Role;
 import com.hedefyks.user.User;
 import org.junit.jupiter.api.Test;
+import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.http.MediaType;
 
 class RegistrationApprovalTest extends TestBase {
+    @Test void sharedAddressIsReservedForFiveRoleAccountsAndTheyLogInByUsername() throws Exception {
+        var roleAccounts = java.util.Map.of("admin", Role.ADMIN, "student", Role.USER,
+                "teacher", Role.TEACHER, "parent", Role.PARENT, "ivmeoperator", Role.OPERATOR);
+        var reserved = User.SHARED_ROLE_EMAIL;
+        var outsider = user("outsider", Role.USER);
+        assertThatThrownBy(() -> jdbc.update("UPDATE users SET email=? WHERE id=?", reserved, outsider.getId()))
+                .isInstanceOf(DataIntegrityViolationException.class);
+        mvc.perform(post("/api/auth/register").with(csrf()).contentType(MediaType.APPLICATION_JSON).content("""
+                {"username":"newuser","email":"NKORGAnci@gmail.com","phone":"05551112233",
+                 "password":"Password2026","category":"STUDENT"}
+                """)).andExpect(status().isConflict()).andExpect(jsonPath("$.alanlar.email").exists());
+
+        for (var entry : roleAccounts.entrySet()) {
+            var account = user(entry.getKey(), entry.getValue());
+            jdbc.update("UPDATE users SET email=? WHERE id=?", reserved, account.getId());
+            mvc.perform(get("/api/auth/me").session(login(account.getUsername(), "Sifre1234")))
+                    .andExpect(status().isOk()).andExpect(jsonPath("$.email").value(reserved))
+                    .andExpect(jsonPath("$.role").value(entry.getValue().name()));
+        }
+        mvc.perform(get("/api/auth/me").session(login("OUTSIDER@example.com", "Sifre1234")))
+                .andExpect(status().isOk()).andExpect(jsonPath("$.username").value("outsider"));
+        mvc.perform(post("/api/auth/login").with(csrf()).contentType(MediaType.APPLICATION_JSON)
+                .content(json.writeValueAsString(java.util.Map.of("login", reserved, "password", "Sifre1234"))))
+                .andExpect(status().isUnauthorized());
+
+        var ordinary = user("ordinary", Role.USER);
+        assertThatThrownBy(() -> jdbc.update("UPDATE users SET email=? WHERE id=?",
+                "OUTSIDER@EXAMPLE.COM", ordinary.getId())).isInstanceOf(DataIntegrityViolationException.class);
+        assertThatThrownBy(() -> jdbc.update("UPDATE users SET username=? WHERE id=?",
+                "OuTsIdEr", ordinary.getId())).isInstanceOf(DataIntegrityViolationException.class);
+    }
+
     private org.springframework.test.web.servlet.request.RequestPostProcessor user(AppUserDetails principal) {
         return org.springframework.security.test.web.servlet.request.SecurityMockMvcRequestPostProcessors.user(principal);
     }

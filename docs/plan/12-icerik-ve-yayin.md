@@ -315,8 +315,10 @@ Brevo HTTP göndericisi, kalıcı retry/lease ve yönetimde bildirim görünüm�
 Eski hesaplara geriye dönük iş oluşturulmaz. Kurulum, hata giderme ve test komutu
 [bildirim tarifinde](../tarifler/izleme.md).
 
-Kalan somut adım: Brevo hesabında göndereni doğrulayıp API anahtarını Git dışı yerel
-ayara gir; yeni normal kayıtla doğru alıcıya ulaşmayı ve yönetim bağlantısını doğrula.
+Yeni kayıt, alıcının kendi adresine gelen tek kullanımlık bağlantıyla doğrulanır.
+V109 ortak adresi beş rol hesabıyla sınırlar ve diğer adreslerin tekilliğini korur.
+Kalan somut adım, Brevo'nun doğrulanmış gönderen ve API anahtarıyla VPS yapılandırmasını
+tamamlamak ve yeni bir kaydın posta kutusuna ulaştığını doğrulamaktır.
 Sağlayıcının kabulü gelen kutusuna teslim/okunma değildir; gerçek alıcı kabulü
 olmadan bu adım tamamlandı sayılmaz.
 

@@ -30,6 +30,8 @@ Doğrulama: `python scripts/ivme.py test RegistrationNotificationTest,BrevoRegis
 
 ## Canlı öğrenci e-postası
 
+Kayıt adresine tek kullanımlık doğrulama bağlantısı ve kayıt adımları gönderilir. Bağlantı bir saat geçerlidir ve form kabul edildikten sonra yönetici onayı gerekir. E-posta ve kullanıcı adı büyük/küçük harften bağımsız olarak tekildir. V109 yalnız `admin`, `student`, `teacher`, `parent` ve `ivmeoperator` hesaplarına `nkorganci@gmail.com` adresini atar. Bu beş hesaba kullanıcı adıyla giriş yapılır. Adresi değişen hesapların eski doğrulama bağlantısı ve doğrulama durumu sıfırlanır.
+
 1. VPS'deki `/srv/ivme/config/app.env` dosyasına Brevo'da doğrulanmış göndereni `YKS_KAYIT_BILDIRIM_GONDEREN`, API anahtarını `YKS_BREVO_API_ANAHTARI` ve İvme HTTPS adresini `YKS_SITE_ADRESI` ile gir. Dosyanın erişimini dağıtım hesabıyla sınırla. Üretim push öncesi ve uygulama değişiminden önce bu ayarların varlığı denetlenir.
 2. Tek adresle ön kabul gerekiyorsa davet ve rapor anahtarlarını geçici olarak kapatıp sürümü yayınla. Üretimde ikisi varsayılan olarak açıktır. Tek bir deneme adresiyle `/kayit` üzerinden doğrulama bağlantısı iste. Gelen kutusunda bağlantıyı aç ve kayıt formunu tamamla. Test hesabının onay durumunu ve e-posta doğrulamasını kontrol et.
 3. Teslim görüldüğünde `YKS_MEVCUT_EPOSTA_DOGRULAMA_ETKIN=true` ve `YKS_OGRENCI_RAPOR_ETKIN=true` yapıp uygulama konteynerini bu dosyayla yeniden oluştur. Sıradaki rapor günü 08.00 Türkiye saatiyle başlayınca test hesabının gelen kutusunu ve `student_progress_mail` durumunu karşılaştır. Brevo'nun kabul etmesi gelen kutusu kanıtı yerine geçmez.

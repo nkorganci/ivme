@@ -1,6 +1,7 @@
 package com.hedefyks.notification;
 
 import com.hedefyks.common.ApiException;
+import com.hedefyks.user.User;
 import java.net.URI;
 import java.util.UUID;
 import org.springframework.beans.factory.annotation.Value;
@@ -46,6 +47,7 @@ public class EmailVerification {
     public void requestSignup(String email) {
         if (!ready()) throw new ApiException(HttpStatus.SERVICE_UNAVAILABLE,
                 "Doğrulama e-postası şu anda gönderilemiyor. Daha sonra tekrar dene.");
+        if (User.isSharedRoleEmail(email)) return;
         jdbc.sql("SELECT 1 FROM pg_advisory_xact_lock(hashtext(lower(:email)))")
                 .param("email", email).query(Integer.class).single();
         jdbc.sql("""
@@ -126,7 +128,13 @@ public class EmailVerification {
         next.ifPresent(link -> {
             String fragment = link.userId() == null ? "#kayit=" : "#dogrula=";
             var result = mail.send(link.token(), link.email(), "İvme e-posta doğrulama",
-                    "E-posta adresini doğrulamak için bağlantıyı aç:\n" + site + "/kayit" + fragment + link.token());
+                    link.userId() == null
+                            ? "E-posta adresini doğrulayıp İvme kaydını tamamlamak için bağlantıyı aç:\n"
+                              + site + "/kayit" + fragment + link.token()
+                              + "\n\nBağlantı 1 saat geçerli. Formu gönderdikten sonra yönetici onayıyla giriş yapabilirsin."
+                              + "\nBu isteği sen göndermediysen e-postayı yok sayabilirsin."
+                            : "İvme hesabının e-posta adresini doğrulamak için bağlantıyı aç:\n"
+                              + site + "/kayit" + fragment + link.token());
             jdbc.sql(result.accepted() ? "UPDATE email_verification_links SET sent_at = now() WHERE token = :token"
                     : "UPDATE email_verification_links SET failed_at = now() WHERE token = :token")
                     .param("token", link.token()).update();

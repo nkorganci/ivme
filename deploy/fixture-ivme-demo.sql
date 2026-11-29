@@ -6,8 +6,12 @@ BEGIN
     RAISE EXCEPTION 'Requires the local fixture role and database';
   END IF;
   INSERT INTO users(username, email, password_hash, role, approved)
-  SELECT alias, alias||'@example.invalid', '!', role, true
+  SELECT alias,
+         CASE WHEN EXISTS (SELECT 1 FROM pg_constraint
+                           WHERE conrelid = 'users'::regclass AND conname = 'ck_users_shared_role_email')
+              THEN 'nkorganci@gmail.com' ELSE alias||'@example.invalid' END,
+         '!', role, true
   FROM (VALUES ('ADMIN','admin'),('USER','student'),('TEACHER','teacher'),
                ('PARENT','parent'),('OPERATOR','ivmeoperator')) AS demo(role,alias)
-  WHERE NOT EXISTS (SELECT 1 FROM users WHERE username=alias);
+  WHERE NOT EXISTS (SELECT 1 FROM users WHERE lower(username)=alias);
 END $$;

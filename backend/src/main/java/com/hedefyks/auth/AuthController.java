@@ -107,7 +107,8 @@ public class AuthController {
         if (!address.equalsIgnoreCase(user.getEmail())) {
             if (body.password() == null || !encoder.matches(body.password(), user.getPasswordHash()))
                 throw ApiException.badRequest("Adresi değiştirmek için mevcut şifreni doğru gir.");
-            if (users.existsByEmail(address)) throw ApiException.badRequest("Bu adres kullanılamıyor.");
+            if (User.isSharedRoleEmail(address) || users.existsByEmail(address))
+                throw ApiException.badRequest("Bu adres kullanılamıyor.");
             emailVerification.invalidateAddress(user.getId());
             user.setEmail(address);
         }
@@ -131,7 +132,7 @@ public class AuthController {
             throw new ApiException(HttpStatus.CONFLICT, "Bu kullanıcı adı alınmış.",
                     Map.of("username", "Bu kullanıcı adı alınmış."));
         }
-        if (users.existsByEmail(email)) {
+        if (User.isSharedRoleEmail(email) || users.existsByEmail(email)) {
             throw new ApiException(HttpStatus.CONFLICT, "Bu e-posta ile zaten bir hesap var.",
                     Map.of("email", "Bu e-posta ile zaten bir hesap var."));
         }

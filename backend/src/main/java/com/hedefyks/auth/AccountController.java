@@ -5,6 +5,7 @@ import com.hedefyks.auth.AuthDtos.ContactDto;
 import com.hedefyks.auth.AuthDtos.UpdateContactRequest;
 import com.hedefyks.common.ApiException;
 import com.hedefyks.user.AppUserDetails;
+import com.hedefyks.user.User;
 import com.hedefyks.user.UserRepository;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.validation.Valid;
@@ -83,7 +84,7 @@ public class AccountController {
         }
         String email = req.email().trim();
         String phone = PhoneNumbers.normalize(req.phone());
-        if (!email.equalsIgnoreCase(user.getEmail()) && users.existsByEmail(email)) {
+        if (!email.equalsIgnoreCase(user.getEmail()) && (User.isSharedRoleEmail(email) || users.existsByEmail(email))) {
             throw new ApiException(HttpStatus.CONFLICT, "Bu e-posta ile zaten bir hesap var.",
                     Map.of("email", "Bu e-posta ile zaten bir hesap var."));
         }

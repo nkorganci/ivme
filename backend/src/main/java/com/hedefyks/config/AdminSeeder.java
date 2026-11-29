@@ -77,7 +77,7 @@ class AdminSeeder implements ApplicationRunner {
         }
         User u = new User();
         u.setUsername(admin.username());
-        u.setEmail(admin.email());
+        u.setEmail("admin".equalsIgnoreCase(admin.username()) ? User.SHARED_ROLE_EMAIL : admin.email());
         u.setPasswordHash(encoder.encode(admin.password()));
         u.setRole(Role.ADMIN);
         users.save(u);
