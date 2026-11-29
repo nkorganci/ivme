@@ -41,7 +41,8 @@ class RegistrationNotificationTest extends TestBase {
             request.setRemoteAddr("192.0.2." + (Math.abs(name.hashCode() % 250) + 1)); return request;
         }).contentType(MediaType.APPLICATION_JSON).content(json.writeValueAsString(Map.of(
                 "username", name, "email", name+"@example.com", "phone", "05551112233",
-                "password", "Password2026", "category", "STUDENT"))))
+                "password", "Password2026", "category", "STUDENT",
+                "emailToken", verifiedSignupLink(name+"@example.com")))))
                 .andExpect(status().isCreated());
     }
 
@@ -77,8 +78,8 @@ class RegistrationNotificationTest extends TestBase {
     @Test void enqueueFailureRollsBackTheActualRegistration() throws Exception {
         jdbc.execute("ALTER TABLE registration_notification_outbox ADD CONSTRAINT test_outbox_failure CHECK (false) NOT VALID");
         try {
-            mvc.perform(post("/api/auth/register").with(csrf()).contentType(MediaType.APPLICATION_JSON).content(
-                    "{\"username\":\"enqueue_failed\",\"email\":\"enqueue_failed@example.com\",\"phone\":\"05551112233\",\"password\":\"Password2026\",\"category\":\"STUDENT\"}"))
+            mvc.perform(post("/api/auth/register").with(csrf()).contentType(MediaType.APPLICATION_JSON).content(verifiedRegistration(
+                    "{\"username\":\"enqueue_failed\",\"email\":\"enqueue_failed@example.com\",\"phone\":\"05551112233\",\"password\":\"Password2026\",\"category\":\"STUDENT\"}")))
                     .andExpect(status().isConflict()); // Existing integrity-error API contract.
             assertThat(users.existsByUsername("enqueue_failed")).isFalse();
             assertThat(outbox.overview().recent()).isEmpty();

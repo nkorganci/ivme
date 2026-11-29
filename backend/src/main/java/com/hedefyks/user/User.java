@@ -14,6 +14,7 @@ import lombok.NoArgsConstructor;
 import lombok.Setter;
 
 @Entity
+@org.hibernate.annotations.DynamicUpdate
 @Table(name = "users")
 @Getter
 @Setter
@@ -26,6 +27,7 @@ public class User {
 
     private String username;
     private String email;
+    private Instant emailVerifiedAt;
 
     @Column(length = 16)
     private String phone;

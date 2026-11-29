@@ -73,14 +73,44 @@ public class StudySessionService {
                 : availability.randomIds(userId, filter, selection, req.questionCount(), req.topicPdfId(), history);
         if (ids.size() != req.questionCount()) throw ApiException.conflict("Soru havuzu değişti. Yeniden dene.");
 
-        Integer seconds = req.durationMinutes() == null ? null : req.durationMinutes() * 60;
+        return storeSession(userId, req.clientRequestId(), filter, selection, history, ids, req.durationMinutes());
+    }
+
+    @Transactional
+    public Session createDashboardMix(long userId, boolean tytOnly,
+            List<com.hedefyks.tracking.StudentStudyDashboard.Topic> recent,
+            List<com.hedefyks.tracking.StudentStudyDashboard.Topic> older) {
+        var ids = new ArrayList<Long>();
+        for (var topic : recent.stream().limit(3).toList()) {
+            ExamType type = ExamType.valueOf(topic.exam());
+            if (tytOnly && type != ExamType.TYT) continue;
+            var scope = tracks.scope(new QuestionFilter(null, type, topic.subject(), topic.name()).forPractice(), userId);
+            ids.addAll(availability.randomIdsExcluding(userId, scope, QuestionSelectionMode.NEW, 2, ids));
+        }
+        for (var topic : older.stream().limit(3).toList()) {
+            ExamType type = ExamType.valueOf(topic.exam());
+            if (tytOnly && type != ExamType.TYT) continue;
+            var scope = tracks.scope(new QuestionFilter(null, type, topic.subject(), topic.name()).forPractice(), userId);
+            ids.addAll(availability.randomIdsExcluding(userId, scope, QuestionSelectionMode.REPEAT, 1, ids));
+        }
+        var scope = tracks.scope(new QuestionFilter(null, tytOnly ? ExamType.TYT : null, null, null).forPractice(), userId);
+        ids.addAll(availability.randomIdsExcluding(userId, scope, QuestionSelectionMode.WRONG, Math.min(2, 10 - ids.size()), ids));
+        if (ids.size() < 10) ids.addAll(availability.randomIdsExcluding(userId, scope, QuestionSelectionMode.MIXED, 10 - ids.size(), ids));
+        if (ids.isEmpty()) throw ApiException.badRequest("Karma test için uygun soru bulunamadı.");
+        java.util.Collections.shuffle(ids);
+        return storeSession(userId, java.util.UUID.randomUUID(), scope, QuestionSelectionMode.MIXED, List.of(), ids, null);
+    }
+
+    private Session storeSession(Long userId, java.util.UUID requestId, QuestionFilter filter,
+            QuestionSelectionMode selection, List<QuestionHistorySelection> history, List<Long> ids, Integer minutes) {
+        Integer seconds = minutes == null ? null : minutes * 60;
         Optional<Long> inserted = jdbc.sql("""
                 INSERT INTO study_sessions (user_id, mode, selection_mode, client_request_id,
                                             filter_bank, filter_exam_type, filter_subject, filter_topic, time_limit_seconds,catalog_filter,track_id)
                 VALUES (:userId, 'PRACTICE', :selection, :requestId,
                         :bank, :examType, :subject, :topic, :seconds,CAST(:catalogFilter AS jsonb),:trackId)
                 ON CONFLICT (user_id, client_request_id) DO NOTHING RETURNING id
-                """).param("userId", userId).param("requestId", req.clientRequestId())
+                """).param("userId", userId).param("requestId", requestId)
                 .param("selection", selection.name())
                 .param("bank", filter.bank() == null ? null : filter.bank().name())
                 .param("examType", filter.examType() == null ? null : filter.examType().name())
@@ -88,7 +118,7 @@ public class StudySessionService {
                 .param("catalogFilter",availability.catalogFilter(filter, history))
                 .param("trackId", tracks.trackId(userId))
                 .query(Long.class).optional();
-        if (inserted.isEmpty()) return get(userId, byRequest(userId, req.clientRequestId()).orElseThrow());
+        if (inserted.isEmpty()) return get(userId, byRequest(userId, requestId).orElseThrow());
 
         long sessionId = inserted.get();
         for (int i = 0; i < ids.size(); i++) {

@@ -20,6 +20,10 @@ public class RegistrationMailSettings {
     private String apiKey = "";
     private String managementUrl = "";
 
+    public boolean senderReady() {
+        return !sender.isBlank() && !apiKey.isBlank();
+    }
+
     public boolean ready() {
         if (!enabled || recipient.isBlank() || sender.isBlank() || apiKey.isBlank()) return false;
         try {

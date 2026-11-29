@@ -86,7 +86,7 @@ public class SecurityConfig {
                         .requestMatchers("/actuator/health/liveness", "/actuator/health/readiness").permitAll()
                         .requestMatchers("/actuator/metrics", "/actuator/metrics/**").hasRole("ADMIN")
                         .requestMatchers("/actuator/**").denyAll()
-                        .requestMatchers("/api/auth/register", "/api/auth/login", "/api/auth/dev-login", "/api/auth/dev-accounts", "/api/auth/dev-switch/*", "/api/auth/dev-physics-review-login", "/api/auth/dev-teacher-review-login").permitAll()
+                        .requestMatchers("/api/auth/register", "/api/auth/email-verification", "/api/auth/email-verification/confirm", "/api/auth/login", "/api/auth/dev-login", "/api/auth/dev-accounts", "/api/auth/dev-switch/*", "/api/auth/dev-physics-review-login", "/api/auth/dev-teacher-review-login").permitAll()
                         .requestMatchers("/api/admin/accounts", "/api/admin/accounts/**").hasRole("SITE_MANAGER")
                         .requestMatchers(HttpMethod.GET, "/api/admin/students").hasRole("SITE_MANAGER")
                         .requestMatchers("/api/admin/stats").hasRole("ADMIN")

@@ -32,14 +32,19 @@ public class BrevoRegistrationMail {
     }
 
     public Result send(RegistrationNotificationOutbox.Job job) {
+        return send(job.eventKey(), job.recipient(), "İvme: yeni kayıt onay bekliyor",
+                "Yeni bir hesap kaydı alındı ve yönetici onayı bekliyor.\n"
+                        + "Kullanıcıları incelemek için yönetim ekranını açın:\n" + settings.getManagementUrl());
+    }
+
+    Result send(java.util.UUID key, String recipient, String subject, String content) {
         try {
             String body = mapper.writeValueAsString(Map.of(
                     "sender", Map.of("email", settings.getSender(), "name", "İvme"),
-                    "to", List.of(Map.of("email", job.recipient())),
-                    "subject", "İvme: yeni kayıt onay bekliyor",
-                    "textContent", "Yeni bir hesap kaydı alındı ve yönetici onayı bekliyor.\n"
-                            + "Kullanıcıları incelemek için yönetim ekranını açın:\n" + settings.getManagementUrl(),
-                    "headers", Map.of("idempotencyKey", job.eventKey().toString())));
+                    "to", List.of(Map.of("email", recipient)),
+                    "subject", subject,
+                    "textContent", content,
+                    "headers", Map.of("idempotencyKey", key.toString())));
             HttpRequest request = HttpRequest.newBuilder(endpoint).timeout(Duration.ofSeconds(10))
                     .header("Content-Type", "application/json; charset=utf-8")
                     .header("Accept", "application/json").header("api-key", settings.getApiKey())

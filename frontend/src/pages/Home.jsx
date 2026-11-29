@@ -1,3 +1,4 @@
+import StudentDashboard from './StudentDashboard.jsx';
 import { Link } from 'react-router-dom';
 import { api } from '../api.js';
 import { useAuth } from '../auth.jsx';
@@ -28,6 +29,8 @@ export default function Home() {
     <>
       <h1>Merhaba, {displayName(user)} 👋</h1>
       <p className="muted lead">{track ? `${track.name} · ${track.summary || ''}`.replace(/ · $/, '') + '. ' : ''}Bugün de bir adım ilerleyelim.</p>
+
+      {track?.family === 'YKS' && <StudentDashboard key={user.id} />}
 
       {loading && <Loading />}
       {error && <ErrorBox error={error} onRetry={retry} />}

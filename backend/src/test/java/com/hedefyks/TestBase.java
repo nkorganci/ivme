@@ -86,6 +86,19 @@ public abstract class TestBase {
         jdbc.update("DELETE FROM learning_catalog.current_run WHERE run_key=?", CATALOG_FIXTURE);
     }
 
+    protected java.util.UUID verifiedSignupLink(String email) {
+        var token = java.util.UUID.randomUUID();
+        jdbc.update("INSERT INTO email_verification_links(token,email,expires_at,sent_at) VALUES (?,?,now()+interval '1 hour',now())",
+                token, email);
+        return token;
+    }
+
+    protected String verifiedRegistration(String body) throws Exception {
+        var request = (com.fasterxml.jackson.databind.node.ObjectNode) json.readTree(body);
+        request.put("emailToken", verifiedSignupLink(request.path("email").asText()).toString());
+        return request.toString();
+    }
+
     protected Question question(String code, String subject, String correct) {
         Question q = new Question();
         q.setCode(code);

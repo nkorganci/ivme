@@ -22,6 +22,7 @@ Tek güncel durum kaydı bu dosyadır; ayrıntılı gereksinim yalnız açık ad
 | TAS-08 / 12.12 | KISMI | Öğretmen kararı (8 bölüm, 4 soru) ve görülmemiş öğrenciyle gözlem; `teacherApproved`/`studentTransferObserved` insan girdisi olmadan değişmez |
 | TAS-09 / 12.13 | TAMAMLANDI; insan girdisi açık | İki konunun (bölme, EBOB–EKOK) öğretmen incelemesi (`icerik karar`) |
 | TAS-10 / 12.14 | KISMI | Brevo'da doğrulanmış gönderen + API anahtarı; yeni kayıttan gerçek alıcıya ulaşma kabulü ([tarif](../tarifler/izleme.md)) |
+| YKS-TAKIP | YEREL UYGULAMA | [Öğrenci ana sayfası ve raporlar](../sistem/ilerleme.md#yks-öğrenci-ana-sayfası-ve-e-posta-raporları); canlı gönderen ve test gelen kutusu kabulü açık |
 | TAS-02 / 12.06 | KISMI | Dış makinede webhook/zamanlayıcı kurulumu ve gerçek kesinti/iyileşme bildirimi |
 | TAS-11 / 12.15 | Teknik pilot tamam | Protip yaygınlaştırması 12.15'te; öğretmen incelemesi ayrı |
 

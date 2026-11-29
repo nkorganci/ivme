@@ -19,8 +19,35 @@ class AuthTest extends TestBase {
     private static final String REGISTER = "{\"category\":\"STUDENT\",\"username\":\"Ayse\",\"email\":\"ayse@example.com\",\"phone\":\"0555 111 22 33\",\"password\":\"GucluBirSifre2026\"}";
 
     @Test
-    void sifreDuzMetinSaklanmaz() throws Exception {
+    void signupRequiresLiveTokenForTheSameEmail() throws Exception {
         mvc.perform(post("/api/auth/register").with(csrf()).contentType(MediaType.APPLICATION_JSON).content(REGISTER))
+                .andExpect(status().isBadRequest());
+        String verified = verifiedRegistration(REGISTER);
+        mvc.perform(post("/api/auth/register").with(csrf()).contentType(MediaType.APPLICATION_JSON)
+                .content(verified.replace("ayse@example.com", "other@example.com"))).andExpect(status().isBadRequest());
+        mvc.perform(post("/api/auth/register").with(csrf()).contentType(MediaType.APPLICATION_JSON)
+                .content(verified)).andExpect(status().isCreated());
+        assertThat(jdbc.queryForObject("SELECT email_verified_at IS NOT NULL FROM users WHERE username='Ayse'", Boolean.class)).isTrue();
+        assertThat(jdbc.queryForObject("SELECT count(*) FROM email_verification_links", Integer.class)).isZero();
+    }
+
+    @Test
+    void existingLinkOnlyConfirmsItsOwnCurrentAddressAndWorksOnce() throws Exception {
+        var student = user("ayse", Role.USER);
+        var token = java.util.UUID.randomUUID();
+        jdbc.update("INSERT INTO email_verification_links(token,email,user_id,expires_at,sent_at) VALUES (?,?,?,now()+interval '1 hour',now())",
+                token, student.getEmail(), student.getId());
+        var body = json.writeValueAsString(java.util.Map.of("token", token));
+        mvc.perform(post("/api/auth/email-verification/confirm").with(csrf()).contentType(MediaType.APPLICATION_JSON)
+                .content(body)).andExpect(status().isNoContent());
+        mvc.perform(post("/api/auth/email-verification/confirm").with(csrf()).contentType(MediaType.APPLICATION_JSON)
+                .content(body)).andExpect(status().isBadRequest());
+        assertThat(users.findById(student.getId()).orElseThrow().getEmailVerifiedAt()).isNotNull();
+    }
+
+    @Test
+    void sifreDuzMetinSaklanmaz() throws Exception {
+        mvc.perform(post("/api/auth/register").with(csrf()).contentType(MediaType.APPLICATION_JSON).content(verifiedRegistration(REGISTER)))
                 .andExpect(status().isCreated())
                 .andExpect(jsonPath("$.approved").value(false))
                 .andExpect(jsonPath("$.contactComplete").value(true))
@@ -33,7 +60,7 @@ class AuthTest extends TestBase {
 
     @Test
     void ayniKullaniciAdiBuyukKucukHarfeDuyarsizReddedilir() throws Exception {
-        mvc.perform(post("/api/auth/register").with(csrf()).contentType(MediaType.APPLICATION_JSON).content(REGISTER))
+        mvc.perform(post("/api/auth/register").with(csrf()).contentType(MediaType.APPLICATION_JSON).content(verifiedRegistration(REGISTER)))
                 .andExpect(status().isCreated());
         mvc.perform(post("/api/auth/register").with(csrf()).contentType(MediaType.APPLICATION_JSON)
                         .content("{\"category\":\"STUDENT\",\"username\":\"AYSE\",\"email\":\"baska@example.com\",\"phone\":\"+905552223344\",\"password\":\"GucluBirSifre2026\"}"))
@@ -58,7 +85,7 @@ class AuthTest extends TestBase {
                         .content("{\"category\":\"STUDENT\",\"username\":\"Yedi\",\"email\":\"yedi@example.com\",\"phone\":\"0555 111 22 33\",\"password\":\"abc1234\"}"))
                 .andExpect(status().isBadRequest()).andExpect(jsonPath("$.alanlar.password").exists());
         mvc.perform(post("/api/auth/register").with(csrf()).contentType(MediaType.APPLICATION_JSON)
-                        .content("{\"category\":\"STUDENT\",\"username\":\"Sekiz\",\"email\":\"sekiz@example.com\",\"phone\":\"0555 111 22 33\",\"password\":\"abc12345\"}"))
+                         .content(verifiedRegistration("{\"category\":\"STUDENT\",\"username\":\"Sekiz\",\"email\":\"sekiz@example.com\",\"phone\":\"0555 111 22 33\",\"password\":\"abc12345\"}")))
                 .andExpect(status().isCreated());
         jdbc.update("UPDATE users SET approved=true WHERE username='Sekiz'");
         MockHttpSession session = login("Sekiz", "abc12345");
@@ -82,7 +109,7 @@ class AuthTest extends TestBase {
     @Test
     void uzunUtf8SifreVeLogSizintisiEngellenir() throws Exception {
         String password = "ş".repeat(40);
-        var request = new AuthDtos.RegisterRequest("Ayse", "ayse@example.com", "+905551112233", password, com.hedefyks.user.AccountCategory.STUDENT);
+        var request = new AuthDtos.RegisterRequest("Ayse", "ayse@example.com", "+905551112233", password, com.hedefyks.user.AccountCategory.STUDENT, null);
         assertThat(request.toString()).doesNotContain(password).doesNotContain("+905551112233");
         mvc.perform(post("/api/auth/register").with(csrf()).contentType(MediaType.APPLICATION_JSON)
                         .content(json.writeValueAsString(request)))

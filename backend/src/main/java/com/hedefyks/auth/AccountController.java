@@ -30,11 +30,14 @@ public class AccountController {
     private final UserRepository users;
     private final PasswordEncoder encoder;
     private final AccountDataService accountData;
+    private final com.hedefyks.notification.EmailVerification emailVerification;
 
-    public AccountController(UserRepository users, PasswordEncoder encoder, AccountDataService accountData) {
+    public AccountController(UserRepository users, PasswordEncoder encoder, AccountDataService accountData,
+            com.hedefyks.notification.EmailVerification emailVerification) {
         this.users = users;
         this.encoder = encoder;
         this.accountData = accountData;
+        this.emailVerification = emailVerification;
     }
 
     public record ConfirmPassword(@NotBlank String currentPassword) {}
@@ -83,6 +86,10 @@ public class AccountController {
         if (!email.equalsIgnoreCase(user.getEmail()) && users.existsByEmail(email)) {
             throw new ApiException(HttpStatus.CONFLICT, "Bu e-posta ile zaten bir hesap var.",
                     Map.of("email", "Bu e-posta ile zaten bir hesap var."));
+        }
+        if (!email.equalsIgnoreCase(user.getEmail())) {
+            user.setEmailVerifiedAt(null);
+            emailVerification.invalidateAddress(user.getId());
         }
         user.setEmail(email);
         user.setPhone(phone);

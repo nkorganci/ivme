@@ -90,8 +90,8 @@ export function AuthProvider({ children }) {
 
   // Registration creates a pending account; only administrator approval opens access.
   const register = useCallback(
-    async (username, email, phone, password, category) => {
-      return api.post('/api/auth/register', { username, email, phone, password, category });
+    async (username, email, phone, password, category, emailToken) => {
+      return api.post('/api/auth/register', { username, email, phone, password, category, emailToken });
     },
     [],
   );

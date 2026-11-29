@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { api } from '../api.js';
 import { Link, Navigate, useLocation } from 'react-router-dom';
 import { useAuth } from '../auth.jsx';
 import { usePageTitle } from '../hooks.js';
@@ -17,7 +18,41 @@ export default function Register() {
   const [busy, setBusy] = useState(false);
   const [submitted, setSubmitted] = useState(false);
 
-  if (user) return <Navigate to={from} replace />;
+  const link = new URLSearchParams(location.hash.slice(1));
+  const signupToken = link.get('kayit');
+  const existingToken = link.get('dogrula');
+
+  async function verify(e) {
+    e.preventDefault();
+    setBusy(true);
+    setError('');
+    try {
+      if (existingToken) await api.post('/api/auth/email-verification/confirm', { token: existingToken });
+      else await api.post('/api/auth/email-verification', { email: form.email.trim() });
+      setSubmitted(true);
+    } catch (err) {
+      setError(err.message);
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  if (user && !existingToken) return <Navigate to={from} replace />;
+  if (!signupToken || existingToken) return (
+    <AuthCard title="E-posta doğrulama" footer={<Link to="/giris">Giriş yap</Link>}>
+      {submitted ? <Alert type="success">{existingToken
+        ? 'E-posta adresin doğrulandı.'
+        : 'Adres yeni kayıt için uygunsa doğrulama bağlantısı e-posta kutuna ulaşacak.'}</Alert>
+        : <form onSubmit={verify}>
+          {!existingToken && <Field label="E-posta" type="email" autoComplete="email" required
+            value={form.email} onChange={e => setForm({ ...form, email: e.target.value })} />}
+          {error && <Alert type="error">{error}</Alert>}
+          <button className="btn btn-primary btn-block" disabled={busy}>
+            {existingToken ? 'Adresimi doğrula' : 'Doğrulama bağlantısı gönder'}
+          </button>
+        </form>}
+    </AuthCard>
+  );
 
   const set = (key) => (e) => setForm((f) => ({ ...f, [key]: e.target.value }));
 
@@ -37,7 +72,7 @@ export default function Register() {
     if (Object.keys(next).length) return;
     setBusy(true);
     try {
-      await register(username, form.email.trim(), form.phone.trim(), form.password, form.category);
+      await register(username, form.email.trim(), form.phone.trim(), form.password, form.category, signupToken);
       setSubmitted(true);
       setForm({ username: '', email: '', phone: '', password: '', confirm: '', category: '' });
     } catch (err) {
@@ -52,7 +87,7 @@ export default function Register() {
       title={submitted ? 'Kaydınız alındı' : 'Kayıt ol'}
       footer={
         <>
-          Zaten hesabın var mı? <Link to="/giris" state={location.state}>Giriş yap</Link>
+          <Link to="/kayit">Yeni doğrulama bağlantısı iste</Link>{' · '}<Link to="/giris" state={location.state}>Giriş yap</Link>
         </>
       }
     >
@@ -64,7 +99,7 @@ export default function Register() {
           <option value="TEACHER">Öğretmen</option>
         </Field>
         <Field label="Kullanıcı adı" autoComplete="username" autoFocus value={form.username} onChange={set('username')} error={errors.username} />
-        <Field label="E-posta" type="email" autoComplete="email" hint="E-posta adresi şu anda gönderimle doğrulanmıyor." value={form.email} onChange={set('email')} error={errors.email} />
+        <Field label="E-posta" type="email" autoComplete="email" hint="Doğrulama bağlantısını aldığın adresi gir." value={form.email} onChange={set('email')} error={errors.email} />
         <Field label="Cep telefonu" type="tel" inputMode="tel" autoComplete="tel" placeholder="05xx xxx xx xx veya +90…" hint="Numara şu anda SMS ile doğrulanmıyor ve giriş için kullanılmıyor." value={form.phone} onChange={set('phone')} error={errors.phone} />
         <Field
           label="Şifre"

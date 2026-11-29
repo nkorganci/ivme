@@ -1216,3 +1216,6 @@ code { background: #eef2f7; padding: 1px 5px; border-radius: 4px; font-size: .93
   .source-lesson-jumps { display: grid; grid-template-columns: 1fr 1fr; }
   .source-notes-index summary { min-height: 44px; }
 }
+
+.study-goal-form { display: grid; gap: 0.75rem; max-width: 30rem; }
+.study-goal-form label { display: grid; gap: 0.3rem; }

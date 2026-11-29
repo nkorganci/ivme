@@ -59,6 +59,9 @@ app:
     sender: ${YKS_KAYIT_BILDIRIM_GONDEREN:}
     api-key: ${YKS_BREVO_API_ANAHTARI:}
     management-url: ${YKS_KAYIT_BILDIRIM_YONETIM_ADRESI:}
+  student-mail:
+    invite-existing: ${YKS_MEVCUT_EPOSTA_DOGRULAMA_ETKIN:false}
+    reports-enabled: ${YKS_OGRENCI_RAPOR_ETKIN:false}
   csrf-cookie-name: ${YKS_CSRF_COOKIE:XSRF-TOKEN}
   public-base-url: ${YKS_SITE_ADRESI:}     # üretimde HTTPS adresi zorunlu; dev ortamında yerel istek adresi kullanılabilir
   images:

@@ -46,6 +46,7 @@ public class AuthController {
     private final AuthenticationManager authManager;
     private final SecurityContextRepository contextRepository;
     private final LoginActivity loginActivity;
+    private final com.hedefyks.notification.EmailVerification emailVerification;
     private final com.hedefyks.notification.RegistrationNotificationOutbox registrationNotifications;
 
     // Kaba kuvvet koruması: aynı IP + kullanıcı için 10 dk'da 8, aynı IP için toplam 40 hatalı giriş; IP başına saatte 10 kayıt
@@ -55,13 +56,36 @@ public class AuthController {
 
     public AuthController(UserRepository users, PasswordEncoder encoder, AuthenticationManager authManager,
                           SecurityContextRepository contextRepository, LoginActivity loginActivity,
+                          com.hedefyks.notification.EmailVerification emailVerification,
                           com.hedefyks.notification.RegistrationNotificationOutbox registrationNotifications) {
         this.users = users;
         this.encoder = encoder;
         this.authManager = authManager;
         this.contextRepository = contextRepository;
         this.loginActivity = loginActivity;
+        this.emailVerification = emailVerification;
         this.registrationNotifications = registrationNotifications;
+    }
+
+    public record VerificationRequest(
+            @jakarta.validation.constraints.Email @jakarta.validation.constraints.NotBlank
+            @jakarta.validation.constraints.Size(max = 254) String email) {}
+    public record VerificationConfirmation(@NotNull java.util.UUID token) {}
+
+    @PostMapping("/email-verification")
+    public ResponseEntity<Void> requestEmailVerification(@Valid @RequestBody VerificationRequest body,
+            HttpServletRequest request) {
+        String key = clientIp(request) + "|email";
+        if (registerPerIp.isBlocked(key)) throw tooManyRequests("Çok fazla doğrulama isteği gönderildi.");
+        registerPerIp.record(key);
+        emailVerification.requestSignup(body.email().trim());
+        return ResponseEntity.accepted().build();
+    }
+
+    @PostMapping("/email-verification/confirm")
+    public ResponseEntity<Void> confirmEmail(@Valid @RequestBody VerificationConfirmation body) {
+        emailVerification.confirmExisting(body.token());
+        return ResponseEntity.noContent().build();
     }
 
     @PostMapping("/register")
@@ -84,7 +108,9 @@ public class AuthController {
             throw new ApiException(HttpStatus.CONFLICT, "Bu e-posta ile zaten bir hesap var.",
                     Map.of("email", "Bu e-posta ile zaten bir hesap var."));
         }
+        emailVerification.consumeSignup(email, req.emailToken());
         User u = new User();
+        u.setEmailVerifiedAt(java.time.Instant.now());
         u.setUsername(username);
         u.setEmail(email);
         u.setPhone(phone);

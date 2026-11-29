@@ -1,0 +1,120 @@
+package com.hedefyks.notification;
+
+import com.hedefyks.common.ApiException;
+import java.net.URI;
+import java.util.UUID;
+import org.springframework.beans.factory.annotation.Value;
+import org.springframework.http.HttpStatus;
+import org.springframework.jdbc.core.simple.JdbcClient;
+import org.springframework.scheduling.annotation.Scheduled;
+import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
+
+@Service
+public class EmailVerification {
+    private record Link(UUID token, String email, Long userId) {}
+
+    private final JdbcClient jdbc;
+    private final BrevoRegistrationMail mail;
+    private final RegistrationMailSettings settings;
+    private final String site;
+    private final boolean inviteExisting;
+
+    public EmailVerification(JdbcClient jdbc, BrevoRegistrationMail mail, RegistrationMailSettings settings,
+            @Value("${app.public-base-url:}") String site,
+            @Value("${app.student-mail.invite-existing:false}") boolean inviteExisting) {
+        this.jdbc = jdbc;
+        this.mail = mail;
+        this.settings = settings;
+        this.site = site.replaceAll("/+$", "");
+        this.inviteExisting = inviteExisting;
+    }
+
+    public boolean ready() {
+        if (!settings.senderReady()) return false;
+        try {
+            URI url = URI.create(site);
+            return url.getHost() != null && url.getUserInfo() == null && url.getRawQuery() == null
+                    && url.getRawFragment() == null && ("https".equals(url.getScheme())
+                    || ("http".equals(url.getScheme()) && "localhost".equals(url.getHost())));
+        } catch (IllegalArgumentException e) {
+            return false;
+        }
+    }
+
+    @Transactional
+    public void requestSignup(String email) {
+        if (!ready()) throw new ApiException(HttpStatus.SERVICE_UNAVAILABLE,
+                "Doğrulama e-postası şu anda gönderilemiyor. Daha sonra tekrar dene.");
+        jdbc.sql("SELECT 1 FROM pg_advisory_xact_lock(hashtext(lower(:email)))")
+                .param("email", email).query(Integer.class).single();
+        jdbc.sql("""
+                INSERT INTO email_verification_links(token, email, expires_at)
+                SELECT :token, :email, now() + interval '1 hour'
+                WHERE NOT EXISTS (SELECT 1 FROM users WHERE lower(email) = lower(:email))
+                  AND NOT EXISTS (SELECT 1 FROM email_verification_links
+                       WHERE lower(email) = lower(:email) AND created_at > now() - interval '2 minutes')
+                """).param("token", UUID.randomUUID()).param("email", email).update();
+    }
+
+    public void consumeSignup(String email, UUID token) {
+        if (token == null || jdbc.sql("""
+                DELETE FROM email_verification_links WHERE token = :token AND lower(email) = lower(:email)
+                  AND user_id IS NULL AND expires_at > now() AND sent_at IS NOT NULL
+                """).param("token", token).param("email", email).update() != 1) {
+            throw ApiException.badRequest("E-posta bağlantısı geçersiz veya süresi dolmuş. Yeni bağlantı iste.");
+        }
+    }
+
+    public void invalidateAddress(long userId) {
+        jdbc.sql("DELETE FROM email_verification_links WHERE user_id = :userId").param("userId", userId).update();
+        jdbc.sql("UPDATE users SET email_verified_at = NULL WHERE id = :userId").param("userId", userId).update();
+    }
+
+    @Transactional
+    public void confirmExisting(UUID token) {
+        int updated = jdbc.sql("""
+                WITH consumed AS (
+                    UPDATE email_verification_links SET expires_at = now()
+                    WHERE token = :token AND user_id IS NOT NULL AND expires_at > now() AND sent_at IS NOT NULL
+                    RETURNING user_id, email
+                )
+                UPDATE users u SET email_verified_at = now() FROM consumed
+                WHERE u.id = consumed.user_id AND lower(u.email) = lower(consumed.email) AND u.archived_at IS NULL
+                """).param("token", token).update();
+        if (updated != 1) throw ApiException.badRequest("E-posta bağlantısı geçersiz veya süresi dolmuş.");
+    }
+
+    @Scheduled(fixedDelayString = "${app.student-mail.verification-delay:60000}")
+    @Transactional
+    public void deliverNext() {
+        if (!ready()) return;
+        jdbc.sql("DELETE FROM email_verification_links WHERE user_id IS NULL AND expires_at < now() - interval '1 day'").update();
+        if (inviteExisting) {
+            jdbc.sql("""
+                    INSERT INTO email_verification_links (token, email, user_id, expires_at)
+                    SELECT gen_random_uuid(), u.email, u.id, now() + interval '7 days' FROM users u
+                    WHERE u.enabled AND u.approved AND u.archived_at IS NULL AND u.email_verified_at IS NULL
+                      AND u.role IN ('USER', 'PARENT', 'TEACHER') AND u.email ~ '^[^ @]+@[^ @]+[.][^ @]+$'
+                      AND NOT EXISTS (SELECT 1 FROM email_verification_links l WHERE l.user_id = u.id)
+                    ORDER BY u.id LIMIT 20 ON CONFLICT DO NOTHING
+                    """).update();
+        }
+        var next = jdbc.sql("""
+                SELECT l.token, l.email, l.user_id FROM email_verification_links l
+                WHERE l.sent_at IS NULL AND l.failed_at IS NULL AND l.expires_at > now()
+                  AND (l.user_id IS NULL OR EXISTS (SELECT 1 FROM users u WHERE u.id = l.user_id
+                       AND u.enabled AND u.archived_at IS NULL AND lower(u.email) = lower(l.email)
+                       AND u.email_verified_at IS NULL))
+                ORDER BY (l.user_id IS NOT NULL), l.created_at, l.token LIMIT 1 FOR UPDATE SKIP LOCKED
+                """).query((rs, row) -> new Link(rs.getObject(1, UUID.class), rs.getString(2), rs.getObject(3, Long.class))).optional();
+        next.ifPresent(link -> {
+            String fragment = link.userId() == null ? "#kayit=" : "#dogrula=";
+            var result = mail.send(link.token(), link.email(), "İvme e-posta doğrulama",
+                    "E-posta adresini doğrulamak için bağlantıyı aç:\n" + site + "/kayit" + fragment + link.token());
+            jdbc.sql(result.accepted() ? "UPDATE email_verification_links SET sent_at = now() WHERE token = :token"
+                    : "UPDATE email_verification_links SET failed_at = now() WHERE token = :token")
+                    .param("token", link.token()).update();
+        });
+    }
+}

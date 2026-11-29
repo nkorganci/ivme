@@ -30,7 +30,7 @@ public final class AuthDtos {
             @Size(min = 8, max = 72, message = "Şifre 8–72 karakter olmalı.")
             String password,
             @jakarta.validation.constraints.NotNull(message="Öğrenci, veli veya öğretmen kategorisi seçmelisin.")
-            com.hedefyks.user.AccountCategory category) {
+            com.hedefyks.user.AccountCategory category, java.util.UUID emailToken) {
         @Override public String toString() { return "RegisterRequest[redacted]"; }
     }
 

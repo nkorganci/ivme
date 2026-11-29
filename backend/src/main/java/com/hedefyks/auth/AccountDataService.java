@@ -39,6 +39,13 @@ public class AccountDataService {
         data.put("profile", Map.of("id", user.getId(), "username", user.getUsername(),
                 "email", user.getEmail(), "phone", user.getPhone() == null ? "" : user.getPhone(),
                 "createdAt", user.getCreatedAt().toString()));
+        data.put("emailVerifiedAt", user.getEmailVerifiedAt());
+        data.put("yksGoal", jdbc.queryForList("SELECT exam_date, area, tyt_target, ayt_target, weekly_hours, started_on "
+                + "FROM student_yks_goals WHERE user_id = ?", userId));
+        data.put("mixedPractice", jdbc.queryForList("SELECT study_date, session_id FROM student_mixed_practice "
+                + "WHERE user_id = ? ORDER BY study_date", userId));
+        data.put("progressReports", jdbc.queryForList("SELECT report_date, state FROM student_progress_mail "
+                + "WHERE user_id = ? ORDER BY report_date", userId));
         data.put("exams", jdbc.queryForList("SELECT id, title, exam_type, subject, status, selection_mode, question_count, "
                 + "time_limit_minutes, started_at, submitted_at, duration_seconds, correct_count, wrong_count, "
                 + "blank_count, percent, net FROM exams WHERE user_id = ? ORDER BY id", userId));

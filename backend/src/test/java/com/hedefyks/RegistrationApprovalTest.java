@@ -25,9 +25,13 @@ class RegistrationApprovalTest extends TestBase {
         User manager = manager();
         for (String category : new String[]{"STUDENT", "PARENT", "TEACHER"}) {
             String name = "new_" + category;
-            var registered = mvc.perform(post("/api/auth/register").with(csrf()).contentType(MediaType.APPLICATION_JSON)
+            var registered = mvc.perform(post("/api/auth/register").with(csrf()).with(request -> {
+                request.setRemoteAddr("192.0.2.251");
+                return request;
+            }).contentType(MediaType.APPLICATION_JSON)
                     .content(json.writeValueAsString(java.util.Map.of("username", name, "email", name+"@example.com",
-                            "phone", "05551112233", "password", "Password2026", "category", category))))
+                            "phone", "05551112233", "password", "Password2026", "category", category,
+                            "emailToken", verifiedSignupLink(name+"@example.com")))))
                     .andExpect(status().isCreated()).andExpect(jsonPath("$.approved").value(false))
                     .andExpect(jsonPath("$.siteManager").value(false));
             long id = read(registered).path("id").asLong();
