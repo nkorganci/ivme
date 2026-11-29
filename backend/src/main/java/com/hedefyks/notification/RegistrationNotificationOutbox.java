@@ -49,7 +49,7 @@ public class RegistrationNotificationOutbox {
     }
 
     @Transactional
-    public void finish(Job job, BrevoRegistrationMail.Result result) {
+    public void finish(Job job, RegistrationMail.Result result) {
         String status = result.accepted() ? "ACCEPTED" : result.retryable() && job.attempts() < 10 ? "RETRY" : "FAILED";
         long delay = Math.min(3600, 30L << Math.min(7, job.attempts() - 1));
         jdbc.update("""

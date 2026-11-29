@@ -11,9 +11,9 @@ import java.util.List;
 import java.util.Map;
 import org.springframework.stereotype.Component;
 
-/** No student email, phone, username or password is sent to the provider. */
+/** Sends account mail through the configured transport. */
 @Component
-public class BrevoRegistrationMail {
+public class RegistrationMail {
     public record Result(boolean accepted, boolean retryable, String code, String messageId) {}
     private final ObjectMapper mapper;
     private final RegistrationMailSettings settings;
@@ -21,13 +21,13 @@ public class BrevoRegistrationMail {
     private final URI endpoint;
 
     @org.springframework.beans.factory.annotation.Autowired
-    public BrevoRegistrationMail(ObjectMapper mapper, RegistrationMailSettings settings) {
+    public RegistrationMail(ObjectMapper mapper, RegistrationMailSettings settings) {
         this(mapper, settings, HttpClient.newBuilder().connectTimeout(Duration.ofSeconds(5)).build(),
                 URI.create("https://api.brevo.com/v3/smtp/email"));
     }
 
     // Package-visible transport seam for a local fake provider; production endpoint is fixed HTTPS.
-    BrevoRegistrationMail(ObjectMapper mapper, RegistrationMailSettings settings, HttpClient client, URI endpoint) {
+    RegistrationMail(ObjectMapper mapper, RegistrationMailSettings settings, HttpClient client, URI endpoint) {
         this.mapper = mapper; this.settings = settings; this.client = client; this.endpoint = endpoint;
     }
 
@@ -38,6 +38,9 @@ public class BrevoRegistrationMail {
     }
 
     Result send(java.util.UUID key, String recipient, String subject, String content) {
+        if (settings.getProvider() == RegistrationMailSettings.Provider.GMAIL) {
+            return GmailSmtpMail.send(settings, key, recipient, subject, content);
+        }
         try {
             String body = mapper.writeValueAsString(Map.of(
                     "sender", Map.of("email", settings.getSender(), "name", "İvme"),

@@ -55,9 +55,11 @@ management:
 app:
   registration-mail:
     enabled: ${YKS_KAYIT_BILDIRIM_ETKIN:true}
+    provider: ${YKS_EPOSTA_SAGLAYICI:brevo}
     recipient: ${YKS_KAYIT_BILDIRIM_ALICI:}
     sender: ${YKS_KAYIT_BILDIRIM_GONDEREN:}
     api-key: ${YKS_BREVO_API_ANAHTARI:}
+    gmail-app-password: ${YKS_GMAIL_UYGULAMA_SIFRESI:}
     management-url: ${YKS_KAYIT_BILDIRIM_YONETIM_ADRESI:}
   student-mail:
     require-existing: ${YKS_MEVCUT_EPOSTA_DOGRULAMA_ZORUNLU:true}

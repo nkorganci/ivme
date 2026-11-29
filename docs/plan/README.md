@@ -21,7 +21,7 @@ Tek güncel durum kaydı bu dosyadır; ayrıntılı gereksinim yalnız açık ad
 | PHYS-PILOT-01, PHYS-INTERACTIVE-02 / 12.02 | Kullanıcı değerlendirmesi bekliyor | `/konuyu-ogrenelim/fizik/hareket-kuvvet` (8 bölüm, MotionLab); kabul `python scripts/ivme.py kalite calistir PHYS-PILOT-01`; kullanıcı onaylamadan başka konuya geçme |
 | TAS-08 / 12.12 | KISMI | Öğretmen kararı (8 bölüm, 4 soru) ve görülmemiş öğrenciyle gözlem; `teacherApproved`/`studentTransferObserved` insan girdisi olmadan değişmez |
 | TAS-09 / 12.13 | TAMAMLANDI; insan girdisi açık | İki konunun (bölme, EBOB–EKOK) öğretmen incelemesi (`icerik karar`) |
-| TAS-10 / 12.14 | KISMI | Kayıt doğrulaması ve beş rol hesabı için ortak adres kuralı; canlı kabul için Brevo yapılandırması ve gerçek teslim denemesi ([tarif](../tarifler/izleme.md)) |
+| TAS-10 / 12.14 | KISMI | Kayıt doğrulaması, beş rol hesabı için ortak adres kuralı ve Gmail SMTP; canlı kabul için Gmail uygulama şifresi ve gerçek teslim denemesi ([tarif](../tarifler/izleme.md)) |
 | YKS-TAKIP | YEREL UYGULAMA | [Öğrenci ana sayfası ve raporlar](../sistem/ilerleme.md#yks-öğrenci-ana-sayfası-ve-e-posta-raporları); canlı gönderen ve test gelen kutusu kabulü açık |
 | TAS-02 / 12.06 | KISMI | Dış makinede webhook/zamanlayıcı kurulumu ve gerçek kesinti/iyileşme bildirimi |
 | TAS-11 / 12.15 | Teknik pilot tamam | Protip yaygınlaştırması 12.15'te; öğretmen incelemesi ayrı |

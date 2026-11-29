@@ -9,9 +9,9 @@ import org.springframework.stereotype.Component;
 public class RegistrationNotificationWorker {
     private final RegistrationNotificationOutbox outbox;
     private final RegistrationMailSettings settings;
-    private final BrevoRegistrationMail mail;
+    private final RegistrationMail mail;
     public RegistrationNotificationWorker(RegistrationNotificationOutbox outbox, RegistrationMailSettings settings,
-                                          BrevoRegistrationMail mail) {
+                                          RegistrationMail mail) {
         this.outbox = outbox; this.settings = settings; this.mail = mail;
     }
 

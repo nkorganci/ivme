@@ -16,12 +16,12 @@ public class EmailVerification {
     private record Link(UUID token, String email, Long userId) {}
 
     private final JdbcClient jdbc;
-    private final BrevoRegistrationMail mail;
+    private final RegistrationMail mail;
     private final RegistrationMailSettings settings;
     private final String site;
     private final boolean inviteExisting;
 
-    public EmailVerification(JdbcClient jdbc, BrevoRegistrationMail mail, RegistrationMailSettings settings,
+    public EmailVerification(JdbcClient jdbc, RegistrationMail mail, RegistrationMailSettings settings,
             @Value("${app.public-base-url:}") String site,
             @Value("${app.student-mail.invite-existing:false}") boolean inviteExisting) {
         this.jdbc = jdbc;

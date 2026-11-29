@@ -311,13 +311,13 @@ Bu işler tüm playlistin işlendiği veya bütün ipuçlarının onaylandığı
 ## 12.14 — TAS-10 yeni kayıt bildirimi
 
 Durum: `KISMI_GERCEK_GONDERIM_BEKLIYOR`. Kayıtla aynı transaction'da outbox işi,
-Brevo HTTP göndericisi, kalıcı retry/lease ve yönetimde bildirim görünümü uygulandı.
+Gmail SMTP ve Brevo HTTP göndericileri, kalıcı retry/lease ve yönetimde bildirim görünümü uygulandı.
 Eski hesaplara geriye dönük iş oluşturulmaz. Kurulum, hata giderme ve test komutu
 [bildirim tarifinde](../tarifler/izleme.md).
 
 Yeni kayıt, alıcının kendi adresine gelen tek kullanımlık bağlantıyla doğrulanır.
 V109 ortak adresi beş rol hesabıyla sınırlar ve diğer adreslerin tekilliğini korur.
-Kalan somut adım, Brevo'nun doğrulanmış gönderen ve API anahtarıyla VPS yapılandırmasını
+Kalan somut adım, Gmail uygulama şifresiyle VPS yapılandırmasını
 tamamlamak ve yeni bir kaydın posta kutusuna ulaştığını doğrulamaktır.
 Sağlayıcının kabulü gelen kutusuna teslim/okunma değildir; gerçek alıcı kabulü
 olmadan bu adım tamamlandı sayılmaz.

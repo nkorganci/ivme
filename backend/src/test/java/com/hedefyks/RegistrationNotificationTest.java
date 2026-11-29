@@ -1,6 +1,6 @@
 package com.hedefyks;
 
-import com.hedefyks.notification.BrevoRegistrationMail;
+import com.hedefyks.notification.RegistrationMail;
 import com.hedefyks.notification.RegistrationMailSettings;
 import com.hedefyks.notification.RegistrationNotificationOutbox;
 import com.hedefyks.notification.RegistrationNotificationWorker;
@@ -26,7 +26,7 @@ class RegistrationNotificationTest extends TestBase {
     @Autowired RegistrationNotificationOutbox outbox;
     @Autowired RegistrationMailSettings settings;
     @Autowired PlatformTransactionManager transactions;
-    @MockitoBean BrevoRegistrationMail mail;
+    @MockitoBean RegistrationMail mail;
 
     @BeforeEach void configureMail() {
         settings.setEnabled(true);
@@ -97,7 +97,7 @@ class RegistrationNotificationTest extends TestBase {
 
     @Test void outageRetriesAfterDueTimeAndANewWorkerContinuesWithSameEventKey() throws Exception {
         register("retry_user");
-        when(mail.send(any())).thenReturn(new BrevoRegistrationMail.Result(false, true, "HTTP_503", null));
+        when(mail.send(any())).thenReturn(new RegistrationMail.Result(false, true, "HTTP_503", null));
         worker().runOnce();
         var first = outbox.overview().recent().getFirst();
         assertThat(first.status()).isEqualTo("RETRY");
@@ -107,7 +107,7 @@ class RegistrationNotificationTest extends TestBase {
         worker().runOnce();
         verify(mail, times(1)).send(any());
         var jobs = org.mockito.ArgumentCaptor.forClass(RegistrationNotificationOutbox.Job.class);
-        when(mail.send(any())).thenReturn(new BrevoRegistrationMail.Result(true, false, null, "provider-123"));
+        when(mail.send(any())).thenReturn(new RegistrationMail.Result(true, false, null, "provider-123"));
         settings.setRecipient("changed@example.com");
         jdbc.update("UPDATE registration_notification_outbox SET next_attempt_at=now()-interval '1 second'");
         worker().runOnce();
@@ -132,9 +132,9 @@ class RegistrationNotificationTest extends TestBase {
         var recovered = outbox.claim();
         assertThat(recovered.eventKey()).isEqualTo(original.eventKey());
         assertThat(recovered.leaseToken()).isNotEqualTo(original.leaseToken());
-        outbox.finish(original, new BrevoRegistrationMail.Result(true, false, null, "stale"));
+        outbox.finish(original, new RegistrationMail.Result(true, false, null, "stale"));
         assertThat(outbox.overview().recent().getFirst().status()).isEqualTo("PROCESSING");
-        outbox.finish(recovered, new BrevoRegistrationMail.Result(true, false, null, "recovered"));
+        outbox.finish(recovered, new RegistrationMail.Result(true, false, null, "recovered"));
         assertThat(outbox.overview().recent().getFirst().providerMessageId()).isEqualTo("recovered");
         assertThat(outbox.claim()).isNull();
     }
@@ -142,12 +142,12 @@ class RegistrationNotificationTest extends TestBase {
     @Test void permanentFailureAndRetryLimitAreVisibleAndOnlyFailedJobsCanBeRetried() throws Exception {
         register("failed_user");
         var first = outbox.claim();
-        outbox.finish(first, new BrevoRegistrationMail.Result(false, false, "HTTP_401", null));
+        outbox.finish(first, new RegistrationMail.Result(false, false, "HTTP_401", null));
         assertThat(outbox.overview().failed()).isEqualTo(1);
         outbox.retry(first.id());
         assertThatThrownBy(() -> outbox.retry(first.id())).hasMessageContaining("Yalnız başarısız");
         jdbc.update("UPDATE registration_notification_outbox SET attempts=9");
-        outbox.finish(outbox.claim(), new BrevoRegistrationMail.Result(false, true, "HTTP_503", null));
+        outbox.finish(outbox.claim(), new RegistrationMail.Result(false, true, "HTTP_503", null));
         assertThat(outbox.overview().recent().getFirst().status()).isEqualTo("FAILED");
         assertThat(outbox.overview().recent().getFirst().attempts()).isEqualTo(10);
     }
@@ -155,7 +155,7 @@ class RegistrationNotificationTest extends TestBase {
     @Test void notificationApiRequiresManagerAndRetryRequiresCsrf() throws Exception {
         register("api_user");
         var job = outbox.claim();
-        outbox.finish(job, new BrevoRegistrationMail.Result(false, false, "HTTP_400", null));
+        outbox.finish(job, new RegistrationMail.Result(false, false, "HTTP_400", null));
         String path = "/api/admin/accounts/registration-notifications";
         mvc.perform(get(path)).andExpect(status().isUnauthorized());
         for (Role role : Role.values()) {

@@ -32,9 +32,9 @@ class StudentMailTest extends TestBase {
     @Test
     void verificationSendsOneInvitationWithoutCreatingOrChangingAccounts() {
         user("student", Role.USER);
-        var mail = mock(BrevoRegistrationMail.class);
+        var mail = mock(RegistrationMail.class);
         when(mail.send(any(UUID.class), anyString(), anyString(), anyString()))
-                .thenReturn(new BrevoRegistrationMail.Result(true, false, null, "fixture"));
+                .thenReturn(new RegistrationMail.Result(true, false, null, "fixture"));
         var verification = new EmailVerification(client, mail, sender(), "https://example.com", true);
         var tx = new TransactionTemplate(transactionManager);
         tx.executeWithoutResult(ignored -> verification.requestSignup("new@example.com"));
@@ -59,9 +59,9 @@ class StudentMailTest extends TestBase {
         var parent = user("parent", Role.PARENT);
         parent.setEmailVerifiedAt(student.getEmailVerifiedAt());
         users.save(parent);
-        var mail = mock(BrevoRegistrationMail.class);
+        var mail = mock(RegistrationMail.class);
         when(mail.send(any(UUID.class), anyString(), anyString(), anyString()))
-                .thenReturn(new BrevoRegistrationMail.Result(true, false, null, "fixture"));
+                .thenReturn(new RegistrationMail.Result(true, false, null, "fixture"));
         var verification = new EmailVerification(client, mail, sender(), "https://example.com", false);
         var report = new StudentProgressMail(client, mail, verification, dashboard, true, "https://example.com");
         var due = LocalDate.of(2026, 1, 4).atTime(8, 0).atZone(StudentStudyDashboard.ZONE);

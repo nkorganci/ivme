@@ -17,7 +17,7 @@ class BrevoRegistrationMailTest {
     private final AtomicReference<String> requestBody = new AtomicReference<>();
     private final AtomicReference<String> requestKey = new AtomicReference<>();
     private HttpServer server;
-    private BrevoRegistrationMail mail;
+    private RegistrationMail mail;
     private int status = 201;
     private String response = "{\"messageId\":\"provider-accepted-id\"}";
     private final RegistrationNotificationOutbox.Job job = new RegistrationNotificationOutbox.Job(
@@ -36,7 +36,7 @@ class BrevoRegistrationMailTest {
         var settings = new RegistrationMailSettings();
         settings.setSender("verified@example.com"); settings.setApiKey("local-fake-key");
         settings.setManagementUrl("https://example.com/yonetim");
-        mail = new BrevoRegistrationMail(mapper, settings, HttpClient.newHttpClient(),
+        mail = new RegistrationMail(mapper, settings, HttpClient.newHttpClient(),
                 URI.create("http://127.0.0.1:"+server.getAddress().getPort()+"/smtp/email"));
     }
 

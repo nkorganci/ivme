@@ -14,18 +14,25 @@ import org.springframework.validation.annotation.Validated;
 @Getter
 @Setter
 public class RegistrationMailSettings {
+    public enum Provider { BREVO, GMAIL }
+
     private boolean enabled = true;
+    private Provider provider = Provider.BREVO;
     @Email private String recipient = "";
     @Email private String sender = "";
     private String apiKey = "";
+    private String gmailAppPassword = "";
     private String managementUrl = "";
 
     public boolean senderReady() {
-        return !sender.isBlank() && !apiKey.isBlank();
+        return !sender.isBlank() && switch (provider) {
+            case BREVO -> !apiKey.isBlank();
+            case GMAIL -> gmailAppPassword.matches("[a-zA-Z]{16}");
+        };
     }
 
     public boolean ready() {
-        if (!enabled || recipient.isBlank() || sender.isBlank() || apiKey.isBlank()) return false;
+        if (!enabled || recipient.isBlank() || !senderReady()) return false;
         try {
             URI uri = URI.create(managementUrl);
             return uri.getHost() != null && uri.getUserInfo() == null &&

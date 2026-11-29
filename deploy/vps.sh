@@ -16,7 +16,14 @@ fail() {
 check_signup_mail() {
     settings="$root/config/app.env"
     [ -r "$settings" ] || fail "Missing Ivme app.env on the VPS."
-    for key in YKS_BREVO_API_ANAHTARI YKS_KAYIT_BILDIRIM_GONDEREN YKS_SITE_ADRESI; do
+    if grep -Eiq "^YKS_EPOSTA_SAGLAYICI=[[:space:]]*['\"]?gmail['\"]?[[:space:]]*$" "$settings"; then
+        credential=YKS_GMAIL_UYGULAMA_SIFRESI
+        grep -Eq "^$credential=[[:space:]]*['\"]?[a-zA-Z]{16}['\"]?[[:space:]]*$" "$settings" ||
+            fail "Ivme email configuration missing or invalid: $credential."
+    else
+        credential=YKS_BREVO_API_ANAHTARI
+    fi
+    for key in "$credential" YKS_KAYIT_BILDIRIM_GONDEREN YKS_SITE_ADRESI; do
         grep -Eq "^$key=[[:space:]]*['\"]?[^[:space:]'\"]+" "$settings" ||
             fail "Ivme email configuration missing: $key. Public signup requires a verification email."
     done

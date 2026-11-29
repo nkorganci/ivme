@@ -20,13 +20,13 @@ public class StudentProgressMail {
     private record Delivery(long student, String email, UUID eventKey) {}
 
     private final JdbcClient jdbc;
-    private final BrevoRegistrationMail mail;
+    private final RegistrationMail mail;
     private final EmailVerification verification;
     private final StudentStudyDashboard dashboard;
     private final boolean enabled;
     private final String site;
 
-    public StudentProgressMail(JdbcClient jdbc, BrevoRegistrationMail mail, EmailVerification verification,
+    public StudentProgressMail(JdbcClient jdbc, RegistrationMail mail, EmailVerification verification,
             StudentStudyDashboard dashboard, @Value("${app.student-mail.reports-enabled:false}") boolean enabled,
             @Value("${app.public-base-url:}") String site) {
         this.jdbc = jdbc;

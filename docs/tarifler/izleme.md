@@ -10,7 +10,7 @@
 
 ## Yeni kayıt bildirimleri (TAS-10)
 
-Herkese açık kayıt, hesapla aynı transaction'da `registration_notification_outbox` işi oluşturur (V95 yalnız boş tablo ekler; eski hesaplar için iş üretilmez; iş eklenemezse hesap da commit olmaz; sağlayıcı hatası hesabı geri almaz; hesap silinirse bildirim de silinir). Sağlayıcı Brevo HTTP API'dir (ücretsiz plan günlük 300 e-posta).
+Herkese açık kayıt, hesapla aynı transaction'da `registration_notification_outbox` işi oluşturur (V95 yalnız boş tablo ekler; eski hesaplar için iş üretilmez; iş eklenemezse hesap da commit olmaz; sağlayıcı hatası hesabı geri almaz; hesap silinirse bildirim de silinir). Üretimde Gmail SMTP, mevcut Brevo kurulumlarında Brevo HTTP API kullanılır.
 
 1. Brevo'da gönderen adresini doğrula (alıcıdan bağımsız), transactional gönderimi etkinleştir, **SMTP & API → API Keys**'ten API anahtarı üret (SMTP anahtarı değil; sohbete, argümana, Git'e yazma).
 2. `powershell -NoProfile -ExecutionPolicy Bypass -File scripts/kayit-bildirimi-ayarla.ps1 -Recipient "<alıcı>" -Sender "<doğrulanmış gönderen>" -ManagementUrl "https://<site>/yonetim"` (anahtar gizli sorulur, Git dışı `.codex/local-environment.json`'a yazılır), ardından `.\yeniden-baslat.ps1`.
@@ -18,7 +18,8 @@ Herkese açık kayıt, hesapla aynı transaction'da `registration_notification_o
 | Ortam değişkeni | Değer |
 |---|---|
 | `YKS_KAYIT_BILDIRIM_ALICI` / `_GONDEREN` | Yönetici alıcı / Brevo'da doğrulanmış gönderen |
-| `YKS_BREVO_API_ANAHTARI` | API anahtarı (sır deposu) |
+| `YKS_EPOSTA_SAGLAYICI` | `gmail` veya `brevo` (varsayılan) |
+| `YKS_GMAIL_UYGULAMA_SIFRESI` / `YKS_BREVO_API_ANAHTARI` | Seçili sağlayıcının kimlik bilgisi |
 | `YKS_KAYIT_BILDIRIM_YONETIM_ADRESI` | HTTPS yönetim bağlantısı (yerelde localhost HTTP olabilir) |
 | `YKS_KAYIT_BILDIRIM_ETKIN` | Varsayılan `true`; `false` göndericiyi durdurur, işleri korur |
 
@@ -32,6 +33,6 @@ Doğrulama: `python scripts/ivme.py test RegistrationNotificationTest,BrevoRegis
 
 Kayıt adresine tek kullanımlık doğrulama bağlantısı ve kayıt adımları gönderilir. Bağlantı bir saat geçerlidir ve form kabul edildikten sonra yönetici onayı gerekir. E-posta ve kullanıcı adı büyük/küçük harften bağımsız olarak tekildir. V109 yalnız `admin`, `student`, `teacher`, `parent` ve `ivmeoperator` hesaplarına `nkorganci@gmail.com` adresini atar. Bu beş hesaba kullanıcı adıyla giriş yapılır. Adresi değişen hesapların eski doğrulama bağlantısı ve doğrulama durumu sıfırlanır.
 
-1. VPS'deki `/srv/ivme/config/app.env` dosyasına Brevo'da doğrulanmış göndereni `YKS_KAYIT_BILDIRIM_GONDEREN`, API anahtarını `YKS_BREVO_API_ANAHTARI` ve İvme HTTPS adresini `YKS_SITE_ADRESI` ile gir. Dosyanın erişimini dağıtım hesabıyla sınırla. Üretim push öncesi ve uygulama değişiminden önce bu ayarların varlığı denetlenir.
+1. `info.academic.prep@gmail.com` hesabında iki adımlı doğrulamayı açarak İvme için bir Google uygulama şifresi oluştur. Windows Terminal'de `python -X utf8 deploy/configure-production-gmail.py` komutunu çalıştır. Betik şifreyi gizli girişten alır, VPS'den TLS bağlantısıyla Gmail kimlik doğrulamasını dener ve aynı Gmail adresini gönderen ve yönetici alıcısı olarak kaydeder. Üretim push öncesi VPS yapılandırması denetlenir.
 2. Tek adresle ön kabul gerekiyorsa davet ve rapor anahtarlarını geçici olarak kapatıp sürümü yayınla. Üretimde ikisi varsayılan olarak açıktır. Tek bir deneme adresiyle `/kayit` üzerinden doğrulama bağlantısı iste. Gelen kutusunda bağlantıyı aç ve kayıt formunu tamamla. Test hesabının onay durumunu ve e-posta doğrulamasını kontrol et.
 3. Teslim görüldüğünde `YKS_MEVCUT_EPOSTA_DOGRULAMA_ETKIN=true` ve `YKS_OGRENCI_RAPOR_ETKIN=true` yapıp uygulama konteynerini bu dosyayla yeniden oluştur. Sıradaki rapor günü 08.00 Türkiye saatiyle başlayınca test hesabının gelen kutusunu ve `student_progress_mail` durumunu karşılaştır. Brevo'nun kabul etmesi gelen kutusu kanıtı yerine geçmez.
