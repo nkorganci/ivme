@@ -29,7 +29,8 @@ class ContentReviewFlowTest extends TestBase {
         var detail = read(send(session, get(API + "/item").param("key", key), null).andExpect(status().isOk()));
         assertThat(detail.path("status").asText()).isEqualTo("PENDING");
         assertThat(detail.at("/item/packageVersion").asText()).matches("[0-9a-f]{64}");
-        assertThat(detail.at("/item/refs")).hasSize(4);
+        assertThat(detail.at("/item/refs")).hasSize(6);
+        assertThat(detail.at("/item/refs/4/sha256").asText()).matches("[0-9a-f]{64}");
         assertThat(detail.at("/item/independentQuestions")).hasSize(3);
 
         var body = decision(detail, "FIX");

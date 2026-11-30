@@ -156,9 +156,9 @@ items.push({
   topic: 'Hareket', subtopic: '', title: 'Model ders · Hareket', source: 'Konu paketi v2',
   suggestedCategoryIds: [movement.kategoriId], packageVersion: movementHash,
   independentQuestions: AYRILAN_OSYM.map(code => ({ code, questionId: movementQuestions[code].id })),
-  refs: movement.kaynaklar.filter(source => source.pdfId).map(source => ({
-    catalogId: source.pdfId, page: source.sayfa, title: source.ad,
-    url: `/api/operator/content-review/pdf/${source.pdfId}#page=${source.sayfa}`,
+  refs: movement.kaynaklar.filter(source => source.pdfId || source.url).map(source => ({
+    catalogId: source.pdfId, page: source.sayfa, title: source.ad, sha256: source.sha256,
+    url: source.url ? `${source.url}#page=${source.sayfa}` : `/api/operator/content-review/pdf/${source.pdfId}#page=${source.sayfa}`,
   })),
   lesson: {
     learn: movement.duraklar.map(section => section.baslik),

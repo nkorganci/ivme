@@ -8,6 +8,7 @@ import { fileURLToPath } from 'node:url';
 import { buildIndex, lessonQuestions, parseLesson } from '../frontend/src/learn/content/parser.js';
 import { validateLessons } from '../frontend/src/learn/content/validate.js';
 import { checkExpr, checkMath, evaluate, numericChoice } from '../frontend/src/learn/content/checks.js';
+import { learnCatalogFixture } from './lib/learn-catalog.mjs';
 import { UNITS } from '../frontend/src/learn/content/units.js';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
@@ -15,9 +16,9 @@ const DIR = join(ROOT, 'frontend/src/learn/content/dersler');
 const BANK = join(ROOT, 'frontend/src/learn/bank');
 const files = readdirSync(DIR).filter((name) => name.endsWith('.ders')).sort();
 const lessons = files.map((name) => parseLesson(readFileSync(join(DIR, name), 'utf8'), name.replace(/\.ders$/, '')));
-const identities = JSON.parse(readFileSync(join(ROOT, 'frontend/src/data/curriculumIdentities.json'), 'utf8'));
-const categories = new Set(identities.canonicalUnits.filter((u) => u.subject === 'Matematik').map((u) => u.id));
-const catalog = new Map(identities.canonicalUnits.map((u) => [u.id, u]));
+const { categories: definitions } = learnCatalogFixture(ROOT);
+const categories = new Set(definitions.filter((u) => u.subject === 'Matematik').map((u) => u.id));
+const catalog = new Map(definitions.map((u) => [u.id, u]));
 const bankCodes = new Set();
 if (existsSync(BANK)) {
   for (const name of readdirSync(BANK).filter((n) => n.endsWith('.json') && !n.startsWith('_'))) {

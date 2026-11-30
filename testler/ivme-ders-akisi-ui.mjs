@@ -48,6 +48,10 @@ try {
       await browser.evalJs("[...document.links].find(a=>a.textContent.includes('Ders adımına dön')).click()");
       await browser.wait("location.search === '?bolum=kime-gore&adim=2' && document.querySelector('.kp-etkinlik-rehberi')");
 
+      await browser.goto('/konuyu-ogrenelim/ogren/fizik-hareket?bolum=tekrar');
+      await browser.wait("document.querySelector('.kp-v2-ana a[href$=\"2d35af54b2.pdf#page=3\"]')");
+      assert.equal(await browser.evalJs("document.querySelector('.kp-v2-ana a[href$=\"fb1f1065d3.pdf#page=1\"]').target"), '_blank');
+
       await browser.goto('/konuyu-ogrenelim/ogren/fizik-hareket?bolum=gercek');
       await browser.wait("document.querySelector('.kp-gercek-tip')");
       assert.equal(await browser.evalJs("[...document.querySelectorAll('.kp-gercek-tip a')].some(link=>/TYT-09(10|12|13)/.test(link.href))"), false);

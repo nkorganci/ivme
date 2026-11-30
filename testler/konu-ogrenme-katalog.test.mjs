@@ -7,6 +7,7 @@ import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { buildIndex, parseLesson, scopeToTracks } from '../frontend/src/learn/content/parser.js';
 import { validateLessons } from '../frontend/src/learn/content/validate.js';
+import { learnCatalogFixture } from './lib/learn-catalog.mjs';
 import { UNITS } from '../frontend/src/learn/content/units.js';
 import { catalogById, catalogUnits, lessonScope } from '../frontend/src/learn/catalog.js';
 import { lessonProgress } from '../frontend/src/learn/engine/plan.js';
@@ -17,7 +18,7 @@ const DIR = join(ROOT, 'frontend/src/learn/content/dersler');
 const lessons = readdirSync(DIR).filter((n) => n.endsWith('.ders')).sort()
   .map((n) => parseLesson(readFileSync(join(DIR, n), 'utf8'), n.replace(/\.ders$/, '')));
 // Yerel kimlik projeksiyonu, çalışma anındaki DB metadata'sıyla aynı alanları taşır.
-const snapshot = JSON.parse(readFileSync(join(ROOT, 'frontend/src/data/curriculumIdentities.json'), 'utf8')).canonicalUnits;
+const { categories: snapshot } = learnCatalogFixture(ROOT);
 const index = buildIndex(lessons, UNITS);
 
 test('ortak problem dersleri tek kimlikle iki sınava bağlı; AYT alt kapsamı otomatik genişletilmez', () => {

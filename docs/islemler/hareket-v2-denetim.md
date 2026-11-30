@@ -106,10 +106,10 @@ Değişen puanlar: 10 ve 12 → 2; 1 (B2), 2 ve 3 (A8) 1'de kaldı. Kanıt `test
 | Story | Uygulama ve kabul durumu |
 |---|---|
 | 1 · Konu girişi | Öğrenci menüsünde konu öğrenme, Soru Çöz ve kaynak erişimi düzenlendi. İlk tıklama ve öğrenci/öğretmen görev gözlemi bekliyor. |
-| 2 · Eski girişler | Yeni paket konu haritasındaki varsayılan Hareket dersi. Önceki pilot kendi ilerlemesiyle erişilebilir ve yeni pakete bağlantı verir. Bağımsız Hareket laboratuvarı deney araçlarını korur ve derse dönüş sağlar. |
-| 3 · PDF | Hareket durakları katalogdaki OGM 416, 417, 419 ve 420 kaynaklarına sayfa bağlantısıyla gider, dönüşte ilgili etkinlik açılır. Bağımsız MEBİ bağlantısı doğrulanana kadar kaynak boşluğu gösterilir. |
+| 2 · Eski girişler | Güncel Hareket Kavramları ve İvme Kavramı kartları model dersi açar. Kuvvet, Newton ve sürtünme ayrı konu kartları olarak kalır. Önceki pilot kendi ilerlemesiyle erişilebilir ve yeni pakete bağlantı verir. Bağımsız Hareket laboratuvarı deney araçlarını korur ve derse dönüş sağlar. |
+| 3 · PDF | Hareket durakları katalogdaki OGM 416, 417, 419 ve 420 kaynaklarına sayfa bağlantısıyla gider, dönüşte ilgili etkinlik açılır. MEBİ Hareket Kavramları s. 3 ve İvme Kavramı s. 1 özgün PDF’leri SHA-256 eşleşmesiyle kayda bağlandı. Bu bağlantılar dersteki adımı açık tutar. |
 | 4 · İlk deneme | Düzey 4 soruları paketin diğer soru listelerinden, Düzey 4 tamamlanana kadar ayrılır. Kayda sunucu zamanı, etkin süre ve kayıtlı önceki etkileşim bilgisi girer. Başka tarayıcıda oluşan eski yerel kabul kaydı veya platform dışı görülme kanıtı varsa öğrenci beyanı ayrıca alınır. |
-| 5 · Örnekler ve geri bildirim | Yanılgıların yeniden sınamaları, çözümlü örnekler ve türetim uygulamaları bağımsız hesapla sınanır. 24 temel çeldirici ayrı geri bildirim taşır. Üç farklı form kullanılır. Doğru şık aynı tipin yeni formunda farklı yere gelir. A8 banka/MEBİ eşlemesi açık. |
+| 5 · Örnekler ve geri bildirim | Yanılgıların yeniden sınamaları, çözümlü örnekler ve türetim uygulamaları bağımsız hesapla sınanır. 24 temel çeldirici ayrı geri bildirim taşır. Üç farklı form kullanılır. Doğru şık aynı tipin yeni formunda farklı yere gelir. A8 banka sorusu eşlemesi açık. |
 | 6 · Öğretmen incelemesi | Öğretmen Doğrulaması içinde Hareket modeli, PDF sayfaları, örnek çözümler ve bağımsız soru görselleri birlikte açılır. İçerik sürümü değiştiğinde geçmiş karar saklanır ve güncel inceleme tekrar istenir. Gerçek öğretmen kararı açık. |
 | 7 · Ajan üretimi | Mevcut [kanıt hattı](../tarifler/konu-paketi.md) kullanılacak. Yazar yalnız kanıt paketinden iddia çıkarır. Ayrı denetçi kaynak sayfasını açar, soruları önce kendi çözer ve her bulguya blok veya soru kimliği ekler. 16.07'nin Hareket v2 paketiyle uçtan uca doğrulaması açık. |
 | 8 · Kalıcılık | Ölçüm protokolü ve sürüme bağlı kabul raporu hazır. Gerçek sonuç ve karar bekliyor. |
@@ -117,11 +117,11 @@ Değişen puanlar: 10 ve 12 → 2; 1 (B2), 2 ve 3 (A8) 1'de kaldı. Kanıt `test
 | 10 · Ders yükü | 34 ham dosyanın tarayıcıda toplu ayrıştırılması yerine derleme çıktısı dizini ve seçilen ders için ayrı yükleme kullanılır. Aynı Vite komutuyla öğrenme bağlamı dosyası gzip olarak 493,46 kB’den 113,57 kB’ye indi. Bu değer derleme dosyasına aittir. Cihazdaki ilk etkileşim süresi henüz ölçülmedi. |
 | 11 · PDF üstverisi | Görüntüleyici kaynak öğesini bir kez okur ve başlığı ile bağlam bağlantılarını aynı yanıtla gösterir. PDF dosya doğrulaması ayrı kalır. |
 | 12 · Katalog | Metadata içinde iki yerde gönderilen müfredat gezinmesi üst düzeyde bir kez gönderilir. Kategori listesi işlem içinde bir kez okunur. Temsili yükte p95 ve aktarım ölçümü açık. |
-| 13 · Eski içerik | Aşağıdaki rota kararları geçerli. 16.03 dosya taşımaları ve kullanım ölçümü ileride değerlendirilecek. |
+| 13 · Eski içerik | Aşağıdaki rota kararları geçerli. Hareket kaynak görsellerinin dokuzu eski pilotun sürümlü kaydında kullanılıyor. 16.03 dosya taşımaları ve canlı kullanım ölçümü açık. |
 
 ### Öğretmen inceleme görevi
 
-Dağıtılan Git commit kimliğini ve ders adını kaydet. Derste OGM 416 s. 1 ile yol ve yer değiştirme örneğini, OGM 419 s. 1 ve OGM 420 s. 1 ile grafik ve ivme adımlarını karşılaştır. TYT-0910, TYT-0912 ve TYT-0913'ü önce bağımsız çöz. Kaynak doğruluğu, örnek çözüm, çeldirici geri bildirimi, erişilebilirlik ve yardımsız ölçüm için ayrı kabul veya düzeltme kararı yaz. Her düzeltmeye etkinlik ya da soru kimliği ve gerekçe ekle. Sonraki paket içerik değişikliğinde yeni commit ve yeni karar kaydı kullan. A8 için yön değiştirme ve a–t alanı/ilk hız türlerinin özgün banka kodu ve kaynak görseli doğrulanana kadar boşluk kalır.
+Dağıtılan Git commit kimliğini ve ders adını kaydet. Derste OGM 416 s. 1 ile yol ve yer değiştirme örneğini, OGM 419 s. 1 ve OGM 420 s. 1 ile grafik ve ivme adımlarını karşılaştır. TYT-0910, TYT-0912 ve TYT-0913'ü önce bağımsız çöz. Kaynak doğruluğu, örnek çözüm, çeldirici geri bildirimi, erişilebilirlik ve yardımsız ölçüm için ayrı kabul veya düzeltme kararı yaz. Her düzeltmeye etkinlik ya da soru kimliği ve gerekçe ekle. Sonraki paket içerik değişikliğinde yeni commit ve yeni karar kaydı kullan. A8 için yön değiştirme ve a–t alanı/ilk hız türlerinin özgün banka kodu ve soru görseli doğrulanana kadar boşluk kalır.
 
 ### Öğrenci ölçüm protokolü
 
@@ -135,4 +135,5 @@ Raporu `python -X utf8 scripts/hareket-pilot-kabul.py --inceleme inceleme.json -
 - `/interaktif-ogrenme/fizik/hareket`: Bağımsız simülasyon, özgün kontrol araçları ve yer imleri için sakla. Yeni dersten açıldığında oraya dön.
 - `/pratik-2`: Kapanan aktarımın eski yer imleri için mevcut yönlendirmeyi sakla. Yeni veri hattı çalıştırma.
 - `/konu-anlatimlari` ve belge kimlikli alt yollar: Liste bağlantılarını ve açılan PDF, sayfa ve çizim kimliklerini sakla.
+- `frontend/public/ogren/fizik/hareket-kuvvet/kaynak-*.webp`: 2.231.470 bayt, dokuz dosya. Eski pilotun kaynak sayfası kaydındaki dokuz SHA-256 ile eşleşir. 07, 08, 10 ve 11 numaralı görseller model pakette de kayıtlıdır. Kaynak kanıtına bağlı oldukları için sakla.
 - Kullanım bağı ve benzersiz kanıtı doğrulanmamış fizik varlıkları için karar beklemede. Dosya işlemi gerekirse 16.03 kuru listesi, boyut, onay ve veritabanı yedeği ile ayrı yürütülür.

@@ -41,6 +41,7 @@ class StudentDirectoryTest extends TestBase {
         User student = user("yeniOgrenci", Role.USER);
         student.setCategory(AccountCategory.STUDENT);
         student.setEnabled(false);
+        student.setApproved(false);
         users.save(student);
         user("operator", Role.OPERATOR);
         user("parent", Role.PARENT);
@@ -54,7 +55,8 @@ class StudentDirectoryTest extends TestBase {
             ids.add(row.path("id").asLong());
             var fields = new java.util.ArrayList<String>();
             row.fieldNames().forEachRemaining(fields::add);
-            assertThat(fields).containsExactlyInAnyOrder("id", "username", "email", "enabled", "archivedAt", "createdAt");
+            assertThat(fields).containsExactlyInAnyOrder("id", "username", "email", "enabled", "approved", "archivedAt", "createdAt");
+            assertThat(row.path("approved").asBoolean()).isEqualTo(row.path("id").asLong() == legacy.getId());
         }
         assertThat(ids).containsExactlyInAnyOrder(legacy.getId(), student.getId());
         assertThat(result.andReturn().getResponse().getContentAsString())

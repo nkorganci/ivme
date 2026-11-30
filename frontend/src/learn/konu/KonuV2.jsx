@@ -9,7 +9,7 @@ import { usePractice } from '../../usePractice.js';
 import QuestionImage from '../../components/QuestionImage.jsx';
 import ChoiceButtons from '../../components/ChoiceButtons.jsx';
 import Modal from '../../components/Modal.jsx';
-import { Gercek, Tekrar } from './KonuSayfasi.jsx';
+import { Gercek, KaynakBaglantisi, Tekrar } from './KonuSayfasi.jsx';
 import { KarmaOge } from './bloklar.jsx';
 import araclar from './paketler/arac-kutusu-fizik.js';
 import yeniSet from './paketler/fizik-hareket-yeni-set.js';
@@ -68,12 +68,7 @@ function DurakV2({ d, paket, sorular, motor, durum, yaz, tohum, onGercek, sonrak
       <ul>{d.kaynak.map(id => {
         const source = paket.kaynaklar.find(k => k.id === id);
         if (!source) return null;
-        return <li key={id}>{source.pdfId
-          ? <Link to={`/konu-anlatimlari/${source.pdfId}#page=${source.sayfa}`}
-              state={{ lessonReturn: `${dersAdresi}&adim=${step + 1}` }}>
-              {source.ad} · s. {source.sayfa}
-            </Link>
-          : <span>{source.ad} · s. {source.sayfa} · PDF bağlantısı doğrulanmayı bekliyor</span>}</li>;
+        return <li key={id}><KaynakBaglantisi kaynak={source} lessonReturn={`${dersAdresi}&adim=${step + 1}`} /></li>;
       })}</ul>
     </details>}
     {b.tur === 'tipler' && !done && <button className="btn btn-primary" onClick={() => finish(true)}>İncelemeyi tamamla</button>}
@@ -193,7 +188,7 @@ export default function KonuV2({ paket: raw, sorular, motor }) {
         : active === 'karma' ? <><h2>Karışık tur</h2><SoruAlani id="karma">{paket.karma.map((q, i) => <SoruAlani key={q.id} id={q.id}><KarmaOge oge={q} sira={i} tipler={paket.tipler} onSonuc={ilk => yaz('karma', prev => ({ ...prev, [q.id]: prev?.[q.id] ?? ilk }))} /></SoruAlani>)}</SoruAlani>{paket.yanilgilar.filter(y => ['Y2', 'Y11', 'Y13'].includes(y.kod)).map(y => <V2Soru key={y.kod} oge={y.yenidenSina.soru} tohum={`${seed}:${y.kod}`} onDone={() => yaz('gecikmeli', prev => ({ ...prev, [y.kod]: true }))} />)}</>
         : active === 'gercek' ? <Gercek paket={paket} sorular={sorular} tip={params.get('tip')}
           ayrilanlar={AYRILAN_OSYM.every(k => durum.osym?.[k] !== undefined) ? [] : AYRILAN_OSYM} />
-        : active === 'tekrar' ? <Tekrar paket={{ ...paket, tekrar: paket.tekrar.map(k => ({ soru: k.on, cevap: k.arka })) }} />
+        : active === 'tekrar' ? <Tekrar lessonReturn={`${location.pathname}?bolum=tekrar`} paket={{ ...paket, tekrar: paket.tekrar.map(k => ({ soru: k.on, cevap: k.arka })) }} />
         : <DurakV2 key={active} ilkAdim={params.has('adim') ? Number(params.get('adim')) - 1 : undefined}
           dersAdresi={`/konuyu-ogrenelim/ogren/${paket.id}?bolum=${encodeURIComponent(active)}`} d={d || paket.duraklar.find(d => d.id === active)} paket={paket} sorular={sorular} motor={motor} durum={durum} yaz={yaz} tohum={seed} onGercek={tip => setParams({ bolum: 'gercek', tip })} sonrakiBolum={nav[nav.findIndex(([id]) => id === active) + 1]?.[1]} onBolum={() => git(nav[nav.findIndex(([id]) => id === active) + 1][0])} />}
         {!d && <footer className="kp-gezin"><span /><button type="button" className="btn btn-primary" disabled={!nav[nav.findIndex(([id]) => id === active) + 1]} onClick={() => git(nav[nav.findIndex(([id]) => id === active) + 1][0])}>Sonraki bölüm →</button></footer>}

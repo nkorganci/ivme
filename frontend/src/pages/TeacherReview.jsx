@@ -53,7 +53,7 @@ function SourcePreview({ item, fingerprint }) {
       {item.lesson.patterns.map(p => <section key={p.id}><h4>{p.title}</h4><p>{p.recognize}</p><p>{p.logic}</p><p>{p.tip}</p><p>{p.trap}</p></section>)}
       {item.lesson.examples.map(e => <p key={e.code}><strong>{e.code} · {e.answer}</strong> · {e.explanation}</p>)}
     </div></details>}
-    {item.refs?.length > 0 && <details className="review-source-details"><summary>Kaynak dayanakları ({item.refs.length})</summary><div>{item.refs.map(ref => <p key={`${ref.catalogId}:${ref.page}`}>
+    {item.refs?.length > 0 && <details className="review-source-details"><summary>Kaynak dayanakları ({item.refs.length})</summary><div>{item.refs.map(ref => <p key={ref.url}>
       <a href={ref.url} target="_blank" rel="noreferrer">{ref.title} · PDF s. {ref.page} ↗</a></p>)}</div></details>}
   </div>;
 }

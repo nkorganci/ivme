@@ -18,7 +18,6 @@ export function topicMapCatalog(concepts, byId) {
     const topic = topics.get(key) ?? { key, name: category.topic, subjectId: subject.id, subject: subject.name,
       unitId: category.unitId ?? `missing:${subject.id}`, unit: category.unit || 'Ünite bilgisi eksik',
       order: category.order ?? 0, exams: [], ids: [], grades: [] };
-    topic.unitLegacyScopeIds = [...new Set([...(topic.unitLegacyScopeIds || []), ...(category.navigationUnitLegacyScopeIds || [])])];
     if (!topic.ids.includes(category.id)) topic.ids.push(category.id);
     if (!topic.exams.includes(category.exam)) topic.exams.push(category.exam);
     if (category.gradeLabel && !topic.grades.includes(category.gradeLabel)) topic.grades.push(category.gradeLabel);
@@ -75,8 +74,7 @@ export function topicMapParams(current, changes) {
 export function referenceMapUnits(topics) {
   const units = new Map();
   for (const topic of topics) {
-    const unit = units.get(topic.unitId) ?? { id: topic.unitId, name: topic.unit, topics: [], legacyScopeIds: [] };
-    unit.legacyScopeIds = [...new Set([...unit.legacyScopeIds, ...(topic.unitLegacyScopeIds || [])])];
+    const unit = units.get(topic.unitId) ?? { id: topic.unitId, name: topic.unit, topics: [] };
     unit.topics.push(topic); units.set(unit.id, unit);
   }
   return [...units.values()];

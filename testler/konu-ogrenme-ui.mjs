@@ -13,6 +13,7 @@ import { WORKED_EXAMS } from '../frontend/src/learn/content/worked-exams.js';
 import { parseLesson } from '../frontend/src/learn/content/parser.js';
 import { EVIDENCE } from '../frontend/src/learn/content/kanit/index.js';
 import { examScope } from '../frontend/src/learn/content/evidence.js';
+import { learnCatalogFixture } from './lib/learn-catalog.mjs';
 import { runLaboratory } from './matematik-laboratuvari-ui.mjs';
 
 const ROOT = fileURLToPath(new URL('..', import.meta.url));
@@ -35,8 +36,7 @@ const db = { events: [], profile: null, seq: 0 };
 const lessonCategories = parseLesson(readFileSync(join(lessonsDir, `${conceptId}.ders`), 'utf8'), conceptId).categories;
 const RENAMED_ROW = lessonCategories[0].split('.').pop();
 const RENAMED_TOPIC = 'Katalogda düzeltilmiş konu adı (UI testi)';
-const catalog = JSON.parse(readFileSync(join(ROOT, 'frontend/src/data/curriculumIdentities.json'), 'utf8')).canonicalUnits
-  .map((c) => (c.id.split('.').pop() === RENAMED_ROW ? { ...c, topic: RENAMED_TOPIC } : c));
+const catalog = learnCatalogFixture(ROOT, c => c.id.split('.').pop() === RENAMED_ROW ? { ...c, topic: RENAMED_TOPIC } : c);
 const LETTERS = 'ABCDE';
 const svg = (text) => `<svg xmlns="http://www.w3.org/2000/svg" width="720" height="260"><rect width="720" height="260" fill="white" stroke="black"/><text x="30" y="120" font-size="28">${text}</text><text x="30" y="170" font-size="20">A) 1  B) 2  C) 3  D) 4  E) 5</text></svg>`;
 
@@ -76,7 +76,7 @@ const server = live ? null : createServer(async (req, res) => {
   }
   const image = p.match(/^\/api\/questions\/(\d+)\/(image|solution-image)$/);
   if (image) { res.writeHead(200, { 'Content-Type': 'image/svg+xml' }); return res.end(svg(`${image[2] === 'image' ? 'Soru' : 'Çözüm'} ${image[1]}`)); }
-  if (p === '/api/learning-resources/metadata') return json({ summary: {}, branches: [], categories: catalog });
+  if (p === '/api/learning-resources/metadata') return json(catalog);
   if (p.startsWith('/api/')) return json(null);
   const path = resolve(dist, `.${decodeURIComponent(p)}`);
   const file = path.startsWith(dist + sep) && extname(path) && existsSync(path) ? path : join(dist, 'index.html');

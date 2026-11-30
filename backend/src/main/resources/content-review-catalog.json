@@ -152223,7 +152223,7 @@
       "suggestedCategoryIds": [
         "excel.tyt.fizik.e8dba464c6b583c83c4c"
       ],
-      "packageVersion": "114c489a0a1c6bb4cb1512f83a88468475f83d79ebd0f9c93192046b5135e3f4",
+      "packageVersion": "605ea8e67003be231c8da50af9cf7dbad4d2a2d5e237561882eda61dad992710",
       "independentQuestions": [
         {
           "code": "TYT-0910",
@@ -152262,6 +152262,18 @@
           "page": 1,
           "title": "OGM Materyal · Fizik 9 · İvmeli Hareket",
           "url": "/api/operator/content-review/pdf/420#page=1"
+        },
+        {
+          "page": 3,
+          "title": "MEBİ Konu Özeti · Hareket Kavramları",
+          "sha256": "c89601e501c2937baaf56b62d60e751e8e14d1bd34d6dae9618c9010a5677c32",
+          "url": "https://ogm-large-cdn.eba.gov.tr/mebi/pdf/2d35af54b2.pdf#page=3"
+        },
+        {
+          "page": 1,
+          "title": "MEBİ Konu Özeti · İvme Kavramı",
+          "sha256": "1e7f3ccd108956f6c90065f3dd9203c6ab633eb77f4200c6074582bd92f881ef",
+          "url": "https://ogm-large-cdn.eba.gov.tr/mebi/pdf/fb1f1065d3.pdf#page=1"
         }
       ],
       "lesson": {

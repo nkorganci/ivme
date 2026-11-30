@@ -101,12 +101,14 @@ soru: a) 4 mektup 3 posta kutusuna kaç farklı şekilde atılabilir? b) 3 mektu
 2. b) 1. mektup 4, 2. mektup kalan 3, 3. mektup kalan 2 kutudan birine: $4 \cdot 3 \cdot 2 = 24$. || Kutu tekrar kullanılamaz.
 cevap: a) 81, b) 24
 
+::kesfet sp-kutu
+
 ::tamamla baslik="Durumlara ayırma"
-soru: 0, 1, 2, 3, 4 rakamlarıyla rakamları farklı üç basamaklı kaç çift sayı yazılabilir?
-1. Birler 0 ise: yüzler 4, onlar 3 seçenek → 12. || Birler 0 olunca yüzler basamağı için 0 sorunu kalkar; kalan 4 rakamdan biri seçilir.
-?2. Birler 2 ya da 4 ise (2 seçenek): yüzler 3 (0 ve birlerdeki hariç), onlar 3 → $2 \cdot 3 \cdot 3 = 18$. || Yüzler basamağına 0 ve birlerdeki rakam yazılamaz; durumları ayrı saymak bu yüzden gerekir.
-?3. Toplam $12 + 18 = 30$. || Durumlar ayrık (birler ya 0 ya 2/4); veya ile bağlı durumlar toplanır.
-cevap: 30
+soru: 0, 1, 2, 3, 4, 5, 6 rakamlarıyla rakamları farklı üç basamaklı kaç çift sayı yazılabilir?
+1. Birler 0 ise: yüzler 6, onlar 5 seçenek → 30. || Sıfır birlerde kullanıldığı için yüzlere kalan 6 rakamdan biri yazılır.
+?2. Birler 2, 4 ya da 6 ise: yüzler 5 (0 ve birlerdeki hariç), onlar 5 → $3 \cdot 5 \cdot 5 = 75$. || Yüzler basamağına 0 ve birlerdeki rakam yazılamaz; durumları ayrı saymak bu yüzden gerekir.
+?3. Toplam $30 + 75 = 105$. || Birler ya 0 ya da sıfır dışındaki bir çift rakamdır. Bu iki durum kesişmez.
+cevap: 105
 
 ::ornek baslik="Şifre: tekrar serbest mi, yasak mı?"
 soru: 3 haneli bir kilidin her hanesi 0–9 rakamlarından birini gösteriyor. Kaç farklı şifre vardır? Rakamların farklı olması istenirse kaç şifre kalır?
@@ -202,6 +204,8 @@ kontrol: (5040-720)/120
 cozum: $7! - 6! = 6!(7 - 1) = 6 \cdot 6!$; $\frac{6 \cdot 6!}{5!} = 6 \cdot 6 = 36$.
 
 @bolum s3 11 | Koşullu sıralama
+::kesfet sp-once
+
 ::fikir
 **Yan yana olacaklar** tek blok sayılır, blok kendi içinde de sıralanır. **Yan yana olmayacaklar** için ya tümünden yan yana olanlar çıkarılır ya da diğerleri dizilip **aralara** yerleştirilir. **Belirli yer** koşulunu önce yerleştir.
 
@@ -259,6 +263,8 @@ kontrol: 720-240
 cozum: Tümü $6! = 720$; A–B yan yana $5! \cdot 2! = 240$; yan yana olmayan $720 - 240 = 480$.
 
 @bolum s4 9 | Tekrarlı ve dairesel permütasyon
+::kesfet sp-izgara
+
 ::fikir
 **Tekrarlı permütasyon:** $\frac{n!}{n_1! \cdot n_2! \cdots}$ (özdeşlerin kendi aralarında yer değiştirmesi yeni diziliş oluşturmaz). **Dairesel sıralama:** $(n-1)!$ (bir kişiyi sabitle). **Izgarada en kısa yol:** sağ ve yukarı adımların tekrarlı permütasyonu.
 

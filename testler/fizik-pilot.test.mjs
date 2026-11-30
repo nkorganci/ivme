@@ -89,11 +89,16 @@ test('etki-tepki ayrı cisimlerde eşit zıt; dış yatay kuvvet yokken momentum
     near(40 * m.accelerationA + massB * m.accelerationB, 0);
   }
 });
-test('pilot tek yayımlanmış Fizik kimliğine bağlı; Matematik konusuna taşınmaz', () => {
-  const catalog = JSON.parse(readFileSync(new URL('../frontend/src/data/curriculumIdentities.json', import.meta.url))).canonicalUnits;
-  const category = catalog.find(c => c.id === PHYSICS_PILOT.categoryId);
-  assert.equal(category.subjectId, 'fizik'); assert.equal(category.topic, 'Hareket ve Kuvvet');
-  assert.equal(pilotForTopic({ ids: [category.id] }).path, PHYSICS_PILOT.path);
+test('Hareket ve İvme kartları model dersi açar, kuvvet konuları ayrı kalır', () => {
+  const catalog = JSON.parse(readFileSync(new URL('../frontend/src/data/curriculumIdentities.json', import.meta.url)));
+  const physics = catalog.curriculumNavigation.courses.find(c => c.subjectId === 'fizik' && c.exam === 'TYT');
+  const unit = physics.units.find(u => u.legacyScopeIds?.includes(PHYSICS_PILOT.categoryId));
+  const lesson = '/konuyu-ogrenelim/ogren/fizik-hareket';
+  assert.equal(pilotForTopic({ ids: [PHYSICS_PILOT.categoryId] }).path, lesson);
+  for (const topic of unit.topics) {
+    const pilot = pilotForTopic({ ids: [topic.categoryId] });
+    assert.equal(pilot?.path ?? null, ['Hareket Kavramları', 'İvme Kavramı'].includes(topic.title) ? lesson : null);
+  }
   assert.equal(pilotForTopic({ ids: ['excel.tyt.matematik.any'] }), null);
 });
 test('bağımsız altı sorunun sonuçları sayısal fizik kontrolüyle uyumlu', () => {

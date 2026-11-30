@@ -1,33 +1,17 @@
 // Isolated read-only navigation acceptance: built frontend + in-memory API, no student DB.
 import assert from 'node:assert/strict';
-import { createServer } from 'node:http';
-import { readFileSync, existsSync, mkdirSync, writeFileSync } from 'node:fs';
-import { resolve, join, extname, sep } from 'node:path';
+import { mkdirSync, writeFileSync } from 'node:fs';
+import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { startLearnMock } from './lib/learn-mock.mjs';
+import { learnCatalogFixture } from './lib/learn-catalog.mjs';
+
 const root = fileURLToPath(new URL('..', import.meta.url));
-const dist = join(root, 'frontend/dist');
 const out = join(root, 'veri/ui-denetim/konu-haritasi-dersler');
 mkdirSync(out, { recursive: true });
-const categories = JSON.parse(readFileSync(join(root, 'frontend/src/data/curriculumIdentities.json'), 'utf8')).canonicalUnits;
-const writes = [];
-const server = createServer((req, res) => {
-  const p = new URL(req.url, 'http://localhost').pathname;
-  const json = value => { res.writeHead(200, { 'Content-Type': 'application/json' }); res.end(JSON.stringify(value)); };
-  if (p.startsWith('/api/konu-ogrenme') && req.method !== 'GET') writes.push({ path: p, method: req.method });
-  if (p === '/api/auth/me') return json({ id: 7, username: 'student', role: 'USER', contactComplete: true, approved: true });
-  if (p === '/api/exam-tracks') return json({ currentId: 'yks', tracks: [{ id: 'yks', name: 'YKS', family: 'YKS', status: 'ACTIVE', sections: [], readyFeatures: [] }] });
-  if (p.startsWith('/api/preferences/')) return json({ value: p.endsWith('question-image-fit') });
-  if (p === '/api/konu-ogrenme') return json({ profile: null, events: [], serverNow: new Date().toISOString() });
-  if (p === '/api/learning-resources/metadata') return json({ summary: {}, branches: [], categories });
-  if (p.startsWith('/api/')) return json(null);
-  const path = resolve(dist, `.${decodeURIComponent(p)}`);
-  const file = path.startsWith(dist + sep) && extname(path) && existsSync(path) ? path : join(dist, 'index.html');
-  const types = { '.js': 'application/javascript', '.css': 'text/css', '.html': 'text/html', '.svg': 'image/svg+xml', '.json': 'application/json' };
-  res.writeHead(200, { 'Content-Type': types[extname(file)] ?? 'application/octet-stream' });
-  res.end(readFileSync(file));
-});
-await new Promise(done => server.listen(0, '127.0.0.1', done));
-process.env.IVME_URL = `http://127.0.0.1:${server.address().port}`;
+const metadata = learnCatalogFixture(root);
+const categories = metadata.curriculumCategories.filter(c => ['TYT', 'AYT'].includes(c.exam));
+const server = await startLearnMock(root, { metadata });
 const { tarayiciAc } = await import('./lib/tarayici.mjs');
 const report = [];
 try {
@@ -53,6 +37,9 @@ try {
         assert.equal(await evalJs("document.querySelectorAll('.lr-reference-topic .lr-status').length"), displayed.length);
       }
       await clickSubject('fizik');
+      const modelCards = await evalJs(`[...document.querySelectorAll('.lr-reference-topic a[href$="/ogren/fizik-hareket"]')]
+        .map(link => link.closest('.lr-reference-topic').querySelector('.lr-concept-title').textContent).sort()`);
+      assert.deepEqual(modelCards, ['Hareket Kavramları', 'İvme Kavramı']);
       await evalJs("[...document.querySelectorAll('[aria-label=\"Sınav\"] a')].find(e=>e.textContent==='AYT').click()");
       await wait("location.search.includes('sinav=AYT')");
       assert.ok(await evalJs(active('fizik')));
@@ -80,7 +67,7 @@ try {
       report.push({ mobile, subjects: new Set(categories.map(c => c.subjectId)).size, passed: true });
     } finally { await browser.close(); }
   }
-  assert.deepEqual(writes, [], 'Navigation must not write student learning state');
-  writeFileSync(join(out, 'rapor.json'), JSON.stringify({ runs: report, studentWrites: writes }, null, 2));
+  assert.deepEqual(server.writes, [], 'Navigation must not write student learning state');
+  writeFileSync(join(out, 'rapor.json'), JSON.stringify({ runs: report, studentWrites: server.writes }, null, 2));
   console.log(JSON.stringify(report));
-} finally { await new Promise(done => server.close(done)); }
+} finally { await server.close(); }

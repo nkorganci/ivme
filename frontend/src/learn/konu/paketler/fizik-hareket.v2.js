@@ -489,9 +489,12 @@ const paket = {
 
   kaynaklar: [
     ...v1.kaynaklar,
-    // Görselleri henüz üretilmedi (kod adımı): kaynak sayfası `frontend/public/ogren/fizik/hareket-kuvvet/` altına konacak.
-    { id: 'mebi-hareket', ad: 'MEBİ Konu Özeti · Hareket Kavramları', sayfa: 3, gorsel: null },
-    { id: 'mebi-ivme', ad: 'MEBİ Konu Özeti · İvme Kavramı', sayfa: 1, gorsel: null },
+    { id: 'mebi-hareket', ad: 'MEBİ Konu Özeti · Hareket Kavramları', sayfa: 3, gorsel: null,
+      url: 'https://ogm-large-cdn.eba.gov.tr/mebi/pdf/2d35af54b2.pdf',
+      sha256: 'c89601e501c2937baaf56b62d60e751e8e14d1bd34d6dae9618c9010a5677c32' },
+    { id: 'mebi-ivme', ad: 'MEBİ Konu Özeti · İvme Kavramı', sayfa: 1, gorsel: null,
+      url: 'https://ogm-large-cdn.eba.gov.tr/mebi/pdf/fb1f1065d3.pdf',
+      sha256: '1e7f3ccd108956f6c90065f3dd9203c6ab633eb77f4200c6074582bd92f881ef' },
   ],
 };
 

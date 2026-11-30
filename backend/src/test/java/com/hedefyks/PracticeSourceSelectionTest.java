@@ -13,9 +13,11 @@ import org.junit.jupiter.api.Test;
 
 class PracticeSourceSelectionTest extends TestBase {
     private static final String RUN = "practice-source-test";
+    private static final List<QuestionSource> YKS_SOURCES = List.of(
+            QuestionSource.CIKMIS_AYT, QuestionSource.CIKMIS_TYT, QuestionSource.OGM_AYT, QuestionSource.OGM_TYT);
 
     @Test
-    void mebiSecondBankIsExplicitAndDoesNotChangeExistingPracticePool() throws Exception {
+    void retiredMebiBankAndSourceTokensResolveToCanonicalOgm() throws Exception {
         fixture(false);
         user("mebi_isolation", Role.USER);
         var session = login("mebi_isolation", "Sifre1234");
@@ -27,7 +29,10 @@ class PracticeSourceSelectionTest extends TestBase {
         var mebiTyt = read(send(session,get("/api/questions").param("bank","MEBI_PRACTICE_2").param("examType","TYT"),null)
                 .andExpect(status().isOk()));
         assertThat(mebiTyt.path("totalElements").asInt()).isEqualTo(1);
-        assertThat(mebiTyt.path("content").get(0).path("bank").asText()).isEqualTo("MEBI_PRACTICE_2");
+        assertThat(mebiTyt.path("content").get(0).path("bank").asText()).isEqualTo("OGM");
+        var alias = read(send(session, get("/api/questions/availability").param("source", "MEBI2_TYT", "OGM_TYT"), null)
+                .andExpect(status().isOk()));
+        assertThat(alias.path("total").asInt()).isEqualTo(1);
     }
 
     @AfterEach void clearCatalog() {
@@ -44,7 +49,7 @@ class PracticeSourceSelectionTest extends TestBase {
             for (String exam : List.of("TYT", "AYT")) jdbc.update("INSERT INTO learning_catalog.categories VALUES (?,?,?::jsonb)",
                     RUN, "source-"+exam, json.writeValueAsString(Map.of("id","source-"+exam,"exam",exam,"subjectId","fizik","subject","Fizik","topic","Hareket")));
         }
-        for (var source : QuestionSource.values()) {
+        for (var source : YKS_SOURCES) {
             var q = question(source.name(), "Fizik", "A");
             q.setBank(source.bank()); q.setExamType(source.examType());
             questions.saveAndFlush(q);
@@ -66,10 +71,11 @@ class PracticeSourceSelectionTest extends TestBase {
         fixture(published);
         user("source_student", Role.USER);
         var session = login("source_student", "Sifre1234");
-        var sources = QuestionSource.values();
-        for (int mask=1; mask<16; mask++) {
+        for (int mask = 1; mask < (1 << YKS_SOURCES.size()); mask++) {
             var selected = new ArrayList<String>();
-            for (int bit=0; bit<4; bit++) if ((mask & (1<<bit))!=0) selected.add(sources[bit].name());
+            for (int bit = 0; bit < YKS_SOURCES.size(); bit++) {
+                if ((mask & (1 << bit)) != 0) selected.add(YKS_SOURCES.get(bit).name());
+            }
             String[] ids = selected.toArray(String[]::new);
             var count = read(send(session,get("/api/questions/availability").param("source",ids),null).andExpect(status().isOk()));
             assertThat(count.path("total").asInt()).as("sources %s",selected).isEqualTo(selected.size());

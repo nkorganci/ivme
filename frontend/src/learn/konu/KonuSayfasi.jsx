@@ -151,7 +151,17 @@ export function Gercek({ paket, sorular, tip, ayrilanlar = [] }) {
   </section>;
 }
 
-export function Tekrar({ paket }) {
+export function KaynakBaglantisi({ kaynak, lessonReturn }) {
+  const title = `${kaynak.ad} · s. ${kaynak.sayfa}`;
+  if (kaynak.pdfId) return <Link to={`/konu-anlatimlari/${kaynak.pdfId}#page=${kaynak.sayfa}`} state={{ lessonReturn }}>{title}</Link>;
+  if (kaynak.url || kaynak.gorsel) {
+    const href = kaynak.url ? `${kaynak.url}#page=${kaynak.sayfa}` : kaynak.gorsel;
+    return <a href={href} target="_blank" rel="noreferrer">{title} <span className="sr-only">(yeni sekme)</span> ↗</a>;
+  }
+  return <span>{title} · Kaynak bağlantısı doğrulanmayı bekliyor</span>;
+}
+
+export function Tekrar({ paket, lessonReturn }) {
   return <section className="card kp-kart">
     <p className="kp-etiket">Tekrar</p>
     <h2 className="kp-durak-baslik" tabIndex={-1}>Kapatmadan önce: aklında ne kaldı?</h2>
@@ -161,7 +171,7 @@ export function Tekrar({ paket }) {
     <h3>Video</h3>
     <ul className="kp-kod-liste">{paket.videolar.map((v) => <li key={v.adres}><a href={v.adres} target="_blank" rel="noreferrer">{v.ad} ↗</a><span className="small muted"> {v.not}</span></li>)}</ul>
     <h3>Kaynak sayfaları</h3>
-    <ul className="kp-kod-liste">{paket.kaynaklar.map((k) => <li key={k.id}>{k.gorsel ? <a href={k.gorsel} target="_blank" rel="noreferrer">{k.ad} · s. {k.sayfa} ↗</a> : <span>{k.ad} · s. {k.sayfa} · Kaynak görseli hazırlanıyor</span>}</li>)}</ul>
+    <ul className="kp-kod-liste">{paket.kaynaklar.map(kaynak => <li key={kaynak.id}><KaynakBaglantisi kaynak={kaynak} lessonReturn={lessonReturn} /></li>)}</ul>
   </section>;
 }
 

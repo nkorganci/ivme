@@ -216,8 +216,12 @@ public class QuestionImportService {
         QuestionBank bank = QuestionBank.CIKMIS;
         String bk = v.getOrDefault("bank", "").toUpperCase(Locale.ROOT);
         if (!bk.isEmpty()) {
-            try { bank = QuestionBank.valueOf(bk); }
-            catch (IllegalArgumentException e) { issues.error(row, code, "bank", "bank CIKMIS veya OGM olmalı: " + bk); }
+            switch (bk) {
+                case "CIKMIS" -> bank = QuestionBank.CIKMIS;
+                case "OGM" -> bank = QuestionBank.OGM;
+                case "MEBI_PRACTICE_2" -> issues.error(row, code, "bank", "Pratik 2 aktarımı kapalı.");
+                default -> issues.error(row, code, "bank", "bank CIKMIS veya OGM olmalı: " + bk);
+            }
         }
 
         int choiceCount = 5;

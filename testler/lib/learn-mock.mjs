@@ -2,9 +2,11 @@
 import { createServer } from 'node:http';
 import { readFileSync, existsSync } from 'node:fs';
 import { join, resolve, extname, sep } from 'node:path';
+import { learnCatalogFixture } from './learn-catalog.mjs';
 export async function startLearnMock(root, options={}) {
   const dist = process.env.IVME_TEST_DIST ? resolve(process.env.IVME_TEST_DIST) : join(root, 'frontend/dist');
-  const categories = JSON.parse(readFileSync(join(root, 'frontend/src/data/curriculumIdentities.json'), 'utf8')).canonicalUnits;
+  const metadata = learnCatalogFixture(root);
+  const { categories } = metadata;
   const writes = [];
   const server = createServer((req, res) => {
     const p = new URL(req.url, 'http://localhost').pathname;
@@ -15,7 +17,7 @@ export async function startLearnMock(root, options={}) {
     if (p === '/api/exam-tracks') return json({ currentId: 'yks', tracks: [{ id: 'yks', name: 'YKS', family: 'YKS', status: 'ACTIVE', sections: [], readyFeatures: [] }] });
     if (p.startsWith('/api/preferences/')) return json({ value: p.endsWith('question-image-fit') });
     if (p === '/api/konu-ogrenme') return json({ profile: null, events: [], serverNow: new Date().toISOString() });
-    if (p === '/api/learning-resources/metadata') return json(options.metadata || { summary: {}, branches: [], categories });
+    if (p === '/api/learning-resources/metadata') return json(options.metadata || metadata);
     if (p.startsWith('/api/')) return json(null);
     const path = resolve(dist, `.${decodeURIComponent(p)}`);
     const file = path.startsWith(dist + sep) && extname(path) && existsSync(path) ? path : join(dist, 'index.html');
