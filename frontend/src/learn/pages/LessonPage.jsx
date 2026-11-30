@@ -33,7 +33,7 @@ export default function LessonPage() {
   const { state, index, record, answerBank, settings } = learn;
   const catalog = useLearnCatalog();
   // Hedef sınav dışındaki bölümler (ör. TYT öğrencisine yalnız AYT bölümü) zorunlu akışa girmez.
-  const lesson = useMemo(() => { try { return scopeToTracks(getLesson(conceptId), settings.tracks); } catch { return null; } }, [conceptId, settings.tracks]);
+  const lesson = useMemo(() => { try { return scopeToTracks(getLesson(conceptId), settings.tracks); } catch (error) { if (error instanceof Promise) throw error; return null; } }, [conceptId, settings.tracks]);
   const meta = index.byId[conceptId];
   const concept = state.concepts[conceptId];
   usePageTitle(lesson ? `${lesson.title} · Konuyu Öğrenelim` : 'Konuyu Öğrenelim');

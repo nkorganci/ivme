@@ -23,6 +23,14 @@ public interface QuestionAttemptRepository extends JpaRepository<QuestionAttempt
     List<QuestionAttempt> findForScope(@Param("userId") Long userId, @Param("questionId") Long questionId,
                                         @Param("sessionId") Long sessionId);
 
+    @Query("""
+            select count(a) > 0 from QuestionAttempt a
+            where a.userId = :userId and a.questionId = :questionId and a.id < :attemptId
+              and a.eventType <> com.hedefyks.question.AttemptEventType.SKIP
+            """)
+    boolean hasEngagedBefore(@Param("userId") Long userId, @Param("questionId") Long questionId,
+                             @Param("attemptId") Long attemptId);
+
     Optional<QuestionAttempt> findByUserIdAndClientEventId(Long userId, UUID clientEventId);
 
     @Query("""

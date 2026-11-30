@@ -133,8 +133,9 @@ public class QuestionController {
 
     @GetMapping("/{id}/practice")
     public PracticeState practice(@PathVariable Long id, @RequestParam(required = false) Long sessionId,
+                                  @RequestParam(defaultValue = "false") boolean checkExposure,
                                   @AuthenticationPrincipal AppUserDetails me) {
-        return attempts.state(id, me.id(), sessionId);
+        return attempts.state(id, me.id(), sessionId, checkExposure);
     }
 
     @GetMapping("/{id}/hint")
@@ -161,8 +162,9 @@ public class QuestionController {
 
     @PostMapping("/{id}/practice")
     public PracticeState practiceEvent(@PathVariable Long id, @Valid @RequestBody AttemptRequest req,
+                                       @RequestParam(defaultValue = "false") boolean checkExposure,
                                        @AuthenticationPrincipal AppUserDetails me) {
-        return writeMetrics.measure("practice_answer", () -> attempts.submit(id, me.id(), req));
+        return writeMetrics.measure("practice_answer", () -> attempts.submit(id, me.id(), req, checkExposure));
     }
 
     @GetMapping("/{id}/board")

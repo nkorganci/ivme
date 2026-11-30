@@ -2,7 +2,7 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { Link, Navigate, useSearchParams } from 'react-router-dom';
 import { usePageTitle } from '../../hooks.js';
 import { useLearn } from '../LearnContext.jsx';
-import { getLesson } from '../content/lessons.js';
+import { getLesson, loadLesson } from '../content/lessons.js';
 import { loadBank, loadBanks } from '../bank.js';
 import { makeEvent } from '../api.js';
 import { uuid } from '../engine/random.js';
@@ -40,7 +40,8 @@ function lessonCard(cardId) {
     const lesson = getLesson(conceptId);
     const card = lesson?.flashcards.find((c) => c.id === localId);
     return card ? { ...card, id: cardId, conceptId, lessonTitle: lesson.title } : null;
-  } catch {
+  } catch (error) {
+    if (error instanceof Promise) throw error;
     return null;
   }
 }
@@ -69,7 +70,7 @@ async function buildItems({ type, conceptId, track, archetype, learn }) {
   const { state, index } = learn;
   const seed = `${type}:${conceptId ?? track}:${learn.today}:${state.eventCount}`;
   const meta = conceptId ? index.byId[conceptId] : null;
-  const lesson = conceptId ? getLesson(conceptId) : null;
+  const lesson = conceptId ? await loadLesson(conceptId) : null;
   const pool = (lesson?.pool ?? []).map((q) => ({ ...q, archetype: q.archetype }));
   switch (type) {
     case 'mastery':
@@ -199,7 +200,7 @@ function EnginePractice() {
   }, [restoredAnswer, currentItem?.type]);
 
   if (conceptId && !meta) return <Navigate to={`${BASE}/harita`} replace />;
-  const lesson = conceptId ? getLesson(conceptId) : null;
+  const lesson = conceptId && ['reteach', 'testout'].includes(type) ? getLesson(conceptId) : null;
   const title = TITLES[type] ?? 'Çalış';
   const head = <header className="card lr-practice-head">
     <nav className="lr-crumbs small" aria-label="Konum"><Link to={BASE}>Konuyu Öğrenelim</Link>{meta && <> › <Link to={`${BASE}/konu/${meta.id}`}>{meta.title}</Link></>}</nav>

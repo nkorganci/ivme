@@ -37,7 +37,8 @@ public class LearningResourceService {
         var runs=jdbc.queryForList("SELECT r.run_key,r.summary::text AS summary FROM learning_catalog.runs r JOIN learning_catalog.current_run c USING(run_key)");
         var summary=runs.isEmpty()?Map.<String,Object>of():store.parse(runs.get(0).get("summary").toString());
         var types=jdbc.queryForList("SELECT 'taxonomy:'||n.id AS id,n.code,n.name,count(DISTINCT t.question_id) AS questions FROM taxonomy_nodes n LEFT JOIN learning_catalog.current_question_taxonomy t ON t.node_id=n.id WHERE n.kind='QUESTION_TYPE' AND n.active GROUP BY n.id,n.code,n.name ORDER BY n.name,n.id");
-        var categories=vocabulary.categories().stream().filter(c->examFilter.test(c.get("exam"))).toList();
+        var allCategories=vocabulary.categories();
+        var categories=allCategories.stream().filter(c->examFilter.test(c.get("exam"))).toList();
         var branches=new LinkedHashMap<String,Map<String,Object>>();
         for(var c:categories) if(!Boolean.FALSE.equals(c.get("selectable")) && c.get("subjectId")!=null && !"TAXONOMY".equals(c.get("origin")))
             branches.putIfAbsent(c.get("subjectId").toString(),Map.of("id",c.get("subjectId"),"name",c.get("subject")));
@@ -48,9 +49,10 @@ public class LearningResourceService {
         var navigation=CurriculumNavigation.object(summary.get("curriculumNavigation"));
         if(!navigation.isEmpty()) {
             var publicNavigation=CurriculumNavigation.publicView(navigation);
-            var publicSummary=new LinkedHashMap<String,Object>(summary);publicSummary.put("curriculumNavigation",publicNavigation);
+            var publicSummary=new LinkedHashMap<String,Object>(summary);
+            publicSummary.remove("curriculumNavigation");
             result.put("summary",publicSummary);result.put("curriculumNavigation",publicNavigation);
-            result.put("curriculumCategories",CurriculumNavigation.selections(navigation,vocabulary.categories()).stream()
+            result.put("curriculumCategories",CurriculumNavigation.selections(navigation,allCategories).stream()
                     .filter(c->examFilter.test(c.get("exam"))).toList());
         }
         return result;

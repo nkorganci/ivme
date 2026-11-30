@@ -24,6 +24,13 @@ function SourcePreview({ item, fingerprint }) {
     <div className="review-source-line"><strong>{item.title}</strong><span>{[item.exam, item.subject, item.subtopic || item.topic].filter(Boolean).join(' · ')}</span>
       {['PDF', 'VIDEO'].includes(item.kind) && <a className="btn btn-secondary btn-sm" href={item.url} target="_blank" rel="noreferrer">{item.kind === 'PDF' ? 'PDF’yi aç ↗' : 'Videoyu aç ↗'}</a>}
     </div>
+    {item.packageVersion && <p className="review-source-caption">Paket sürümü {item.packageVersion.slice(0, 12)}</p>}
+    {item.independentQuestions?.length > 0 && <details className="review-source-details">
+      <summary>Bağımsız ölçüm soruları</summary>
+      <ul>{item.independentQuestions.map(({ code, questionId }) => <li key={code}>
+        <a href={imageUrl(questionId, fingerprint)} target="_blank" rel="noreferrer">{code} · soru görseli</a>
+      </li>)}</ul>
+    </details>}
     {item.kind === 'TOPIC' && <p className="review-source-caption">{item.source}</p>}
     {item.automaticLabels && <><p className="review-source-caption">Kaynak dayanaklarıyla otomatik etiketlendi. İçerik doğruluğu kararı ayrıca kaydedilir.
       {item.availability === 'missing_file' && ' Kaynak PDF bulunamadı; katalog başlığı kullanıldı.'}
@@ -54,8 +61,8 @@ function SourcePreview({ item, fingerprint }) {
 function Editor({ data, topics, catalog, onSaved, onNext, onReload, onClose }) {
   const { user } = useAuth();
   const item = data.item;
-  const baseline = useMemo(() => ({ ...blankDecision(item, catalog), ...data.review?.decision,
-    ...(item.automaticLabels ? data.labels : {}) }), [item, catalog, data.review, data.labels]);
+  const baseline = useMemo(() => ({ ...blankDecision(item, catalog), ...(item.packageVersion && data.status === 'STALE' ? {} : data.review?.decision),
+    ...(item.automaticLabels ? data.labels : {}) }), [item, catalog, data.review, data.labels, data.status]);
   const draftKey = `ivme.teacher-review.${user.id}.${item.key}`;
   const lastKey = `ivme.teacher-review.last-labels.${user.id}`;
   const [decision, setDecision] = useState(() => {
@@ -91,6 +98,10 @@ function Editor({ data, topics, catalog, onSaved, onNext, onReload, onClose }) {
   }, [dirty]);
 
   const chooseVerdict = verdict => {
+    if (item.packageVersion) {
+      patch({ verdict });
+      return;
+    }
     const checks = Object.fromEntries(checksFor(item.kind).map(key => [key, verdict === 'APPROVE' ? 'OK' : decision.checks[key] || 'UNSURE']));
     patch({ verdict, checks, note: decision.note || (verdict === 'APPROVE' ? 'Kaynağı ve seçili etiketleri kontrol ettim; kontroller uygun.'
       : verdict === 'UNSURE' ? 'İçerik ve eşleşme yeniden incelenmeli.' : '') });
@@ -137,7 +148,7 @@ function Editor({ data, topics, catalog, onSaved, onNext, onReload, onClose }) {
     {data.status === 'STALE' && <Alert type="warn">Kaynak veya etiket değişmiş; tekrar kontrol edin.</Alert>}
     <form onSubmit={submit} onKeyDown={event => { if ((event.ctrlKey || event.metaKey) && event.key === 'Enter') submit(event, true); }}>
       <div className="review-quickbar">
-        {<button type="button" className="btn btn-primary btn-sm" onClick={saveTopics}
+        {!item.packageVersion && <button type="button" className="btn btn-primary btn-sm" onClick={saveTopics}
           disabled={busy || !decision.assignments.some(a=>a.relation==='PRIMARY' && catalog.categories.some(c=>c.id===a.categoryId && c.canonicalTopic))}>
           Konuları kaydet ve sonraki</button>}
         <button type="button" className="btn btn-primary btn-sm review-auto" onClick={automatic}>⚡ Otomatik seç</button>
@@ -212,6 +223,11 @@ export default function TeacherReview() {
   const { data, loading, error, retry, reload } = useAsync(() => api.get(url), [url]);
   const change = patch => { setFilters(f => ({ ...f, ...patch, page: 0 })); setSelected(''); };
   const rows = data?.content || [];
+  const openMovementReview = () => {
+    setSearch('Model ders · Hareket');
+    setSelected('');
+    setFilters({ ...DEFAULTS, kind: 'NOTE', q: 'Model ders · Hareket' });
+  };
   const next = () => {
     const keys = new Set(rows.map(row => row.key));
     const ordered = visibleOrder.current.filter(key => keys.has(key));
@@ -261,6 +277,7 @@ export default function TeacherReview() {
       <button type="button" className="btn btn-secondary btn-sm" aria-pressed={filters.labelState==='ESTIMATED'}
         onClick={()=>change({labelState:filters.labelState==='ESTIMATED'?'':'ESTIMATED'})}>
         {filters.labelState==='ESTIMATED'?'Bütün kayıtları göster':'Tahmini etiketleri göster'}</button></div>
+    {['fizik', 'all'].includes(subjectId) && <button type="button" className="btn btn-secondary" onClick={openMovementReview}>Hareket model dersini incele</button>}
     <div className="tabs" role="group" aria-label="Denetim türü">{Object.entries(vocabulary.kinds).map(([key, title]) => <button key={key} className={filters.kind === key ? 'active' : ''}
       aria-pressed={filters.kind === key} onClick={() => change({ kind: key, bank: key === 'QUESTION' ? 'CIKMIS' : '' })}>{title}</button>)}</div>
     <section className="card review-filter-card"><form onSubmit={event => { event.preventDefault(); change({ q: search.trim() }); }}>

@@ -18,6 +18,31 @@ class ContentReviewFlowTest extends TestBase {
     private static final String API = "/api/operator/content-review";
     @MockitoBean ImageStorage images;
 
+    @Test void movementPackageShowsVersionSourcesAndRecordsTeacherFix() throws Exception {
+        String key = "note:topic-package:fizik-hareket";
+        user("movement_reviewer", Role.OPERATOR);
+        var session = login("movement_reviewer", "Sifre1234");
+        var list = read(send(session, get(API).param("subject", "fizik").param("kind", "NOTE")
+                .param("q", "Model ders · Hareket"), null).andExpect(status().isOk()));
+        assertThat(list.path("content").get(0).path("key").asText()).isEqualTo(key);
+
+        var detail = read(send(session, get(API + "/item").param("key", key), null).andExpect(status().isOk()));
+        assertThat(detail.path("status").asText()).isEqualTo("PENDING");
+        assertThat(detail.at("/item/packageVersion").asText()).matches("[0-9a-f]{64}");
+        assertThat(detail.at("/item/refs")).hasSize(4);
+        assertThat(detail.at("/item/independentQuestions")).hasSize(3);
+
+        var body = decision(detail, "FIX");
+        body.putObject("checks").put("branch", "OK").put("topic", "OK").put("content", "WRONG").put("coverage", "UNSURE");
+        body.putArray("assignments");
+        body.put("note", "vt: kaynak sayfasındaki kapsam yeniden kontrol edilsin.");
+        var saved = read(send(session, put(API), body.toString()).andExpect(status().isOk()));
+        assertThat(saved.path("status").asText()).isEqualTo("FIX");
+        assertThat(saved.path("history")).hasSize(1);
+        body.put("revision", 1).put("fingerprint", "0".repeat(64));
+        send(session, put(API), body.toString()).andExpect(status().isConflict());
+    }
+
     @Test void unpublishedCatalogCannotBeReplacedByPackagedCategoriesOrPdfLabels() throws Exception {
         user("unpublished_teacher",Role.OPERATOR);var session=login("unpublished_teacher","Sifre1234");
         jdbc.update("DELETE FROM learning_catalog.current_run");

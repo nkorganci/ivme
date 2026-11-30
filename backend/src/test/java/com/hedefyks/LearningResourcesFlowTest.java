@@ -91,6 +91,8 @@ class LearningResourcesFlowTest extends TestBase {
         jdbc.update("UPDATE learning_catalog.runs SET summary=jsonb_set(summary,'{curriculumNavigation}',?::jsonb) WHERE run_key=?",json.writeValueAsString(nav),RUN);
         var metadata=read(send(session,get(API+"/metadata"),null).andExpect(status().isOk()));
         assertThat(metadata.path("curriculumCategories").get(0).path("id").asText()).isEqualTo("learning-sub");
+        assertThat(metadata.path("curriculumNavigation").has("courses")).isTrue();
+        assertThat(metadata.path("summary").has("curriculumNavigation")).isFalse();
         for(var query:List.of(get("/api/questions/availability").param("categoryId","learning-sub"),
                 get("/api/questions/availability").param("topic","MEBİ ayrıntılı konu").param("subject","Fizik")))
             assertThat(read(send(session,query,null).andExpect(status().isOk())).path("total").asInt()).isEqualTo(1);

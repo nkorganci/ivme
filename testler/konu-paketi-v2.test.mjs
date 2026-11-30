@@ -114,3 +114,81 @@ test('ölçme maddeleri üç–dört seçeneklidir, gerekçe soruları tek doğr
  for(const d of p.duraklar)for(const b of d.bloklar)if(b.tur==='neden'&&b.tahmin){assert.equal(b.tahmin.gerekce.secenekler.filter(s=>s.dogru).length,1,d.id);assert.ok(b.tahmin.gerekce.secenekler.length>=3);}
  for(const d of p.duraklar){const k=d.bloklar.find(b=>b.tur==='kavram-kontrol');assert.ok(k.sorular.every(s=>s.secenekler.length>=3),d.id);}
 });
+
+test('yanılgıların nicel yeniden sınamaları bağımsız hesapla doğrulanır', () => {
+  const expected = {
+    Y3: [100 + 100, 100 - 100],
+    Y5: [120 / (60 / 30 + 60 / 60)],
+    Y9: [Math.abs(12) + Math.abs(-12), 12 - 12],
+    Y12: [Math.abs(-3), Math.abs(-3 + 1)],
+    Y13: [-4 + 10],
+  };
+  for (const [id, result] of Object.entries(expected)) {
+    const question = raw.yanilgilar.find(item => item.kod === id).yenidenSina.soru;
+    const actual = dogruSayilar(question).slice(0, result.length);
+    assert.deepEqual(actual, result, id);
+  }
+});
+
+test('kavram kapısı temel çeldiricileri ayrı geri bildirim taşır', () => {
+  for (const question of Object.values(raw.kavramKontrolleri).flat()) {
+    assert.equal(new Set(question.secenekler.map(option => option.neden)).size, question.secenekler.length);
+  }
+});
+
+test('üçüncü form farklı maddeleri ve farklı doğru şık yerlerini kullanır', async () => {
+  const { default: third } = await import('../frontend/src/learn/konu/paketler/fizik-hareket-yeni-set.js');
+  const { duzeyliSecenekSirasi } = await import('../frontend/src/learn/konu/v2Kurallari.js');
+  const expected = {
+    referans: [-3 - 4], 'yol-yer': [5 + 12, Math.hypot(5, 12)],
+    'ort-hiz-surat': [(30 - 42) / 12, (30 + 42) / 12],
+    'xt-grafik': [(19 - 9) / (7 - 2)], 'vt-grafik': [10 + 6, 10 - 6],
+    'grafik-donusum': [(4 - 16) / (5 - 1)], 'sabit-hiz': [56 / (9 - 5)],
+    ivme: [(1 - 9) / 4], 'yon-degistirme': [2], 'at-grafik': [4 - 2 * 3 + 4],
+  };
+  assert.equal(third.length, p.tipCalismalari.length);
+  for (const { tip, bagimsiz, ikiz } of p.tipCalismalari) {
+    const question = third.find(item => item.tip === tip);
+    assert.equal(question.duzey, bagimsiz.duzey);
+    assert.equal(new Set([bagimsiz.soru, ikiz.soru, question.soru]).size, 3);
+    assert.equal(question.secenekler.filter(choice => choice.dogru).length, 1);
+    const positions = [bagimsiz, ikiz, question].map((item, turn) =>
+      duzeyliSecenekSirasi(item, `student:tur${turn}:${item.id}`, turn).findIndex(choice => choice.dogru));
+    assert.equal(new Set(positions).size, 3, tip);
+    if (expected[tip]) assert.deepEqual(dogruSayilar(question).slice(0, expected[tip].length), expected[tip], tip);
+  }
+});
+
+test('Hareket örneklerinin sayısal sonuçları bağımsız hesaplarla örtüşür', () => {
+  const abs = Math.abs;
+  const examples = {
+    'kime-gore': [[4 + 1]],
+    'yol-yer': [[abs(5 - (-3)) + abs(-1 - 5), -1 - (-3)]],
+    'hiz-surat': [[300 / (150 / 30 + 150 / 50), 0], [(10 * 5 + 7 * 50) / (5 + 25 + 50)]],
+    xt: [[6 / 3, (2 - 6) / (5 - 3), 6 + abs(2 - 6), 2 - 0]],
+    vt: [[20 * 2 + 10 * 2 + 15 * 2, -20 * 2 + 10 * 2 + 15 * 2]],
+    'iki-hareketli': [[300 / (10 + 5)], [15 + 300 / 20]],
+    ivme: [[-6 + 3 * 1, -6 + 3 * 2, -6 + 3 * 3], [(0 - 72 / 3.6) / 20, (72 / 3.6) * 20 / 2]],
+    'uc-grafik': [[12 - 2 * 3, 12 - 2 * 3 + 2], [1 ** 2, 2 ** 2 - 1 ** 2, 3 ** 2 - 2 ** 2]],
+  };
+  for (const section of raw.duraklar) {
+    const blocks = section.bloklar.filter(block => block.tur === 'ornek');
+    assert.equal(blocks.length, examples[section.id].length);
+    for (const [i, block] of blocks.entries()) {
+      const stepResults = block.adimlar.flatMap(step => [...step.ne.matchAll(/(?:=|hızı sağa)\s*([+−]?\d+(?:,\d+)?)(?=\s|\.)/gu)]
+        .map(match => Number(match[1].replace('−', '-').replace(',', '.'))));
+      for (const value of examples[section.id][i]) assert.ok(stepResults.includes(value), `${section.id}:${i + 1} → ${value}`);
+    }
+  }
+});
+
+test('türetimlerdeki nicel uygulamalar bağımsız sonuçlarla örtüşür', () => {
+  const answers = {
+    'yol-yer': -1 - (-6), 'hiz-surat': (60 + 20) / 2,
+    xt: -4 + 3 * 5, ivme: (-6 - 2) / 4,
+  };
+  for (const section of raw.duraklar) {
+    const check = section.bloklar.find(block => block.tur === 'turet')?.dene;
+    if (check) assert.equal(dogruSayilar(check)[0], answers[section.id], section.id);
+  }
+});

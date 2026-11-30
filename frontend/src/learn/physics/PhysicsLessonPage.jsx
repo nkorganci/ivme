@@ -48,6 +48,7 @@ export default function PhysicsLessonPage() {
   const sources = lesson.sources.filter(source => selected.sourceNotes.includes(source.note));
   return <article className="ph-lesson">
     <Link className="ph-back" to="/konuyu-ogrenelim/harita?ders=fizik">← Fizik konu haritası</Link>
+    <p><Link to="/konuyu-ogrenelim/ogren/fizik-hareket">Hareket ders paketini aç</Link></p>
     <header className="ph-hero">
       <div><p className="ph-eyebrow">{category?.subject ?? 'Fizik'} · TYT · 9. SINIF</p><h1>{category?.topic ?? lesson.title}</h1>
         <p className="ph-lead">Bir hareketi izlemek başka, neden öyle olduğunu anlamak başka. Önce tahmin et; sonra deneyi değiştir, fikrini sınayıp açıklamayı kur.</p>

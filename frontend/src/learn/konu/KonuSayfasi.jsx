@@ -132,7 +132,7 @@ function Karma({ paket, ilerleme, yaz, git }) {
   </section>;
 }
 
-export function Gercek({ paket, sorular, tip }) {
+export function Gercek({ paket, sorular, tip, ayrilanlar = [] }) {
   const aninda = useAnindaCevap();
   const soruAdresi = kod => `/soru/${encodeURIComponent(kod)}${aninda ? '?ogrenme=fizik-hareket' : ''}`;
   const cozulmus = new Set(paket.duraklar.flatMap((d) => d.bloklar).filter((b) => b.tur === 'cikmis' || b.tur === 'tani').map((b) => b.kod));
@@ -145,8 +145,8 @@ export function Gercek({ paket, sorular, tip }) {
     {gosterilen.map((t) => <div key={t.id} className="kp-gercek-tip">
       <h3>{t.ad}</h3><p className="kp-tip-hamle"><strong>İlk hamle:</strong> {t.ilkHamle}</p>
       <ul className="kp-kod-liste">
-        {t.osym.map((kod) => <li key={kod}><Link to={soruAdresi(kod)} target="_blank" rel="noreferrer">{sorular[kod]?.yil} {sorular[kod]?.sinav} · ÖSYM ↗</Link>{cozulmus.has(kod) && <span className="kp-rozet">derste incelendi</span>}</li>)}
-        {t.sorular.map((kod, i) => <li key={kod}><Link to={soruAdresi(kod)} target="_blank" rel="noreferrer">Soru {i + 1} ↗</Link><span className="small muted"> {sorular[kod]?.kaynak?.split(' · ')[0]}</span></li>)}
+        {t.osym.filter(kod => !ayrilanlar.includes(kod)).map((kod) => <li key={kod}><Link to={soruAdresi(kod)} target="_blank" rel="noreferrer">{sorular[kod]?.yil} {sorular[kod]?.sinav} · ÖSYM ↗</Link>{cozulmus.has(kod) && <span className="kp-rozet">derste incelendi</span>}</li>)}
+        {t.sorular.filter(kod => !ayrilanlar.includes(kod)).map((kod, i) => <li key={kod}><Link to={soruAdresi(kod)} target="_blank" rel="noreferrer">Soru {i + 1} ↗</Link><span className="small muted"> {sorular[kod]?.kaynak?.split(' · ')[0]}</span></li>)}
       </ul></div>)}
   </section>;
 }

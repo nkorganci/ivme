@@ -6,9 +6,9 @@ import { LETTERS } from '../format.js';
  * A–E şık düğmeleri. correct verilirse (kontrolden sonra) doğru şık yeşil, yanlış seçim kırmızı olur.
  * Klavye: A–E veya 1–5 tuşları şık seçer (form alanı odaktayken ya da pencere açıkken çalışmaz).
  */
-export default function ChoiceButtons({ count = 5, value, onSelect, disabled = false, correct = null, wrong = null }) {
+export default function ChoiceButtons({ count = 5, value, onSelect, disabled = false, correct = null, wrong = null, keyboardShortcuts = true }) {
   useEffect(() => {
-    if (disabled) return undefined;
+    if (disabled || !keyboardShortcuts) return undefined;
     const onKey = (e) => {
       if (ignoreHotkey(e)) return;
       let idx = LETTERS.indexOf(e.key.toUpperCase());
@@ -17,10 +17,10 @@ export default function ChoiceButtons({ count = 5, value, onSelect, disabled = f
     };
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
-  }, [count, disabled, onSelect]);
+  }, [count, disabled, onSelect, keyboardShortcuts]);
 
   return (
-    <div className="choices" role="group" aria-label="Şıklar (kısayol: A–E veya 1–5)">
+    <div className="choices" role="group" aria-label={keyboardShortcuts ? "Şıklar (kısayol: A–E veya 1–5)" : "Şıklar"}>
       {LETTERS.slice(0, count).map((l) => {
         let state = l === value ? 'selected' : '';
         let note = l === value ? ', seçili' : '';
@@ -37,7 +37,7 @@ export default function ChoiceButtons({ count = 5, value, onSelect, disabled = f
             className={`choice ${state}`}
             aria-pressed={l === value}
             aria-label={`Şık ${l}${note}`}
-            title={`${l} (tuş: ${l} veya ${LETTERS.indexOf(l) + 1})`}
+            title={keyboardShortcuts ? `${l} (tuş: ${l} veya ${LETTERS.indexOf(l) + 1})` : l}
             disabled={disabled}
             onClick={() => onSelect(l)}
           >

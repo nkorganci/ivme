@@ -14,10 +14,8 @@ import ExamTrackSwitcher from './ExamTrackSwitcher.jsx';
 
 const ITEMS = [
   ['/', 'Ana Sayfa', 'home'],
-  [CURRICULUM_HOME, 'Dersler', 'book'],
-  ['/akilli-ogretmen', 'Akıllı Öğretmen', 'layers'],
-  ['/interaktif-ogrenme', 'İnteraktif Öğrenme', 'atom'],
-  ['/konuyu-ogrenelim', 'Konuyu Öğrenelim', 'target'],
+  [CURRICULUM_HOME, 'Kaynaklar ve müfredat', 'book'],
+  ['/konuyu-ogrenelim', 'Konu öğren', 'target'],
   ['/oneriler', 'Çalışma önerileri', 'clock'],
   ['/ogrenci-takip', 'Öğrenci Takip Portalı', 'clock'],
   ['/calisma/yeni', STUDY_LABEL, 'play'],
@@ -195,6 +193,7 @@ export default function Layout() {
                 <Icon name={icon} /><span className="label">{text}</span><span className="side-nav-chevron label" aria-hidden="true">{lessonsOpen ? '▴' : '▾'}</span>
               </button>
               {lessonsOpen && !rail && <div id="lessons-subnav" className="side-subnav">
+                <NavLink to="/konular-ve-kaynaklar">PDF, video ve ders notları</NavLink>
                 <NavLink to={CURRICULUM_HOME} end className={() => pathname === CURRICULUM_HOME && !locationSearch.includes('tab=dagilim') ? 'active' : ''}>Konu takibi</NavLink>
                 <NavLink to={`${CURRICULUM_HOME}?tab=dagilim`} className={() => pathname === CURRICULUM_HOME && locationSearch.includes('tab=dagilim') ? 'active' : ''}>Konu ve soru dağılımı</NavLink>
                 <NavLink to={`${CURRICULUM_HOME}/pdf-envanteri`}>PDF envanteri</NavLink>
@@ -218,6 +217,8 @@ export default function Layout() {
                 <Icon name={icon} /><span className="label">{text}</span><span className="side-nav-chevron label" aria-hidden="true">{learnOpen ? '▴' : '▾'}</span>
               </button>
               {learnOpen && !rail && <div id="learn-subnav" className="side-subnav">
+                <NavLink to="/interaktif-ogrenme">Laboratuvarlar</NavLink>
+                <NavLink to="/akilli-ogretmen">Soru çözüm rehberi</NavLink>
                 {LEARN_ITEMS.map(([path, label]) => <NavLink key={path} to={path} end={path === LEARN_PATH}
                   className={({ isActive: selected }) => selected || (path === LEARN_PATH && /^\/konuyu-ogrenelim\/(konu|ders|calis|pratik|seviye)/.test(pathname)) ? 'active' : ''}>{label}</NavLink>)}
               </div>}

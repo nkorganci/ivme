@@ -1,38 +1,35 @@
-// Ders dosyaları paketle birlikte gelir (Konuyu Öğrenelim bölümü tembel yüklenir); ayrıştırma bir kez yapılır.
-import { buildIndex, parseLesson } from './parser.js';
-import { UNITS } from './units.js';
+import { errors, index } from 'virtual:ivme-lesson-index';
+import { parseLesson } from './parser.js';
 
-const SOURCES = import.meta.glob('./dersler/*.ders', { query: '?raw', import: 'default', eager: true });
+const sources = import.meta.glob('./dersler/*.ders', { query: '?raw', import: 'default' });
+const lessons = new Map();
 
-const lessonCache = new Map();
-let indexCache = null;
-const loadErrors = [];
-
-function fileIdOf(path) {
-  return path.split('/').pop().replace(/\.ders$/, '');
+function entryFor(id) {
+  const source = sources[`./dersler/${id}.ders`];
+  if (!source) return null;
+  if (!lessons.has(id)) {
+    const entry = {};
+    entry.promise = source().then(raw => parseLesson(raw, id)).then(
+      lesson => { entry.lesson = lesson; },
+      error => { entry.error = error; },
+    );
+    lessons.set(id, entry);
+  }
+  return lessons.get(id);
 }
 
 export function getLesson(id) {
-  if (lessonCache.has(id)) return lessonCache.get(id);
-  const path = Object.keys(SOURCES).find((p) => fileIdOf(p) === id);
-  if (!path) return null;
-  const lesson = parseLesson(SOURCES[path], id);
-  lessonCache.set(id, lesson);
-  return lesson;
+  const entry = entryFor(id);
+  if (!entry) return null;
+  if (entry.error) throw entry.error;
+  if (!entry.lesson) throw entry.promise;
+  return entry.lesson;
 }
 
-export function getIndex() {
-  if (indexCache) return indexCache;
-  const lessons = [];
-  for (const path of Object.keys(SOURCES)) {
-    try {
-      lessons.push(getLesson(fileIdOf(path)));
-    } catch (error) {
-      loadErrors.push(`${fileIdOf(path)}: ${error.message}`);
-    }
-  }
-  indexCache = buildIndex(lessons, UNITS);
-  return indexCache;
+export async function loadLesson(id) {
+  await entryFor(id)?.promise;
+  return getLesson(id);
 }
 
-export const lessonLoadErrors = () => loadErrors;
+export const getIndex = () => index;
+export const lessonLoadErrors = () => errors;

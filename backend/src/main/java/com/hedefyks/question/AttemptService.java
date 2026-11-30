@@ -40,13 +40,30 @@ public class AttemptService {
 
     @Transactional(readOnly = true)
     public PracticeState state(Long questionId, Long userId, Long sessionId) {
+        return state(questionId, userId, sessionId, false);
+    }
+
+    @Transactional(readOnly = true)
+    public PracticeState state(Long questionId, Long userId, Long sessionId, boolean checkExposure) {
         Question q = active(questionId);
         if (sessionId != null) studySessions.requireQuestion(userId, sessionId, questionId, false);
-        return toState(q, attempts.findForScope(userId, questionId, sessionId));
+        return state(q, userId, sessionId, checkExposure);
+    }
+
+    private PracticeState state(Question q, Long userId, Long sessionId, boolean checkExposure) {
+        Boolean priorExposure = checkExposure
+                ? attempts.hasEngaged(userId, q.getId()) || examQuestions.inSubmittedExam(userId, q.getId(), ExamStatus.SUBMITTED)
+                : null;
+        return toState(q, attempts.findForScope(userId, q.getId(), sessionId), priorExposure);
     }
 
     @Transactional
     public PracticeState submit(Long questionId, Long userId, AttemptRequest req) {
+        return submit(questionId, userId, req, false);
+    }
+
+    @Transactional
+    public PracticeState submit(Long questionId, Long userId, AttemptRequest req, boolean checkExposure) {
         Question q = active(questionId);
         users.lockById(userId).orElseThrow(() -> ApiException.notFound("Kullanıcı bulunamadı."));
         if (req.sessionId() != null) studySessions.requireQuestion(userId, req.sessionId(), questionId, true);
@@ -65,7 +82,7 @@ public class AttemptService {
                     || !Objects.equals(duplicate.getSessionId(), req.sessionId())) {
                 throw ApiException.conflict("Olay kimliği başka bir işlemde kullanılmış.");
             }
-            return state(questionId, userId, req.sessionId());
+            return afterAttempt(q, userId, req.sessionId(), duplicate.getId(), checkExposure);
         }
 
         List<QuestionAttempt> all = attempts.findForScope(userId, questionId, req.sessionId());
@@ -99,7 +116,15 @@ public class AttemptService {
         sharedLabels.snapshotAttempt(attempt.getId(),questionId);
         // Ağ isteği son saniyede başladıysa, kayıt tamamlandığı anda da süreyi doğrula.
         if (req.sessionId() != null) studySessions.requireQuestion(userId, req.sessionId(), questionId, true);
-        return state(questionId, userId, req.sessionId());
+        return afterAttempt(q, userId, req.sessionId(), attempt.getId(), checkExposure);
+    }
+
+    private PracticeState afterAttempt(Question q, Long userId, Long sessionId, Long attemptId, boolean checkExposure) {
+        Boolean priorExposure = checkExposure
+                ? attempts.hasEngagedBefore(userId, q.getId(), attemptId)
+                    || examQuestions.inSubmittedExam(userId, q.getId(), ExamStatus.SUBMITTED)
+                : null;
+        return toState(q, attempts.findForScope(userId, q.getId(), sessionId), priorExposure);
     }
 
     @Transactional(readOnly = true)
@@ -113,7 +138,7 @@ public class AttemptService {
                 .orElseThrow(() -> ApiException.notFound("Soru bulunamadı."));
     }
 
-    private PracticeState toState(Question q, List<QuestionAttempt> all) {
+    private PracticeState toState(Question q, List<QuestionAttempt> all, Boolean priorExposure) {
         int round = all.isEmpty() ? 1 : all.get(all.size() - 1).getPracticeRound();
         List<QuestionAttempt> current = all.stream().filter(a -> a.getPracticeRound() == round).toList();
         boolean complete = complete(current);
@@ -124,7 +149,7 @@ public class AttemptService {
         return new PracticeState(round, current.stream()
                 .map(a -> AttemptItem.of(a, taxonomy.snapshotFor(a.getId()))).toList(),
                 complete ? 0 : remaining, !complete && remaining > 0, !complete, complete,
-                seen == null ? null : seen.getCorrectAnswer(), seen == null ? null : q.getSolutionUrl());
+                seen == null ? null : seen.getCorrectAnswer(), seen == null ? null : q.getSolutionUrl(), priorExposure);
     }
 
     private static int answerCount(List<QuestionAttempt> current) {

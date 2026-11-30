@@ -34,11 +34,21 @@ class AttemptTest extends TestBase {
 
         send(ayse, get(path), null).andExpect(jsonPath("$.attempts.length()").value(0))
                 .andExpect(jsonPath("$.correctAnswer").doesNotExist());
+        String exposurePath = path + "?checkExposure=true";
+        send(ayse, get(exposurePath), null).andExpect(jsonPath("$.priorExposure").value(false));
         UUID first = UUID.randomUUID();
-        JsonNode wrong = read(send(ayse, post(path), event(first, "ANSWER", "A", 14))
+        JsonNode wrong = read(send(ayse, post(exposurePath), event(first, "ANSWER", "A", 14))
                 .andExpect(status().isOk()).andExpect(jsonPath("$.remainingAttempts").value(1)));
         assertThat(wrong.get("attempts").get(0).get("activeSeconds").asInt()).isEqualTo(14);
         assertThat(wrong.get("correctAnswer").isNull()).isTrue();
+        assertThat(wrong.path("priorExposure").asBoolean(true)).isFalse();
+        var firstTime = wrong.at("/attempts/0/createdAt").asText();
+        assertThat(firstTime).isNotBlank();
+        send(ayse, post(exposurePath), event(first, "ANSWER", "A", 14))
+                .andExpect(jsonPath("$.priorExposure").value(false))
+                .andExpect(jsonPath("$.attempts[0].createdAt").value(firstTime));
+        send(ayse, get(exposurePath), null).andExpect(jsonPath("$.priorExposure").value(true));
+        send(mehmet, get(exposurePath), null).andExpect(jsonPath("$.priorExposure").value(false));
         send(ayse, post(path), event(first, "ANSWER", "A", 14)).andExpect(jsonPath("$.attempts.length()").value(1));
         send(ayse, post(path), event(first, "ANSWER", "B", 14)).andExpect(status().isConflict());
         send(ayse, post(path), event(UUID.randomUUID(), "ANSWER", "B", 9))

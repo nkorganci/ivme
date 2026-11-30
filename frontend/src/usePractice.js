@@ -29,7 +29,7 @@ function useActiveSeconds(questionId) {
 }
 
 /** Kaybolan ağ yanıtında aynı olay kimliğini tekrar kullanır; sunucu çift kayıt açmaz. */
-export function usePractice(questionId, sessionId = null, { anindaCevap = false } = {}) {
+export function usePractice(questionId, sessionId = null, { anindaCevap = false, checkExposure = false } = {}) {
   const autoReveal = useRef(null);
   const [state, setState] = useState(null);
   const [loading, setLoading] = useState(true);
@@ -41,10 +41,10 @@ export function usePractice(questionId, sessionId = null, { anindaCevap = false 
   const load = useCallback(async () => {
     setLoading(true);
     setError('');
-    try { setState(await api.get(`/api/questions/${questionId}/practice` + qs({ sessionId }))); }
+    try { setState(await api.get(`/api/questions/${questionId}/practice` + qs({ sessionId, checkExposure: checkExposure || undefined }))); }
     catch (e) { setError(e.message); }
     finally { setLoading(false); }
-  }, [questionId, sessionId]);
+  }, [questionId, sessionId, checkExposure]);
   useEffect(() => { load(); }, [load]);
 
   const submit = async (eventType, answer = null) => {
@@ -56,7 +56,7 @@ export function usePractice(questionId, sessionId = null, { anindaCevap = false 
     setBusy(true);
     setError('');
     try {
-      const next = await api.post(`/api/questions/${questionId}/practice`, {
+      const next = await api.post(`/api/questions/${questionId}/practice` + qs({ checkExposure: checkExposure || undefined }), {
         clientEventId: pending.current.id,
         eventType,
         answer,

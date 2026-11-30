@@ -3,7 +3,7 @@ import { Link, useLocation, useParams } from 'react-router-dom';
 import { api } from '../api.js';
 import { useAsync, usePageTitle } from '../hooks.js';
 import { Empty, ErrorBox, Loading } from '../components/States.jsx';
-import ResourceContext from '../components/ResourceContext.jsx';
+import { ResourceContextDetails } from '../components/ResourceContext.jsx';
 import AnnotatedPdf from '../components/AnnotatedPdf.jsx';
 
 // Why a catalogued PDF cannot be opened, by the status the server verified just now.
@@ -15,7 +15,11 @@ const UNAVAILABLE = {
 
 export default function TopicPdfViewer() {
   const { id } = useParams();
-  const { search,hash } = useLocation();
+  return <TopicPdf key={id} id={id} />;
+}
+
+function TopicPdf({ id }) {
+  const { search, hash, state } = useLocation();
   usePageTitle('Konu anlatımı PDF');
   const [page, setPage] = useState(() => Number(/^#page=(\d+)$/.exec(hash)?.[1]) || 1);
   useEffect(() => { setPage(Number(/^#page=(\d+)$/.exec(hash)?.[1]) || 1); }, [hash, id]);
@@ -28,9 +32,11 @@ export default function TopicPdfViewer() {
   return <>
     <div className="page-head">
       <div>
-        <Link to={`/konu-anlatimlari${search}`}>← Konu anlatımlarına dön</Link>
+        {state?.lessonReturn?.startsWith('/konuyu-ogrenelim/ogren/')
+          ? <Link to={state.lessonReturn}>← Ders adımına dön</Link>
+          : <Link to={`/konu-anlatimlari${search}`}>← Konu anlatımlarına dön</Link>}
         <h1>{shared.data?.displayTitle || data?.title || 'Konu anlatımı'}</h1>
-        {data && <ResourceContext itemKey={`pdf:${id}`}/>}
+        {data && <ResourceContextDetails item={shared.data} />}
         {data && <p className="muted">{data.exam} · {data.subject}{data.pageCount ? ` · ${data.pageCount} sayfa` : ''}</p>}
       </div>
     </div>

@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState } from 'react';
-import { useSearchParams, Link } from 'react-router-dom';
+import { useLocation, useSearchParams, Link } from 'react-router-dom';
 import { useAuth } from '../../auth.jsx';
 import { Markdown } from '../math.jsx';
 import { V2Blok, V2Soru, Gorsel } from './v2Bloklar.jsx';
@@ -12,6 +12,7 @@ import Modal from '../../components/Modal.jsx';
 import { Gercek, Tekrar } from './KonuSayfasi.jsx';
 import { KarmaOge } from './bloklar.jsx';
 import araclar from './paketler/arac-kutusu-fizik.js';
+import yeniSet from './paketler/fizik-hareket-yeni-set.js';
 import './KonuV2.css';
 import EtkinlikRehberi, { etkinlikAdi } from './EtkinlikRehberi.jsx';
 
@@ -45,9 +46,9 @@ function Onkosul({ ders, tamam, onDone, tohum }) {
     {mode === 'cikis' && ders.cikis.map((q, i) => <V2Soru key={i} oge={q} tohum={`${tohum}:cikis:${i}`} onDone={() => { const next = { ...exit, [i]: true }; setExit(next); if (ders.cikis.every((_, n) => next[n])) onDone(true); }} />)}
   </section>;
 }
-function DurakV2({ d, paket, sorular, motor, durum, yaz, tohum, onGercek, sonrakiBolum, onBolum }) {
+function DurakV2({ d, paket, sorular, motor, durum, yaz, tohum, onGercek, sonrakiBolum, onBolum, dersAdresi, ilkAdim }) {
   const saved = durum[d.id] || {};
-  const [step, setStep] = useState(() => { const kayit = durum._etkinlik?.[d.id]; return Number.isInteger(kayit) && kayit >= 0 && kayit < d.bloklar.length ? kayit : Math.max(0, d.bloklar.findIndex((_, i) => saved[i] === undefined)); });
+  const [step, setStep] = useState(() => { const kayit = ilkAdim ?? durum._etkinlik?.[d.id]; return Number.isInteger(kayit) && kayit >= 0 && kayit < d.bloklar.length ? kayit : Math.max(0, d.bloklar.findIndex((_, i) => saved[i] === undefined)); });
   useEffect(() => { document.querySelector('.kp-etkinlik-rehberi')?.scrollIntoView({ block: 'start' }); }, [step]);
   const etkinligeGit = i => { setStep(i); yaz('_etkinlik', prev => ({ ...prev, [d.id]: i })); };
   const attempt = durum[`${d.id}:turlar`]?.[step] || 0;
@@ -62,6 +63,19 @@ function DurakV2({ d, paket, sorular, motor, durum, yaz, tohum, onGercek, sonrak
   };
   return <section><h2>{d.baslik}</h2><EtkinlikRehberi bloklar={d.bloklar} step={step} saved={saved} done={done} onIleri={() => step + 1 < d.bloklar.length ? etkinligeGit(step + 1) : onBolum()} sonrakiBolum={sonrakiBolum} yonerge={yonerge?.step === step && yonerge?.attempt === attempt ? yonerge.metin : null} />
     <SoruAlani id={`${tohum}:${d.id}:${step}:tur${attempt}`}><V2Blok key={`${step}:${attempt}`} b={b} paket={paket} sorular={sorular} motor={motor} tohum={`${tohum}:${d.id}:${step}${attempt ? `:t${attempt}` : ''}`} onDone={finish} onGercek={onGercek} onYonerge={rehberYaz} /></SoruAlani>
+    {d.kaynak?.length > 0 && <details>
+      <summary>Bu bölümün kaynakları</summary>
+      <ul>{d.kaynak.map(id => {
+        const source = paket.kaynaklar.find(k => k.id === id);
+        if (!source) return null;
+        return <li key={id}>{source.pdfId
+          ? <Link to={`/konu-anlatimlari/${source.pdfId}#page=${source.sayfa}`}
+              state={{ lessonReturn: `${dersAdresi}&adim=${step + 1}` }}>
+              {source.ad} · s. {source.sayfa}
+            </Link>
+          : <span>{source.ad} · s. {source.sayfa} · PDF bağlantısı doğrulanmayı bekliyor</span>}</li>;
+      })}</ul>
+    </details>}
     {b.tur === 'tipler' && !done && <button className="btn btn-primary" onClick={() => finish(true)}>İncelemeyi tamamla</button>}
     {retry && !done && <p role="status">Bağımsız doğru ölçütü henüz tamamlanmadı. Gerekçeleri incele, sonra yeniden dene. <button className="btn btn-secondary" onClick={() => { yaz(`${d.id}:turlar`, prev => ({ ...prev, [step]: attempt + 1 })); }}>Yeni deneme</button></p>}
     {done && <p role="status">{b.tur === 'ornek' ? 'Örnek incelendi; bağımsız doğru ölçümü durak çıkışında yapılır.' : 'Etkinlik tamamlandı.'}</p>}
@@ -70,21 +84,39 @@ function DurakV2({ d, paket, sorular, motor, durum, yaz, tohum, onGercek, sonrak
 }
 function Calisma({ sorular, id, durum, yaz, tohum, tani = false, tur = 0 }) {
   const saved = durum[id] || {};
-  return <section>{sorular.map((q, i) => <div key={q.id}><p className="kp-etiket">Soru {i + 1}</p><V2Soru oge={q} tohum={`${tohum}:${q.id}`} gerekce={!tani} onDone={ilk => { if (saved[q.id] === undefined) { yaz(id, prev => ({ ...prev, [q.id]: ilk })); yaz('_kayit', prev => [...(prev || []), { kapi: id, soru: q.id, tur, ilk, zaman: Date.now() }]); } }} /></div>)}<p>{Object.keys(saved).length}/{sorular.length} tamamlandı.</p></section>;
+  return <section>{sorular.map((q, i) => <div key={q.id}><p className="kp-etiket">Soru {i + 1}</p><V2Soru oge={q} tohum={`${tohum}:${q.id}`} gerekce={!tani} donenDogru={id === 'set' ? Math.min(tur, 2) : null} onDone={ilk => { if (saved[q.id] === undefined) { yaz(id, prev => ({ ...prev, [q.id]: ilk })); yaz('_kayit', prev => [...(prev || []), { kapi: id, soru: q.id, tur, ilk, zaman: Date.now() }]); } }} /></div>)}<p>{sorular.filter(q => saved[q.id] !== undefined).length}/{sorular.length} tamamlandı.</p></section>;
 }
 
 function OsymSoru({ kod, sorular, sira, yaz, kayit }) {
   const soru = sorular[kod];
-  const practice = usePractice(soru?.id, null, { anindaCevap: true });
+  const practice = usePractice(soru?.id, null, { anindaCevap: true, checkExposure: true });
   const st = practice.state;
   const ilkCevap = st?.attempts?.find(a => a.eventType === 'ANSWER');
-  useEffect(() => { if (ilkCevap && kayit === undefined) yaz('osym', prev => ({ ...prev, [kod]: { ilk: ilkCevap.correct === true, zaman: Date.now() } })); }, [ilkCevap?.correct]);
+  const kaydet = (cevap, oncedenGoruldu) => {
+    if (!cevap?.createdAt) return;
+    yaz('osym', prev => prev?.[kod] ? prev : {
+      ...prev, [kod]: {
+        ilk: cevap.correct === true,
+        zaman: cevap.createdAt,
+        aktifSaniye: cevap.activeSeconds,
+        oncedenGoruldu,
+      },
+    });
+  };
+  useEffect(() => {
+    if (!practice.loading && !kayit && ilkCevap) kaydet(ilkCevap, true);
+  }, [practice.loading, kayit, ilkCevap]);
+  const cevapla = async secim => {
+    const next = await practice.submit('ANSWER', secim);
+    kaydet(next?.attempts?.find(a => a.eventType === 'ANSWER'), next?.priorExposure !== false);
+  };
   if (!soru) return <p role="alert">Soru yüklenemedi: {kod}</p>;
   return <section className="kp-soru"><p className="kp-etiket">ÖSYM {soru.yil} · Soru {sira + 1}</p>
     <QuestionImage id={soru.id} alt={`ÖSYM ${soru.yil} TYT hareket sorusu`} />
     {practice.loading ? <p role="status">Deneme geçmişi yükleniyor…</p> : ilkCevap
       ? <p role="status" className="kp-geri">{ilkCevap.correct ? 'Doğru.' : 'Yanlış.'} Bu soruda ilk denemen kaydedildi{ilkCevap.selectedAnswer ? ` (${ilkCevap.selectedAnswer})` : ''}. {st?.correctAnswer ? <strong>Doğru cevap: {st.correctAnswer}.</strong> : 'Cevap yükleniyor…'}</p>
-      : <ChoiceButtons count={5} disabled={practice.busy || !st?.canAnswer} onSelect={l => practice.submit('ANSWER', l)} />}
+      : <ChoiceButtons count={5} keyboardShortcuts={false} disabled={practice.busy || !st?.canAnswer} onSelect={cevapla} />}
+    {kayit && kayit.oncedenGoruldu !== false && <p>Bu kayıt görülmemiş soru ölçümüne dahil edilmez.</p>}
     {ilkCevap && st?.correctAnswer && soru.hasSolutionImage && <QuestionImage id={soru.id} solution alt="Sorunun kaynak çözümü" />}
     {practice.error && <p role="alert">{practice.error}{ilkCevap && st?.canReveal && <button type="button" className="btn btn-secondary" disabled={practice.busy} onClick={() => practice.submit('REVEAL')}>Cevabı yeniden yükle</button>}</p>}
   </section>;
@@ -95,11 +127,12 @@ function Duzey4({ sorular, durum, yaz }) {
   const bitti = AYRILAN_OSYM.every(k => durum.osym?.[k] !== undefined);
   useEffect(() => { if (bitti) return undefined; const t = setInterval(() => setSimdi(Date.now()), 1000); return () => clearInterval(t); }, [bitti]);
   const sn = Math.floor((simdi - basla) / 1000);
-  const dogru = AYRILAN_OSYM.filter(k => durum.osym?.[k]?.ilk).length;
+  const yeni = AYRILAN_OSYM.filter(k => durum.osym?.[k]?.oncedenGoruldu === false);
+  const dogru = yeni.filter(k => durum.osym[k].ilk).length;
   return <section><h2>Düzey 4 · ÖSYM soruları</h2>
     <p>Bu üç gerçek TYT sorusu derste çözülmedi. Her birinde ilk hamleni yap, sonra cevabı işaretle; ilk denemen kaydedilir ve değiştirilemez. Süre yalnız bilgi içindir: {String(Math.floor(sn / 60)).padStart(2, '0')}:{String(sn % 60).padStart(2, '0')}.</p>
     {AYRILAN_OSYM.map((k, i) => <OsymSoru key={k} kod={k} sira={i} sorular={sorular} yaz={yaz} kayit={durum.osym?.[k]} />)}
-    <p>{Object.keys(durum.osym || {}).length}/{AYRILAN_OSYM.length} tamamlandı{bitti ? `; ilk denemede ${dogru}/${AYRILAN_OSYM.length} doğru.` : '.'} Daha önce bu soruları gören öğrenci için sonuç görülmemiş aktarım sayılmaz.</p>
+    <p>{Object.keys(durum.osym || {}).length}/{AYRILAN_OSYM.length} tamamlandı{bitti ? `; görülmemiş sorularda ilk denemede ${dogru}/${yeni.length} doğru.` : '.'} Daha önce bu soruları gören öğrenci için sonuç görülmemiş aktarım sayılmaz.</p>
   </section>;
 }
 
@@ -109,12 +142,13 @@ export default function KonuV2({ paket: raw, sorular, motor }) {
   const key = `ivme:konu-paketi:${paket.id}:${user?.id ?? 'anon'}:v2:r3`;
   const [durum, setDurum] = useState(() => { try { const v = JSON.parse(localStorage.getItem(key) || '{}'); return v && !Array.isArray(v) && typeof v === 'object' ? v : {}; } catch { return {}; } });
   const [params, setParams] = useSearchParams();
+  const location = useLocation();
   const [ak, setAk] = useState(0);
   const tur = durum._setTur || 0;
   const [uyari, setUyari] = useState('');
   const [sifirlaAcik, setSifirlaAcik] = useState(false);
   const [sifirlama, setSifirlama] = useState(0);
-  const bolum = params.get('bolum') || 'on';
+  const bolum = params.get('bolum') || durum._bolum || 'on';
   const yaz = (id, value) => setDurum(s => { const next = { ...s, [id]: typeof value === 'function' ? value(s[id]) : value }; try { localStorage.setItem(key, JSON.stringify(next)); } catch { setUyari('İlerleme bu tarayıcıda kaydedilemiyor.'); } return next; });
   const sifirla = () => {
     try { localStorage.removeItem(key); }
@@ -131,16 +165,21 @@ export default function KonuV2({ paket: raw, sorular, motor }) {
   const tamam = d => d.bloklar.every((_, i) => durum[d.id]?.[i] !== undefined);
   const asilSet = paket.sinavSeti.duzeyler.flatMap(d => d.sorular);
   const ikizSet = paket.sinavSeti.duzeyler.flatMap(d => paket.tipCalismalari.filter(t => t.bagimsiz.duzey === d.duzey && t.ikiz).map(t => t.ikiz));
-  const sets = tur > 0 && ikizSet.length === asilSet.length ? ikizSet : asilSet;
+  const sets = tur >= 2 ? yeniSet : tur === 1 && ikizSet.length === asilSet.length ? ikizSet : asilSet;
   const setDone = sets.every(q => durum.set?.[q.id] !== undefined);
   const setPass = sinavGecisi(sets, durum.set || {}).gecti;
   const error = dogrulaV2(paket);
   if (error.length) return <p role="alert">İçerik yüklenemedi: {error.join(', ')}</p>;
   const nav = [['ak', 'Ön koşullar · Araç kutusu'], ['on', 'Ön test'], ...paket.duraklar.map((d, i) => [d.id, `${i + 1}. ${d.baslik}`]), ['tip', 'İlk hamle'], ['set', 'Düzeyli alıştırma'], ['osym', 'Düzey 4 · ÖSYM'], ['karma', 'Karışık tur'], ['son', 'Son test'], ['gercek', 'Gerçek sorular'], ['tekrar', 'Tekrar ve kaynak']];
-  const git = id => setParams({ bolum: id });
+  const git = id => {
+    yaz('_bolum', id);
+    setParams({ bolum: id });
+  };
   const d = paket.duraklar.find(d => d.id === bolum);
   const active = nav.some(([id]) => id === bolum) ? bolum : 'on';
-  return <SoruDeposu key={sifirlama} anindaCevap={paket.id === 'fizik-hareket'} degerler={durum._sorular || {}} yaz={(id, update) => yaz('_sorular', prev => ({ ...prev, [id]: update(prev?.[id]) }))}><article className="kp-sayfa"><div className="kp-gezin"><Link to="/konuyu-ogrenelim/harita">← Konu haritası</Link>{paket.id === 'fizik-hareket' && <button type="button" className="btn btn-secondary" onClick={() => setSifirlaAcik(true)}>İlerlemeyi sıfırla</button>}</div>{uyari && !sifirlaAcik && <p role="alert">{uyari}</p>}{sifirlama > 0 && <p role="status">Hareket ilerlemen sıfırlandı. Yeniden başlayabilirsin.</p>}
+  return <SoruDeposu key={sifirlama} anindaCevap={paket.id === 'fizik-hareket'} degerler={durum._sorular || {}} yaz={(id, update) => yaz('_sorular', prev => ({ ...prev, [id]: update(prev?.[id]) }))}><article className="kp-sayfa"><div className="kp-gezin"><Link to="/konuyu-ogrenelim/harita">← Konu haritası</Link>
+    <Link to="/interaktif-ogrenme/fizik/hareket"
+      state={{ lessonReturn: location.pathname + location.search }}>Hareket laboratuvarı</Link>{paket.id === 'fizik-hareket' && <button type="button" className="btn btn-secondary" onClick={() => setSifirlaAcik(true)}>İlerlemeyi sıfırla</button>}</div>{uyari && !sifirlaAcik && <p role="alert">{uyari}</p>}{sifirlama > 0 && <p role="status">Hareket ilerlemen sıfırlandı. Yeniden başlayabilirsin.</p>}
     {sifirlaAcik && <Modal title="Hareket ilerlemesini sıfırla" onClose={() => setSifirlaAcik(false)} footer={<><button type="button" className="btn btn-secondary" onClick={() => setSifirlaAcik(false)}>Vazgeç</button><button type="button" className="btn btn-primary" onClick={sifirla}>Sıfırla ve yeniden başla</button></>}>
       <p>Bu tarayıcıda hesabına ait Hareket cevapları, test sonuçları, etkinlik ve araç kutusu ilerlemesi sıfırlanacak.</p><p>Diğer konuların ilerlemesi ve bankadaki gerçek soru deneme geçmişin korunur.</p>{uyari && <p role="alert">{uyari}</p>}
     </Modal>}
@@ -149,12 +188,14 @@ export default function KonuV2({ paket: raw, sorular, motor }) {
         {['on', 'son'].includes(active) ? <Test form={paket.kavramTesti[active]} id={active} durum={durum} yaz={yaz} tohum={seed} />
         : active === 'ak' ? <><h2>Ön koşullar</h2><div className="kp-v2-kontroller">{araclar.map((a, i) => <button key={a.id} className="btn btn-secondary" onClick={() => setAk(i)}>{a.id}{durum.ak?.[a.id] ? ' ✓' : ''}</button>)}</div><Onkosul key={ak} ders={araclar[ak]} tamam={durum.ak?.[araclar[ak].id]} onDone={() => yaz('ak', { ...durum.ak, [araclar[ak].id]: true })} tohum={`${seed}:${ak}`} /></>
         : active === 'tip' ? <><h2>İlk hamleyi seç</h2><Calisma sorular={paket.tipCalismalari.map(t => t.tani)} id="tip" durum={durum} yaz={yaz} tohum={seed} tani /></>
-        : active === 'set' ? <><h2>Düzeyli alıştırma</h2><p>İlk denemede en az %80 ve her tipten doğru gerekir. Bu set, çalışılmış senaryolardan oluşur.</p><SoruAlani id={`set:tur${tur}`}><Calisma key={tur} sorular={sets} id="set" durum={durum} yaz={yaz} tohum={`${seed}:tur${tur}`} tur={tur} /></SoruAlani>{setDone && !setPass && <button className="btn btn-secondary" onClick={() => { yaz('_setGecmisi', prev => [...(prev || []), { tur, cevaplar: durum.set, zaman: Date.now() }]); yaz('set', {}); yaz('_setTur', tur + 1); }}>Gerekçeleri inceleyip yeni tur başlat</button>}</>
+        : active === 'set' ? <><h2>Düzeyli alıştırma</h2><p>İlk denemede en az %80 ve her tipten doğru gerekir. Bu set, çalışılmış senaryolardan oluşur.</p><SoruAlani id={`set:tur${tur}`}><Calisma key={tur} sorular={sets} id="set" durum={durum} yaz={yaz} tohum={`${seed}:tur${tur}`} tur={tur} /></SoruAlani>{setDone && !setPass && tur >= 2 && <p role="status">Bu dersteki üç form tamamlandı. Gerekçelere dön veya <Link to="/calisma/yeni">yeni sorular çöz</Link>.</p>}{setDone && !setPass && tur < 2 && <button className="btn btn-secondary" onClick={() => { yaz('_setGecmisi', prev => [...(prev || []), { tur, cevaplar: durum.set, zaman: Date.now() }]); yaz('set', {}); yaz('_setTur', tur + 1); }}>Gerekçeleri inceleyip yeni tur başlat</button>}</>
         : active === 'osym' ? <Duzey4 sorular={sorular} durum={durum} yaz={yaz} />
         : active === 'karma' ? <><h2>Karışık tur</h2><SoruAlani id="karma">{paket.karma.map((q, i) => <SoruAlani key={q.id} id={q.id}><KarmaOge oge={q} sira={i} tipler={paket.tipler} onSonuc={ilk => yaz('karma', prev => ({ ...prev, [q.id]: prev?.[q.id] ?? ilk }))} /></SoruAlani>)}</SoruAlani>{paket.yanilgilar.filter(y => ['Y2', 'Y11', 'Y13'].includes(y.kod)).map(y => <V2Soru key={y.kod} oge={y.yenidenSina.soru} tohum={`${seed}:${y.kod}`} onDone={() => yaz('gecikmeli', prev => ({ ...prev, [y.kod]: true }))} />)}</>
-        : active === 'gercek' ? <Gercek paket={paket} sorular={sorular} tip={params.get('tip')} />
+        : active === 'gercek' ? <Gercek paket={paket} sorular={sorular} tip={params.get('tip')}
+          ayrilanlar={AYRILAN_OSYM.every(k => durum.osym?.[k] !== undefined) ? [] : AYRILAN_OSYM} />
         : active === 'tekrar' ? <Tekrar paket={{ ...paket, tekrar: paket.tekrar.map(k => ({ soru: k.on, cevap: k.arka })) }} />
-        : <DurakV2 key={active} d={d || paket.duraklar.find(d => d.id === active)} paket={paket} sorular={sorular} motor={motor} durum={durum} yaz={yaz} tohum={seed} onGercek={tip => setParams({ bolum: 'gercek', tip })} sonrakiBolum={nav[nav.findIndex(([id]) => id === active) + 1]?.[1]} onBolum={() => git(nav[nav.findIndex(([id]) => id === active) + 1][0])} />}
+        : <DurakV2 key={active} ilkAdim={params.has('adim') ? Number(params.get('adim')) - 1 : undefined}
+          dersAdresi={`/konuyu-ogrenelim/ogren/${paket.id}?bolum=${encodeURIComponent(active)}`} d={d || paket.duraklar.find(d => d.id === active)} paket={paket} sorular={sorular} motor={motor} durum={durum} yaz={yaz} tohum={seed} onGercek={tip => setParams({ bolum: 'gercek', tip })} sonrakiBolum={nav[nav.findIndex(([id]) => id === active) + 1]?.[1]} onBolum={() => git(nav[nav.findIndex(([id]) => id === active) + 1][0])} />}
         {!d && <footer className="kp-gezin"><span /><button type="button" className="btn btn-primary" disabled={!nav[nav.findIndex(([id]) => id === active) + 1]} onClick={() => git(nav[nav.findIndex(([id]) => id === active) + 1][0])}>Sonraki bölüm →</button></footer>}
       </main></div></article></SoruDeposu>;
 }

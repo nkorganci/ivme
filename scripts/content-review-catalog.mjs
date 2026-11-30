@@ -5,6 +5,9 @@ import { fileURLToPath } from 'node:url';
 import { createHash } from 'node:crypto';
 import { SOURCE_CURRICULUM as CURRICULUM, topicId } from '../frontend/src/curriculum.js';
 import { controlledCategory, normaliseTerm, taxonomy, aliasTerm } from './content-taxonomy.mjs';
+import movement from '../frontend/src/learn/konu/paketler/fizik-hareket.v2.js';
+import movementRetry from '../frontend/src/learn/konu/paketler/fizik-hareket-yeni-set.js';
+import { AYRILAN_OSYM } from '../frontend/src/learn/konu/v2Kurallari.js';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const videos = JSON.parse(fs.readFileSync(path.join(root, 'frontend/src/data/physicsVideos.json'), 'utf8'));
@@ -146,6 +149,26 @@ for (const c of taxonomy.categories.filter(c=>c.canonicalTopic || c.origin==='CU
   if (!items.some(x=>x.key===`topic:${c.id}`)) items.push({key:`topic:${c.id}`,kind:'TOPIC',exam:c.exam,
     subject:c.subject,subjectId:c.subjectId,topic:c.topic,subtopic:'',title:c.topic,source:c.grade?`${c.grade}. Sınıf`:'Ortak ünite referansı',topicId:c.id});
 }
+const movementQuestions = JSON.parse(fs.readFileSync(path.join(root, 'frontend/src/learn/konu/paketler/fizik-hareket.sorular.json'), 'utf8'));
+const movementHash = createHash('sha256').update(JSON.stringify([movement, movementRetry, movementQuestions, AYRILAN_OSYM])).digest('hex');
+items.push({
+  key: 'note:topic-package:fizik-hareket', kind: 'NOTE', exam: 'TYT', subject: 'Fizik', subjectId: 'fizik',
+  topic: 'Hareket', subtopic: '', title: 'Model ders · Hareket', source: 'Konu paketi v2',
+  suggestedCategoryIds: [movement.kategoriId], packageVersion: movementHash,
+  independentQuestions: AYRILAN_OSYM.map(code => ({ code, questionId: movementQuestions[code].id })),
+  refs: movement.kaynaklar.filter(source => source.pdfId).map(source => ({
+    catalogId: source.pdfId, page: source.sayfa, title: source.ad,
+    url: `/api/operator/content-review/pdf/${source.pdfId}#page=${source.sayfa}`,
+  })),
+  lesson: {
+    learn: movement.duraklar.map(section => section.baslik),
+    steps: ['Kaynak sayfalarını ve öğretim örneklerini karşılaştır.', 'Bağımsız soruları önce kendin çöz.', 'Kabul veya düzeltme kararını bölüm ve soru kimliğiyle kaydet.'],
+    patterns: [],
+    examples: movement.duraklar.flatMap(section => section.bloklar.filter(block => block.tur === 'ornek').map((block, i) => ({
+      code: `${section.id}:${i + 1}`, answer: block.soru, explanation: block.adimlar.map(step => `${step.ne} ${step.neden}`).join(' '),
+    }))),
+  },
+});
 if (new Set(items.map(i => i.key)).size !== items.length) throw new Error('Duplicate review identity');
 if (new Set(categories.map(c => c.id)).size !== categories.length) throw new Error('Duplicate category identity');
 const destination = path.join(root, 'backend/src/main/resources/content-review-catalog.json');

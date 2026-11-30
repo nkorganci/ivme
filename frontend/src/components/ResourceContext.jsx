@@ -7,9 +7,13 @@ import {MAX_CATEGORY_SELECTION} from '../categorySelection.js';
 /** Reads the public presentation projection; never copies analysis or answer data. */
 export default function ResourceContext({itemKey,onLoaded,compact=false}) {
   const [item,setItem]=useState(null);
-  const {search}=useLocation();
   useEffect(()=>{let active=true;setItem(null);onLoaded?.(null);api.get('/api/learning-resources/item'+qs({key:itemKey}))
     .then(v=>{if(active){setItem(v);onLoaded?.(v);}}).catch(()=>{});return()=>{active=false;};},[itemKey,onLoaded]);
+  return <ResourceContextDetails item={item} compact={compact} />;
+}
+
+export function ResourceContextDetails({ item, compact = false }) {
+  const {search}=useLocation();
   if(!item)return null;
   const selected=new URLSearchParams(search).getAll('categoryId');
   const all=[...new Set(item.labels.assignments.filter(a=>a.relation!=='PREREQUISITE').map(a=>a.categoryId))];

@@ -21,10 +21,10 @@ export default {
   giris: 'Formül ezberleyen değil, **ayırabilen** kazanır: yol ≠ yer değiştirme, sürat ≠ hız, hız ≠ ivme. Her durakta tahmin et, dene, sınavdaki kılığını gör.',
 
   kaynaklar: [
-    { id: 'ogm-07', ad: 'OGM Materyal · Fizik 9 · Hareketle İlgili Temel Kavramlar', sayfa: 1, gorsel: `${KAYNAK}/kaynak-07-1.webp` },
-    { id: 'ogm-08', ad: 'OGM Materyal · Fizik 9 · Düzgün Doğrusal Hareket I', sayfa: 1, gorsel: `${KAYNAK}/kaynak-08-1.webp` },
-    { id: 'ogm-10', ad: 'OGM Materyal · Fizik 9 · Düzgün Doğrusal Hareket II', sayfa: 1, gorsel: `${KAYNAK}/kaynak-10-1.webp` },
-    { id: 'ogm-11', ad: 'OGM Materyal · Fizik 9 · İvmeli Hareket', sayfa: 1, gorsel: `${KAYNAK}/kaynak-11-1.webp` },
+    { id: 'ogm-07', ad: 'OGM Materyal · Fizik 9 · Hareketle İlgili Temel Kavramlar', sayfa: 1, pdfId: 416, gorsel: `${KAYNAK}/kaynak-07-1.webp` },
+    { id: 'ogm-08', ad: 'OGM Materyal · Fizik 9 · Düzgün Doğrusal Hareket I', sayfa: 1, pdfId: 417, gorsel: `${KAYNAK}/kaynak-08-1.webp` },
+    { id: 'ogm-10', ad: 'OGM Materyal · Fizik 9 · Düzgün Doğrusal Hareket II', sayfa: 1, pdfId: 419, gorsel: `${KAYNAK}/kaynak-10-1.webp` },
+    { id: 'ogm-11', ad: 'OGM Materyal · Fizik 9 · İvmeli Hareket', sayfa: 1, pdfId: 420, gorsel: `${KAYNAK}/kaynak-11-1.webp` },
   ],
 
   // Sınavda bu konu nasıl gelir? Banka incelemesinin özeti.

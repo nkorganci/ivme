@@ -152209,6 +152209,141 @@
       "title": "Yapıya Dayalı Bozukluklar",
       "source": "Ortak ünite referansı",
       "topicId": "mebi.tyt.turkce.a954c054-e8ac-4e0a-7b3c-08dc08725919"
+    },
+    {
+      "key": "note:topic-package:fizik-hareket",
+      "kind": "NOTE",
+      "exam": "TYT",
+      "subject": "Fizik",
+      "subjectId": "fizik",
+      "topic": "Hareket",
+      "subtopic": "",
+      "title": "Model ders · Hareket",
+      "source": "Konu paketi v2",
+      "suggestedCategoryIds": [
+        "excel.tyt.fizik.e8dba464c6b583c83c4c"
+      ],
+      "packageVersion": "114c489a0a1c6bb4cb1512f83a88468475f83d79ebd0f9c93192046b5135e3f4",
+      "independentQuestions": [
+        {
+          "code": "TYT-0910",
+          "questionId": 887
+        },
+        {
+          "code": "TYT-0912",
+          "questionId": 889
+        },
+        {
+          "code": "TYT-0913",
+          "questionId": 890
+        }
+      ],
+      "refs": [
+        {
+          "catalogId": 416,
+          "page": 1,
+          "title": "OGM Materyal · Fizik 9 · Hareketle İlgili Temel Kavramlar",
+          "url": "/api/operator/content-review/pdf/416#page=1"
+        },
+        {
+          "catalogId": 417,
+          "page": 1,
+          "title": "OGM Materyal · Fizik 9 · Düzgün Doğrusal Hareket I",
+          "url": "/api/operator/content-review/pdf/417#page=1"
+        },
+        {
+          "catalogId": 419,
+          "page": 1,
+          "title": "OGM Materyal · Fizik 9 · Düzgün Doğrusal Hareket II",
+          "url": "/api/operator/content-review/pdf/419#page=1"
+        },
+        {
+          "catalogId": 420,
+          "page": 1,
+          "title": "OGM Materyal · Fizik 9 · İvmeli Hareket",
+          "url": "/api/operator/content-review/pdf/420#page=1"
+        }
+      ],
+      "lesson": {
+        "learn": [
+          "Hareket: kime göre, nerede?",
+          "Yol ile yer değiştirme aynı şey değil",
+          "Sürat ile hız: aynı birim, farklı soru",
+          "Sabit hız ve konum–zaman grafiği",
+          "Hız–zaman grafiği ve grafik çevirisi",
+          "İki hareketli: karşılaşma, yetişme, tren",
+          "İvme: hız nasıl değişiyor?",
+          "Üç grafik zinciri: konum, hız, ivme"
+        ],
+        "steps": [
+          "Kaynak sayfalarını ve öğretim örneklerini karşılaştır.",
+          "Bağımsız soruları önce kendin çöz.",
+          "Kabul veya düzeltme kararını bölüm ve soru kimliğiyle kaydet."
+        ],
+        "patterns": [],
+        "examples": [
+          {
+            "code": "kime-gore:1",
+            "answer": "Tren perona göre sağa 4 m/s hızla gidiyor. Yolcu trenin içinde trene göre sağa 1 m/s ile yürüyor. Yolcunun perona göre hızı nedir?",
+            "explanation": "Referansları ayır: yolcu → tren, tren → peron. Verilen iki hız iki ayrı gözlemciye göre. Karıştırırsan toplamayı ya da çıkarmayı rastgele yaparsın. Bir saniyede tren perona göre 4 m ilerler; yolcu bu sırada trenin içinde ayrıca 1 m ilerler. İkisi aynı yönde olduğu için perondaki gözlemci yolcunun 4 + 1 = 5 m yer değiştirdiğini görür. Yolcunun perona göre hızı sağa 5 m/s. Aynı yönlü hızlar toplanır. Yolcu geriye yürüseydi 4 − 1 = 3 m/s olurdu."
+          },
+          {
+            "code": "yol-yer:1",
+            "answer": "Bir bisikletçi doğru boyunca −3 m konumundan +5 m'ye gidip oradan −1 m'ye dönüyor. Aldığı yol ve yer değiştirmesi nedir?",
+            "explanation": "İlk parça: +5 − (−3) = 8 m uzunluğunda. Yol için her parçanın uzunluğu ayrı bulunur; işaretine değil büyüklüğüne bakılır. İkinci parça: +5'ten −1'e 6 m uzunluğunda. Geri dönüş de yürünen mesafedir; yola eklenir. Yol = 8 + 6 = 14 m. Yol hiçbir zaman azalmaz; parçalar toplanır. Yer değiştirme = son − ilk = −1 − (−3) = +2 m. Yer değiştirme aradaki güzergâhla ilgilenmez; yalnız iki uç noktaya bakar."
+          },
+          {
+            "code": "hiz-surat:1",
+            "answer": "Bir araba A şehrinden B şehrine 30 km/h süratle gidip aynı yoldan 50 km/h süratle geri dönüyor. Tüm yolculuktaki ortalama sürati ve ortalama hızı nedir?",
+            "explanation": "Yola bir uzunluk ver: A–B arası 150 km olsun. 30 ve 50'nin ortak katı seçilirse süreler tam sayı çıkar. Sonuç seçtiğin uzunluğa bağlı değildir. Gidiş 150/30 = 5 saat, dönüş 150/50 = 3 saat; toplam 8 saat. Ortalama için toplam süre gerekir. Yavaş parçada daha uzun kalındığına dikkat et. Ortalama sürat = toplam yol / toplam süre = 300/8 = 37,5 km/h. Aritmetik ortalama (40 km/h) değil; yavaş giderken daha çok zaman geçtiği için sonuç 30'a daha yakın. Ortalama hız = yer değiştirme / süre = 0/8 = 0. Araba başladığı şehre döndü; yer değiştirmesi sıfır."
+          },
+          {
+            "code": "hiz-surat:2",
+            "answer": "Bir bisikletli doğrusal yolda A'dan B'ye 10 m/s sabit hızla 5 saniyede gidiyor, B'de 25 saniye dinleniyor, sonra aynı yönde B'den C'ye 7 m/s sabit hızla 50 saniyede gidiyor. Bütün hareket için ortalama sürati ve ortalama hızının büyüklüğü nedir?",
+            "explanation": "Yollar: AB = 10 × 5 = 50 m, BC = 7 × 50 = 350 m. Toplam yol 400 m. Her parçada sürat sabit olduğu için yol sürat ile sürenin çarpımıdır. Toplam süre = 5 + 25 + 50 = 80 s. Dinlenme süresi de harekete ayrılan toplam süreye girer; saat o sırada durmaz. Ortalama sürat = 400 / 80 = 5 m/s. Toplam yolun toplam süreye oranı. Bekleme yüzünden iki süratten de küçük çıktı. Yol doğrusal ve bisikletli hiç geri dönmedi: yer değiştirme de 400 m. Ortalama hızın büyüklüğü 5 m/s. Yol ile yer değiştirmenin eşit olduğu tek durum bu; iki ortalama eşit çıkar."
+          },
+          {
+            "code": "xt:1",
+            "answer": "Bir cisim 0, 3 ve 5. saniyelerde sırasıyla 0 m, +6 m ve +2 m konumlarında. Cisim (0–3) s ve (3–5) s aralıklarının her birinde sabit hızla hareket ediyor. İki aralıktaki hızı, toplam yolu ve yer değiştirmeyi bul.",
+            "explanation": "İlk aralık: eğim = (6 − 0)/(3 − 0) = +2 m/s. Eğim = konum değişimi / süre. Pozitif çıktı: cisim + yönde gidiyor. İkinci aralık: eğim = (2 − 6)/(5 − 3) = −2 m/s. Negatif eğim: geri dönüyor. Sürat aynı (2 m/s), hız farklı. Yol = 6 + 4 = 10 m. Yolda konum değişimlerinin büyüklükleri toplanır. Yer değiştirme = 2 − 0 = +2 m. Yalnız son ve ilk konuma bakılır."
+          },
+          {
+            "code": "vt:1",
+            "answer": "Hız–zaman grafiğinde araç (0–2) s aralığında −20 m/s, (2–4) s aralığında +10 m/s, (4–6) s aralığında +15 m/s hızla gidiyor. (0–6) s aralığında aldığı yol ve yer değiştirmesinin büyüklüğü kaç metredir?",
+            "explanation": "Alanları ayrı ayrı bul: −20·2 = −40 m, +10·2 = +20 m, +15·2 = +30 m. Her dikdörtgenin alanı o aralıktaki yer değiştirmedir; eksenin altındaki negatif. Yol = 40 + 20 + 30 = 90 m. Yolda yön önemli değil; büyüklükler toplanır. Yer değiştirme = −40 + 20 + 30 = +10 m. İşaretli toplam: önce 40 m geri, sonra 50 m ileri gitti."
+          },
+          {
+            "code": "iki-hareketli:1",
+            "answer": "Aralarında 300 m olan iki araç birbirine doğru 10 m/s ve 5 m/s sabit hızlarla geliyor. Kaç saniye sonra karşılaşırlar?",
+            "explanation": "Kapanacak mesafe: 300 m. Karşılaşma, aradaki mesafenin sıfıra inmesidir. Her saniye biri 10 m, diğeri 5 m yaklaşır: mesafe saniyede 15 m kapanır. Birbirlerine doğru geldikleri için iki hız aynı mesafeyi birlikte kapatır. Süre = 300 / 15 = 20 s. Kapanacak mesafe / kapanma hızı."
+          },
+          {
+            "code": "iki-hareketli:2",
+            "answer": "Aynı yönde sabit hızlarla giden K ve L araçlarından K, L'nin 300 m gerisindedir. L'nin hızı 15 m/s'dir ve K, L'ye 20 saniyede yetişiyor. K'nin hızı kaç m/s'dir?",
+            "explanation": "Kapanan uzaklık 300 m, süre 20 s. Yetişme, aradaki 300 m'nin sıfıra inmesidir; önce neyin kapandığını yaz. Ara saniyede 300 / 20 = 15 m kapanmıştır. Kapanan uzaklığı süreye bölmek, saniyede kapanan miktarı verir. Araçlar aynı yönde gittiği için bu sayı hızların farkıdır: v_K − 15 = 15. Öndeki araç da ilerlediği için ara, hızların toplamıyla değil farkıyla kapanır. v_K = 30 m/s. K hem 15 m/s ile kaçan L'ye ayak uydurmalı hem de saniyede 15 m yaklaşmalıdır."
+          },
+          {
+            "code": "ivme:1",
+            "answer": "İlk hızı −6 m/s, sabit ivmesi +3 m/s² olan cismin 1. ve 3. saniyedeki hızlarını bul. Hangi anda yavaşlıyor, hangi anda süratleniyor?",
+            "explanation": "1. saniye: v = −6 + 3·1 = −3 m/s. Her saniye hıza +3 eklenir. Hız hâlâ negatif (sola), ivme pozitif: zıt işaret, sürat 6'dan 3'e iniyor → yavaşlıyor. Hız 2. saniyede sıfır olur: −6 + 3·2 = 0. Bu an yön değiştirme anıdır; ivme hâlâ +3. 3. saniye: v = −6 + 3·3 = +3 m/s. Artık hız da pozitif: aynı işaret, sürat artıyor → süratleniyor."
+          },
+          {
+            "code": "ivme:2",
+            "answer": "72 km/h hızla giden tren düzgün yavaşlayarak 20 saniyede duruyor. İvmesi ve durana kadar aldığı yol nedir?",
+            "explanation": "Birimleri eşitle: 72 km/h = 20 m/s. İlk hız +20 m/s, son hız 0, süre 20 s. Süre saniye verildiği için hız m/s olmalı. Gidiş yönünü artı seçtik. Hız–zaman grafiği 20'den sıfıra inen düz bir doğrudur. Düzgün yavaşlama sabit ivme demektir; bu grafik iki soruyu birden cevaplar. İvme = eğim = (0 − 20) / 20 = −1 m/s². İvme hız değişiminin süreye oranıdır. Eksi çıktı çünkü hız artı, ivme ona zıt yönlü. Yol = üçgenin alanı = 20 × 20 / 2 = 200 m. Hız–zaman altındaki alan yer değiştirmedir; tren yön değiştirmediği için yola eşittir."
+          },
+          {
+            "code": "uc-grafik:1",
+            "answer": "İlk hızı +12 m/s olan cismin ivmesi (0–3) s aralığında −2 m/s², (3–5) s aralığında +1 m/s²'dir. 3. ve 5. saniyedeki hızı nedir? Cisim yön değiştirmiş midir?",
+            "explanation": "İlk hızı kenara yaz: v₀ = +12 m/s. Aranan: iki andaki hız. İvme–zaman alanı yalnız değişimi verir; başlangıç değeri olmadan hız bulunamaz. İlk alan: −2 × 3 = −6 m/s. v(3) = 12 − 6 = +6 m/s. Eksenin altındaki alan eksidir: hız 6 m/s azalır. İkinci alan: +1 × 2 = +2 m/s. v(5) = 6 + 2 = +8 m/s. Her parça bir öncekinin bittiği hızdan devam eder. Hız 12 → 6 → 8: işareti hiç değişmedi. Cisim yön değiştirmemiştir. Yön değiştirme hızın işaret değiştirmesidir; ivmenin işaret değiştirmesi yetmez."
+          },
+          {
+            "code": "uc-grafik:2",
+            "answer": "Durgun hâlden +2 m/s² sabit ivmeyle harekete geçen araç 1., 2. ve 3. saniyelerin her birinde kaç metre yol alır?",
+            "explanation": "Hız–zaman grafiği orijinden başlar; hız her saniye 2 m/s artar: 2, 4, 6 m/s. İlk hız sıfır ve ivme sabit; grafik düz bir doğrudur. 1. saniye: üçgenin alanı 1 × 2 / 2 = 1 m. Yol hız–zaman altındaki alandır; ilk dilim bir üçgendir. 2. saniye: yamuğun alanı (2 + 4) / 2 × 1 = 3 m. Dilimin iki kenarı o saniyenin başındaki ve sonundaki hızlardır. 3. saniye: (4 + 6) / 2 × 1 = 5 m. Yollar 1, 3 ve 5 m'dir. Hız her saniye arttığı için aynı sürede alınan yol da artar; oran 1 : 3 : 5."
+          }
+        ]
+      }
     }
   ]
 }

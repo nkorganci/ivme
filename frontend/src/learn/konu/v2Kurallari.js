@@ -5,6 +5,18 @@ export function secenekSirasi(secenekler, tohum) {
   return secenekler.map((s, i) => ({ ...s, id: s.id || `${tohum}-${i}` }))
     .sort((a, b) => hash(`${tohum}:${a.id}`) - hash(`${tohum}:${b.id}`));
 }
+export function duzeyliSecenekSirasi(oge, tohum, tur) {
+  const ordered = secenekSirasi(oge.secenekler, tohum);
+  const correctIndex = ordered.findIndex(choice => choice.dogru);
+  if (correctIndex < 0) return ordered;
+  const setSeed = tohum.split(':tur')[0] + oge.tip;
+  const slots = secenekSirasi(oge.secenekler.map((_, i) => ({ id: String(i) })), setSeed);
+  const target = Number(slots[tur % slots.length].id);
+  const [correct] = ordered.splice(correctIndex, 1);
+  ordered.splice(target, 0, correct);
+  return ordered;
+}
+
 export function testSonucu(sorular, cevaplar) {
   if (!sorular.every(s => cevaplar[s.id] !== undefined)) return null;
   const dogru = sorular.filter(s => s.secenekler.find(c => c.id === cevaplar[s.id])?.dogru).length;

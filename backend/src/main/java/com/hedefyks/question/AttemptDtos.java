@@ -28,5 +28,5 @@ public final class AttemptDtos {
 
     public record PracticeState(int round, List<AttemptItem> attempts, int remainingAttempts,
                                 boolean canAnswer, boolean canReveal, boolean roundComplete,
-                                String correctAnswer, String solutionUrl) {}
+                                String correctAnswer, String solutionUrl, Boolean priorExposure) {}
 }

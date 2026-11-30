@@ -1,7 +1,7 @@
 # 16. Adım — Öğrenme kalitesi, kaynak düzeni ve model kullanımı
 
 Durum: plan onaylı; 16.01 ve 16.02 BITTI; 16.03 silme kısmı bitti (taşımalar ertelendi); 16.04 sürüyor: [fizik öğretim
-yöntemi](#fizik-öğretim-yöntemi-1604-pilot-genişlemesi) için içerik taslağı tamamlandı; GPT-6.1 Sol kod pilotu uygulamaya bağlı; ilk Sol extra high denetimi 19/28 ile kaldı; ilk düzeltme 24/28, F04 kısmi; Opus 5.5 yeniden denetimi 25/28 teknik PASS; B1 (ayrılan ÖSYM sorularının erken görünmesi), A8, öğretmen onayı ve kullanıcı kabulü bekliyor. Kalıcı kurallar
+yöntemi](#fizik-öğretim-yöntemi-1604-pilot-genişlemesi) için içerik taslağı tamamlandı; GPT-6.1 Sol kod pilotu uygulamaya bağlı; ilk Sol extra high denetimi 19/28 ile kaldı; ilk düzeltme 24/28, F04 kısmi; Opus 5.5 yeniden denetimi 25/28 teknik PASS; Hareket için [story kapsamı ve pilot kabulü](../islemler/hareket-v2-denetim.md#pilot-kabulü-ve-yaygınlaştırma) izlenir. A8, öğretmen onayı ve öğrenci ölçümü açık. Kalıcı kurallar
 [AGENTS.md](../../AGENTS.md), devam noktası [devir notunda](../devam.md).
 
 ## Hedef

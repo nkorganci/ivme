@@ -4,11 +4,13 @@ import DataGrid from '../../components/DataGrid.jsx';
 import { BLOKLAR, TipKarti } from './bloklar.jsx';
 import { useSoruDurumu, useAnindaCevap } from './SoruDurumu.jsx';
 import HareketV2Deneyi, { EsitYolDeneyi } from './HareketV2Deneyi.jsx';
-import { secenekSirasi } from './v2Kurallari.js';
+import { duzeyliSecenekSirasi, secenekSirasi } from './v2Kurallari.js';
 
-export function V2Soru({ oge, tohum, onDone, onAttempt, gizli = false, deger, onChange, gerekce = true }) {
+export function V2Soru({ oge, tohum, onDone, onAttempt, gizli = false, deger, onChange, gerekce = true, donenDogru = null }) {
   const aninda = useAnindaCevap();
-  const opts = useMemo(() => secenekSirasi(oge.secenekler, tohum), [oge.secenekler, tohum]);
+  const opts = useMemo(() => donenDogru === null
+    ? secenekSirasi(oge.secenekler, tohum)
+    : duzeyliSecenekSirasi(oge, tohum, donenDogru), [oge, tohum, donenDogru]);
   const [secim, setSecim] = useSoruDurumu(`${tohum}:secim`, null);
   const [yanlis, setYanlis] = useSoruDurumu(`${tohum}:yanlis`, false);
   const secili = gizli ? deger : secim;
