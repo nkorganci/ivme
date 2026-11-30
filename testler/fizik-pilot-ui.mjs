@@ -20,9 +20,7 @@ try {
         assert.equal(await evalJs("(async()=> (await fetch('/api/auth/me')).status)()"), 200);
         b.failedRequests.length = 0; // Expected pre-login auth probes only.
       }
-      await goto('/konuyu-ogrenelim/harita?ders=fizik');
-      await wait("document.querySelector('a[href=\"/konuyu-ogrenelim/fizik/hareket-kuvvet\"]')");
-      await evalJs("document.querySelector('a[href=\"/konuyu-ogrenelim/fizik/hareket-kuvvet\"]').click()");
+      await goto('/konuyu-ogrenelim/fizik/hareket-kuvvet');
       await wait("document.querySelector('.ph-experiment')");
       assert.equal(await evalJs("document.querySelectorAll('.ph-path nav button').length"), 8);
       if (live) {

@@ -4,7 +4,7 @@
 
 | Alan | Değer |
 |---|---|
-| Sıradaki görev | Hareket kartları güncel müfredata bağlı. Hareket 16.04 öğretmen incelemesi, A8 kaynak taraması ve gecikmeli öğrenci ölçümü açık. [Story kapsamı ve kabul](islemler/hareket-v2-denetim.md#pilot-kabulü-ve-yaygınlaştırma) |
+| Sıradaki görev | Hareket kartları güncel müfredata bağlı. Boş katalog durumu tarayıcıda ayrıca gösterilir. Hareket 16.04 öğretmen incelemesi, A8 kaynak taraması ve gecikmeli öğrenci ölçümü açık. [Story kapsamı ve kabul](islemler/hareket-v2-denetim.md#pilot-kabulü-ve-yaygınlaştırma) |
 | Son kapanan | `16.04` bağımsız yeniden denetim (`testler/kanit/konu/16-04-opus-yeniden-denetim.json`); `16.03` silme kısmı (video/ses, tekrar dosya, kapanmış YKS/Pratik 2 betikleri; taşımalar ertelendi); model konu arayüzü (`/konuyu-ogrenelim/ogren/fizik-hareket`) |
 | Sıradaki komut | `node --test testler/konu-paketi.test.mjs`; sayfa `python scripts/ivme.py sayfa "/konuyu-ogrenelim/ogren/fizik-hareket" --bekle Hareket --ekran` |
 

@@ -116,7 +116,7 @@ Değişen puanlar: 10 ve 12 → 2; 1 (B2), 2 ve 3 (A8) 1'de kaldı. Kanıt `test
 | 9 · Yaygınlaştırma | Hareket kabulünden sonra Newton yasaları. İkinci kabulden sonra Türkçe paragrafta metinden kanıt seçme etkinliği. Branş öğretmeni, aynı rubrik ve yeterli kaynakla geçişi onaylar. |
 | 10 · Ders yükü | 34 ham dosyanın tarayıcıda toplu ayrıştırılması yerine derleme çıktısı dizini ve seçilen ders için ayrı yükleme kullanılır. Aynı Vite komutuyla öğrenme bağlamı dosyası gzip olarak 493,46 kB’den 113,57 kB’ye indi. Bu değer derleme dosyasına aittir. Cihazdaki ilk etkileşim süresi henüz ölçülmedi. |
 | 11 · PDF üstverisi | Görüntüleyici kaynak öğesini bir kez okur ve başlığı ile bağlam bağlantılarını aynı yanıtla gösterir. PDF dosya doğrulaması ayrı kalır. |
-| 12 · Katalog | Metadata içinde iki yerde gönderilen müfredat gezinmesi üst düzeyde bir kez gönderilir. Kategori listesi işlem içinde bir kez okunur. Temsili yükte p95 ve aktarım ölçümü açık. |
+| 12 · Katalog | Metadata içinde iki yerde gönderilen müfredat gezinmesi üst düzeyde bir kez gönderilir. Kategori listesi işlem içinde bir kez okunur. Yayımlı katalog bulunmayan yerel ortamda endpoint yanıtı doğrulandı. Temsili katalogla p95 ve aktarım ölçümü açık. |
 | 13 · Eski içerik | Aşağıdaki rota kararları geçerli. Hareket kaynak görsellerinin dokuzu eski pilotun sürümlü kaydında kullanılıyor. 16.03 dosya taşımaları ve canlı kullanım ölçümü açık. |
 
 ### Öğretmen inceleme görevi

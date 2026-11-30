@@ -11,7 +11,15 @@ const out = join(root, 'veri/ui-denetim/konu-haritasi-dersler');
 mkdirSync(out, { recursive: true });
 const metadata = learnCatalogFixture(root);
 const categories = metadata.curriculumCategories.filter(c => ['TYT', 'AYT'].includes(c.exam));
-const server = await startLearnMock(root, { metadata });
+let emptyCatalog = false;
+const server = await startLearnMock(root, {
+  metadata,
+  handle(request, _response, json) {
+    if (!emptyCatalog || !request.url.startsWith('/api/learning-resources/metadata')) return false;
+    json({ summary: {}, branches: [], categories: [] });
+    return true;
+  },
+});
 const { tarayiciAc } = await import('./lib/tarayici.mjs');
 const report = [];
 try {
@@ -64,7 +72,12 @@ try {
       assert.equal(await evalJs("document.activeElement.matches('.lr-map-subject')"), true);
       assert.deepEqual(browser.errors, []);
       assert.deepEqual(browser.failedRequests, []);
-      report.push({ mobile, subjects: new Set(categories.map(c => c.subjectId)).size, passed: true });
+      emptyCatalog = true;
+      await goto('/konuyu-ogrenelim/harita');
+      await wait("document.querySelector('.lr-map [role=status]')?.textContent.includes('henüz yayımlanmadı')");
+      assert.equal(await evalJs("document.querySelector('.lr-map [role=status] a').getAttribute('href')"), '/calisma/yeni');
+      emptyCatalog = false;
+      report.push({ mobile, subjects: new Set(categories.map(c => c.subjectId)).size, emptyCatalogHandled: true, passed: true });
     } finally { await browser.close(); }
   }
   assert.deepEqual(server.writes, [], 'Navigation must not write student learning state');

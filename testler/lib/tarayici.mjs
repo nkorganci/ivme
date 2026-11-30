@@ -87,7 +87,9 @@ export async function tarayiciAc({ mobile = false } = {}) {
     if (!(await evalJs('location.origin')).startsWith('http')) await goto('/');
     const status = await evalJs(`(async () => {
       await fetch('/api/auth/me');
-      const token = decodeURIComponent(document.cookie.split('; ').find(x => x.startsWith('XSRF-TOKEN='))?.split('=')[1] || '');
+      const csrf = document.cookie.split('; ').find(cookie =>
+        ['IVME_LOCAL_XSRF', 'XSRF-TOKEN'].includes(cookie.slice(0, cookie.indexOf('='))));
+      const token = csrf ? decodeURIComponent(csrf.slice(csrf.indexOf('=') + 1)) : '';
       return (await fetch(${JSON.stringify(path)}, {method: 'POST', headers: {'X-XSRF-TOKEN': token}})).status;
     })()`);
     if (status !== 200) throw Error(`Giriş başarısız (${role}): HTTP ${status}`);

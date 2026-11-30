@@ -37,6 +37,13 @@ export default function MapPage() {
   for (const m of concepts) counts[state.concepts[m.id].status] += 1;
   const subject = selection.subject?.name ?? 'Dersler yükleniyor';
   const change = (values, replace = false) => setParams(topicMapParams(params, values), { replace });
+  if (catalog.byId && !selection.subject) return <div className="lr-page lr-map">
+    <div className="page-head"><h1>Konu haritası</h1></div>
+    <section className="card" role="status">
+      <p>Bu sınav için müfredat kataloğu henüz yayımlanmadı.</p>
+      <Link to="/calisma/yeni">Soru çöz ve pratik yap</Link>
+    </section>
+  </div>;
   const referenceUnits = referenceMapUnits(selection.topics);
   const renderReferenceUnits = () => referenceUnits.map(unit => <section key={unit.id} className="card lr-unit lr-reference-unit">
     <header className="lr-section-head"><h2><span className="muted">{subject} ›</span> {unit.name}</h2></header>
