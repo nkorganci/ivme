@@ -1,0 +1,1982 @@
+{
+  "fizik-ayt-929d1cb087086739332d": {
+    "id": "fizik-ayt-929d1cb087086739332d",
+    "categoryId": "excel.ayt.fizik.929d1cb087086739332d",
+    "title": "Vektörler",
+    "exam": "AYT",
+    "unit": "Kuvvet ve Hareket",
+    "source": {
+      "url": "https://ogm-large-cdn.eba.gov.tr/mebi/pdf/0a166f47c3.pdf",
+      "sha256": "5821ffb692395574798addc612d6be85b92598408aebe5a1f37317568563290e"
+    },
+    "rule": "Vektörler bileşenlerine ayrılıp eksen eksen toplanır. Birbirine dik bileşenlerle büyüklük Pisagor’dan bulunur.",
+    "example": "Doğuya 3 N ve kuzeye 4 N kuvvetin bileşkesi kaç N’dir?",
+    "solution": "Dik bileşenlerde √(3² + 4²) = 5 N.",
+    "question": "3 N doğu ve 4 N batı kuvvetinin bileşkesi nedir?",
+    "correct": "1 N batı",
+    "wrong": "5 N batı",
+    "explanation": "Aynı doğru üzerindeki zıt bileşenlerde işaretli toplama yapılır."
+  },
+  "fizik-ayt-0aae42cf447f096aa7eb": {
+    "id": "fizik-ayt-0aae42cf447f096aa7eb",
+    "categoryId": "excel.ayt.fizik.0aae42cf447f096aa7eb",
+    "title": "Bağıl Hareket",
+    "exam": "AYT",
+    "unit": "Kuvvet ve Hareket",
+    "source": {
+      "url": "https://ogm-large-cdn.eba.gov.tr/mebi/pdf/2c3d31f31a.pdf",
+      "sha256": "4d113434744a710cabd9e44791be7f756ee83755b1986a18902de9bcc46e533e"
+    },
+    "rule": "A’nın B’ye göre hızı vA − vB’dir. İki hız aynı referans çerçevesinde yazılır.",
+    "example": "Bir tren doğuya 8 m/s, diğeri doğuya 5 m/s gidiyor. İlkinin ikinciye göre hızı nedir?",
+    "solution": "Doğu artı alınır, 8 − 5 = 3 m/s doğu.",
+    "question": "İkinci tren 5 m/s batıya dönerse ilk trenin ona göre hızı nedir?",
+    "correct": "13 m/s doğu",
+    "wrong": "3 m/s doğu",
+    "explanation": "İkinci hız negatiftir; 8 − (−5) = 13."
+  },
+  "fizik-ayt-b07eaa3f-0ae6-49a6-af92-08dc0b6afc03": {
+    "id": "fizik-ayt-b07eaa3f-0ae6-49a6-af92-08dc0b6afc03",
+    "categoryId": "mebi.ayt.fizik.b07eaa3f-0ae6-49a6-af92-08dc0b6afc03",
+    "title": "Newton'ın Hareket Yasaları (Net Kuvvetin Hesaplanması)",
+    "exam": "AYT",
+    "unit": "Kuvvet ve Hareket",
+    "source": {
+      "url": "https://ogm-large-cdn.eba.gov.tr/mebi/pdf/2fd926b382.pdf",
+      "sha256": "b3c4950d65bcde30222f56e2449d79e9b9d1af421600eb422a8e3fa7252ffcb3"
+    },
+    "rule": "Net kuvvet, seçili cisme uygulanan kuvvetlerin vektörel toplamıdır. Serbest cisim diyagramında her eksen ayrı ele alınır.",
+    "example": "3 kg kutuya sağa 18 N, sola 6 N yatay kuvvet etki ediyor. Net kuvvet ve ivme nedir?",
+    "solution": "Fnet = 12 N sağa; a = 12/3 = 4 m/s² sağa.",
+    "question": "Düşeyde eşit ağırlık ve normal kuvvet varsa yatay net kuvvet ne olur?",
+    "correct": "Değişmez",
+    "wrong": "Sıfırlanır",
+    "explanation": "Dik eksenlerin kuvvet toplamları bağımsız hesaplanır."
+  },
+  "fizik-ayt-ab3a286b-1100-4897-af94-08dc0b6afc03": {
+    "id": "fizik-ayt-ab3a286b-1100-4897-af94-08dc0b6afc03",
+    "categoryId": "mebi.ayt.fizik.ab3a286b-1100-4897-af94-08dc0b6afc03",
+    "title": "Newton'ın Hareket Yasaları (Net Kuvvet Etkisindeki Cismin Hareketi)",
+    "exam": "AYT",
+    "unit": "Kuvvet ve Hareket",
+    "source": {
+      "url": "https://ogm-large-cdn.eba.gov.tr/mebi/pdf/ed16e6b18a.pdf",
+      "sha256": "e3f131ea65c749bef69f476ff6e4a2e4008252f247a3a7495b580bdbde58ece5"
+    },
+    "rule": "Sabit net kuvvet sabit kütlede sabit ivme verir. İvme hızla zıt yönlüyse cisim durana kadar yavaşlar.",
+    "example": "4 kg cismin ilk hızı sağa 6 m/s, net kuvvet sola 8 N. Ne zaman durur?",
+    "solution": "Sağ artı, a = −2 m/s². 0 = 6 − 2t; t = 3 s.",
+    "question": "Kuvvet bir saniye daha sürerse hız nedir?",
+    "correct": "2 m/s sola",
+    "wrong": "2 m/s sağa",
+    "explanation": "Sabit ivme duruştan sonra aynı yönde devam eder."
+  },
+  "fizik-ayt-600817ca6d74861e2919": {
+    "id": "fizik-ayt-600817ca6d74861e2919",
+    "categoryId": "excel.ayt.fizik.600817ca6d74861e2919",
+    "title": "Bir Boyutta Sabit İvmeli Hareket",
+    "exam": "AYT",
+    "unit": "Kuvvet ve Hareket",
+    "source": {
+      "url": "https://ogm-large-cdn.eba.gov.tr/mebi/pdf/650556df38.pdf",
+      "sha256": "a1a606bc8622fcfe1f67121aec2925e243819021a20c53755f3912ef044bf360"
+    },
+    "rule": "Sabit ivmede v = v₀ + at, Δx = v₀t + ½at². Hız–zaman grafiğinin işaretli alanı yer değiştirmedir.",
+    "example": "Durgun cisim 2 m/s² ile 3 s hızlanırsa hızı ve konum değişimi nedir?",
+    "solution": "v = 6 m/s; Δx = ½ × 2 × 9 = 9 m.",
+    "question": "Aynı koşulda süre iki katına çıkarsa yer değiştirme kaç kat olur?",
+    "correct": "4 kat",
+    "wrong": "2 kat",
+    "explanation": "İlk hız sıfırken yer değiştirme t² ile orantılıdır."
+  },
+  "fizik-ayt-d056defb-8d3e-43dc-bf57-08dc0b81061d": {
+    "id": "fizik-ayt-d056defb-8d3e-43dc-bf57-08dc0b81061d",
+    "categoryId": "mebi.ayt.fizik.d056defb-8d3e-43dc-bf57-08dc0b81061d",
+    "title": "Serbest Düşme ve Hava Direnç Kuvveti",
+    "exam": "AYT",
+    "unit": "Kuvvet ve Hareket",
+    "source": {
+      "url": "https://ogm-large-cdn.eba.gov.tr/mebi/pdf/15473efca2.pdf",
+      "sha256": "6b76a1574083a675075f05a1c73fd2bbef2db40e39161f5e377600e094008616"
+    },
+    "rule": "Hava direnci ihmal edilirse serbest düşmede ivme g’dir. Hava direnci ağırlığı dengelediğinde sınır hızına ulaşılır.",
+    "example": "Durgun cisim hava direnci yokken 2 s düşüyor, g = 10 m/s². Düşüş uzaklığı nedir?",
+    "solution": "½gt² = ½ × 10 × 4 = 20 m.",
+    "question": "Aşağı inen paraşütçü sınır hızındayken net kuvveti nedir?",
+    "correct": "0 N",
+    "wrong": "Ağırlığı kadar aşağı",
+    "explanation": "Yukarı direnç ile aşağı ağırlık dengededir."
+  },
+  "fizik-ayt-4c8143a5-2fc0-4ad2-bf59-08dc0b81061d": {
+    "id": "fizik-ayt-4c8143a5-2fc0-4ad2-bf59-08dc0b81061d",
+    "categoryId": "mebi.ayt.fizik.4c8143a5-2fc0-4ad2-bf59-08dc0b81061d",
+    "title": "Bir Boyutta Yukarı veya Aşağı Atılan Cisimlerin Hareketi",
+    "exam": "AYT",
+    "unit": "Kuvvet ve Hareket",
+    "source": {
+      "url": "https://ogm-large-cdn.eba.gov.tr/mebi/pdf/4e7e3e79a3.pdf",
+      "sha256": "0f2548d907d99278ea7ad9537b379d0969903d89c454348830a0f3a4102fa480"
+    },
+    "rule": "Yukarıyı pozitif alırsak hava direnci yokken a = −g. Tepe noktasında hız sıfırdır, ivme devam eder.",
+    "example": "20 m/s ile yukarı atılan cisim g = 10 m/s² ise ne zaman tepeye çıkar?",
+    "solution": "0 = 20 − 10t; t = 2 s.",
+    "question": "Tepe noktasında ivme nedir?",
+    "correct": "10 m/s² aşağı",
+    "wrong": "0 m/s²",
+    "explanation": "Yerçekimi tepe noktasında da etkilidir."
+  },
+  "fizik-ayt-bd0372b5-2b13-46b2-af96-08dc0b6afc03": {
+    "id": "fizik-ayt-bd0372b5-2b13-46b2-af96-08dc0b6afc03",
+    "categoryId": "mebi.ayt.fizik.bd0372b5-2b13-46b2-af96-08dc0b6afc03",
+    "title": "Yatay Atış",
+    "exam": "AYT",
+    "unit": "Kuvvet ve Hareket",
+    "source": {
+      "url": "https://ogm-large-cdn.eba.gov.tr/mebi/pdf/2d08a95fc8.pdf",
+      "sha256": "e8dafaf48501bec81735e20a0eed003ac15a95b809bebfe3d7a96c89c0168f21"
+    },
+    "rule": "Hava direnci yoksa yatay hız sabit, düşey hareket sıfır ilk hızla serbest düşmedir. Uçuş süresini yükseklik belirler.",
+    "example": "20 m yükseklikten 5 m/s yatay atışta g = 10 ise menzil nedir?",
+    "solution": "20 = 5t² den t = 2 s. Yatay mesafe 5 × 2 = 10 m.",
+    "question": "Yatay hız iki katına çıkarsa aynı yükseklikten düşme süresi ne olur?",
+    "correct": "Aynı kalır",
+    "wrong": "İki katına çıkar",
+    "explanation": "Düşey hareket yatay hızdan bağımsızdır."
+  },
+  "fizik-ayt-a91bd4fc-9aa3-4003-af97-08dc0b6afc03": {
+    "id": "fizik-ayt-a91bd4fc-9aa3-4003-af97-08dc0b6afc03",
+    "categoryId": "mebi.ayt.fizik.a91bd4fc-9aa3-4003-af97-08dc0b6afc03",
+    "title": "Eğik Atış",
+    "exam": "AYT",
+    "unit": "Kuvvet ve Hareket",
+    "source": {
+      "url": "https://ogm-large-cdn.eba.gov.tr/mebi/pdf/b9e7c70361.pdf",
+      "sha256": "1b659dd7078afbd7b9d5412dc9f923e2d7b9b38695d696564d966b07cc264eb6"
+    },
+    "rule": "İlk hız yatay v₀cosθ ve düşey v₀sinθ bileşenlerine ayrılır. Aynı seviyeye dönüşte düşey hareket simetriktir.",
+    "example": "İlk yatay hız 8, düşey hız 6 m/s ve g = 10. Aynı seviyeye dönüş süresi nedir?",
+    "solution": "2v₀y/g = 12/10 = 1,2 s.",
+    "question": "Tepe noktasında hızın büyüklüğü nedir?",
+    "correct": "8 m/s",
+    "wrong": "0 m/s",
+    "explanation": "Düşey hız sıfırlanır, yatay bileşen korunur."
+  },
+  "fizik-ayt-ec458759-0b21-42e7-af98-08dc0b6afc03": {
+    "id": "fizik-ayt-ec458759-0b21-42e7-af98-08dc0b6afc03",
+    "categoryId": "mebi.ayt.fizik.ec458759-0b21-42e7-af98-08dc0b6afc03",
+    "title": "İş Kavramı ve Enerji Türleri",
+    "exam": "AYT",
+    "unit": "Kuvvet ve Hareket",
+    "source": {
+      "url": "https://ogm-large-cdn.eba.gov.tr/mebi/pdf/15e72077a9.pdf",
+      "sha256": "bd09c5012a08f2666511d2770c65cfe5509ae3c99fe676babe2e62def5addadf"
+    },
+    "rule": "Sabit kuvvetin işi Fd cosθ, net iş kinetik enerji değişimidir. Potansiyel enerji seçilen sıfır düzeyine bağlıdır.",
+    "example": "20 N kuvvet yatayla 60° yaparken cisim yatay 5 m gidiyor. Kuvvetin işi nedir?",
+    "solution": "20 × 5 × ½ = 50 J.",
+    "question": "Aynı kuvvet yer değiştirmeye dik olsaydı işi ne olurdu?",
+    "correct": "0 J",
+    "wrong": "100 J",
+    "explanation": "Dik kuvvetin yer değiştirme yönünde bileşeni yoktur."
+  },
+  "fizik-ayt-3258bc42-879b-4b05-af99-08dc0b6afc03": {
+    "id": "fizik-ayt-3258bc42-879b-4b05-af99-08dc0b6afc03",
+    "categoryId": "mebi.ayt.fizik.3258bc42-879b-4b05-af99-08dc0b6afc03",
+    "title": "Enerji Korunumu",
+    "exam": "AYT",
+    "unit": "Kuvvet ve Hareket",
+    "source": {
+      "url": "https://ogm-large-cdn.eba.gov.tr/mebi/pdf/57635f65e5.pdf",
+      "sha256": "c7c52d85165e151e8d8a96405197eccb5f9e39e2e3e75910a8a21c8c74ec9eaf"
+    },
+    "rule": "Korunumlu kuvvetlerle mekanik enerji korunur. Sürtünme varsa mekanik enerji değişimi iç enerji aktarımıyla birlikte hesaplanır.",
+    "example": "Yay sabiti 200 N/m olan yay 0,10 m sıkıştırıldı. Depolanan enerji nedir?",
+    "solution": "½kx² = 100 × 0,01 = 1 J.",
+    "question": "Sürtünmesiz düzende yay doğal boya dönerken enerjisi nereye aktarılır?",
+    "correct": "Cismin kinetik enerjisine",
+    "wrong": "Yok olur",
+    "explanation": "Yayın azalan potansiyel enerjisi cismin kinetik enerjisine dönüşür."
+  },
+  "fizik-ayt-4a647782-eee9-4faa-af9a-08dc0b6afc03": {
+    "id": "fizik-ayt-4a647782-eee9-4faa-af9a-08dc0b6afc03",
+    "categoryId": "mebi.ayt.fizik.4a647782-eee9-4faa-af9a-08dc0b6afc03",
+    "title": "İtme ve Çizgisel Momentum",
+    "exam": "AYT",
+    "unit": "Kuvvet ve Hareket",
+    "source": {
+      "url": "https://ogm-large-cdn.eba.gov.tr/mebi/pdf/49dfab5a0a.pdf",
+      "sha256": "012b696e91547cd3b18958176b9c16694c136db54174f859030115def24e7ee1"
+    },
+    "rule": "Çizgisel momentum mv yönlüdür. Net itme momentum değişimine, kuvvet–zaman grafiğinin alanına eşittir.",
+    "example": "3 N sabit kuvvet 4 s uygulanırsa itme nedir?",
+    "solution": "3 × 4 = 12 N·s kuvvet yönünde.",
+    "question": "Aynı kuvvet–zaman alanını daha uzun sürede verirsek momentum değişimi nasıl olur?",
+    "correct": "Aynı olur",
+    "wrong": "Daha büyük olur",
+    "explanation": "Momentum değişimini süre tek başına değil net itme belirler."
+  },
+  "fizik-ayt-fd2dac83-250a-44a2-31e0-08dc0b6b4f46": {
+    "id": "fizik-ayt-fd2dac83-250a-44a2-31e0-08dc0b6b4f46",
+    "categoryId": "mebi.ayt.fizik.fd2dac83-250a-44a2-31e0-08dc0b6b4f46",
+    "title": "Çizgisel Momentumun Korunumu (Esnek Çarpışmalar)",
+    "exam": "AYT",
+    "unit": "Kuvvet ve Hareket",
+    "source": {
+      "url": "https://ogm-large-cdn.eba.gov.tr/mebi/pdf/a25595f661.pdf",
+      "sha256": "5ec3a4817fa0fa27c82fa3c5b81627a0e4140b9f9cd94c7b85a7f6296308529e"
+    },
+    "rule": "Dış itme yoksa toplam momentum, esnek çarpışmada ayrıca toplam kinetik enerji korunur.",
+    "example": "Eşit kütlelerden biri 4 m/s ile duran diğerine doğrusal esnek çarpıyor. Son hızlar nedir?",
+    "solution": "Eşit kütleler hız değiş tokuşu yapar; ilki durur, ikincisi 4 m/s gider.",
+    "question": "Bu çarpışmada toplam kinetik enerji nasıl değişir?",
+    "correct": "Korunur",
+    "wrong": "Yarıya iner",
+    "explanation": "Esnek çarpışmayı ayıran ölçüt kinetik enerjinin korunmasıdır."
+  },
+  "fizik-ayt-d59eed35-4c38-4239-31e1-08dc0b6b4f46": {
+    "id": "fizik-ayt-d59eed35-4c38-4239-31e1-08dc0b6b4f46",
+    "categoryId": "mebi.ayt.fizik.d59eed35-4c38-4239-31e1-08dc0b6b4f46",
+    "title": "Çizgisel Momentumun Korunumu (Esnek Olmayan Çarpışmalar ve Patlamalar)",
+    "exam": "AYT",
+    "unit": "Kuvvet ve Hareket",
+    "source": {
+      "url": "https://ogm-large-cdn.eba.gov.tr/mebi/pdf/1345f84a02.pdf",
+      "sha256": "9456f8e22921e029d94fdc99db5ac2576d67bb2675e6e2b6e3f2fd5dbba85a32"
+    },
+    "rule": "Dış itme ihmal edilirse momentum korunur. Yapışmalı çarpışmada ortak hız toplam momentum / toplam kütledir.",
+    "example": "2 kg araç 6 m/s ile duran 4 kg araca yapışıyor. Ortak hız nedir?",
+    "solution": "12 kg·m/s ÷ 6 kg = 2 m/s.",
+    "question": "Dış itmesiz patlamada başlangıçta duran cismin parçalarının toplam momentumu nedir?",
+    "correct": "Sıfır",
+    "wrong": "Kinetik enerji arttığı için sıfırdan büyük",
+    "explanation": "İç etkileşim parçaların momentumu arasında aktarım yapar."
+  },
+  "fizik-ayt-7530ee4d-be07-4a80-31e2-08dc0b6b4f46": {
+    "id": "fizik-ayt-7530ee4d-be07-4a80-31e2-08dc0b6b4f46",
+    "categoryId": "mebi.ayt.fizik.7530ee4d-be07-4a80-31e2-08dc0b6b4f46",
+    "title": "Tork",
+    "exam": "AYT",
+    "unit": "Kuvvet ve Hareket",
+    "source": {
+      "url": "https://ogm-large-cdn.eba.gov.tr/mebi/pdf/5e2da0a0c8.pdf",
+      "sha256": "e793e46e6daed9e4723378eb96224efcd7a0d424ed4f0a80df1edd5a0eb40ffe"
+    },
+    "rule": "Tork büyüklüğü kuvvet ile dönme eksenine dik kuvvet kolunun çarpımıdır. Dönüş yönleri işaretle ayrılır.",
+    "example": "Menteşeden 0,5 m ötede kapıya dik 12 N uygulanırsa tork kaçtır?",
+    "solution": "0,5 × 12 = 6 N·m.",
+    "question": "Kuvvetin doğrultusu menteşeden geçerse tork ne olur?",
+    "correct": "Sıfır",
+    "wrong": "6 N·m",
+    "explanation": "Kuvvet doğrultusunun eksene dik uzaklığı sıfırdır."
+  },
+  "fizik-ayt-03000ca2-6eaf-4fe7-31e3-08dc0b6b4f46": {
+    "id": "fizik-ayt-03000ca2-6eaf-4fe7-31e3-08dc0b6b4f46",
+    "categoryId": "mebi.ayt.fizik.03000ca2-6eaf-4fe7-31e3-08dc0b6b4f46",
+    "title": "Denge ve Denge Şartları",
+    "exam": "AYT",
+    "unit": "Kuvvet ve Hareket",
+    "source": {
+      "url": "https://ogm-large-cdn.eba.gov.tr/mebi/pdf/9b6e2dff14.pdf",
+      "sha256": "08d9d985f808d2236473c067e2a2dc1a7ce3df50e002d3d4fdd085d866543bb0"
+    },
+    "rule": "Durgun katı denge için hem net kuvvetin hem net torkun sıfır olmasını gerektirir.",
+    "example": "Eksenin 2 m solunda 10 N yük var. 1 m sağa kaç N konursa tork dengesi kurulur?",
+    "solution": "Sol tork 20 N·m; sağda 20 N gerekir. Destek kuvveti düşey dengeyi sağlar.",
+    "question": "Net kuvvet sıfır ama net tork sıfır değilse tam denge var mı?",
+    "correct": "Hayır",
+    "wrong": "Evet",
+    "explanation": "Tork açısal ivme oluşturabilir."
+  },
+  "fizik-ayt-633511d769bd55b3b628": {
+    "id": "fizik-ayt-633511d769bd55b3b628",
+    "categoryId": "excel.ayt.fizik.633511d769bd55b3b628",
+    "title": "Kütle ve Ağırlık Merkezi",
+    "exam": "AYT",
+    "unit": "Kuvvet ve Hareket",
+    "source": {
+      "url": "https://ogm-large-cdn.eba.gov.tr/mebi/pdf/5eb9fdb246.pdf",
+      "sha256": "a9a3a8a832c48ffd4b3816ddce538b6313c57fc9dee5140b5e22fa4bd1c598ca"
+    },
+    "rule": "Bir boyutta xKM = Σ(mx)/Σm. Yerçekimi alanı düzgünse ağırlık merkeziyle kütle merkezi çakışır.",
+    "example": "2 kg kütle x = 0, 6 kg kütle x = 4 m. Ortak merkez nedir?",
+    "solution": "24 ÷ 8 = 3 m.",
+    "question": "Aynı konumlarda kütleler eşit olursa merkez nedir?",
+    "correct": "2 m",
+    "wrong": "3 m",
+    "explanation": "Eşit kütleler konum ortalamasına eşit ağırlıkla katkı yapar."
+  },
+  "fizik-ayt-4ec1efac-299e-476d-31e5-08dc0b6b4f46": {
+    "id": "fizik-ayt-4ec1efac-299e-476d-31e5-08dc0b6b4f46",
+    "categoryId": "mebi.ayt.fizik.4ec1efac-299e-476d-31e5-08dc0b6b4f46",
+    "title": "Basit Makineler (Basit Makinelerin Özellikleri, Kaldıraçlar, Makaralar)",
+    "exam": "AYT",
+    "unit": "Kuvvet ve Hareket",
+    "source": {
+      "url": "https://ogm-large-cdn.eba.gov.tr/mebi/pdf/2a4e896395.pdf",
+      "sha256": "2439db18eda47373075a9aa14d22ee7f6b7294d17df8a33a49dcb3d3e9caae60"
+    },
+    "rule": "İdeal makinede giriş işi çıkış işine eşittir. Kaldıraçta tork denklemi, hareketli makarada yükü taşıyan ip sayısı kullanılır.",
+    "example": "Yük kolu 1 m, kuvvet kolu 3 m, yük 90 N. İdeal kuvvet nedir?",
+    "solution": "90 × 1 = F × 3; F = 30 N.",
+    "question": "Sabit tek makara ideal olarak kuvvetten kazanç sağlar mı?",
+    "correct": "Hayır, yalnız yön değiştirir",
+    "wrong": "Evet, kuvvet yarıya iner",
+    "explanation": "Sabit makara yükü tek ip gerilimiyle taşır."
+  },
+  "fizik-ayt-2489c520-b851-49b1-31e6-08dc0b6b4f46": {
+    "id": "fizik-ayt-2489c520-b851-49b1-31e6-08dc0b6b4f46",
+    "categoryId": "mebi.ayt.fizik.2489c520-b851-49b1-31e6-08dc0b6b4f46",
+    "title": "Basit Makineler (Palanga, Eğik Düzlem, Vida, Çıkrık, Çark, Kasnaklar ve Basit Makinelerde Verim)",
+    "exam": "AYT",
+    "unit": "Kuvvet ve Hareket",
+    "source": {
+      "url": "https://ogm-large-cdn.eba.gov.tr/mebi/pdf/02e5f4d284.pdf",
+      "sha256": "8ae00c0a6dd04f27dd4d00c426382cb728971e65ec33a8adfa7e45297108ebf4"
+    },
+    "rule": "İdeal eğik düzlemde F·eğim uzunluğu = ağırlık·yükseklik. Gerçek düzende sürtünme giriş işini artırır.",
+    "example": "60 N yükü 4 m uzunluk, 1 m yükseklikte rampada ideal kuvvetle çıkar. F kaçtır?",
+    "solution": "60 × 1 ÷ 4 = 15 N.",
+    "question": "Gerçek kuvvet aynı rampada 20 N ise verim nedir?",
+    "correct": "%75",
+    "wrong": "%100",
+    "explanation": "Yararlı iş 60 J, giriş işi 80 J."
+  },
+  "fizik-ayt-db6896c7-78bf-4ec2-31e7-08dc0b6b4f46": {
+    "id": "fizik-ayt-db6896c7-78bf-4ec2-31e7-08dc0b6b4f46",
+    "categoryId": "mebi.ayt.fizik.db6896c7-78bf-4ec2-31e7-08dc0b6b4f46",
+    "title": "Elektriksel Kuvvet",
+    "exam": "AYT",
+    "unit": "Elektrik ve Manyetizma",
+    "source": {
+      "url": "https://ogm-large-cdn.eba.gov.tr/mebi/pdf/a203fe3f53.pdf",
+      "sha256": "0b154ea8ec07cea6f8ef3698089c4b532f2fe333abe7b0d0f174caf345eef27f"
+    },
+    "rule": "Coulomb kuvveti yük büyüklükleri çarpımıyla doğru, aradaki uzaklığın karesiyle ters orantılıdır. İşaretler çekme veya itmeyi belirler.",
+    "example": "Uzaklık ve bir yük aynı kalırken diğer yük üç katına çıkarsa kuvvet ne olur?",
+    "solution": "Kuvvet üç katına çıkar.",
+    "question": "Her iki yükün büyüklüğü aynı kalıp yüklerden birinin işareti ters dönerse ne değişir?",
+    "correct": "Kuvvetin yönü",
+    "wrong": "Kuvvetin büyüklüğü",
+    "explanation": "İşaret etkileşimi çekmeden itmeye veya tersine çevirir."
+  },
+  "fizik-ayt-21e7ff26-49fa-4cd2-31e9-08dc0b6b4f46": {
+    "id": "fizik-ayt-21e7ff26-49fa-4cd2-31e9-08dc0b6b4f46",
+    "categoryId": "mebi.ayt.fizik.21e7ff26-49fa-4cd2-31e9-08dc0b6b4f46",
+    "title": "Elektrik Alan",
+    "exam": "AYT",
+    "unit": "Elektrik ve Manyetizma",
+    "source": {
+      "url": "https://ogm-large-cdn.eba.gov.tr/mebi/pdf/5b466473b3.pdf",
+      "sha256": "887f8d82ef4df5a74243e443bdce6dfa1bd32a117e57a09b4337ce6514fa270b"
+    },
+    "rule": "Elektrik alan vektördür; çoklu yüklerde vektörel süperpozisyon kullanılır. Noktasal yük alanı k·abs(q)/r² büyüklüğündedir.",
+    "example": "Eşit pozitif yüklerin orta noktasında alan nedir?",
+    "solution": "Eşit büyüklükte ve zıt yönlerdeki alanlar birbirini götürür.",
+    "question": "Yüklerden biri aynı büyüklükte negatif olursa orta noktada alan nasıldır?",
+    "correct": "Pozitiften negatife doğrudur",
+    "wrong": "Sıfırdır",
+    "explanation": "Her iki katkı da pozitiften negatif yöne bakar."
+  },
+  "fizik-ayt-a0b3abf8-e8c3-4e4d-31eb-08dc0b6b4f46": {
+    "id": "fizik-ayt-a0b3abf8-e8c3-4e4d-31eb-08dc0b6b4f46",
+    "categoryId": "mebi.ayt.fizik.a0b3abf8-e8c3-4e4d-31eb-08dc0b6b4f46",
+    "title": "Elektriksel Potansiyel Enerji ve Elektriksel Potansiyel",
+    "exam": "AYT",
+    "unit": "Elektrik ve Manyetizma",
+    "source": {
+      "url": "https://ogm-large-cdn.eba.gov.tr/mebi/pdf/0948aac7a0.pdf",
+      "sha256": "c324daef234edc04b8c9a531229e81b74bb3a6b09591da55c01fc0633006f4a9"
+    },
+    "rule": "Potansiyel skaler olarak toplanır. Deneme yükünün enerjisi U = qV’dir.",
+    "example": "Bir konumda V = 5 V, q = −2 µC. Potansiyel enerji nedir?",
+    "solution": "U = −10 µJ.",
+    "question": "Eşit pozitif iki noktasal yükün orta noktasında potansiyel sıfır olur mu?",
+    "correct": "Hayır, katkılar toplanır",
+    "wrong": "Evet, zıt yönlerden gelirler",
+    "explanation": "Alan vektördür, potansiyel skaler niceliktir."
+  },
+  "fizik-ayt-bd15797d-3ffb-4785-31ec-08dc0b6b4f46": {
+    "id": "fizik-ayt-bd15797d-3ffb-4785-31ec-08dc0b6b4f46",
+    "categoryId": "mebi.ayt.fizik.bd15797d-3ffb-4785-31ec-08dc0b6b4f46",
+    "title": "Elektriksel Potansiyel Farkı ve Elektriksel İş",
+    "exam": "AYT",
+    "unit": "Elektrik ve Manyetizma",
+    "source": {
+      "url": "https://ogm-large-cdn.eba.gov.tr/mebi/pdf/448ede71ca.pdf",
+      "sha256": "ef852a550298a56339d1db70d2aea4429f004d9eac8a0ed155ba8e6c49b04e17"
+    },
+    "rule": "Elektrik alanın işi W = −ΔU = q(Vilk − Vson) bağıntısıyla hesaplanır.",
+    "example": "+2 C yük 5 V’tan 2 V’a taşınırsa elektriksel iş nedir?",
+    "solution": "2 × (5 − 2) = +6 J.",
+    "question": "Aynı yol eşpotansiyel üzerinde olsaydı elektriksel iş ne olurdu?",
+    "correct": "0 J",
+    "wrong": "6 J",
+    "explanation": "Başlangıç ve son potansiyeli aynı olduğundan ΔU sıfırdır."
+  },
+  "fizik-ayt-3c263877-ce5b-471d-31ed-08dc0b6b4f46": {
+    "id": "fizik-ayt-3c263877-ce5b-471d-31ed-08dc0b6b4f46",
+    "categoryId": "mebi.ayt.fizik.3c263877-ce5b-471d-31ed-08dc0b6b4f46",
+    "title": "Düzgün Elektrik Alan",
+    "exam": "AYT",
+    "unit": "Elektrik ve Manyetizma",
+    "source": {
+      "url": "https://ogm-large-cdn.eba.gov.tr/mebi/pdf/a60819ac03.pdf",
+      "sha256": "3dee3f163f632ea5ecb7b611209c36ff18a8340b3a84797407174dd7fffd9d4a"
+    },
+    "rule": "İdeal paralel levhalar arasında alan yaklaşık E = ΔV/d büyüklüğündedir ve yüksek potansiyelden düşüğe yönelir.",
+    "example": "100 V fark, 0,05 m levha aralığı. Alan büyüklüğü nedir?",
+    "solution": "100 ÷ 0,05 = 2000 V/m.",
+    "question": "Gerilim sabitken levha aralığı yarıya inerse alan ne olur?",
+    "correct": "İki katına çıkar",
+    "wrong": "Yarıya iner",
+    "explanation": "Alan levha aralığıyla ters orantılıdır."
+  },
+  "fizik-ayt-8cb2f15c-c0c6-4ae3-31ee-08dc0b6b4f46": {
+    "id": "fizik-ayt-8cb2f15c-c0c6-4ae3-31ee-08dc0b6b4f46",
+    "categoryId": "mebi.ayt.fizik.8cb2f15c-c0c6-4ae3-31ee-08dc0b6b4f46",
+    "title": "Sığa Kavramı ve Sığaçlar",
+    "exam": "AYT",
+    "unit": "Elektrik ve Manyetizma",
+    "source": {
+      "url": "https://ogm-large-cdn.eba.gov.tr/mebi/pdf/ba070333a8.pdf",
+      "sha256": "e3904289268cefafb6345ae03159c7770612e4bc2179ed29e03c1eff2d792dbd"
+    },
+    "rule": "Sığa C = Q/V. İdeal levhalı sığaçta alan büyürse sığa büyür, aralık büyürse küçülür.",
+    "example": "4 µF sığaca 5 V uygulanırsa yük nedir?",
+    "solution": "Q = 4 × 5 = 20 µC.",
+    "question": "Pil ayrıldıktan sonra levhalar arası açılırsa yük nasıl değişir?",
+    "correct": "Sabit kalır",
+    "wrong": "Azalır",
+    "explanation": "Kapalı akım yolu olmadığından ideal sığaç yük kaybetmez."
+  },
+  "fizik-ayt-5a3c04d8-f7da-49e9-31ef-08dc0b6b4f46": {
+    "id": "fizik-ayt-5a3c04d8-f7da-49e9-31ef-08dc0b6b4f46",
+    "categoryId": "mebi.ayt.fizik.5a3c04d8-f7da-49e9-31ef-08dc0b6b4f46",
+    "title": "Manyetik Alan",
+    "exam": "AYT",
+    "unit": "Elektrik ve Manyetizma",
+    "source": {
+      "url": "https://ogm-large-cdn.eba.gov.tr/mebi/pdf/a07c370e01.pdf",
+      "sha256": "0cdb16fc3937f4487e8ad755155ee1eae8905e7f2b84125463e1fe9fc718f384"
+    },
+    "rule": "Manyetik alan vektördür. Uzun düz telin alanı I/r ile orantılıdır; yön sağ el kuralıyla çevreseldir.",
+    "example": "Akım ikiye katlanırsa aynı noktanın alanı ne olur?",
+    "solution": "Alan iki katına çıkar.",
+    "question": "Akım ve uzaklık birlikte ikiye katlanırsa alanın büyüklüğü nedir?",
+    "correct": "Aynı kalır",
+    "wrong": "Dört katına çıkar",
+    "explanation": "I/r oranı sabit kalır."
+  },
+  "fizik-ayt-8c8f62f5-2559-4f10-31f0-08dc0b6b4f46": {
+    "id": "fizik-ayt-8c8f62f5-2559-4f10-31f0-08dc0b6b4f46",
+    "categoryId": "mebi.ayt.fizik.8c8f62f5-2559-4f10-31f0-08dc0b6b4f46",
+    "title": "Düz Tele Etki Eden Manyetik Kuvvet ve Manyetik Kuvvetin Döndürme Etkisi",
+    "exam": "AYT",
+    "unit": "Elektrik ve Manyetizma",
+    "source": {
+      "url": "https://ogm-large-cdn.eba.gov.tr/mebi/pdf/af8a9ce104.pdf",
+      "sha256": "3a30c5bbbe4b3135b470b792930fb95ed873aee61c7a434736d3a868eed55a41"
+    },
+    "rule": "Düz tel için F = BIL sinθ. Akım halkasında zıt kuvvetler dönme etkisi oluşturabilir.",
+    "example": "0,5 T alana dik 0,4 m telden 5 A geçiyor. Kuvvet nedir?",
+    "solution": "0,5 × 0,4 × 5 = 1 N.",
+    "question": "Tel alana paralel çevrilirse kuvvet nedir?",
+    "correct": "0 N",
+    "wrong": "1 N",
+    "explanation": "sin 0° = 0."
+  },
+  "fizik-ayt-e842826b-b433-4135-31f2-08dc0b6b4f46": {
+    "id": "fizik-ayt-e842826b-b433-4135-31f2-08dc0b6b4f46",
+    "categoryId": "mebi.ayt.fizik.e842826b-b433-4135-31f2-08dc0b6b4f46",
+    "title": "Yüklü Parçacıkların Manyetik Alan İçindeki Hareketi",
+    "exam": "AYT",
+    "unit": "Elektrik ve Manyetizma",
+    "source": {
+      "url": "https://ogm-large-cdn.eba.gov.tr/mebi/pdf/46b5386ce4.pdf",
+      "sha256": "cfc6b305f23158b1d35f1e091782df140d5e3dc8bcba7fc2c37bf3b2e774d30a"
+    },
+    "rule": "Manyetik kuvvet hıza diktir ve iş yapmaz. Hız alana dikse ideal yörünge yarıçapı mv/(abs(q)·B)’dir.",
+    "example": "Aynı parçacığın dik hızı iki kat artarsa yarıçap ne olur?",
+    "solution": "Yarıçap da iki katına çıkar.",
+    "question": "Yükün işareti ters çevrilirse ne değişir?",
+    "correct": "Dönüş yönü",
+    "wrong": "Yörünge yarıçapının büyüklüğü",
+    "explanation": "Kuvvet yönü değişir, formülde yük büyüklüğü kullanılır."
+  },
+  "fizik-ayt-65aa4293-e2f8-4f61-31f4-08dc0b6b4f46": {
+    "id": "fizik-ayt-65aa4293-e2f8-4f61-31f4-08dc0b6b4f46",
+    "categoryId": "mebi.ayt.fizik.65aa4293-e2f8-4f61-31f4-08dc0b6b4f46",
+    "title": "Manyetik Akı ve İndüksiyon Akımı",
+    "exam": "AYT",
+    "unit": "Elektrik ve Manyetizma",
+    "source": {
+      "url": "https://ogm-large-cdn.eba.gov.tr/mebi/pdf/37841cbaba.pdf",
+      "sha256": "c18a2548b578c642036fb48b0d657f823caeb2ff7b50cb746a4b68011c5210d2"
+    },
+    "rule": "Manyetik akı Φ = BA cosθ, θ alan ile yüzey normali arasındadır. Faraday ve Lenz yasalarına göre indüksiyon akı değişimine karşı koyar.",
+    "example": "Sabit alanda dik yüzeyin alanı ikiye katlanırsa akı ne olur?",
+    "solution": "Alan normali B’ye paralelken akı BA olur ve ikiye katlanır.",
+    "question": "Bobin ve manyetik alan zamanla değişmiyorsa sürekli indüksiyon akımı var mı?",
+    "correct": "Hayır",
+    "wrong": "Evet",
+    "explanation": "Akı sabitken indüksiyon emk’si sıfırdır."
+  },
+  "fizik-ayt-fb49c9d0-b581-4c25-31f5-08dc0b6b4f46": {
+    "id": "fizik-ayt-fb49c9d0-b581-4c25-31f5-08dc0b6b4f46",
+    "categoryId": "mebi.ayt.fizik.fb49c9d0-b581-4c25-31f5-08dc0b6b4f46",
+    "title": "Öz İndüksiyon Akımı, Lorentz Kuvveti ve Elektromotor Kuvveti",
+    "exam": "AYT",
+    "unit": "Elektrik ve Manyetizma",
+    "source": {
+      "url": "https://ogm-large-cdn.eba.gov.tr/mebi/pdf/be9e06873a.pdf",
+      "sha256": "8a5deabb60d18fdd04194fc99d4b9a91e8ce4d00a231f74d564b7e893f7b6263"
+    },
+    "rule": "Öz indüksiyon emk’si akım değişimine karşı koyar. Alana dik hareket eden çubukta uygun geometride hareket emk’si BLv’dir.",
+    "example": "B = 0,3 T, L = 0,5 m, v = 4 m/s ve üç yön birbirine dik. Emk nedir?",
+    "solution": "0,3 × 0,5 × 4 = 0,6 V.",
+    "question": "Bobinde akımın artış hızı yükselirse öz indüksiyon emk büyüklüğü ne olur?",
+    "correct": "Artar",
+    "wrong": "Azalır",
+    "explanation": "Aynı bobinde emk büyüklüğü akım değişim hızına orantılıdır."
+  },
+  "fizik-ayt-b710378f-93fd-4238-31f6-08dc0b6b4f46": {
+    "id": "fizik-ayt-b710378f-93fd-4238-31f6-08dc0b6b4f46",
+    "categoryId": "mebi.ayt.fizik.b710378f-93fd-4238-31f6-08dc0b6b4f46",
+    "title": "Alternatif Akım",
+    "exam": "AYT",
+    "unit": "Elektrik ve Manyetizma",
+    "source": {
+      "url": "https://ogm-large-cdn.eba.gov.tr/mebi/pdf/5f63726def.pdf",
+      "sha256": "97247dd4d81b31bba6c56a3db0705e162ab8ca910d3a4b09430c78fa9d8dd743"
+    },
+    "rule": "Sinüzoidal akım yön ve büyüklük değiştirir. Etkin değer, dirençte aynı ortalama ısıtmayı sağlayan doğru akım karşılığıdır.",
+    "example": "Sinüzoidal akımın tepe değeri 4√2 A. Etkin değer kaçtır?",
+    "solution": "Ietkin = Itepe/√2 = 4 A.",
+    "question": "Sinüzoidal gerilimin frekansı iki katına çıkarsa periyodu ne olur?",
+    "correct": "Yarıya iner",
+    "wrong": "İki katına çıkar",
+    "explanation": "Periyot frekansın tersidir."
+  },
+  "fizik-ayt-1c17ecab-59ac-4319-31f7-08dc0b6b4f46": {
+    "id": "fizik-ayt-1c17ecab-59ac-4319-31f7-08dc0b6b4f46",
+    "categoryId": "mebi.ayt.fizik.1c17ecab-59ac-4319-31f7-08dc0b6b4f46",
+    "title": "Transformatörler",
+    "exam": "AYT",
+    "unit": "Elektrik ve Manyetizma",
+    "source": {
+      "url": "https://ogm-large-cdn.eba.gov.tr/mebi/pdf/10da9c8581.pdf",
+      "sha256": "be756717a5cf5f5cec42df2ee4108a6e295e43ff2f6ea221d045438ec2a59320"
+    },
+    "rule": "İdeal transformatörde gerilim oranı sarım oranına eşittir; ideal güç korunumu nedeniyle akım oranı ters yönde değişir.",
+    "example": "Giriş 120 V, giriş 400 sarım, çıkış 100 sarım. Çıkış gerilimi nedir?",
+    "solution": "120 × 100/400 = 30 V.",
+    "question": "Aynı ideal transformatörde yük bağlıyken çıkış akımı girişe göre nasıl olur?",
+    "correct": "Dört katı",
+    "wrong": "Dörtte biri",
+    "explanation": "Gerilim dörtte bire inince aynı güç için akım dört katına çıkar."
+  },
+  "fizik-ayt-428cdf57-eabf-4d9b-31fb-08dc0b6b4f46": {
+    "id": "fizik-ayt-428cdf57-eabf-4d9b-31fb-08dc0b6b4f46",
+    "categoryId": "mebi.ayt.fizik.428cdf57-eabf-4d9b-31fb-08dc0b6b4f46",
+    "title": "Düzgün Çembersel Hareket Kavramları",
+    "exam": "AYT",
+    "unit": "Çembersel Hareket",
+    "source": {
+      "url": "https://ogm-large-cdn.eba.gov.tr/mebi/pdf/9984ce18a1.pdf",
+      "sha256": "8a43542573eee2502e95d71418875744ceacbfbf9ad97997523ae4062d676294"
+    },
+    "rule": "Sürat sabit olsa da hız vektörü yön değiştirir. v = 2πr/T, merkezcil ivme v²/r’dir.",
+    "example": "r = 2 m ve v = 4 m/s. Merkezcil ivme nedir?",
+    "solution": "16 ÷ 2 = 8 m/s² merkeze doğru.",
+    "question": "Anlık hız hangi yöndedir?",
+    "correct": "Yörüngeye teğet",
+    "wrong": "Merkeze doğru",
+    "explanation": "Merkeze doğru olan vektör hız değil merkezcil ivmedir."
+  },
+  "fizik-ayt-0ada832c-9bcc-45c7-31fc-08dc0b6b4f46": {
+    "id": "fizik-ayt-0ada832c-9bcc-45c7-31fc-08dc0b6b4f46",
+    "categoryId": "mebi.ayt.fizik.0ada832c-9bcc-45c7-31fc-08dc0b6b4f46",
+    "title": "Merkezcil Kuvvet",
+    "exam": "AYT",
+    "unit": "Çembersel Hareket",
+    "source": {
+      "url": "https://ogm-large-cdn.eba.gov.tr/mebi/pdf/91af45043a.pdf",
+      "sha256": "cd64a74bef99cc6da876a90febc303eef355e00448c58d8b2c47933970d38575"
+    },
+    "rule": "Merkezcil kuvvet ayrı bir etkileşim değildir; radyal net kuvvettir. Büyüklüğü mv²/r’dir.",
+    "example": "2 kg cisim 3 m/s ile 1,5 m yarıçapta dönüyor. Net radyal kuvvet nedir?",
+    "solution": "2 × 9 ÷ 1,5 = 12 N.",
+    "question": "Yarıçap sabitken hız iki katına çıkarsa gerekli kuvvet nedir?",
+    "correct": "Dört kat",
+    "wrong": "İki kat",
+    "explanation": "Kuvvet hızın karesiyle değişir."
+  },
+  "fizik-ayt-b231961e-63a5-43a2-31fd-08dc0b6b4f46": {
+    "id": "fizik-ayt-b231961e-63a5-43a2-31fd-08dc0b6b4f46",
+    "categoryId": "mebi.ayt.fizik.b231961e-63a5-43a2-31fd-08dc0b6b4f46",
+    "title": "Virajlarda Emniyetli Dönüş Şartları",
+    "exam": "AYT",
+    "unit": "Çembersel Hareket",
+    "source": {
+      "url": "https://ogm-large-cdn.eba.gov.tr/mebi/pdf/f8ee090f12.pdf",
+      "sha256": "8a2cad47d5470039114cd5131fdb9256c41eff8d505bbebb47ec849ce348e1ff"
+    },
+    "rule": "Yatay virajda maksimum statik sürtünme gereken merkezcil kuvveti sınırlayan etkendir. İdeal durumda vmaks = √(μgr).",
+    "example": "μ = 0,4, g = 10, r = 25 m. Sınır hız kaçtır?",
+    "solution": "√(0,4 × 10 × 25) = 10 m/s.",
+    "question": "Aynı zeminde viraj yarıçapı küçülürse sınır hız nedir?",
+    "correct": "Daha düşük",
+    "wrong": "Daha yüksek",
+    "explanation": "Sınır hız yarıçapın kareköküyle artar."
+  },
+  "fizik-ayt-892ebf07-7516-4dd8-31fe-08dc0b6b4f46": {
+    "id": "fizik-ayt-892ebf07-7516-4dd8-31fe-08dc0b6b4f46",
+    "categoryId": "mebi.ayt.fizik.892ebf07-7516-4dd8-31fe-08dc0b6b4f46",
+    "title": "Öteleme ve Dönme Hareketi",
+    "exam": "AYT",
+    "unit": "Çembersel Hareket",
+    "source": {
+      "url": "https://ogm-large-cdn.eba.gov.tr/mebi/pdf/5506f58356.pdf",
+      "sha256": "34223ca53736958d993b68894ad5244adb9e9f18f7b7db28005093c4a725c6fd"
+    },
+    "rule": "Yuvarlanma öteleme ile dönmenin bileşimidir. Kaymadan yuvarlanmada merkezin hızı ωr’dir.",
+    "example": "Yarıçap 0,2 m, açısal sürat 10 rad/s. Merkez nasıl hareket eder?",
+    "solution": "v = 10 × 0,2 = 2 m/s.",
+    "question": "Kaymadan yuvarlanan tekerin yere değen noktasının anlık hızı nedir?",
+    "correct": "Yere göre sıfır",
+    "wrong": "Merkezin hızı kadar",
+    "explanation": "Temas noktasında öteleme ve dönmenin hızları birbirini götürür."
+  },
+  "fizik-ayt-f8143fa6-d4b4-4176-31ff-08dc0b6b4f46": {
+    "id": "fizik-ayt-f8143fa6-d4b4-4176-31ff-08dc0b6b4f46",
+    "categoryId": "mebi.ayt.fizik.f8143fa6-d4b4-4176-31ff-08dc0b6b4f46",
+    "title": "Eylemsizlik Momenti ve Dönme Kinetik Enerjisi",
+    "exam": "AYT",
+    "unit": "Çembersel Hareket",
+    "source": {
+      "url": "https://ogm-large-cdn.eba.gov.tr/mebi/pdf/1348b70f39.pdf",
+      "sha256": "14c649583e74d1173ba49e7358284f5106887c7438a20913debc0bdbe7dc6c87"
+    },
+    "rule": "Eylemsizlik momenti kütlenin eksene dağılımına bağlıdır. Dönme enerjisi ½Iω²’dir.",
+    "example": "I = 2 kg·m², ω = 3 rad/s. Dönme enerjisi kaçtır?",
+    "solution": "½ × 2 × 9 = 9 J.",
+    "question": "Aynı noktasal kütle eksene iki kat uzak konursa I ne olur?",
+    "correct": "Dört katına çıkar",
+    "wrong": "İki katına çıkar",
+    "explanation": "Noktasal katkı mr²’dir."
+  },
+  "fizik-ayt-3b07dd08-943c-47fd-3200-08dc0b6b4f46": {
+    "id": "fizik-ayt-3b07dd08-943c-47fd-3200-08dc0b6b4f46",
+    "categoryId": "mebi.ayt.fizik.3b07dd08-943c-47fd-3200-08dc0b6b4f46",
+    "title": "Açısal Momentum",
+    "exam": "AYT",
+    "unit": "Çembersel Hareket",
+    "source": {
+      "url": "https://ogm-large-cdn.eba.gov.tr/mebi/pdf/e98c38d29b.pdf",
+      "sha256": "4b62d046200cf3cdf5bfeee921496f8dd1ca536096cf651238e6132ab63f0030"
+    },
+    "rule": "Sabit eksen etrafında L = Iω. Net dış tork sıfırsa açısal momentum korunur.",
+    "example": "Patenci kollarını çekip eylemsizlik momentini yarıya indiriyor. Açısal hızı ne olur?",
+    "solution": "L sabit olduğundan ω iki katına çıkar.",
+    "question": "Bu sırada dönme kinetik enerjisi ne olur?",
+    "correct": "Artar",
+    "wrong": "Sabit kalır",
+    "explanation": "K = L²/(2I); patenci iç iş yapar."
+  },
+  "fizik-ayt-a83ca149-a246-469c-3201-08dc0b6b4f46": {
+    "id": "fizik-ayt-a83ca149-a246-469c-3201-08dc0b6b4f46",
+    "categoryId": "mebi.ayt.fizik.a83ca149-a246-469c-3201-08dc0b6b4f46",
+    "title": "Kütle Çekim Kuvveti",
+    "exam": "AYT",
+    "unit": "Çembersel Hareket",
+    "source": {
+      "url": "https://ogm-large-cdn.eba.gov.tr/mebi/pdf/62b0fd5de1.pdf",
+      "sha256": "84822e64e2d182b41fad95d15f242c9b615b94c2250e54ab2079c49d6640fe79"
+    },
+    "rule": "Newton çekim yasasında kuvvet F = Gm₁m₂/r², r kütle merkezleri arasındaki uzaklıktır.",
+    "example": "Aynı kütleler arası uzaklık üç katına çıkarsa kuvvet nedir?",
+    "solution": "F/9.",
+    "question": "Dünya yüzeyinden Dünya yarıçapı kadar yükselince g nedir?",
+    "correct": "Yüzey değerinin dörtte biri",
+    "wrong": "Yüzey değerinin yarısı",
+    "explanation": "Merkeze uzaklık iki katına çıkar."
+  },
+  "fizik-ayt-e85a5066-ccfe-48b4-3202-08dc0b6b4f46": {
+    "id": "fizik-ayt-e85a5066-ccfe-48b4-3202-08dc0b6b4f46",
+    "categoryId": "mebi.ayt.fizik.e85a5066-ccfe-48b4-3202-08dc0b6b4f46",
+    "title": "Kepler Kanunları",
+    "exam": "AYT",
+    "unit": "Çembersel Hareket",
+    "source": {
+      "url": "https://ogm-large-cdn.eba.gov.tr/mebi/pdf/10d10ced15.pdf",
+      "sha256": "17386eef38f7a785a7c30bb9549b0f9d542d09792bb70ddb9ec9614e9c6d8665"
+    },
+    "rule": "Gezegen yörüngesi elipstir ve merkez cisim odaklardan birindedir. Eşit zamanlarda eşit alan süpürülür. T² yarı büyük eksenin küpüyle orantılıdır.",
+    "example": "Aynı yıldız etrafında yarı büyük eksen 4 katına çıkarsa periyot kaç kat olur?",
+    "solution": "T çarpanı 4^(3/2) = 8.",
+    "question": "Gezegen yıldıza en yakınken mi en uzakken mi daha hızlıdır?",
+    "correct": "En yakınken",
+    "wrong": "En uzakken",
+    "explanation": "Eşit sürede eşit alan için kısa yarıçapta daha fazla yol alınır."
+  },
+  "fizik-ayt-d7ae4a98-80e5-4645-3203-08dc0b6b4f46": {
+    "id": "fizik-ayt-d7ae4a98-80e5-4645-3203-08dc0b6b4f46",
+    "categoryId": "mebi.ayt.fizik.d7ae4a98-80e5-4645-3203-08dc0b6b4f46",
+    "title": "Basit Harmonik Hareket Kavramları",
+    "exam": "AYT",
+    "unit": "Basit Harmonik Hareket",
+    "source": {
+      "url": "https://ogm-large-cdn.eba.gov.tr/mebi/pdf/27a0e8c926.pdf",
+      "sha256": "29c864cc139a18f2ca7ddb25fc13946a6a2294c6ec2368f04639527cc95f3cbc"
+    },
+    "rule": "İdeal harmonik harekette geri çağırıcı ivme −ω²x’tir. Hız denge noktasında, ivme büyüklüğü uçta en fazladır.",
+    "example": "Cisim pozitif uçta iken hız ve ivme nedir?",
+    "solution": "Hız sıfır; ivme dengeye doğru ve büyüklüğü maksimum.",
+    "question": "Denge noktasında ivme büyüklüğü nedir?",
+    "correct": "Sıfır",
+    "wrong": "En büyük",
+    "explanation": "İvme yer değiştirmeyle orantılıdır."
+  },
+  "fizik-ayt-89f8f32b-21fe-485a-3204-08dc0b6b4f46": {
+    "id": "fizik-ayt-89f8f32b-21fe-485a-3204-08dc0b6b4f46",
+    "categoryId": "mebi.ayt.fizik.89f8f32b-21fe-485a-3204-08dc0b6b4f46",
+    "title": "Basit Sarkaç ve Yay Sarkacı",
+    "exam": "AYT",
+    "unit": "Basit Harmonik Hareket",
+    "source": {
+      "url": "https://ogm-large-cdn.eba.gov.tr/mebi/pdf/24f693e0ef.pdf",
+      "sha256": "74e7b31f0403569ea5e7a11388763ec0a33c02734319bf20e47e785f09f7d3f0"
+    },
+    "rule": "Küçük açıda basit sarkaç T = 2π√(L/g), ideal yaylı sistem T = 2π√(m/k) periyoduyla salınır.",
+    "example": "Yaylı sistem kütlesi dört katına çıkarsa periyot ne olur?",
+    "solution": "√4 = 2 katına çıkar.",
+    "question": "Küçük açılı sarkaçta ipin boyu sabitken topun kütlesi artarsa periyot nedir?",
+    "correct": "Aynı kalır",
+    "wrong": "Artar",
+    "explanation": "Sarkaç bağıntısında kütle bulunmaz."
+  },
+  "fizik-ayt-f34d4245-6d7a-4249-3205-08dc0b6b4f46": {
+    "id": "fizik-ayt-f34d4245-6d7a-4249-3205-08dc0b6b4f46",
+    "categoryId": "mebi.ayt.fizik.f34d4245-6d7a-4249-3205-08dc0b6b4f46",
+    "title": "Su Dalgalarında Kırınım ve Girişim",
+    "exam": "AYT",
+    "unit": "Dalga Mekaniği",
+    "source": {
+      "url": "https://ogm-large-cdn.eba.gov.tr/mebi/pdf/d2e9365fd1.pdf",
+      "sha256": "9ca4104263d941fb9ce7d8a1718890b809b3211ec1633fa6da14fcf9605cf57b"
+    },
+    "rule": "Yarık boyutu dalga boyuna yakınsa kırınım belirgindir. Eş fazlı kaynaklarda tam dalga boyu yol farkı yapıcı girişim verir.",
+    "example": "Aynı fazlı iki kaynak arasında yol farkı λ/2 ise girişim nedir?",
+    "solution": "Faz farkı π olur; eş genlikte söndürücü girişim görülür.",
+    "question": "Yarık genişliği aynıyken dalga boyu büyürse kırınım nasıl değişir?",
+    "correct": "Belirginleşir",
+    "wrong": "Azalır",
+    "explanation": "Kırınım için dalga boyu/yarık genişliği oranı büyür."
+  },
+  "fizik-ayt-fe7f6f21-690e-471c-3207-08dc0b6b4f46": {
+    "id": "fizik-ayt-fe7f6f21-690e-471c-3207-08dc0b6b4f46",
+    "categoryId": "mebi.ayt.fizik.fe7f6f21-690e-471c-3207-08dc0b6b4f46",
+    "title": "Işığın Çift Yarıkta Girişimi",
+    "exam": "AYT",
+    "unit": "Dalga Mekaniği",
+    "source": {
+      "url": "https://ogm-large-cdn.eba.gov.tr/mebi/pdf/7294b4b9a0.pdf",
+      "sha256": "6be20fc483e216d9051a70bb6df07eb5c91319ba1c5c4edafffbc252c1b83efe"
+    },
+    "rule": "Küçük açıda çift yarık saçak aralığı Δy = λL/d. İki yarığın koherent olması kararlı girişim için gerekir.",
+    "example": "Perde uzaklığı iki katına çıkarılırsa saçak aralığı ne olur?",
+    "solution": "İki katına çıkar.",
+    "question": "Yarıklar arası uzaklık iki katına çıkarılırsa saçak aralığı ne olur?",
+    "correct": "Yarıya düşer",
+    "wrong": "İki katına çıkar",
+    "explanation": "Saçak aralığı d ile ters orantılıdır."
+  },
+  "fizik-ayt-c8d97bcc-5b4a-41b3-3208-08dc0b6b4f46": {
+    "id": "fizik-ayt-c8d97bcc-5b4a-41b3-3208-08dc0b6b4f46",
+    "categoryId": "mebi.ayt.fizik.c8d97bcc-5b4a-41b3-3208-08dc0b6b4f46",
+    "title": "Işığın Tek Yarıkta Kırınımı",
+    "exam": "AYT",
+    "unit": "Dalga Mekaniği",
+    "source": {
+      "url": "https://ogm-large-cdn.eba.gov.tr/mebi/pdf/bdafcf2612.pdf",
+      "sha256": "6ce4b2f906354b8709cf26970698fa805a7c4d68d82c5bcc17a879df10d2966f"
+    },
+    "rule": "Tek yarıkta ilk karanlık saçaklar a sinθ = ±λ koşulundadır. Merkez aydınlık tepe en geniş bölgedir.",
+    "example": "Aynı ışıkta daha dar yarık kullanılırsa merkez tepe nasıl değişir?",
+    "solution": "İlk minimum daha büyük açıda oluşur; merkez tepe genişler.",
+    "question": "Dalga boyu azaltılırsa ilk karanlık saçağın merkezden uzaklığı nasıl değişir?",
+    "correct": "Azalır",
+    "wrong": "Artar",
+    "explanation": "a sabitken sinθ = λ/a küçülür."
+  },
+  "fizik-ayt-6875bd4b-74c1-4a8d-3209-08dc0b6b4f46": {
+    "id": "fizik-ayt-6875bd4b-74c1-4a8d-3209-08dc0b6b4f46",
+    "categoryId": "mebi.ayt.fizik.6875bd4b-74c1-4a8d-3209-08dc0b6b4f46",
+    "title": "Işığın Dalga Doğası ve Doppler Olayı",
+    "exam": "AYT",
+    "unit": "Dalga Mekaniği",
+    "source": {
+      "url": "https://ogm-large-cdn.eba.gov.tr/mebi/pdf/610f6b66c6.pdf",
+      "sha256": "fd6fc7f0ec4b916cbc97a58534c137903e5ef54c2260d0bbbd30631ecb0d9001"
+    },
+    "rule": "Dalga doğası girişim ve kırınımla gözlenir. Yaklaşan ışık kaynağının gözlenen frekansı artar; uzaklaşan kaynak kırmızıya kayar.",
+    "example": "Uzaklaşan yıldızın tayf çizgisi hangi yöne kayar?",
+    "solution": "Daha büyük dalga boyuna, yani kırmızı yönüne kayar.",
+    "question": "Yaklaşan kaynağın gözlenen frekansı nasıl değişir?",
+    "correct": "Artar",
+    "wrong": "Azalır",
+    "explanation": "Maviye kaymada dalga boyu küçülür ve frekans artar."
+  },
+  "fizik-ayt-e33759a9-4dbb-4b5d-320a-08dc0b6b4f46": {
+    "id": "fizik-ayt-e33759a9-4dbb-4b5d-320a-08dc0b6b4f46",
+    "categoryId": "mebi.ayt.fizik.e33759a9-4dbb-4b5d-320a-08dc0b6b4f46",
+    "title": "Elektromanyetik Dalgalar",
+    "exam": "AYT",
+    "unit": "Dalga Mekaniği",
+    "source": {
+      "url": "https://ogm-large-cdn.eba.gov.tr/mebi/pdf/c29d7b653d.pdf",
+      "sha256": "5cb84909284044d04fcdafa4c0857c61b04553dda35cbbb94d8f1a564bbf45cb"
+    },
+    "rule": "Elektromanyetik dalgalar boşlukta c hızıyla yayılır. Frekans artarken boşluktaki dalga boyu azalır.",
+    "example": "Radyo ve X ışını boşlukta aynı uzaklığı alıyor. Hangisi önce varır?",
+    "solution": "İkisi de aynı c ile aynı anda varır.",
+    "question": "Aynı ortam olarak boşlukta gama ışınının dalga boyu radyo dalgasına göre nasıldır?",
+    "correct": "Daha kısa",
+    "wrong": "Daha uzun",
+    "explanation": "Gama frekansı daha yüksek olduğundan λ = c/f daha küçüktür."
+  },
+  "fizik-ayt-7aaea6c1-05d9-4fa1-320e-08dc0b6b4f46": {
+    "id": "fizik-ayt-7aaea6c1-05d9-4fa1-320e-08dc0b6b4f46",
+    "categoryId": "mebi.ayt.fizik.7aaea6c1-05d9-4fa1-320e-08dc0b6b4f46",
+    "title": "Atom Modelleri, Bohr Atom Teorisi ve Atomun Uyarılma Yolları",
+    "exam": "AYT",
+    "unit": "Atom Fiziğine Giriş ve Radyoaktivite",
+    "source": {
+      "url": "https://ogm-large-cdn.eba.gov.tr/mebi/pdf/f6ecb82ca0.pdf",
+      "sha256": "f681baece3343289996095d071635cee11bba82e90ff0aba3c6f5baa4759998d"
+    },
+    "rule": "Bohr modelinde hidrojenin enerji düzeyleri kesiklidir. İki düzey arasındaki foton enerjisi enerji farkına eşittir.",
+    "example": "Atom −2 eV düzeyinden −5 eV düzeyine düşüyor. Ne olur?",
+    "solution": "3 eV enerjili bir foton yayılır.",
+    "question": "Atomun −5 eV’den −2 eV’ye çıkması için uygun foton enerjisi nedir?",
+    "correct": "3 eV",
+    "wrong": "7 eV",
+    "explanation": "Uyarılma enerjisi son ve ilk düzeylerin farkıdır."
+  },
+  "fizik-ayt-88200ce3-2610-4a85-3210-08dc0b6b4f46": {
+    "id": "fizik-ayt-88200ce3-2610-4a85-3210-08dc0b6b4f46",
+    "categoryId": "mebi.ayt.fizik.88200ce3-2610-4a85-3210-08dc0b6b4f46",
+    "title": "Büyük Patlama Teorisi ve Atomaltı Parçacıklar",
+    "exam": "AYT",
+    "unit": "Atom Fiziğine Giriş ve Radyoaktivite",
+    "source": {
+      "url": "https://ogm-large-cdn.eba.gov.tr/mebi/pdf/31bac7c79b.pdf",
+      "sha256": "2d3a0b3a48ebdeadcdb0d861532cf12a0e460cd126c48e890272c5e713529a60"
+    },
+    "rule": "Kozmik mikrodalga artalan, genişleyen erken evren modelinin gözlemsel dayanaklarındandır. Proton ve nötron kuarklardan oluşur; elektron leptondur.",
+    "example": "Bir protonun değerlik kuark dizilimi nedir?",
+    "solution": "İki yukarı ve bir aşağı kuark; yük +2/3 + 2/3 − 1/3 = +1.",
+    "question": "Elektronun proton gibi kuarklardan oluştuğu kabul edilir mi?",
+    "correct": "Hayır, elektron leptondur",
+    "wrong": "Evet, üç kuarktan oluşur",
+    "explanation": "Standart Model elektronu temel lepton olarak sınıflandırır."
+  },
+  "fizik-ayt-8efedccf225ecb04654a": {
+    "id": "fizik-ayt-8efedccf225ecb04654a",
+    "categoryId": "excel.ayt.fizik.8efedccf225ecb04654a",
+    "title": "Radyoaktivite",
+    "exam": "AYT",
+    "unit": "Atom Fiziğine Giriş ve Radyoaktivite",
+    "source": {
+      "url": "https://ogm-large-cdn.eba.gov.tr/mebi/pdf/c05b750c62.pdf",
+      "sha256": "36b452fc5955d32ed164298285c330f674a2c26d0ef35989f0a1a6019f62f16f"
+    },
+    "rule": "Yarı ömür her geçen yarı ömürde bozunmamış çekirdek sayısını yarıya indirir. Alfa bozunumunda atom numarası 2, kütle numarası 4 azalır.",
+    "example": "80 bozunmamış çekirdek için iki yarı ömürden sonraki beklenen miktar nedir?",
+    "solution": "80 → 40 → 20.",
+    "question": "Alfa bozunmasında kalan çekirdeğin kütle numarası nasıl değişir?",
+    "correct": "4 azalır",
+    "wrong": "2 azalır",
+    "explanation": "Alfa parçacığı iki proton ve iki nötron taşır."
+  },
+  "fizik-ayt-df7b88b5391a5cf236d2": {
+    "id": "fizik-ayt-df7b88b5391a5cf236d2",
+    "categoryId": "excel.ayt.fizik.df7b88b5391a5cf236d2",
+    "title": "Özel Görelilik",
+    "exam": "AYT",
+    "unit": "Modern Fizik",
+    "source": {
+      "url": "https://ogm-large-cdn.eba.gov.tr/mebi/pdf/cc6404ae0f.pdf",
+      "sha256": "66a03fa7b6dda780f401b52ab76aab549923f67b73e2ffb5a8e1f9835a520719"
+    },
+    "rule": "Vakumda ışık hızı tüm eylemsiz gözlemciler için aynıdır. Hareketli saatin iki tıkı arası süre dış gözlemciye göre daha uzundur.",
+    "example": "Hareketli bir saati izleyen gözlemci onun tıklarını kendi saatine göre nasıl ölçer?",
+    "solution": "Hareketli saatin tıkları arasında daha uzun süre ölçer.",
+    "question": "Aynı hızla hareket eden araçla birlikte bulunan saat hangi zamanı ölçer?",
+    "correct": "Öz zaman",
+    "wrong": "Dış gözlemcinin koordinat zamanı",
+    "explanation": "İki olay saatin kendi çerçevesinde aynı konumdadır."
+  },
+  "fizik-ayt-04127067-9ffd-4f6c-3216-08dc0b6b4f46": {
+    "id": "fizik-ayt-04127067-9ffd-4f6c-3216-08dc0b6b4f46",
+    "categoryId": "mebi.ayt.fizik.04127067-9ffd-4f6c-3216-08dc0b6b4f46",
+    "title": "Siyah Cisim Işıması ve Planck Hipotezi",
+    "exam": "AYT",
+    "unit": "Modern Fizik",
+    "source": {
+      "url": "https://ogm-large-cdn.eba.gov.tr/mebi/pdf/2501f73007.pdf",
+      "sha256": "741470ec429d0a318295456d5f50bb0310fa3c6d56fe0ab195a6676c5ad076d9"
+    },
+    "rule": "Planck modelinde enerji alışverişi hf paketleriyle gerçekleşir. Wien kayma bağıntısında tepe dalga boyu mutlak sıcaklıkla ters orantılıdır.",
+    "example": "Kara cismin mutlak sıcaklığı iki katına çıkarsa tepe dalga boyu nedir?",
+    "solution": "Wien bağıntısına göre yarıya düşer.",
+    "question": "Foton frekansı üç katına çıkarsa bir fotonun enerjisi nedir?",
+    "correct": "Üç katına çıkar",
+    "wrong": "Dokuz katına çıkar",
+    "explanation": "E = hf doğrusal bir bağıntıdır."
+  },
+  "fizik-ayt-032d437277760ea79036": {
+    "id": "fizik-ayt-032d437277760ea79036",
+    "categoryId": "excel.ayt.fizik.032d437277760ea79036",
+    "title": "Fotoelektrik Olay",
+    "exam": "AYT",
+    "unit": "Modern Fizik",
+    "source": {
+      "url": "https://ogm-large-cdn.eba.gov.tr/mebi/pdf/ddb987bc5c.pdf",
+      "sha256": "53fabe770197fb80fb9ee1ec449cd297ed777146795c15fa6e66042a50c9bb6f"
+    },
+    "rule": "En büyük fotoelektron enerjisi K = hf − φ. Eşik altında ışık şiddetini artırmak tek fotonlu fotoelektron koparmaz.",
+    "example": "İş fonksiyonu 3 eV, foton enerjisi 5 eV. En büyük kinetik enerji nedir?",
+    "solution": "5 − 3 = 2 eV.",
+    "question": "Frekans sabit ve eşik üstündeyken ışık şiddeti artarsa K nasıl değişir?",
+    "correct": "Aynı kalır",
+    "wrong": "Artar",
+    "explanation": "Foton sayısı artabilir; foton başına enerji aynı kalır."
+  },
+  "fizik-ayt-5b6ef97b-67b6-455a-3218-08dc0b6b4f46": {
+    "id": "fizik-ayt-5b6ef97b-67b6-455a-3218-08dc0b6b4f46",
+    "categoryId": "mebi.ayt.fizik.5b6ef97b-67b6-455a-3218-08dc0b6b4f46",
+    "title": "Fotoelektrik Olay Uygulamaları ve Kesme Gerilimi",
+    "exam": "AYT",
+    "unit": "Modern Fizik",
+    "source": {
+      "url": "https://ogm-large-cdn.eba.gov.tr/mebi/pdf/c3e032f4b7.pdf",
+      "sha256": "62c6b346547b95b0b9254a7d0db5f0ae5ee5d2e417e1385d8872297812a28b3f"
+    },
+    "rule": "Kesme geriliminin büyüklüğü eVkesme = Kmaks ile belirlenir. Fotoelektrik sensör ışık sinyalini elektriksel sinyale çevirir.",
+    "example": "En büyük kinetik enerji 2,5 eV ise kesme gerilimi kaç volttur?",
+    "solution": "Elektron başına 2,5 eV için kesme gerilimi 2,5 V’tur.",
+    "question": "Frekans yükselince aynı metalde kesme geriliminin büyüklüğü nasıl değişir?",
+    "correct": "Artar",
+    "wrong": "Azalır",
+    "explanation": "Foton enerjisi ve en hızlı elektronun kinetik enerjisi artar."
+  },
+  "fizik-ayt-48477a3166178efe4eb7": {
+    "id": "fizik-ayt-48477a3166178efe4eb7",
+    "categoryId": "excel.ayt.fizik.48477a3166178efe4eb7",
+    "title": "Compton Saçılması ve De Broglie Dalga Boyu",
+    "exam": "AYT",
+    "unit": "Modern Fizik",
+    "source": {
+      "url": "https://ogm-large-cdn.eba.gov.tr/mebi/pdf/2b475d6cb4.pdf",
+      "sha256": "df389b7bd4f3739c25ba2d970bc6897cd7f19c48276dfccca2bc542af99caaa0"
+    },
+    "rule": "Compton olayında foton, serbest elektrona enerji ve momentum aktarabilir. Madde dalga boyu λ = h/p bağıntısıyla bulunur.",
+    "example": "Bir elektronun momentumu iki katına çıkarsa de Broglie dalga boyu nedir?",
+    "solution": "h sabit olduğundan yarıya düşer.",
+    "question": "Durgun elektrondan sıfır olmayan açıyla saçılan fotonun dalga boyu nasıl değişir?",
+    "correct": "Artar",
+    "wrong": "Azalır",
+    "explanation": "Enerji aktaran fotonun frekansı azalır ve dalga boyu uzar."
+  },
+  "fizik-ayt-8bc0906f-c853-47a1-bf97-08dc0b81061d": {
+    "id": "fizik-ayt-8bc0906f-c853-47a1-bf97-08dc0b81061d",
+    "categoryId": "mebi.ayt.fizik.8bc0906f-c853-47a1-bf97-08dc0b81061d",
+    "title": "Görüntüleme Cihazları, LCD ve Plazma",
+    "exam": "AYT",
+    "unit": "Modern Fiziğin Teknolojideki Uygulamaları",
+    "source": {
+      "url": "https://ogm-large-cdn.eba.gov.tr/mebi/pdf/4137429ada.pdf",
+      "sha256": "a29a42e27b81a69588e3e26737bed362cb0d8155c28bcbd9756550dc3f02b6d0"
+    },
+    "rule": "LCD’de sıvı kristaller ve kutuplayıcılar arka ışığın geçişini kontrol eder. Plazma ekran hücrelerinde gaz boşalması fosforu uyarır.",
+    "example": "LCD piksel parlaklığını nasıl ayarlar?",
+    "solution": "Sıvı kristallerin yönünü elektrik alanla değiştirip geçen ışık miktarını ayarlar.",
+    "question": "LCD’de sıvı kristal tabakanın başlıca rolü nedir?",
+    "correct": "Işığın geçişini düzenlemek",
+    "wrong": "Her pikselde gaz boşalmasıyla ışık üretmek",
+    "explanation": "Gaz boşalması plazma ekranın çalışma ilkesidir."
+  },
+  "fizik-ayt-9896cfca-e378-4a92-321c-08dc0b6b4f46": {
+    "id": "fizik-ayt-9896cfca-e378-4a92-321c-08dc0b6b4f46",
+    "categoryId": "mebi.ayt.fizik.9896cfca-e378-4a92-321c-08dc0b6b4f46",
+    "title": "Yarı İletken Teknolojisi",
+    "exam": "AYT",
+    "unit": "Modern Fiziğin Teknolojideki Uygulamaları",
+    "source": {
+      "url": "https://ogm-large-cdn.eba.gov.tr/mebi/pdf/767dadc313.pdf",
+      "sha256": "a627959c26ee39de94edd14ebc4170a5eb517b6472acabef9849aee07b8058fd"
+    },
+    "rule": "Yarı iletkenin taşıyıcı yoğunluğu katkılama ile değiştirilebilir. n tipinde elektronlar, p tipinde delikler çoğunluk taşıyıcılarıdır.",
+    "example": "p tipi yarı iletkende çoğunluk taşıyıcı nedir?",
+    "solution": "Enerji bandındaki elektron eksikliğini temsil eden deliklerdir.",
+    "question": "p–n diyot hangi kutuplamada daha kolay akım geçirir?",
+    "correct": "İleri kutuplamada",
+    "wrong": "Ters kutuplamada",
+    "explanation": "İleri gerilim birleşim bölgesindeki potansiyel engelini küçültür."
+  },
+  "fizik-ayt-fa5e6d62-5b16-48d7-321d-08dc0b6b4f46": {
+    "id": "fizik-ayt-fa5e6d62-5b16-48d7-321d-08dc0b6b4f46",
+    "categoryId": "mebi.ayt.fizik.fa5e6d62-5b16-48d7-321d-08dc0b6b4f46",
+    "title": "Süper İletkenler",
+    "exam": "AYT",
+    "unit": "Modern Fiziğin Teknolojideki Uygulamaları",
+    "source": {
+      "url": "https://ogm-large-cdn.eba.gov.tr/mebi/pdf/de62de84e6.pdf",
+      "sha256": "0327ff3f284c60c431f10f84fc5d9a886ef8b5826d4d55def9871b55ce08036e"
+    },
+    "rule": "Süper iletkenler kritik koşullar içinde sıfır doğru akım direnci ve Meissner etkisi gösterebilir. Kritik sıcaklık aşılırsa süper iletken durum kaybolur.",
+    "example": "Meissner etkisi neyi anlatır?",
+    "solution": "Süper iletken duruma geçerken uygun koşullarda manyetik akının dışlanmasını.",
+    "question": "Kritik sıcaklığın üzerinde süper iletken durum sürer mi?",
+    "correct": "Hayır",
+    "wrong": "Evet",
+    "explanation": "Süper iletkenlik yalnız uygun sıcaklık, alan ve akım aralığında sürer."
+  },
+  "fizik-ayt-dd8c80ac-fdaf-4be5-321e-08dc0b6b4f46": {
+    "id": "fizik-ayt-dd8c80ac-fdaf-4be5-321e-08dc0b6b4f46",
+    "categoryId": "mebi.ayt.fizik.dd8c80ac-fdaf-4be5-321e-08dc0b6b4f46",
+    "title": "Nanoteknoloji",
+    "exam": "AYT",
+    "unit": "Modern Fiziğin Teknolojideki Uygulamaları",
+    "source": {
+      "url": "https://ogm-large-cdn.eba.gov.tr/mebi/pdf/e0931292a6.pdf",
+      "sha256": "aad78be61bc78a2fc1c5918cb77fe9e1622c396384ad747beb45bad1ce214946"
+    },
+    "rule": "Nano ölçekte yüzey/hacim oranı artabilir ve kuantum boyut etkileri görülebilir. Aynı maddenin özellikleri boyutla değişebilir.",
+    "example": "Aynı toplam malzeme daha küçük küplere ayrılırsa dış yüzey toplamı nasıl değişir?",
+    "solution": "Her parça küçüldükçe yeni yüzeyler açılır; toplam yüzey artar.",
+    "question": "Bir küpün ayrıtı yarıya inince tek küpün alan/hacim oranı nedir?",
+    "correct": "İki katına çıkar",
+    "wrong": "Yarıya iner",
+    "explanation": "Küp için alan/hacim = 6/L."
+  },
+  "fizik-ayt-e9992c66-a204-4c71-321f-08dc0b6b4f46": {
+    "id": "fizik-ayt-e9992c66-a204-4c71-321f-08dc0b6b4f46",
+    "categoryId": "mebi.ayt.fizik.e9992c66-a204-4c71-321f-08dc0b6b4f46",
+    "title": "LASER Işınları",
+    "exam": "AYT",
+    "unit": "Modern Fiziğin Teknolojideki Uygulamaları",
+    "source": {
+      "url": "https://ogm-large-cdn.eba.gov.tr/mebi/pdf/a0161acda6.pdf",
+      "sha256": "9ce6cdafbe072c5915114db2234799acfda4cbcd2548e786cf1882aa2522f4df"
+    },
+    "rule": "Lazerin temel süreci uyarılmış yaymadır. Nüfus terslenmesi optik kazanç sağlar; yankılayıcı seçili modları güçlendirir.",
+    "example": "Lazer ışığı sıradan beyaz lambaya göre nasıl ayrılır?",
+    "solution": "Genellikle daha dar spektrumlu, yönlü ve yüksek koherenslidir.",
+    "question": "Uyarılmış yaymada çıkan fotonun fazı uyarıcı dalgayla nasıl ilişkilidir?",
+    "correct": "Uyumludur",
+    "wrong": "Her zaman rastgele bağımsızdır",
+    "explanation": "Uyarılmış yayma alanla faz uyumunu koruyarak kazanç üretir."
+  },
+  "fizik-tyt-8eb0a742280ebb0a7287": {
+    "id": "fizik-tyt-8eb0a742280ebb0a7287",
+    "categoryId": "excel.tyt.fizik.8eb0a742280ebb0a7287",
+    "title": "Fizik Bilimine Giriş",
+    "exam": "TYT",
+    "unit": "Fizik Bilimine Giriş",
+    "source": {
+      "url": "https://ogm-large-cdn.eba.gov.tr/mebi/pdf/6722c23d61.pdf",
+      "sha256": "a5e4a4042833bdf51c5b5e8e9a93ecbd88900b7a30c31066f428dc4e75852483"
+    },
+    "rule": "Fizik ölçülebilir olayları modeller. Boyut analizinde bir eşitliğin iki tarafı aynı birimi taşımalıdır.",
+    "example": "Hız ile süreyi çarpınca hangi tür nicelik çıkar?",
+    "solution": "m/s × s = m. Sonuç bir uzunluktur.",
+    "question": "Bir ölçümde bağımsız olarak ayarlanan miktar hangisidir?",
+    "correct": "Araştırmacının değiştirdiği değişken",
+    "wrong": "Ölçüm sonucunda değişen nicelik",
+    "explanation": "Ayarlanan etken bağımsız değişken, ölçülen sonuç bağımlı değişkendir."
+  },
+  "fizik-tyt-f1f9d908-9756-416e-9cc2-08dc086eb842": {
+    "id": "fizik-tyt-f1f9d908-9756-416e-9cc2-08dc086eb842",
+    "categoryId": "mebi.tyt.fizik.f1f9d908-9756-416e-9cc2-08dc086eb842",
+    "title": "Kütle ve Hacim",
+    "exam": "TYT",
+    "unit": "Madde ve Özellikleri",
+    "source": {
+      "url": "https://ogm-large-cdn.eba.gov.tr/mebi/pdf/9117ccf4fd.pdf",
+      "sha256": "8d325ac1340c92ff564cc23943d0a4bf274f1bae41f92d6ce73594ec1bd727ca"
+    },
+    "rule": "Kütle madde miktarının ölçüsüdür. Düzgün prizmanın hacmi ayrıtların çarpımı, düzensiz cismin hacmi su taşırma ile ölçülebilir.",
+    "example": "Su seviyesi 50 mL’den 68 mL’ye çıkarsa tamamen batan taşın hacmi kaçtır?",
+    "solution": "68 − 50 = 18 mL, yani 18 cm³.",
+    "question": "2 cm × 3 cm × 5 cm prizmanın hacmi kaçtır?",
+    "correct": "30 cm³",
+    "wrong": "10 cm³",
+    "explanation": "Üç bağımsız ayrıt çarpılır."
+  },
+  "fizik-tyt-5cd32219-a4a1-478f-9cf9-08dc086eb842": {
+    "id": "fizik-tyt-5cd32219-a4a1-478f-9cf9-08dc086eb842",
+    "categoryId": "mebi.tyt.fizik.5cd32219-a4a1-478f-9cf9-08dc086eb842",
+    "title": "Özkütle",
+    "exam": "TYT",
+    "unit": "Madde ve Özellikleri",
+    "source": {
+      "url": "https://ogm-large-cdn.eba.gov.tr/mebi/pdf/d497096e91.pdf",
+      "sha256": "15c7d7839d4a1f23714c8b3bdd7962b6113d425e8fdbed0a20679c58145b3f86"
+    },
+    "rule": "Özkütle aynı sıcaklık ve basınçta homojen maddenin birim hacim kütlesidir. Parçalara ayırmak bu oranı değiştirmez.",
+    "example": "60 g ve 20 cm³ için özkütle nedir?",
+    "solution": "60 ÷ 20 = 3 g/cm³.",
+    "question": "Aynı malzemeden 24 g’lık parçanın özkütlesi 3 g/cm³ ise hacmi nedir?",
+    "correct": "8 cm³",
+    "wrong": "72 cm³",
+    "explanation": "Hacim kütlenin özkütleye bölümüdür."
+  },
+  "fizik-tyt-25c397b8-3d3f-4117-9cfa-08dc086eb842": {
+    "id": "fizik-tyt-25c397b8-3d3f-4117-9cfa-08dc086eb842",
+    "categoryId": "mebi.tyt.fizik.25c397b8-3d3f-4117-9cfa-08dc086eb842",
+    "title": "Dayanıklılık",
+    "exam": "TYT",
+    "unit": "Madde ve Özellikleri",
+    "source": {
+      "url": "https://ogm-large-cdn.eba.gov.tr/mebi/pdf/619002261b.pdf",
+      "sha256": "1c0ba93631771ba42da9916273d953f836540457f6ee9c1e41970daa3b4805b3"
+    },
+    "rule": "Benzer biçimli, aynı malzemeli cisimlerde kendi ağırlığına karşı dayanıklılık için taşıyan kesit alanının hacme oranına bakılır.",
+    "example": "Bir küpün ayrıtı iki katına çıkarsa alan/hacim oranı nasıl değişir?",
+    "solution": "Kesit 4, hacim 8 kat olur. Oran yarıya iner.",
+    "question": "Ayrıt üç katına çıkarsa oran ne olur?",
+    "correct": "İlk değerin üçte biri",
+    "wrong": "İlk değerin üç katı",
+    "explanation": "Alan uzunluğun karesiyle, hacim küpüyle ölçeklenir."
+  },
+  "fizik-tyt-278780d6-a908-4685-9cfb-08dc086eb842": {
+    "id": "fizik-tyt-278780d6-a908-4685-9cfb-08dc086eb842",
+    "categoryId": "mebi.tyt.fizik.278780d6-a908-4685-9cfb-08dc086eb842",
+    "title": "Adezyon, Kohezyon, Yüzey Gerilimi ve Kılcallık",
+    "exam": "TYT",
+    "unit": "Madde ve Özellikleri",
+    "source": {
+      "url": "https://ogm-large-cdn.eba.gov.tr/mebi/pdf/6c4461a1e1.pdf",
+      "sha256": "77235f403a777eb75f1b60922bc9480436c7d737c60f206d86d0c28cdc7bc41f"
+    },
+    "rule": "Kohezyon aynı madde, adezyon farklı maddeler arasındaki çekimdir. Yüzey gerilimi sıvı yüzeyinin alan artışına direnmesidir.",
+    "example": "Su camı ıslatırken sıvı yüzeyinin kenarı neden yukarı çıkar?",
+    "solution": "Cam-su adezyonu, suyun cam yakınında yukarı kıvrılmasına yol açar.",
+    "question": "Aynı cam ve sıvıyla daha dar tüpte kılcal yükselme nasıl değişir?",
+    "correct": "Artar",
+    "wrong": "Azalır",
+    "explanation": "Aynı ıslanma koşulunda kılcal yükseklik yarıçapla ters orantılıdır."
+  },
+  "fizik-tyt-3a5cc4d6-abc9-420f-9cfd-08dc086eb842": {
+    "id": "fizik-tyt-3a5cc4d6-abc9-420f-9cfd-08dc086eb842",
+    "categoryId": "mebi.tyt.fizik.3a5cc4d6-abc9-420f-9cfd-08dc086eb842",
+    "title": "Kuvvet Kavramı",
+    "exam": "TYT",
+    "unit": "Hareket ve Kuvvet",
+    "source": {
+      "url": "https://ogm-large-cdn.eba.gov.tr/mebi/pdf/ae58af0a0c.pdf",
+      "sha256": "b1701282aebc0af45c7dcec7342cf0481818d96eac3f5f0a06d3232d539a3a99"
+    },
+    "rule": "Kuvvet yönlü bir etkileşimdir. Bir cismin net kuvvetinde yalnız o cisme etki eden kuvvetler toplanır.",
+    "example": "Bir kutuya sağa 9 N ve sola 4 N uygulanırsa net yatay kuvvet nedir?",
+    "solution": "Sağ artı alınırsa 9 − 4 = +5 N.",
+    "question": "Sağa ve sola eşit kuvvet etki ederse yatay net kuvvet nedir?",
+    "correct": "0 N",
+    "wrong": "İki kuvvetin büyüklükleri toplamı",
+    "explanation": "Zıt yönlü kuvvetlerin işaretleri farklıdır."
+  },
+  "fizik-tyt-4b775802-0c05-4b4a-9cfe-08dc086eb842": {
+    "id": "fizik-tyt-4b775802-0c05-4b4a-9cfe-08dc086eb842",
+    "categoryId": "mebi.tyt.fizik.4b775802-0c05-4b4a-9cfe-08dc086eb842",
+    "title": "Newton'ın Hareket Yasaları",
+    "exam": "TYT",
+    "unit": "Hareket ve Kuvvet",
+    "source": {
+      "url": "https://ogm-large-cdn.eba.gov.tr/mebi/pdf/b86f4f3d9e.pdf",
+      "sha256": "3cd6aaf240b962297c09fdb8fd13212de7f05ce8af53290994882a3e36f1fc69"
+    },
+    "rule": "Net kuvvet sıfırken hız vektörü sabittir. Newton’un ikinci yasasında net kuvvet kütle ile ivmenin çarpımıdır. Etki ve tepki farklı cisimlere uygulanır.",
+    "example": "3 kg bir araca yatay net 12 N uygulanırsa ivmesi nedir?",
+    "solution": "İvme = 12 ÷ 3 = 4 m/s² ve yönü net kuvvet yönündedir.",
+    "question": "Aracın net kuvveti sıfırlanırsa araç hareket halindeyken ne olur?",
+    "correct": "Sabit hızla sürer",
+    "wrong": "Hemen durur",
+    "explanation": "Duruş için hızı değiştiren bir net kuvvet gerekir."
+  },
+  "fizik-tyt-f624f565-a9f5-4dc2-9cff-08dc086eb842": {
+    "id": "fizik-tyt-f624f565-a9f5-4dc2-9cff-08dc086eb842",
+    "categoryId": "mebi.tyt.fizik.f624f565-a9f5-4dc2-9cff-08dc086eb842",
+    "title": "Sürtünme Kuvveti",
+    "exam": "TYT",
+    "unit": "Hareket ve Kuvvet",
+    "source": {
+      "url": "https://ogm-large-cdn.eba.gov.tr/mebi/pdf/91c3da4d28.pdf",
+      "sha256": "0c9d0dee0fd4385bfdcdbdc3818b931cd2aca7638587e3df9dbeb99436033f2e"
+    },
+    "rule": "Statik sürtünme kayma başlayana kadar gereken değeri alır. Kinetik sürtünme göreli kaymaya karşı yöndedir.",
+    "example": "Statik sürtünme sınırı 8 N, çekme kuvveti 5 N ve kutu duruyor. Sürtünme nedir?",
+    "solution": "Net yatay kuvvet sıfırdır. Sürtünme 5 N ve çekmenin ters yönündedir.",
+    "question": "Aynı kutuya 9 N uygulanırsa ne olur?",
+    "correct": "Statik sürtünme hareketi tutamaz",
+    "wrong": "Statik sürtünme 9 N olur",
+    "explanation": "9 N statik sürtünmenin 8 N sınırını aşar."
+  },
+  "fizik-tyt-a8c8dcd6-2489-4fa8-9d00-08dc086eb842": {
+    "id": "fizik-tyt-a8c8dcd6-2489-4fa8-9d00-08dc086eb842",
+    "categoryId": "mebi.tyt.fizik.a8c8dcd6-2489-4fa8-9d00-08dc086eb842",
+    "title": "İş, Enerji ve Güç Kavramı",
+    "exam": "TYT",
+    "unit": "Enerji",
+    "source": {
+      "url": "https://ogm-large-cdn.eba.gov.tr/mebi/pdf/6c7e8d8c4f.pdf",
+      "sha256": "457dfc980abd08f3531aa4eca3a4cbae0093f122ecf5bcb554afa9dd58b1fdb4"
+    },
+    "rule": "Sabit kuvvetin işi, kuvvetin yer değiştirme yönündeki bileşeni ile yer değiştirmenin çarpımıdır. Ortalama güç iş/süredir.",
+    "example": "10 N kuvvet cismi kendi yönünde 3 m taşıyor. İş nedir?",
+    "solution": "10 × 3 = 30 J.",
+    "question": "Aynı 30 J iş 2 saniyede yapılırsa ortalama güç nedir?",
+    "correct": "15 W",
+    "wrong": "60 W",
+    "explanation": "Güç = 30 J ÷ 2 s."
+  },
+  "fizik-tyt-5c5444ff-3601-440f-9d01-08dc086eb842": {
+    "id": "fizik-tyt-5c5444ff-3601-440f-9d01-08dc086eb842",
+    "categoryId": "mebi.tyt.fizik.5c5444ff-3601-440f-9d01-08dc086eb842",
+    "title": "Enerji Çeşitleri ve Mekanik Enerji",
+    "exam": "TYT",
+    "unit": "Enerji",
+    "source": {
+      "url": "https://ogm-large-cdn.eba.gov.tr/mebi/pdf/bc780d6413.pdf",
+      "sha256": "d4a04cc12ee54c3c216e07c496ba2a2d7eceded3afd539ec1cefb9993728687c"
+    },
+    "rule": "Mekanik enerji kinetik ve potansiyel enerjilerin toplamıdır. Kinetik enerji hızın karesiyle değişir.",
+    "example": "2 kg cisim 3 m/s hızla gidiyor. Kinetik enerjisi kaçtır?",
+    "solution": "½ × 2 × 3² = 9 J.",
+    "question": "Hız iki katına çıkarsa kinetik enerji kaç katına çıkar?",
+    "correct": "Dört katına",
+    "wrong": "İki katına",
+    "explanation": "Hız çarpanı karesini alır."
+  },
+  "fizik-tyt-7ce7b6a4-3f70-428a-9d02-08dc086eb842": {
+    "id": "fizik-tyt-7ce7b6a4-3f70-428a-9d02-08dc086eb842",
+    "categoryId": "mebi.tyt.fizik.7ce7b6a4-3f70-428a-9d02-08dc086eb842",
+    "title": "Enerji Korunumu",
+    "exam": "TYT",
+    "unit": "Enerji",
+    "source": {
+      "url": "https://ogm-large-cdn.eba.gov.tr/mebi/pdf/98edfad872.pdf",
+      "sha256": "b88c56c3352e663f0c23815436f415b6c800d50b88022aef8b2028d97c4ef6d0"
+    },
+    "rule": "Yalıtılmış sistemde toplam enerji korunur. Sürtünme mekanik enerjiyi iç enerjiye dönüştürebilir.",
+    "example": "20 J çekim potansiyel enerjisi kaybeden cisimde hava direnci yok. Kinetik enerji ne kadar artar?",
+    "solution": "Yerçekimi işi 20 J olduğundan kinetik enerji 20 J artar.",
+    "question": "Aynı düşüşte 4 J enerji ısıya dönüşürse kinetik artış nedir?",
+    "correct": "16 J",
+    "wrong": "24 J",
+    "explanation": "20 J’nin 4 J’si iç enerjiye gider."
+  },
+  "fizik-tyt-3ef6c69d-e0d7-447e-9d03-08dc086eb842": {
+    "id": "fizik-tyt-3ef6c69d-e0d7-447e-9d03-08dc086eb842",
+    "categoryId": "mebi.tyt.fizik.3ef6c69d-e0d7-447e-9d03-08dc086eb842",
+    "title": "Verim ve Enerji Kaynakları",
+    "exam": "TYT",
+    "unit": "Enerji",
+    "source": {
+      "url": "https://ogm-large-cdn.eba.gov.tr/mebi/pdf/4acfd255ce.pdf",
+      "sha256": "800c204a4286009e5e64116fe6dbb85334412b657cc78113131997eb6f8d416a"
+    },
+    "rule": "Verim, yararlı çıkış enerjisinin giriş enerjisine oranıdır. Yenilenebilir kaynak doğal süreçlerle kullanım ölçeğinde yenilenir.",
+    "example": "100 J girişten 75 J yararlı enerji alan aygıtın verimi nedir?",
+    "solution": "75 ÷ 100 = %75.",
+    "question": "%60 verimli aygıta 250 J verilirse yararlı çıkış nedir?",
+    "correct": "150 J",
+    "wrong": "190 J",
+    "explanation": "Yararlı çıkış 250 × 0,60’tır."
+  },
+  "fizik-tyt-23fc75b2-6a60-473c-9ccf-08dc086eb842": {
+    "id": "fizik-tyt-23fc75b2-6a60-473c-9ccf-08dc086eb842",
+    "categoryId": "mebi.tyt.fizik.23fc75b2-6a60-473c-9ccf-08dc086eb842",
+    "title": "Isı ve Sıcaklık Kavramları, Termometreler",
+    "exam": "TYT",
+    "unit": "Isı ve Sıcaklık",
+    "source": {
+      "url": "https://ogm-large-cdn.eba.gov.tr/mebi/pdf/b4ab632c83.pdf",
+      "sha256": "b4709969102a1df719e9306d10771d4274bfa215b1afed4af2aef95e98603376"
+    },
+    "rule": "Sıcaklık termal durumu, ısı ise sıcaklık farkından doğan enerji aktarımını ifade eder. Kelvin değeri Celsius değerinden yaklaşık 273 fazladır.",
+    "example": "0 °C yaklaşık kaç kelvindir?",
+    "solution": "0 + 273 ≈ 273 K.",
+    "question": "İki farklı madde aynı sıcaklıktaysa hangisi kesin doğrudur?",
+    "correct": "Temasta net ısı aktarımı olmaz",
+    "wrong": "İç enerjileri eşittir",
+    "explanation": "Isı akışını sıcaklık farkı belirler. İç enerji madde miktarına da bağlıdır."
+  },
+  "fizik-tyt-de7109a0-22c0-4fdb-9d05-08dc086eb842": {
+    "id": "fizik-tyt-de7109a0-22c0-4fdb-9d05-08dc086eb842",
+    "categoryId": "mebi.tyt.fizik.de7109a0-22c0-4fdb-9d05-08dc086eb842",
+    "title": "Isı Alışverişi",
+    "exam": "TYT",
+    "unit": "Isı ve Sıcaklık",
+    "source": {
+      "url": "https://ogm-large-cdn.eba.gov.tr/mebi/pdf/b3a10a2273.pdf",
+      "sha256": "2ec0015408f6eccd3789e417a81a0c2fc5e219e9a84c789a181fb966b1ad00ea"
+    },
+    "rule": "Hâl değişimi yokken aktarılan ısı Q = mcΔT ile hesaplanır. Yalıtılmış sistemde alınan ve verilen ısının büyüklükleri eşittir.",
+    "example": "2 kg maddenin özgül ısısı 500 J/(kg·°C). Sıcaklığı 3 °C artarsa aldığı ısı nedir?",
+    "solution": "2 × 500 × 3 = 3000 J.",
+    "question": "Kütle iki katına çıkıp verilen ısı sabit kalırsa sıcaklık artışı ne olur?",
+    "correct": "Yarıya iner",
+    "wrong": "İki katına çıkar",
+    "explanation": "ΔT = Q/(mc)."
+  },
+  "fizik-tyt-3020d8bb-2164-4afb-9d06-08dc086eb842": {
+    "id": "fizik-tyt-3020d8bb-2164-4afb-9d06-08dc086eb842",
+    "categoryId": "mebi.tyt.fizik.3020d8bb-2164-4afb-9d06-08dc086eb842",
+    "title": "Hal Değişimi",
+    "exam": "TYT",
+    "unit": "Isı ve Sıcaklık",
+    "source": {
+      "url": "https://ogm-large-cdn.eba.gov.tr/mebi/pdf/d02ca5378a.pdf",
+      "sha256": "e8a83e377b0a1b957686bf20cb11a3a97c2bc3215ebe108a52294fa1e8352d5f"
+    },
+    "rule": "Saf madde sabit basınçta hâl değiştirirken aldığı veya verdiği enerji Q = mL ile bulunur; geçiş boyunca sıcaklık sabit kalır.",
+    "example": "Erime ısısı 300 kJ/kg olan 0,2 kg maddenin tamamı erirse ne kadar enerji gerekir?",
+    "solution": "0,2 × 300 = 60 kJ.",
+    "question": "Erime sürerken eklenen enerji neyi değiştirir?",
+    "correct": "Eriyen kısmın miktarını",
+    "wrong": "Saf maddenin sıcaklığını sürekli artırır",
+    "explanation": "Geçiş enerjisi hâli değiştirmeye harcanır."
+  },
+  "fizik-tyt-81881a8b-9b28-4c58-9d07-08dc086eb842": {
+    "id": "fizik-tyt-81881a8b-9b28-4c58-9d07-08dc086eb842",
+    "categoryId": "mebi.tyt.fizik.81881a8b-9b28-4c58-9d07-08dc086eb842",
+    "title": "Isıl Denge",
+    "exam": "TYT",
+    "unit": "Isı ve Sıcaklık",
+    "source": {
+      "url": "https://ogm-large-cdn.eba.gov.tr/mebi/pdf/775b6d9fc9.pdf",
+      "sha256": "411f85f7c6858d37f8ff7a882c29bb5bedc9845d9ed6f753ae86a0fdf4b13017"
+    },
+    "rule": "Isı sıcak maddeden soğuk maddeye geçer. Isıl dengede sıcaklıklar eşittir.",
+    "example": "Eşit kütleli 20 °C ve 60 °C sular yalıtılmış kapta karışır. Denge sıcaklığı nedir?",
+    "solution": "Aynı özgül ısı ve kütlede düşüş artışa eşittir; 40 °C.",
+    "question": "60 °C suyun kütlesi daha büyük olursa denge 40 °C’ye göre nasıl değişir?",
+    "correct": "Daha yüksek olur",
+    "wrong": "Daha düşük olur",
+    "explanation": "Daha büyük ısı sığasına sahip bölüm daha az sıcaklık değiştirir."
+  },
+  "fizik-tyt-73086710-43e0-4c5b-9d08-08dc086eb842": {
+    "id": "fizik-tyt-73086710-43e0-4c5b-9d08-08dc086eb842",
+    "categoryId": "mebi.tyt.fizik.73086710-43e0-4c5b-9d08-08dc086eb842",
+    "title": "Enerji İletim Yolları",
+    "exam": "TYT",
+    "unit": "Isı ve Sıcaklık",
+    "source": {
+      "url": "https://ogm-large-cdn.eba.gov.tr/mebi/pdf/fc9908d2d0.pdf",
+      "sha256": "6ad3732fcf90869b91bc449ec968580475f228c62907dd2b7e782fa6ffdf14f9"
+    },
+    "rule": "İletim komşu parçacıklar üzerinden, konveksiyon akışkanın hareketiyle, ışınım elektromanyetik dalgalarla gerçekleşir.",
+    "example": "Güneş’in enerjisi uzayın boşluğundan Dünya’ya nasıl ulaşır?",
+    "solution": "Elektromanyetik ışınım boşlukta yayılır.",
+    "question": "Tencerede ısınan suyun yükselmesi hangi aktarım yoludur?",
+    "correct": "Konveksiyon",
+    "wrong": "İletim",
+    "explanation": "Enerjiyi birlikte hareket eden akışkan taşır."
+  },
+  "fizik-tyt-6eed2d95-2bbd-4b77-9d0a-08dc086eb842": {
+    "id": "fizik-tyt-6eed2d95-2bbd-4b77-9d0a-08dc086eb842",
+    "categoryId": "mebi.tyt.fizik.6eed2d95-2bbd-4b77-9d0a-08dc086eb842",
+    "title": "Genleşme",
+    "exam": "TYT",
+    "unit": "Isı ve Sıcaklık",
+    "source": {
+      "url": "https://ogm-large-cdn.eba.gov.tr/mebi/pdf/c210ef1a97.pdf",
+      "sha256": "bf805a7e592e6ce15b22bec71f4eb6d931185548b7deb8a1133e3e8c3701d0d8"
+    },
+    "rule": "Küçük sıcaklık değişimlerinde doğrusal boy değişimi ΔL = αL₀ΔT ile bulunur.",
+    "example": "Aynı metalden biri 1 m, biri 2 m çubuklar eşit ısıtılırsa hangisi daha çok uzar?",
+    "solution": "İlk uzunluk iki kat olduğundan 2 m çubuk iki kat uzar.",
+    "question": "Bir metal levhadaki delik levha her yerde ısıtıldığında nasıl değişir?",
+    "correct": "Genişler",
+    "wrong": "Daralır",
+    "explanation": "Levhanın her uzunluk ölçeği büyür; delik sınırı da dışa gider."
+  },
+  "fizik-tyt-ba3ec29e-43af-44b2-9cd6-08dc086eb842": {
+    "id": "fizik-tyt-ba3ec29e-43af-44b2-9cd6-08dc086eb842",
+    "categoryId": "mebi.tyt.fizik.ba3ec29e-43af-44b2-9cd6-08dc086eb842",
+    "title": "Elektrik Yüklerinin Özellikleri ve Elektrikle Yüklenme Çeşitleri",
+    "exam": "TYT",
+    "unit": "Elektrostatik",
+    "source": {
+      "url": "https://ogm-large-cdn.eba.gov.tr/mebi/pdf/6f9c188977.pdf",
+      "sha256": "1b6da3a23e48a5f996978d822efff5a8c7805719e289961c704074078e5ecd51"
+    },
+    "rule": "Sürtünme ve dokunmada elektron aktarılabilir. Yalıtılmış sistemde cebirsel toplam yük korunur. Etkiyle yüklenmede yük dağılımı değişebilir.",
+    "example": "Nötr çubuk elektron kazanırsa yükü ne olur?",
+    "solution": "Elektron negatif olduğu için çubuk negatif yüklenir.",
+    "question": "İki yalıtılmış cisim sürtünürken biri −4 birim yük kazanıyorsa diğeri ne kadar değişir?",
+    "correct": "+4 birim",
+    "wrong": "−4 birim",
+    "explanation": "Toplam yük değişmez."
+  },
+  "fizik-tyt-8201424f-4ef6-4143-9d0c-08dc086eb842": {
+    "id": "fizik-tyt-8201424f-4ef6-4143-9d0c-08dc086eb842",
+    "categoryId": "mebi.tyt.fizik.8201424f-4ef6-4143-9d0c-08dc086eb842",
+    "title": "İletken ve Yalıtkanlarda Yük Dağılımı",
+    "exam": "TYT",
+    "unit": "Elektrostatik",
+    "source": {
+      "url": "https://ogm-large-cdn.eba.gov.tr/mebi/pdf/b052abb00d.pdf",
+      "sha256": "0014272954c2ca5fd4fe9ae85f2744699bbb246213a33cc7865402e3d79f7408"
+    },
+    "rule": "Elektrostatik dengedeki bir iletkende fazla yük dış yüzeydedir ve iletken malzemenin içinde alan sıfırdır. Yalıtkanda yük serbestçe dolaşmaz.",
+    "example": "Metal bir kürenin bir noktasına konan fazla yük nerede dengeye gelir?",
+    "solution": "Kürenin dış yüzeyine yayılır.",
+    "question": "Yalıtkan bir çubuğa konan yükün iletkendeki gibi yayılması beklenir mi?",
+    "correct": "Hayır, yük hareketi sınırlıdır",
+    "wrong": "Evet, dış yüzeye her yerde eşit dağılır",
+    "explanation": "Yalıtkanda serbest yük taşıyıcıları iletken kadar hareketli değildir."
+  },
+  "fizik-tyt-f730f63d-7429-475d-9d0d-08dc086eb842": {
+    "id": "fizik-tyt-f730f63d-7429-475d-9d0d-08dc086eb842",
+    "categoryId": "mebi.tyt.fizik.f730f63d-7429-475d-9d0d-08dc086eb842",
+    "title": "Elektriksel Kuvvet ve Elektrik Alan",
+    "exam": "TYT",
+    "unit": "Elektrostatik",
+    "source": {
+      "url": "https://ogm-large-cdn.eba.gov.tr/mebi/pdf/c65005211a.pdf",
+      "sha256": "3d46ac20b49d37055728fc33ef1d981363631e19a2f6ccd565f0b2b8fde2cbf7"
+    },
+    "rule": "Noktasal iki yük arasındaki kuvvet uzaklığın karesiyle ters orantılıdır. Alan yönü pozitif deneme yükünün kuvvet yönüdür.",
+    "example": "Uzaklık iki katına çıkarılırsa Coulomb kuvveti ne olur?",
+    "solution": "F / 2² = F/4.",
+    "question": "Negatif yük elektrik alan yönünde mi itilir?",
+    "correct": "Hayır, kuvvet alanın ters yönündedir",
+    "wrong": "Evet, kuvvet alanla aynı yöndedir",
+    "explanation": "F = qE ve q negatiftir."
+  },
+  "fizik-tyt-027e84ab-c211-4fff-9d0e-08dc086eb842": {
+    "id": "fizik-tyt-027e84ab-c211-4fff-9d0e-08dc086eb842",
+    "categoryId": "mebi.tyt.fizik.027e84ab-c211-4fff-9d0e-08dc086eb842",
+    "title": "Elektrik Akımı ve Direnç",
+    "exam": "TYT",
+    "unit": "Elektrik ve Manyetizma",
+    "source": {
+      "url": "https://ogm-large-cdn.eba.gov.tr/mebi/pdf/9eec58f6dc.pdf",
+      "sha256": "31be3c10eed4a3b435653432290cb93d2a9e69e31d8081021c4c06685505800e"
+    },
+    "rule": "Akım bir kesitten birim sürede geçen yük, direnç akıma karşı koymadır. Aynı telde R = ρL/A.",
+    "example": "6 C yük 2 saniyede geçerse akım nedir?",
+    "solution": "6 ÷ 2 = 3 A.",
+    "question": "Aynı malzeme ve uzunlukta telin kesit alanı iki katına çıkarsa direnç nedir?",
+    "correct": "Yarısı",
+    "wrong": "İki katı",
+    "explanation": "Direnç kesit alanıyla ters orantılıdır."
+  },
+  "fizik-tyt-e1d60dec-45a6-48ae-9d0f-08dc086eb842": {
+    "id": "fizik-tyt-e1d60dec-45a6-48ae-9d0f-08dc086eb842",
+    "categoryId": "mebi.tyt.fizik.e1d60dec-45a6-48ae-9d0f-08dc086eb842",
+    "title": "Ohm Yasası ve Dirençlerin Bağlanması",
+    "exam": "TYT",
+    "unit": "Elektrik ve Manyetizma",
+    "source": {
+      "url": "https://ogm-large-cdn.eba.gov.tr/mebi/pdf/849ac711be.pdf",
+      "sha256": "f1041dcad3adad9426f540af6ca7ee7037b95db74069f73058cacc103fba0730"
+    },
+    "rule": "Ohmik dirençte V = IR. Seri dirençlerin akımı, paralel dirençlerin gerilimi ortaktır.",
+    "example": "2 Ω ve 4 Ω seri bağlı. 12 V uygulanırsa akım kaçtır?",
+    "solution": "R eş = 6 Ω, I = 12 ÷ 6 = 2 A.",
+    "question": "İki eşit R direnci paralel bağlanırsa eşdeğer direnç nedir?",
+    "correct": "R/2",
+    "wrong": "2R",
+    "explanation": "Paralel iki eşit kol iletkenliği ikiye katlar."
+  },
+  "fizik-tyt-4189c832-481f-481e-9d10-08dc086eb842": {
+    "id": "fizik-tyt-4189c832-481f-481e-9d10-08dc086eb842",
+    "categoryId": "mebi.tyt.fizik.4189c832-481f-481e-9d10-08dc086eb842",
+    "title": "Üreteçler",
+    "exam": "TYT",
+    "unit": "Elektrik ve Manyetizma",
+    "source": {
+      "url": "https://ogm-large-cdn.eba.gov.tr/mebi/pdf/bc1f79a6be.pdf",
+      "sha256": "3535f9e6a9d4f62f0247b9da06a9e11a82b035c3709bb6ae211d78dab7dae44d"
+    },
+    "rule": "Özdeş ideal üreteçler aynı yönde seri bağlanırsa gerilimleri toplanır; özdeş paralel bağlantıda ideal uç gerilimi tek üreteç kadardır.",
+    "example": "1,5 V’luk iki pil aynı yönde seri bağlanırsa gerilim nedir?",
+    "solution": "1,5 + 1,5 = 3 V.",
+    "question": "Özdeş iki ideal 1,5 V pil paralel bağlanırsa uç gerilimi nedir?",
+    "correct": "1,5 V",
+    "wrong": "3 V",
+    "explanation": "Paralel kollarda uçlar aynı potansiyel farkına sahiptir."
+  },
+  "fizik-tyt-cde775ea-1730-4709-9d11-08dc086eb842": {
+    "id": "fizik-tyt-cde775ea-1730-4709-9d11-08dc086eb842",
+    "categoryId": "mebi.tyt.fizik.cde775ea-1730-4709-9d11-08dc086eb842",
+    "title": "Elektrik Enerjisi, Elektriksel Güç ve Lamba Parlaklıkları",
+    "exam": "TYT",
+    "unit": "Elektrik ve Manyetizma",
+    "source": {
+      "url": "https://ogm-large-cdn.eba.gov.tr/mebi/pdf/129f0d7902.pdf",
+      "sha256": "3e335a3c4ea073c42d5a54f029d18d1a386b9cf56ded29f8b5f8d0546aa787a6"
+    },
+    "rule": "Elektriksel güç P = VI. Aynı tür lambalarda daha büyük güç daha parlak yanmaya karşılık gelir.",
+    "example": "6 V ile 2 A çeken lamba kaç watt güç harcar?",
+    "solution": "6 × 2 = 12 W.",
+    "question": "12 W lamba 5 saniye yanarsa kaç joule harcar?",
+    "correct": "60 J",
+    "wrong": "2,4 J",
+    "explanation": "Enerji güç ile sürenin çarpımıdır."
+  },
+  "fizik-tyt-5ebd1a19-1258-471c-9d12-08dc086eb842": {
+    "id": "fizik-tyt-5ebd1a19-1258-471c-9d12-08dc086eb842",
+    "categoryId": "mebi.tyt.fizik.5ebd1a19-1258-471c-9d12-08dc086eb842",
+    "title": "Mıknatıslar ve Manyetik Alan",
+    "exam": "TYT",
+    "unit": "Elektrik ve Manyetizma",
+    "source": {
+      "url": "https://ogm-large-cdn.eba.gov.tr/mebi/pdf/00d222dc7d.pdf",
+      "sha256": "bb7e1cc0714582d41dde9ba6906817190ca96a728ae38ac559456a887278e2ac"
+    },
+    "rule": "Mıknatıs dışında alan çizgileri kuzeyden güneye yönelir. Kutuplar çift hâlinde bulunur.",
+    "example": "Bir çubuk mıknatıs ikiye bölünürse ne oluşur?",
+    "solution": "Her parça kendi kuzey ve güney kutbu olan bir mıknatıstır.",
+    "question": "İki kuzey kutbu yaklaştırılırsa ne olur?",
+    "correct": "Birbirini iter",
+    "wrong": "Birbirini çeker",
+    "explanation": "Aynı isimli manyetik kutuplar itişir."
+  },
+  "fizik-tyt-6d37589a-dfc6-4b5e-9d13-08dc086eb842": {
+    "id": "fizik-tyt-6d37589a-dfc6-4b5e-9d13-08dc086eb842",
+    "categoryId": "mebi.tyt.fizik.6d37589a-dfc6-4b5e-9d13-08dc086eb842",
+    "title": "Akım ve Manyetik Alan",
+    "exam": "TYT",
+    "unit": "Elektrik ve Manyetizma",
+    "source": {
+      "url": "https://ogm-large-cdn.eba.gov.tr/mebi/pdf/69c5d7efc3.pdf",
+      "sha256": "29de68466caf682d767aede61bba764059466363f29fed9dca288683979fe5d9"
+    },
+    "rule": "Akım taşıyan düz tel çevresinde dairesel manyetik alan oluşur. Yön sağ el kuralıyla bulunur.",
+    "example": "Akım büyür, telden uzaklık sabit kalırsa alan ne olur?",
+    "solution": "Manyetik alanın büyüklüğü artar.",
+    "question": "Akımın yönü ters çevrilirse alanın yönü ne olur?",
+    "correct": "Ters döner",
+    "wrong": "Aynı kalır",
+    "explanation": "Sağ el kuralında başparmak ters dönünce kıvrılan parmakların yönü de ters olur."
+  },
+  "fizik-tyt-c48fca6f-e5c8-492c-9cdf-08dc086eb842": {
+    "id": "fizik-tyt-c48fca6f-e5c8-492c-9cdf-08dc086eb842",
+    "categoryId": "mebi.tyt.fizik.c48fca6f-e5c8-492c-9cdf-08dc086eb842",
+    "title": "Basınç Kavramı, Katılarda Basınç ve Basınç Kuvveti",
+    "exam": "TYT",
+    "unit": "Basınç ve Kaldırma Kuvveti",
+    "source": {
+      "url": "https://ogm-large-cdn.eba.gov.tr/mebi/pdf/07bb4061a4.pdf",
+      "sha256": "177104dd333bf702d1d01a9f2e602ef39a697c966327d106257d3327335b44d4"
+    },
+    "rule": "Yüzeye dik kuvvetin alana oranı basınçtır. Alan artarsa aynı kuvvet daha düşük basınç doğurur.",
+    "example": "100 N kuvvet 0,20 m² yüzeye etki ederse basınç kaçtır?",
+    "solution": "100 ÷ 0,20 = 500 Pa.",
+    "question": "Temas alanı yarıya inerse aynı ağırlıkla basınç nedir?",
+    "correct": "1000 Pa",
+    "wrong": "250 Pa",
+    "explanation": "Basınç temas alanıyla ters orantılıdır."
+  },
+  "fizik-tyt-f4923265-b43d-4802-9d15-08dc086eb842": {
+    "id": "fizik-tyt-f4923265-b43d-4802-9d15-08dc086eb842",
+    "categoryId": "mebi.tyt.fizik.f4923265-b43d-4802-9d15-08dc086eb842",
+    "title": "Durgun Sıvılarda Basınç ve Basınç Kuvveti, Pascal Prensibi",
+    "exam": "TYT",
+    "unit": "Basınç ve Kaldırma Kuvveti",
+    "source": {
+      "url": "https://ogm-large-cdn.eba.gov.tr/mebi/pdf/665930e772.pdf",
+      "sha256": "23130b12df943ffc981ec14a9f6b4cb316e20aaaffd0403bd2f9eb4200e9bb36"
+    },
+    "rule": "Açık yüzeyden h derinde sıvının gösterge basıncı ρgh’dir. Kapalı akışkana uygulanan ek basınç her yöne iletilir.",
+    "example": "Aynı sıvıda 2 m derinlikte gösterge basıncı 1 m’ye göre nasıldır?",
+    "solution": "Derinlik iki katı olduğundan sıvı basıncı iki katıdır.",
+    "question": "İdeal hidrolikte çıkış pistonu alanı girişin 5 katıysa kuvvet kaç kat olur?",
+    "correct": "5 kat",
+    "wrong": "1/5 kat",
+    "explanation": "Aynı P ile F = PA olduğundan daha geniş piston daha büyük kuvvet verir."
+  },
+  "fizik-tyt-a425dbcc-d785-49bd-9d16-08dc086eb842": {
+    "id": "fizik-tyt-a425dbcc-d785-49bd-9d16-08dc086eb842",
+    "categoryId": "mebi.tyt.fizik.a425dbcc-d785-49bd-9d16-08dc086eb842",
+    "title": "Gaz Basıncı, Atmosfer Basıncı ve Basınç Ölçen Aletler",
+    "exam": "TYT",
+    "unit": "Basınç ve Kaldırma Kuvveti",
+    "source": {
+      "url": "https://ogm-large-cdn.eba.gov.tr/mebi/pdf/db9e8fba55.pdf",
+      "sha256": "9ce5cc6f3739a1d1941db69418c12faac0b7bce8be70c86e5c3d00e3c177e0d8"
+    },
+    "rule": "Barometre atmosfer basıncını, açık uçlu manometre gaz ile atmosfer arasındaki basınç farkını ölçer.",
+    "example": "Cıvalı barometrede atmosfer basıncı azalırsa sütun nasıl değişir?",
+    "solution": "P = ρgh olduğundan sütun yüksekliği azalır.",
+    "question": "Gaz tarafındaki manometre seviyesi daha aşağıdaysa gaz basıncı atmosferden nasıldır?",
+    "correct": "Daha büyüktür",
+    "wrong": "Daha küçüktür",
+    "explanation": "Gaz daha büyük basınçla kendi kolunun sıvısını aşağı iter."
+  },
+  "fizik-tyt-7231e917-e35e-4613-9d17-08dc086eb842": {
+    "id": "fizik-tyt-7231e917-e35e-4613-9d17-08dc086eb842",
+    "categoryId": "mebi.tyt.fizik.7231e917-e35e-4613-9d17-08dc086eb842",
+    "title": "Akışkan Basıncı (Bernoulli İlkesi)",
+    "exam": "TYT",
+    "unit": "Basınç ve Kaldırma Kuvveti",
+    "source": {
+      "url": "https://ogm-large-cdn.eba.gov.tr/mebi/pdf/206d81ab26.pdf",
+      "sha256": "a29c9e47daaaac22e1b467ec1d0a9cecf979212fe20d6435b2ff1f3fabc861f3"
+    },
+    "rule": "İdeal, kararlı akışta ve aynı yükseklikte hız arttığında statik basınç azalır. Kesit küçülürse sıkıştırılamayan akışkan hızlanır.",
+    "example": "Kesiti yarıya düşen boruda su hızı ne olur?",
+    "solution": "Debi Av korunur; hız iki katına çıkar.",
+    "question": "Aynı yükseklikte dar bölümün statik basıncı geniş bölüme göre nedir?",
+    "correct": "Daha düşük",
+    "wrong": "Daha yüksek",
+    "explanation": "Bernoulli denkleminde hız terimi artışı basınçla dengelenir."
+  },
+  "fizik-tyt-60627fab0e22c302995a": {
+    "id": "fizik-tyt-60627fab0e22c302995a",
+    "categoryId": "excel.tyt.fizik.60627fab0e22c302995a",
+    "title": "Kaldırma Kuvveti",
+    "exam": "TYT",
+    "unit": "Basınç ve Kaldırma Kuvveti",
+    "source": {
+      "url": "https://ogm-large-cdn.eba.gov.tr/mebi/pdf/f8a3d12691.pdf",
+      "sha256": "c55a172d381b776edae1e62ec3a1bed374e321a0fe9c4f8554c59581560f5408"
+    },
+    "rule": "Arşimet ilkesine göre kaldırma kuvveti yer değiştiren akışkanın ağırlığıdır. Dengeyle yüzen cismin kaldırma kuvveti ağırlığına eşittir.",
+    "example": "Aynı cisim denizde ve tatlı suda yüzüyor. Hangisinde daha az hacim batar?",
+    "solution": "Deniz suyu daha yoğun olduğu için aynı ağırlığı daha küçük batan hacim dengeler.",
+    "question": "Tam batmış cisim daha yoğun sıvıya alınırsa kaldırma kuvveti ne olur?",
+    "correct": "Artar",
+    "wrong": "Değişmez",
+    "explanation": "F = ρgV; batan hacim sabitken yoğunluk artar."
+  },
+  "fizik-tyt-abe8fbdb-94e4-42e8-9ce4-08dc086eb842": {
+    "id": "fizik-tyt-abe8fbdb-94e4-42e8-9ce4-08dc086eb842",
+    "categoryId": "mebi.tyt.fizik.abe8fbdb-94e4-42e8-9ce4-08dc086eb842",
+    "title": "Dalgalarda Temel Kavramlar ve Özellikleri",
+    "exam": "TYT",
+    "unit": "Dalgalar",
+    "source": {
+      "url": "https://ogm-large-cdn.eba.gov.tr/mebi/pdf/c2dd01fba2.pdf",
+      "sha256": "71423899da999bbbb943e28f99dd7d9218ae35fef4ffdc073b1a88a10476745b"
+    },
+    "rule": "Dalgalar enerji taşır. Dalga hızı frekans ile dalga boyunun çarpımıdır.",
+    "example": "Dalga boyu 2 m, frekansı 3 Hz olan dalganın hızı nedir?",
+    "solution": "2 × 3 = 6 m/s.",
+    "question": "Aynı ortamda frekans iki katına çıkarılırsa dalga boyu nedir?",
+    "correct": "Yarısı",
+    "wrong": "İki katı",
+    "explanation": "Hız sabitken λ = v/f."
+  },
+  "fizik-tyt-99c5ce98-a689-437a-9d1a-08dc086eb842": {
+    "id": "fizik-tyt-99c5ce98-a689-437a-9d1a-08dc086eb842",
+    "categoryId": "mebi.tyt.fizik.99c5ce98-a689-437a-9d1a-08dc086eb842",
+    "title": "Yay Dalgalarının Hızı ve Yansıması",
+    "exam": "TYT",
+    "unit": "Dalgalar",
+    "source": {
+      "url": "https://ogm-large-cdn.eba.gov.tr/mebi/pdf/715230e0a1.pdf",
+      "sha256": "dd31d4fb3497b35e126efedcc2618fd23c3abe0ee3bdbc67e4f70975dc28fe4a"
+    },
+    "rule": "İdeal gerilmiş ipte hız gerilim ve birim uzunluk kütlesine bağlıdır. Sabit uç atmayı ters, serbest uç düz yansıtır.",
+    "example": "Yukarı yönlü atma sabit uca ulaşırsa hangi yönde yansır?",
+    "solution": "Atma baş aşağı, yani aşağı yönlü yansır.",
+    "question": "Aynı atma serbest uca ulaşırsa ne olur?",
+    "correct": "Ters dönmeden yansır",
+    "wrong": "Aşağı yönlü yansır",
+    "explanation": "Serbest uç hareket edebilir ve yansımada işaret değişmez."
+  },
+  "fizik-tyt-31a48106-9d76-4026-9d1b-08dc086eb842": {
+    "id": "fizik-tyt-31a48106-9d76-4026-9d1b-08dc086eb842",
+    "categoryId": "mebi.tyt.fizik.31a48106-9d76-4026-9d1b-08dc086eb842",
+    "title": "Yay Dalgalarının Farklı Ortamlara Geçişi ve Yay Dalgalarının Girişimi",
+    "exam": "TYT",
+    "unit": "Dalgalar",
+    "source": {
+      "url": "https://ogm-large-cdn.eba.gov.tr/mebi/pdf/189682471a.pdf",
+      "sha256": "6ad4fb735026f843e9ab5d2947bf32550de4a2b7e7c1b3b5278b98e634847499"
+    },
+    "rule": "Ortam sınırında frekans kaynağa bağlı kalır; hızla dalga boyu değişebilir. Örtüşen atmaların yer değiştirmeleri cebirsel toplanır.",
+    "example": "+3 cm ve −2 cm atmaları aynı noktada örtüşürse sonuç nedir?",
+    "solution": "+3 − 2 = +1 cm.",
+    "question": "Dalga daha yavaş ortama geçerse frekans ve dalga boyu nasıl değişir?",
+    "correct": "Frekans sabit, dalga boyu azalır",
+    "wrong": "Frekans azalır, dalga boyu sabit",
+    "explanation": "Kaynak frekansı belirler; λ = v/f."
+  },
+  "fizik-tyt-c2eb5895-7923-4eb4-9d1c-08dc086eb842": {
+    "id": "fizik-tyt-c2eb5895-7923-4eb4-9d1c-08dc086eb842",
+    "categoryId": "mebi.tyt.fizik.c2eb5895-7923-4eb4-9d1c-08dc086eb842",
+    "title": "Su Dalgalarının Özellikleri ve Yansıması",
+    "exam": "TYT",
+    "unit": "Dalgalar",
+    "source": {
+      "url": "https://ogm-large-cdn.eba.gov.tr/mebi/pdf/aa01a35c23.pdf",
+      "sha256": "389a831912bec3ed4ebaa1b4c4eec7db9da8b96aa4b0d6a26c7d513fe2ab1482"
+    },
+    "rule": "Dalga cephesi ilerleme doğrultusuna diktir. Düz engelde gelme ve yansıma açıları normale göre eşittir.",
+    "example": "Dalga normale 30° ile gelirse yansıma açısı nedir?",
+    "solution": "Yansıma açısı normale göre 30°’dir.",
+    "question": "Dalga normale dik doğrultuda mı, normal boyunca mı gelirse geldiği yolu geri izler?",
+    "correct": "Normal boyunca gelirse",
+    "wrong": "Normalle 45° yaparsa",
+    "explanation": "Normal doğrultusunda açı 0°’dir."
+  },
+  "fizik-tyt-f66a2052-eead-4f4c-9d1d-08dc086eb842": {
+    "id": "fizik-tyt-f66a2052-eead-4f4c-9d1d-08dc086eb842",
+    "categoryId": "mebi.tyt.fizik.f66a2052-eead-4f4c-9d1d-08dc086eb842",
+    "title": "Su Dalgalarının Hızı ve Kırılması",
+    "exam": "TYT",
+    "unit": "Dalgalar",
+    "source": {
+      "url": "https://ogm-large-cdn.eba.gov.tr/mebi/pdf/17c2801927.pdf",
+      "sha256": "42344654ed9ad5524241a4a7ade09b051f37950d47d05c82180a8110eb91a028"
+    },
+    "rule": "Okul tipi dalga leğeninde su dalgaları sığ bölgede daha yavaştır. Sınırda frekans korunur.",
+    "example": "Dalga derinden sığa geçip hızı yarıya düşerse dalga boyu ne olur?",
+    "solution": "Frekans değişmediği için dalga boyu da yarıya iner.",
+    "question": "Eğik gelen dalga daha yavaş bölgeye girerken normalle yaptığı açı ne olur?",
+    "correct": "Küçülür",
+    "wrong": "Büyür",
+    "explanation": "Hız düşüşü ışın doğrultusunu normale yaklaştırır."
+  },
+  "fizik-tyt-ee415160-edff-4135-9d1e-08dc086eb842": {
+    "id": "fizik-tyt-ee415160-edff-4135-9d1e-08dc086eb842",
+    "categoryId": "mebi.tyt.fizik.ee415160-edff-4135-9d1e-08dc086eb842",
+    "title": "Ses Dalgaları",
+    "exam": "TYT",
+    "unit": "Dalgalar",
+    "source": {
+      "url": "https://ogm-large-cdn.eba.gov.tr/mebi/pdf/6c0b3846d2.pdf",
+      "sha256": "528b5170baede7b710d87559fe66ef892a9864c823a8fba4f6c882bbe95841c9"
+    },
+    "rule": "Ses mekanik dalgadır ve bir ortam gerekir. Perde frekansa, şiddet genlikle ilişkili enerjiye bağlıdır.",
+    "example": "Aynı şiddette iki sesin frekansları 200 ve 400 Hz. Hangisi daha tizdir?",
+    "solution": "400 Hz daha yüksek frekanstır ve daha tiz duyulur.",
+    "question": "Ses vakumda yayılır mı?",
+    "correct": "Hayır",
+    "wrong": "Evet, yalnız daha yavaş",
+    "explanation": "Mekanik titreşimi iletecek parçacık yoktur."
+  },
+  "fizik-tyt-2b7bc55d-61c9-474c-9d1f-08dc086eb842": {
+    "id": "fizik-tyt-2b7bc55d-61c9-474c-9d1f-08dc086eb842",
+    "categoryId": "mebi.tyt.fizik.2b7bc55d-61c9-474c-9d1f-08dc086eb842",
+    "title": "Deprem Dalgaları",
+    "exam": "TYT",
+    "unit": "Dalgalar",
+    "source": {
+      "url": "https://ogm-large-cdn.eba.gov.tr/mebi/pdf/1d9dd0be45.pdf",
+      "sha256": "b31d707b17b7b6cccf45f342fc5031b752d639a785f796b5826655670869afeb"
+    },
+    "rule": "P dalgaları boyuna ve genellikle daha hızlıdır. S dalgaları enine, sıvıda yayılmaz. Yüzey dalgaları yüzey boyunca ilerler.",
+    "example": "Bir istasyona ilk ulaşan P mi S mi olur?",
+    "solution": "P daha hızlı olduğundan önce gelir.",
+    "question": "S dalgası sıvı dış çekirdekten geçer mi?",
+    "correct": "Hayır",
+    "wrong": "Evet",
+    "explanation": "Sıvı kayma gerilimini taşıyamaz."
+  },
+  "fizik-tyt-e4110177-c5e1-40b2-9cec-08dc086eb842": {
+    "id": "fizik-tyt-e4110177-c5e1-40b2-9cec-08dc086eb842",
+    "categoryId": "mebi.tyt.fizik.e4110177-c5e1-40b2-9cec-08dc086eb842",
+    "title": "Işık, Işık Şiddeti, Işık Akısı ve Aydınlanma Şiddeti",
+    "exam": "TYT",
+    "unit": "Optik",
+    "source": {
+      "url": "https://ogm-large-cdn.eba.gov.tr/mebi/pdf/9267e611e5.pdf",
+      "sha256": "05a421120e90a253fe3e6fd372992261cac98a8d8d26c1762b14b2e0cb8a76f5"
+    },
+    "rule": "Noktasal kaynak için ışınlara dik yüzeyde aydınlanma E = I/r². Işık akısı bir yüzeye ulaşan toplam ışık miktarını ölçer.",
+    "example": "Uzaklık 1 m’den 2 m’ye çıkarıldığında aydınlanma nedir?",
+    "solution": "Aydınlanma ilk değerin 1/4’üdür.",
+    "question": "Işık şiddeti ikiye katlanır, uzaklık değişmezse aydınlanma nedir?",
+    "correct": "İki katına çıkar",
+    "wrong": "Dört katına çıkar",
+    "explanation": "Aydınlanma kaynak şiddetiyle doğru orantılıdır."
+  },
+  "fizik-tyt-8d1938ed-2e9d-4bdd-9d20-08dc086eb842": {
+    "id": "fizik-tyt-8d1938ed-2e9d-4bdd-9d20-08dc086eb842",
+    "categoryId": "mebi.tyt.fizik.8d1938ed-2e9d-4bdd-9d20-08dc086eb842",
+    "title": "Gölge",
+    "exam": "TYT",
+    "unit": "Optik",
+    "source": {
+      "url": "https://ogm-large-cdn.eba.gov.tr/mebi/pdf/a7ac86c586.pdf",
+      "sha256": "9be1b9b036fb8525031d9bae15fd465a76885afe00d5cdc8338d41870680ceff"
+    },
+    "rule": "Işık homojen ortamda doğrusal yayılır. Uzamlı kaynağın yalnız bir kısmının göründüğü yerde yarı gölge oluşur.",
+    "example": "Noktasal bir kaynakla opak engelin arkasında yarı gölge görülür mü?",
+    "solution": "İdeal noktasal kaynak ya tümüyle görünür ya hiç görünmez; yarı gölge yoktur.",
+    "question": "Uzamlı kaynağın bir bölümü engelleniyorsa perde bölgesi nedir?",
+    "correct": "Yarı gölge",
+    "wrong": "Tam gölge",
+    "explanation": "Kaynağın bir kısmından ışık ulaşır."
+  },
+  "fizik-tyt-b40b7540-e7b4-43c1-9d21-08dc086eb842": {
+    "id": "fizik-tyt-b40b7540-e7b4-43c1-9d21-08dc086eb842",
+    "categoryId": "mebi.tyt.fizik.b40b7540-e7b4-43c1-9d21-08dc086eb842",
+    "title": "Işığın Yansıması ve Düzlem Aynalar",
+    "exam": "TYT",
+    "unit": "Optik",
+    "source": {
+      "url": "https://ogm-large-cdn.eba.gov.tr/mebi/pdf/953bff0a4b.pdf",
+      "sha256": "7eefc85e9431433a70727aae84f57bb32e52e94c95850e113ef98de2c4bf57fd"
+    },
+    "rule": "Açı normale göre ölçülür. Düzlem aynada görüntü sanal, düz ve cisimle aynı boydadır.",
+    "example": "Cisim aynaya 2 m uzakta; görüntü cisimden kaç m ötede görünür?",
+    "solution": "Görüntü aynanın 2 m arkasında; cisim-görüntü arası 4 m’dir.",
+    "question": "Cisim aynaya 1 m yaklaşırsa cisim-görüntü uzaklığı ne kadar azalır?",
+    "correct": "2 m",
+    "wrong": "1 m",
+    "explanation": "Aynanın her iki tarafındaki uzaklık 1 m azalır."
+  },
+  "fizik-tyt-e02f14b7-83e9-4f55-9d23-08dc086eb842": {
+    "id": "fizik-tyt-e02f14b7-83e9-4f55-9d23-08dc086eb842",
+    "categoryId": "mebi.tyt.fizik.e02f14b7-83e9-4f55-9d23-08dc086eb842",
+    "title": "Küresel Aynaların Özellikleri ve Küresel Aynalarda Özel Işınlar",
+    "exam": "TYT",
+    "unit": "Optik",
+    "source": {
+      "url": "https://ogm-large-cdn.eba.gov.tr/mebi/pdf/ae7df41d29.pdf",
+      "sha256": "b0adc77f0c4b653f39b3ff1e20da34c1d278fb47ae5ce5b955bf307b8c4cb390"
+    },
+    "rule": "Çukur ayna asal eksene paralel gelen ışını odaktan geçirir. Tümsek aynada yansıyan ışının uzantısı sanal odaktan geçer.",
+    "example": "Küresel aynada eğrilik yarıçapı 40 cm ise odak uzaklığının büyüklüğü nedir?",
+    "solution": "Küçük açıklık yaklaşımında f = R/2 = 20 cm.",
+    "question": "Çukur aynanın merkezinden gelen ışın nasıl yansır?",
+    "correct": "Kendi üzerinden geri döner",
+    "wrong": "Asal eksene paralel çıkar",
+    "explanation": "Eğrilik merkezine giden ışın yüzeye normal gelir."
+  },
+  "fizik-tyt-dbb1a626-25c9-4f72-9d24-08dc086eb842": {
+    "id": "fizik-tyt-dbb1a626-25c9-4f72-9d24-08dc086eb842",
+    "categoryId": "mebi.tyt.fizik.dbb1a626-25c9-4f72-9d24-08dc086eb842",
+    "title": "Küresel Aynalarda Görüntü Oluşumu",
+    "exam": "TYT",
+    "unit": "Optik",
+    "source": {
+      "url": "https://ogm-large-cdn.eba.gov.tr/mebi/pdf/c5f7dbf683.pdf",
+      "sha256": "72a49b6677ac3a505f809fb23f9a060451d0954a3b764c583680e1f0a5c62ed0"
+    },
+    "rule": "Çukur aynada cisim odağın dışındayken gerçek ters, içinde sanal düz görüntü oluşur. Tümsek ayna gerçek cisim için sanal ve küçültür.",
+    "example": "Çukur aynaya merkezde yerleştirilen cismin görüntüsü nerededir?",
+    "solution": "Merkezde, gerçek, ters ve aynı boydadır.",
+    "question": "Çukur aynada cisim tepe ile odak arasındaysa görüntü nedir?",
+    "correct": "Sanal ve düz",
+    "wrong": "Gerçek ve ters",
+    "explanation": "Yansıyan ışınlar ayrılır; geriye uzantıları kesişir."
+  },
+  "fizik-tyt-aa3aa45093beac4342b9": {
+    "id": "fizik-tyt-aa3aa45093beac4342b9",
+    "categoryId": "excel.tyt.fizik.aa3aa45093beac4342b9",
+    "title": "Işığın Kırılması",
+    "exam": "TYT",
+    "unit": "Optik",
+    "source": {
+      "url": "https://ogm-large-cdn.eba.gov.tr/mebi/pdf/70f4a49deb.pdf",
+      "sha256": "91c99cd53fd87e2f2e665c40b894b5f3bf72fe500d03371e1113f3a32138d35a"
+    },
+    "rule": "Kırılmada frekans korunur. Kırılma indisi n = c/v ve Snell bağıntısı n₁ sinθ₁ = n₂ sinθ₂’dir.",
+    "example": "Işık havadan cama eğik girince normale nasıl yönelir?",
+    "solution": "Daha büyük indisli cama girerken açı küçülür; normale yaklaşır.",
+    "question": "Işık yüzeye normal doğrultusunda giriyorsa yön değişir mi?",
+    "correct": "Hayır",
+    "wrong": "Evet, normale yaklaşır",
+    "explanation": "Gelme açısı zaten sıfırdır."
+  },
+  "fizik-tyt-a7b9ec6d-7370-43ee-9d26-08dc086eb842": {
+    "id": "fizik-tyt-a7b9ec6d-7370-43ee-9d26-08dc086eb842",
+    "categoryId": "mebi.tyt.fizik.a7b9ec6d-7370-43ee-9d26-08dc086eb842",
+    "title": "Tam Yansıma, Sınır Açısı ve Görünür Uzaklık",
+    "exam": "TYT",
+    "unit": "Optik",
+    "source": {
+      "url": "https://ogm-large-cdn.eba.gov.tr/mebi/pdf/2b19e80ff2.pdf",
+      "sha256": "7a154a2c88bf7772dce94305329f6a9e4709a40159f53f2b7d891e25dfccb6e9"
+    },
+    "rule": "Tam yansıma yüksek indisten düşük indise geçişte gelme açısı sınır açısını aşarsa oluşur. Küçük açıda su altındaki cisim olduğundan sığ görünür.",
+    "example": "Su-hava sınır açısı yaklaşık 49°. Sudan 60° ile gelen ışığa ne olur?",
+    "solution": "Yüksek indisten düşük indise gidiyor ve açı sınırı aşıyor; tam yansıma olur.",
+    "question": "Havadan suya geçerken gelme açısı büyütülerek tam yansıma olur mu?",
+    "correct": "Hayır",
+    "wrong": "Evet",
+    "explanation": "Tam yansıma için ışık büyük indisli tarafta başlamalıdır."
+  },
+  "fizik-tyt-cc9cf725-d629-4dbc-9d27-08dc086eb842": {
+    "id": "fizik-tyt-cc9cf725-d629-4dbc-9d27-08dc086eb842",
+    "categoryId": "mebi.tyt.fizik.cc9cf725-d629-4dbc-9d27-08dc086eb842",
+    "title": "Merceklerin Özellikleri ve Merceklerde Özel Işınlar",
+    "exam": "TYT",
+    "unit": "Optik",
+    "source": {
+      "url": "https://ogm-large-cdn.eba.gov.tr/mebi/pdf/59260e38a7.pdf",
+      "sha256": "bd646df412afba9e2cc243b6784128e673930db48d9be612f695fe977207c8dd"
+    },
+    "rule": "İnce yakınsak merceğe asal eksene paralel gelen ışın karşı odaktan geçer. Iraksak mercekte uzantısı giriş tarafındaki odaktan geçer.",
+    "example": "İnce merceğin optik merkezinden geçen ışına ne olur?",
+    "solution": "İnce mercek yaklaşımında yönünü değiştirmeden çıkar.",
+    "question": "Paralel demeti gerçek odakta toplayan mercek hangisidir?",
+    "correct": "Yakınsak",
+    "wrong": "Iraksak",
+    "explanation": "Iraksak merceğin gerçek ışınları ayrılır."
+  },
+  "fizik-tyt-ff99e87d-21e7-4aa5-9d28-08dc086eb842": {
+    "id": "fizik-tyt-ff99e87d-21e7-4aa5-9d28-08dc086eb842",
+    "categoryId": "mebi.tyt.fizik.ff99e87d-21e7-4aa5-9d28-08dc086eb842",
+    "title": "Merceklerde Görüntü Oluşumu",
+    "exam": "TYT",
+    "unit": "Optik",
+    "source": {
+      "url": "https://ogm-large-cdn.eba.gov.tr/mebi/pdf/528ed7a1c7.pdf",
+      "sha256": "b45e3166aa2d610ea91aeba087dbbfa7f1527ea38346bfac9406e9189c572c59"
+    },
+    "rule": "Yakınsak mercekte odak dışındaki gerçek cisim gerçek ve ters görüntü verir. Odak içinde sanal ve düz görüntü oluşur.",
+    "example": "Cisim yakınsak merceğin 2f uzaklığındaysa görüntü nerededir?",
+    "solution": "Diğer tarafta 2f’de, gerçek ve ters.",
+    "question": "Yakınsak mercek büyüteç olarak kullanılırken cisim nereye konur?",
+    "correct": "Odak uzaklığından daha yakına",
+    "wrong": "2f’nin ötesine",
+    "explanation": "Büyüteç düz sanal görüntü için cismi odak içinde tutar."
+  },
+  "fizik-tyt-9882b4ff-3c2a-448f-9d29-08dc086eb842": {
+    "id": "fizik-tyt-9882b4ff-3c2a-448f-9d29-08dc086eb842",
+    "categoryId": "mebi.tyt.fizik.9882b4ff-3c2a-448f-9d29-08dc086eb842",
+    "title": "Işık Prizmaları",
+    "exam": "TYT",
+    "unit": "Optik",
+    "source": {
+      "url": "https://ogm-large-cdn.eba.gov.tr/mebi/pdf/3ddaeaab6b.pdf",
+      "sha256": "477d37a9574f86378a076c45935b747a0c742d18abff05597c4144dbf3055e7a"
+    },
+    "rule": "Prizma ışığı iki yüzeyde kırar. Normal dağılımda kısa dalga boylu görünür ışığın indisi ve sapması daha büyüktür.",
+    "example": "Beyaz ışığın cam prizmada ayrılmasının nedeni nedir?",
+    "solution": "Camın kırılma indisi dalga boyuna göre değişir.",
+    "question": "Aynı camda mor ve kırmızıdan hangisi genellikle daha çok sapar?",
+    "correct": "Mor",
+    "wrong": "Kırmızı",
+    "explanation": "Normal dağılımda morun indisi daha büyüktür."
+  },
+  "fizik-tyt-fcaa1342-aeac-47c7-9d2a-08dc086eb842": {
+    "id": "fizik-tyt-fcaa1342-aeac-47c7-9d2a-08dc086eb842",
+    "categoryId": "mebi.tyt.fizik.fcaa1342-aeac-47c7-9d2a-08dc086eb842",
+    "title": "Renk",
+    "exam": "TYT",
+    "unit": "Optik",
+    "source": {
+      "url": "https://ogm-large-cdn.eba.gov.tr/mebi/pdf/496defd693.pdf",
+      "sha256": "bf76cb2644fc51e9ec2ad96e152314ad4f003967ad05e63cb7464658a885f814"
+    },
+    "rule": "Işık renkleri toplamsal, boya ve filtre renkleri seçici soğurmaya dayanır. Algılanan renk gelen ve yansıyan ışığa bağlıdır.",
+    "example": "Kırmızı ve yeşil ışık aynı bölgede uygun şiddetlerde birleşirse hangi renk görülür?",
+    "solution": "Toplamsal karışımda sarı görülür.",
+    "question": "İdeal kırmızı cisme yalnız mavi ışık gelirse nasıl görünür?",
+    "correct": "Koyu ya da siyah",
+    "wrong": "Mor",
+    "explanation": "Kırmızı cisim mavi ışığı büyük ölçüde soğurur ve yansıtabileceği kırmızı ışık yoktur."
+  }
+}

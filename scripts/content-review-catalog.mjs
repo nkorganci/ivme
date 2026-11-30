@@ -8,6 +8,7 @@ import { controlledCategory, normaliseTerm, taxonomy, aliasTerm } from './conten
 import movement from '../frontend/src/learn/konu/paketler/fizik-hareket.v2.js';
 import movementRetry from '../frontend/src/learn/konu/paketler/fizik-hareket-yeni-set.js';
 import { AYRILAN_OSYM } from '../frontend/src/learn/konu/v2Kurallari.js';
+import { comparisons, experiments } from '../frontend/src/learn/konu/paketler/fizik-deneyleri.js';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const videos = JSON.parse(fs.readFileSync(path.join(root, 'frontend/src/data/physicsVideos.json'), 'utf8'));
@@ -169,11 +170,43 @@ items.push({
     }))),
   },
 });
+const physicsDrafts = JSON.parse(fs.readFileSync(path.join(root, 'frontend/src/learn/konu/paketler/fizik-dersleri.json'), 'utf8'));
+for (const lesson of Object.values(physicsDrafts)) {
+  const experiment = experiments[lesson.title];
+  const comparison = comparisons[lesson.title];
+  const activity = experiment ? { ...experiment, compute: experiment.compute.toString() } : comparison;
+  const observations = experiment
+    ? [experiment.condition, ...[experiment.min, experiment.initial, experiment.max].map(value =>
+        `${experiment.label}: ${value} ${experiment.unit}. ${experiment.result}: ${Number(experiment.compute(value).toFixed(2))} ${experiment.resultUnit}.`)]
+    : [comparison.condition, comparison.prompt, ...comparison.conditions.map(([name, result]) => `${name} → ${result}`)];
+  items.push({
+    key: `note:topic-package:${lesson.id}`, kind: 'NOTE', exam: lesson.exam, subject: 'Fizik', subjectId: 'fizik',
+    topic: lesson.title, subtopic: '', title: `Fizik ders taslağı · ${lesson.title}`, source: 'Konu paketi · PDF dayanaklı taslak',
+    suggestedCategoryIds: [lesson.categoryId],
+    packageVersion: createHash('sha256').update(JSON.stringify([lesson, activity])).digest('hex'),
+    refs: [{ page: 1, title: 'MEBİ konu özeti', url: lesson.source.url, sha256: lesson.source.sha256 }],
+    lesson: {
+      learn: [lesson.rule], steps: [...observations, lesson.explanation], patterns: [],
+      examples: [{ code: 'Örnek', answer: lesson.example, explanation: lesson.solution },
+        { code: 'Bağımsız deneme', answer: lesson.question, explanation: lesson.correct }],
+    },
+  });
+}
 if (new Set(items.map(i => i.key)).size !== items.length) throw new Error('Duplicate review identity');
 if (new Set(categories.map(c => c.id)).size !== categories.length) throw new Error('Duplicate category identity');
 const destination = path.join(root, 'backend/src/main/resources/content-review-catalog.json');
 const output = JSON.stringify({ version: 2, branches: [...branches.values()], categories, items }, null, 2) + '\n';
+const current = fs.existsSync(destination) ? fs.readFileSync(destination, 'utf8') : null;
 if (process.argv.includes('--check')) {
-  if (fs.readFileSync(destination, 'utf8') !== output) throw new Error('Run node scripts/content-review-catalog.mjs');
-} else fs.writeFileSync(destination, output);
+  if (current !== output) throw new Error('Run node scripts/content-review-catalog.mjs');
+} else if (current !== output) {
+  // The local watcher and manual build can generate this file concurrently.
+  const temporary = `${destination}.${process.pid}.tmp`;
+  try {
+    fs.writeFileSync(temporary, output, { flag: 'wx' });
+    fs.renameSync(temporary, destination);
+  } finally {
+    if (fs.existsSync(temporary)) fs.unlinkSync(temporary);
+  }
+}
 console.log(`Teacher review catalogue: ${branches.size} branches, ${categories.length} categories, ${items.length} structure/video records.`);

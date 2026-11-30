@@ -1,3 +1,5 @@
+import physicsRoutes from '../konu/paketler/fizik-ders-rotalari.json' with { type: 'json' };
+
 // Existing published curriculum identity; a bounded pilot, separate from math mastery.
 export const PHYSICS_PILOT = {
   categoryId: 'excel.tyt.fizik.e8dba464c6b583c83c4c',
@@ -10,4 +12,14 @@ const movementIds = new Set([
   'mebi.tyt.fizik.6db3313d-7385-482d-9cfc-08dc086eb842', // İvme Kavramı
 ]);
 const movementPackage = { categoryId: PHYSICS_PILOT.categoryId, path: '/konuyu-ogrenelim/ogren/fizik-hareket' };
-export const pilotForTopic = topic => topic.ids.some(id => movementIds.has(id)) ? movementPackage : null;
+const physicsLessonIds = new Set(Object.values(physicsRoutes));
+export const hasPhysicsLesson = id => physicsLessonIds.has(id);
+
+export function pilotForTopic(topic) {
+  if (topic.ids.some(id => movementIds.has(id))) return movementPackage;
+  for (const categoryId of topic.ids) {
+    const lessonId = physicsRoutes[categoryId];
+    if (lessonId) return { categoryId, path: `/konuyu-ogrenelim/ogren/${lessonId}` };
+  }
+  return null;
+}

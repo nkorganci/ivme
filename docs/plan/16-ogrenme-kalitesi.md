@@ -368,10 +368,13 @@ seçilen uygun sayfalar, görselleri, bağlı soruları; çok büyükse Ollama'n
 - İçerik devri: `fizik-hareket.v2.js` + `fizik-hareket.v2.olcme.js`: 8 durak, 13 yanılgı döngüsü, 10+10 kavram sorusu, 12 tip tanıma/alıştırma, 10 karma soru, 13 tekrar kartı. Son devam GPT-6 Astra ile yapıldı (Fable çalıştırıldığı iddia edilmez). Uygulamaya bağlı değildir; öğretmen/Opus kabulü yoktur. Kod sınırları ve açık ölçüm koşulları [devir sözleşmesinde](../urun/hareket-v2-icerik-devri.md).
 - Kalan: dört ana yerin ekran tasarımı ve kişisel plan kuralları (model konu onayından sonra); ustalık motoru bağı 16.06.
 
-## 16.05 — Fizik dersi (yöntem v2; modeller tablodaki gibi)
-- İkinci konu Newton'un hareket yasaları (Hareket ve Kuvvet'in kalanı): araç kutusu ve yöntemin yeniden kullanılabildiği burada sınanır; konu başına oturum/token maliyeti ölçülür.
-- Sonra TYT fiziğin kalan üniteleri ön koşul sırası ve sınav ağırlığıyla, ardından AYT. Her konu: konu haritası onayı → paket → denetim.
-- Sözel altın konu (Tarih — Millî Mücadele) fizik yöntemi oturduktan sonra genellemenin ilk sınavıdır (kullanıcı: "şimdilik yalnız fizik").
+## 16.05 — Fizik dersi
+
+- Yayımlı TYT 52 ve AYT 60 fizik kazanım kartı ders açar. İki TYT kartı mevcut Hareket modelini açar. Kalan 110 kart özgün ders taslaklarına bağlıdır. Yayımlı katalog bulunmayan ortamda fizik dersleri haritadaki yerel listeden açılır.
+- Taslaklar tahmin, gözlem, gerekçeli örnek, bağımsız deneme ve kaynak bağlantısı içerir. 77 konu ayarlanabilir hesap modeli, 33 konu iki koşullu gözlem içerir. Newton’un TYT ve AYT kapsamları kendi konu kimlikleriyle açık.
+- PDF kapsamı kaynak envanterindeki kesin konu kimliği ve yerel dosyanın SHA-256 değeri üzerinden denetlenir. Kayıtlı banka sorularına konu filtresiyle gidilir. Ders içindeki denemeler özgün alıştırmadır.
+- Kabul açık. Her paketin öğretmen kararı içerik ve etkinlik sürümüne bağlanır. Hareket modelinin çok aşamalı soru setleri ve gecikmeli öğrenci ölçümü taslaklara ayrıca uygulanır.
+- Sözel konu yaygınlaştırması ayrı kapsamdadır.
 
 ## 16.06 — Ürün kabuğu (Sonnet 5.5 / Sol; ekran denetimi Terra)
 - Dört ana yer ve yönlendirmeler, konu sayfası, blok bileşenleri, Mermaid, bağlantıdan video.

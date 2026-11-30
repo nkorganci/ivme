@@ -223,10 +223,10 @@ export default function TeacherReview() {
   const { data, loading, error, retry, reload } = useAsync(() => api.get(url), [url]);
   const change = patch => { setFilters(f => ({ ...f, ...patch, page: 0 })); setSelected(''); };
   const rows = data?.content || [];
-  const openMovementReview = () => {
-    setSearch('Model ders · Hareket');
+  const openPhysicsReview = q => {
+    setSearch(q);
     setSelected('');
-    setFilters({ ...DEFAULTS, kind: 'NOTE', q: 'Model ders · Hareket' });
+    setFilters({ ...DEFAULTS, kind: 'NOTE', q });
   };
   const next = () => {
     const keys = new Set(rows.map(row => row.key));
@@ -277,7 +277,8 @@ export default function TeacherReview() {
       <button type="button" className="btn btn-secondary btn-sm" aria-pressed={filters.labelState==='ESTIMATED'}
         onClick={()=>change({labelState:filters.labelState==='ESTIMATED'?'':'ESTIMATED'})}>
         {filters.labelState==='ESTIMATED'?'Bütün kayıtları göster':'Tahmini etiketleri göster'}</button></div>
-    {['fizik', 'all'].includes(subjectId) && <button type="button" className="btn btn-secondary" onClick={openMovementReview}>Hareket model dersini incele</button>}
+    {['fizik', 'all'].includes(subjectId) && <button type="button" className="btn btn-secondary" onClick={() => openPhysicsReview('Model ders · Hareket')}>Hareket model dersini incele</button>}
+    {['fizik', 'all'].includes(subjectId) && <button type="button" className="btn btn-secondary" onClick={() => openPhysicsReview('Fizik ders taslağı')}>Fizik ders taslaklarını incele</button>}
     <div className="tabs" role="group" aria-label="Denetim türü">{Object.entries(vocabulary.kinds).map(([key, title]) => <button key={key} className={filters.kind === key ? 'active' : ''}
       aria-pressed={filters.kind === key} onClick={() => change({ kind: key, bank: key === 'QUESTION' ? 'CIKMIS' : '' })}>{title}</button>)}</div>
     <section className="card review-filter-card"><form onSubmit={event => { event.preventDefault(); change({ q: search.trim() }); }}>

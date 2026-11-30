@@ -76,6 +76,10 @@ try {
       await goto('/konuyu-ogrenelim/harita');
       await wait("document.querySelector('.lr-map [role=status]')?.textContent.includes('henüz yayımlanmadı')");
       assert.equal(await evalJs("document.querySelector('.lr-map [role=status] a').getAttribute('href')"), '/calisma/yeni');
+      await evalJs("[...document.querySelectorAll('.lr-map [role=status] a')].find(a => a.textContent.includes('Fizik')).click()");
+      await wait("document.querySelectorAll('[aria-label=\"Fizik dersleri\"] a').length === 51");
+      await evalJs("[...document.querySelectorAll('[aria-label=\"Fizik sınavı\"] button')].find(b => b.textContent === 'AYT').click()");
+      await wait("document.querySelectorAll('[aria-label=\"Fizik dersleri\"] a').length === 60");
       emptyCatalog = false;
       report.push({ mobile, subjects: new Set(categories.map(c => c.subjectId)).size, emptyCatalogHandled: true, passed: true });
     } finally { await browser.close(); }

@@ -4,7 +4,7 @@ Konu anlatımı, laboratuvar, soru kalıbı ve ders yazma kuralları. Hedef: hi�
 
 ## Konu paketi standardı (v1 · 16.04)
 
-**Durum:** model konu TYT Fizik – Hareket (`/konuyu-ogrenelim/ogren/fizik-hareket`) kullanıcı değerlendirmesinde; onaylanmadan ikinci konuya geçilmez. Şema [konu-paketi-v1](../semalar/konu-paketi-v1.schema.json); paket `frontend/src/learn/konu/paketler/<kimlik>.js` (saf veri), sayfa `learn/konu/KonuSayfasi.jsx`, bloklar `learn/konu/bloklar.jsx`. Yeni konu veridir: konuya özel JSX yazılmaz; yeni blok türü en az üç konuda kullanılacaksa eklenir.
+**Durum:** model konu TYT Fizik – Hareket (`/konuyu-ogrenelim/ogren/fizik-hareket`) öğretmen değerlendirmesinde. Diğer yayımlı TYT ve AYT Fizik konu kartlarının PDF dayanaklı ilk taslakları, öğretmen kabulü bekleyen sürümler olarak hazırlanır. Şema [konu-paketi-v1](../semalar/konu-paketi-v1.schema.json); paket `frontend/src/learn/konu/paketler/<kimlik>.js` (saf veri), sayfa `learn/konu/KonuSayfasi.jsx`, bloklar `learn/konu/bloklar.jsx`. Yeni konu veridir: konuya özel JSX yazılmaz; yeni blok türü en az üç konuda kullanılacaksa eklenir.
 
 **Amaç:** öğrenci formülü ezberlemesin; kavramı ayırt etsin, soruyu görünce tipini tanısın ve ilk hamleyi bilsin. Bu yüzden anlatım **soru tiplerinden geriye doğru** kurulur.
 

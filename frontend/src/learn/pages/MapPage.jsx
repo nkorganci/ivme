@@ -1,4 +1,4 @@
-import { useEffect, useRef } from 'react';
+import { lazy, Suspense, useEffect, useRef } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { usePageTitle } from '../../hooks.js';
 import { useLearn } from '../LearnContext.jsx';
@@ -7,6 +7,7 @@ import { pastCount } from '../bank.js';
 import { catalogUnits } from '../catalog.js';
 import { topicMapCatalog, selectTopicMap, topicMapParams, referenceMapUnits, topicSourcesPath } from '../mapNavigation.js';
 import { pilotForTopic } from '../physics/registry.js';
+const FizikDersListesi = lazy(() => import('../konu/FizikDersi.jsx').then(module => ({ default: module.FizikDersListesi })));
 
 const FILTERS = [['', 'Hepsi'], ['TYT', 'TYT'], ['AYT', 'AYT']];
 
@@ -42,7 +43,11 @@ export default function MapPage() {
     <section className="card" role="status">
       <p>Bu sınav için müfredat kataloğu henüz yayımlanmadı.</p>
       <Link to="/calisma/yeni">Soru çöz ve pratik yap</Link>
+      {' · '}<Link to="?ders=fizik">Fizik derslerini aç</Link>
     </section>
+    {params.get('ders') === 'fizik' && <Suspense fallback={<p role="status">Fizik dersleri yükleniyor…</p>}>
+      <FizikDersListesi />
+    </Suspense>}
   </div>;
   const referenceUnits = referenceMapUnits(selection.topics);
   const renderReferenceUnits = () => referenceUnits.map(unit => <section key={unit.id} className="card lr-unit lr-reference-unit">
@@ -51,7 +56,7 @@ export default function MapPage() {
       <div className="lr-reference-topic">
         <span className="lr-concept-title">{topic.name}</span>
         <span className="small muted"><ExamBadges exams={topic.exams} /> {topic.grades.join(', ')}{topic.grades.length > 0 && '. sınıf'}</span>
-        <span className={'lr-status ' + (pilot ? 'lr-status-ready' : 'lr-status-locked')}>{pilot ? 'Model ders' : 'Anlatım hazırlanıyor'}</span>
+        <span className={'lr-status ' + (pilot ? 'lr-status-ready' : 'lr-status-locked')}>{pilot?.path.endsWith('/fizik-hareket') ? 'Model ders' : pilot ? 'Ders taslağı' : 'Anlatım hazırlanıyor'}</span>
         {pilot && <Link to={pilot.path}>Dersi aç →</Link>}
         <Link to={topicSourcesPath(topic)}>Konu kaynaklarını incele →</Link>
       </div>

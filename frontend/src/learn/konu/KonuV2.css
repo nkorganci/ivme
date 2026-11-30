@@ -30,3 +30,5 @@
 .kp-tamamlanan-deney > summary { cursor: pointer; font-weight: 600; margin-bottom: 12px; }
 
 .kp-v2-ana, .kp-etkinlik-rehberi { scroll-margin-top: 80px; }
+
+.fizik-model-slider { display: block; width: 100%; accent-color: var(--navy); }

@@ -97,7 +97,11 @@ test('Hareket ve İvme kartları model dersi açar, kuvvet konuları ayrı kalı
   assert.equal(pilotForTopic({ ids: [PHYSICS_PILOT.categoryId] }).path, lesson);
   for (const topic of unit.topics) {
     const pilot = pilotForTopic({ ids: [topic.categoryId] });
-    assert.equal(pilot?.path ?? null, ['Hareket Kavramları', 'İvme Kavramı'].includes(topic.title) ? lesson : null);
+    if (['Hareket Kavramları', 'İvme Kavramı'].includes(topic.title)) assert.equal(pilot.path, lesson);
+    else {
+      assert.equal(pilot.categoryId, topic.categoryId);
+      assert.notEqual(pilot.path, lesson);
+    }
   }
   assert.equal(pilotForTopic({ ids: ['excel.tyt.matematik.any'] }), null);
 });

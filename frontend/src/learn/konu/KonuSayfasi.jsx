@@ -1,8 +1,9 @@
 // Konu sayfası (v1): bir konu paketini standart akışla çizer.
 // Neden → Gör ve dene → Temel fikir → Birlikte çöz → Püf noktası → Soru tipleri → Kendini sına;
 // sonunda karışık tur, gerçek sorular, tekrar kartları, video ve kaynak sayfaları.
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { lazy, Suspense, useCallback, useEffect, useRef, useState } from 'react';
 import { Link, Navigate, useParams, useSearchParams } from 'react-router-dom';
+import { hasPhysicsLesson } from '../physics/registry.js';
 import { useAuth } from '../../auth.jsx';
 import { Loading } from '../../components/States.jsx';
 import { usePageTitle } from '../../hooks.js';
@@ -17,13 +18,22 @@ import '../physics/physics.css';
 import '../lesson/learning-experience.css';
 import './konu.css';
 
+const FizikDersi = lazy(() => import('./FizikDersi.jsx'));
+
 const SON_BOLUMLER = [['karma', 'Karışık tur'], ['gercek', 'Gerçek sorular'], ['tekrar', 'Tekrar ve kaynak']];
 
 // İlerleme tarayıcıda, kullanıcıya özel anahtarla tutulur. Ustalık motoruna bağlanması 16.06 işidir.
-function useIlerleme(paketId) {
+export function useIlerleme(paketId) {
   const { user } = useAuth();
   const anahtar = `ivme:konu-paketi:${paketId}:${user?.id ?? 'anon'}:v1`;
-  const [durum, setDurum] = useState(() => { try { return JSON.parse(localStorage.getItem(anahtar) ?? '{}'); } catch { return {}; } });
+  const [durum, setDurum] = useState(() => {
+    try {
+      const saved = JSON.parse(localStorage.getItem(anahtar) ?? '{}');
+      return saved && typeof saved === 'object' && !Array.isArray(saved) ? saved : {};
+    } catch {
+      return {};
+    }
+  });
   const yaz = useCallback((bolum, oge, ilkDenemede) => setDurum((onceki) => {
     if (onceki[bolum]?.[oge] !== undefined) return onceki;
     const sonraki = { ...onceki, [bolum]: { ...onceki[bolum], [oge]: ilkDenemede } };
@@ -189,6 +199,9 @@ export default function KonuSayfasi() {
   const bolum = params.get('bolum') ?? 'giris';
   const adimNo = params.get('adim') === 'son' ? 999 : Math.max(0, Number(params.get('adim') ?? 1) - 1);
   useEffect(() => { const baslik = ana.current?.querySelector('.kp-durak-baslik'); if (baslik) { baslik.focus({ preventScroll: true }); ana.current.scrollIntoView({ block: 'start' }); } }, [bolum, adimNo, veri]);
+  if (hasPhysicsLesson(paketId)) return <Suspense fallback={<Loading text="Fizik dersi yükleniyor…" />}>
+    <FizikDersi key={`${paketId}:${user?.id ?? 'anon'}`} id={paketId} />
+  </Suspense>;
   if (!kayit) return <Navigate to={`${BASE}/harita`} replace />;
   if (hata) return <div className="card"><p className="field-error" role="alert">Konu yüklenemedi: {hata.message}</p></div>;
   if (!veri) return <Loading text="Konu yükleniyor…" />;
