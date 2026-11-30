@@ -112,7 +112,7 @@ Değişen puanlar: 10 ve 12 → 2; 1 (B2), 2 ve 3 (A8) 1'de kaldı. Kanıt `test
 | 5 · Örnekler ve geri bildirim | Yanılgıların yeniden sınamaları, çözümlü örnekler ve türetim uygulamaları bağımsız hesapla sınanır. 24 temel çeldirici ayrı geri bildirim taşır. Üç farklı form kullanılır. Doğru şık aynı tipin yeni formunda farklı yere gelir. A8 banka/MEBİ eşlemesi açık. |
 | 6 · Öğretmen incelemesi | Öğretmen Doğrulaması içinde Hareket modeli, PDF sayfaları, örnek çözümler ve bağımsız soru görselleri birlikte açılır. İçerik sürümü değiştiğinde geçmiş karar saklanır ve güncel inceleme tekrar istenir. Gerçek öğretmen kararı açık. |
 | 7 · Ajan üretimi | Mevcut [kanıt hattı](../tarifler/konu-paketi.md) kullanılacak. Yazar yalnız kanıt paketinden iddia çıkarır. Ayrı denetçi kaynak sayfasını açar, soruları önce kendi çözer ve her bulguya blok veya soru kimliği ekler. 16.07'nin Hareket v2 paketiyle uçtan uca doğrulaması açık. |
-| 8 · Kalıcılık | Aşağıdaki ölçüm protokolü uygulanacak. Gerçek sonuç ve karar bekliyor. |
+| 8 · Kalıcılık | Ölçüm protokolü ve sürüme bağlı kabul raporu hazır. Gerçek sonuç ve karar bekliyor. |
 | 9 · Yaygınlaştırma | Hareket kabulünden sonra Newton yasaları. İkinci kabulden sonra Türkçe paragrafta metinden kanıt seçme etkinliği. Branş öğretmeni, aynı rubrik ve yeterli kaynakla geçişi onaylar. |
 | 10 · Ders yükü | 34 ham dosyanın tarayıcıda toplu ayrıştırılması yerine derleme çıktısı dizini ve seçilen ders için ayrı yükleme kullanılır. Aynı Vite komutuyla öğrenme bağlamı dosyası gzip olarak 493,46 kB’den 113,57 kB’ye indi. Bu değer derleme dosyasına aittir. Cihazdaki ilk etkileşim süresi henüz ölçülmedi. |
 | 11 · PDF üstverisi | Görüntüleyici kaynak öğesini bir kez okur ve başlığı ile bağlam bağlantılarını aynı yanıtla gösterir. PDF dosya doğrulaması ayrı kalır. |
@@ -126,6 +126,8 @@ Dağıtılan Git commit kimliğini ve ders adını kaydet. Derste OGM 416 s. 1 i
 ### Öğrenci ölçüm protokolü
 
 Öğretmenle onaylanacak başlangıç eşiği en az 10 eşleştirilmiş öğrenci, 7 ± 1 gün sonra görülmemiş yardımsız sorularda en az %70 doğruluk ve aynı kazanımlara ait ön teste göre en az 15 yüzde puan artıştır. Sayıları pilot başlamadan kaydet. Öğrenciye ön test, ders sonu görülmemiş görev ve gecikmeli eşdeğer görev ver. Önceden görülmüş, ipuçlu, eksik ve tamamlanan denemeleri ayrı say. İlk tıklama, görevi tamamlama ve yanlış dönüşleri eski ve yeni menüde aynı görevle gözlemle. Karar belgesine doğru sayısını, paydaları, kayıp öğrencileri ve öğretmen gerekçesini yaz. Öğretmen kabulü ve ölçüm eşiği sağlanınca ikinci konu kararı alınır.
+
+Raporu `python -X utf8 scripts/hareket-pilot-kabul.py --inceleme inceleme.json --olcum olcum.json` ile üret. İnceleme dosyası Öğretmen Doğrulaması ekranındaki dışa aktarımdır. Ölçüm JSON'unda `paketSurumu`, önceden kaydedilmiş `esik` (`ogrenci`, `dogruluk`, `artis`, `minGun`, `maxGun`) ve `katilimcilar` bulunur. Her satırda anonim `kod`, `on` (`dogru`, `toplam`) ve `gecikmeli` (`dogru`, `toplam`, `gun`, `gorulmemis`, `yardimsiz`) kullanılır. Eksik aşamayı boş bırak. Rapor eşleşen paydaları ve dışlama sayısını gösterir. Geçerli bir öğretmen kararı ve ölçüm sağlanırsa ikinci pilot için karar kayda geçirilebilir.
 
 ### Eski girişler ve saklama kararı
 
