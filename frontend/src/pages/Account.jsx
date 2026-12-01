@@ -127,13 +127,13 @@ export default function Account() {
       <p className="muted lead">
         {user.username} · {user.email}
       </p>
-      {user.role === 'USER' && user.contactComplete && <section className="card account-history">
+      {user.role === 'USER' && (user.contactComplete || user.localTestSession) && <section className="card account-history">
         <h2>Çalışma geçmişin</h2>
         <p className="muted">Pratik oturumlarına dön veya tamamlananların sonucuna bak.</p>
         <Link to="/gecmis?tab=practice" className="btn btn-secondary">{STATISTICS_LABEL}</Link>
       </section>}
-      {user.passwordChangeRequired && <Alert type="error">Bu hesap geçici bir şifre kullanıyor. Canlı yayından önce burada en az 8 karakterlik yeni bir şifre belirle.</Alert>}
-      {!user.contactComplete && user.role === 'USER' &&
+      {!user.localTestSession && user.passwordChangeRequired && <Alert type="error">Bu hesap geçici bir şifre kullanıyor. Canlı yayından önce burada en az 8 karakterlik yeni bir şifre belirle.</Alert>}
+      {!user.localTestSession && !user.contactComplete && user.role === 'USER' &&
         <Alert type="error">Devam etmek için e-posta ve cep telefonu bilgilerini kaydet.</Alert>}
       {!contactReady ? <Loading text="İletişim bilgileri yükleniyor…" /> : (
         <form className="card form-card" onSubmit={saveContact} noValidate>

@@ -3,6 +3,7 @@ import { Link, Navigate, useLocation } from 'react-router-dom';
 import { useAuth } from '../auth.jsx';
 import { usePageTitle } from '../hooks.js';
 import AuthCard from '../components/AuthCard.jsx';
+import DevAccountSwitcher from '../components/DevAccountSwitcher.jsx';
 import { Field } from '../components/Field.jsx';
 import { Alert } from '../components/States.jsx';
 
@@ -48,6 +49,7 @@ export default function Login() {
         </>
       }
     >
+      <DevAccountSwitcher inline />
       <form onSubmit={submit} noValidate>
         <Field label="Kullanıcı adı veya e-posta" autoComplete="username" autoFocus value={form.login} onChange={set('login')} error={errors.login} />
         <Field label="Şifre" type="password" autoComplete="current-password" value={form.password} onChange={set('password')} error={errors.password} />

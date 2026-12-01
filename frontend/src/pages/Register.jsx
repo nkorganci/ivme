@@ -17,6 +17,7 @@ export default function Register() {
   const [error, setError] = useState('');
   const [busy, setBusy] = useState(false);
   const [submitted, setSubmitted] = useState(false);
+  const [localLink, setLocalLink] = useState('');
 
   const link = new URLSearchParams(location.hash.slice(1));
   const signupToken = link.get('kayit');
@@ -28,7 +29,13 @@ export default function Register() {
     setError('');
     try {
       if (existingToken) await api.post('/api/auth/email-verification/confirm', { token: existingToken });
-      else await api.post('/api/auth/email-verification', { email: form.email.trim() });
+      else {
+        const result = await api.post('/api/auth/email-verification', { email: form.email.trim() });
+        if (result?.localLink) {
+          setLocalLink(result.localLink);
+          return;
+        }
+      }
       setSubmitted(true);
     } catch (err) {
       setError(err.message);
@@ -45,7 +52,9 @@ export default function Register() {
   if (user && !existingToken) return <Navigate to={from} replace />;
   if (!signupToken || existingToken) return (
     <AuthCard title="E-posta doğrulama" footer={<Link to={user ? "/eposta-dogrula" : "/giris"}>{user ? "Hesabıma dön" : "Giriş yap"}</Link>}>
-      {submitted ? <Alert type="success">{existingToken
+      {localLink && !signupToken && !existingToken
+        ? <p>Yerel ortamda kayda devam etmek için <Link to={localLink}>doğrulama bağlantısını aç</Link>.</p>
+        : submitted ? <Alert type="success">{existingToken
         ? 'E-posta adresin doğrulandı.'
         : 'Adres yeni kayıt için uygunsa doğrulama bağlantısı e-posta kutuna ulaşacak.'}</Alert>
         : <form onSubmit={verify}>

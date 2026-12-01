@@ -1,5 +1,5 @@
 import { lazy, Suspense } from 'react';
-import { Navigate, Route, Routes, useLocation } from 'react-router-dom';
+import { Navigate, Route, Routes, useLocation, useMatch } from 'react-router-dom';
 import Layout from './components/Layout.jsx';
 import StudentAccountBanner from './components/StudentAccountBanner.jsx';
 import DevAccountSwitcher from './components/DevAccountSwitcher.jsx';
@@ -91,8 +91,9 @@ function OldStudyNew({ exam }) {
 }
 
 export default function App() {
+  const loginPage = useMatch('/giris');
   return (
-    <><DevAccountSwitcher /><Suspense fallback={<Loading text="Sayfa yükleniyor…" />}><Routes>
+    <>{!loginPage && <DevAccountSwitcher />}<Suspense fallback={<Loading text="Sayfa yükleniyor…" />}><Routes>
       <Route path="/giris" element={<Login />} />
       <Route path="/kayit" element={<Register />} />
       <Route path="/eposta-dogrula" element={<VerifyAccountEmail />} />

@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Navigate } from 'react-router-dom';
+import { Link, Navigate } from 'react-router-dom';
 import { api } from '../api.js';
 import { useAuth } from '../auth.jsx';
 import AuthCard from '../components/AuthCard.jsx';
@@ -12,6 +12,7 @@ export default function VerifyAccountEmail() {
   const [busy, setBusy] = useState(false);
   const [status, setStatus] = useState('');
   const [error, setError] = useState('');
+  const [localLink, setLocalLink] = useState('');
   if (loading) return <Loading />;
   if (!user) return <Navigate to="/giris" replace />;
   if (!user.emailVerificationRequired) return <Navigate to="/" replace />;
@@ -21,15 +22,17 @@ export default function VerifyAccountEmail() {
     setBusy(true);
     setStatus('');
     setError('');
+    setLocalLink('');
     const fields = new FormData(event.currentTarget);
     try {
-      await api.post('/api/auth/email-verification/resend', editing ? {
+      const result = await api.post('/api/auth/email-verification/resend', editing ? {
         email: String(fields.get('email')).trim(),
         password: fields.get('password'),
       } : {});
       await refreshUser();
       setEditing(false);
-      setStatus('Gelen kutunu ve spam klasörünü kontrol et. Bağlantı ulaşmadıysa iki dakika sonra tekrar isteyebilirsin.');
+      if (result?.localLink) setLocalLink(result.localLink);
+      else setStatus('Gelen kutunu ve spam klasörünü kontrol et. Bağlantı ulaşmadıysa iki dakika sonra tekrar isteyebilirsin.');
     } catch (reason) {
       setError(reason.message);
     } finally {
@@ -40,7 +43,9 @@ export default function VerifyAccountEmail() {
   return <AuthCard title="E-posta adresini doğrula"
     footer={<button type="button" className="btn btn-secondary"
       onClick={() => logout().catch(reason => setError(reason.message))}>Çıkış yap</button>}>
-    <p>İvme’ye devam etmek için <strong>{user.email}</strong> adresine gelen bağlantıyı aç.</p>
+    {localLink
+      ? <p>Yerel ortamda <strong>{user.email}</strong> adresini doğrulamak için <Link to={localLink}>doğrulama bağlantısını aç</Link>.</p>
+      : <p>İvme’ye devam etmek için <strong>{user.email}</strong> adresine gelen bağlantıyı aç.</p>}
     {status && <Alert type="success">{status}</Alert>}
     {error && <Alert type="error">{error}</Alert>}
     <form onSubmit={submit}>

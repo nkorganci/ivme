@@ -5,21 +5,21 @@ import { useAuth } from '../auth.jsx';
 
 const ROLES = [['ADMIN', 'Admin'], ['USER', 'Öğrenci'], ['TEACHER', 'Öğretmen'], ['PARENT', 'Veli']];
 
-export default function DevAccountSwitcher() {
+export default function DevAccountSwitcher({ inline = false }) {
   const { user, loading, switchAccount } = useAuth();
   const navigate = useNavigate();
-  const hidden = Boolean(user?.emailVerificationRequired || user?.impersonating);
+  const hidden = Boolean(user?.impersonating);
   const [accounts, setAccounts] = useState([]);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');
   const toolbar = useRef(null);
   useEffect(() => {
-    if (!accounts.length || hidden) return;
+    if (!accounts.length || hidden || inline) return;
     const update = () => document.documentElement.style.setProperty('--dev-toolbar-height', `${toolbar.current.offsetHeight}px`);
     const observer = new ResizeObserver(update);
     observer.observe(toolbar.current); update();
     return () => { observer.disconnect(); document.documentElement.style.removeProperty('--dev-toolbar-height'); };
-  }, [accounts.length, hidden]);
+  }, [accounts.length, hidden, inline]);
   useEffect(() => {
     if (loading || hidden || !['localhost', '127.0.0.1', '[::1]'].includes(window.location.hostname)) return;
     let active = true;
@@ -35,8 +35,8 @@ export default function DevAccountSwitcher() {
     } catch (failure) { setError(failure.message); }
     finally { setBusy(false); }
   };
-  return <div ref={toolbar} className="dev-account-switcher" role="group" aria-label="Yerel test hesabı">
-    <span>Yerel test:</span>
+  return <div ref={toolbar} className={inline ? 'dev-account-switcher dev-account-switcher-inline' : 'dev-account-switcher'} role="group" aria-label="Yerel test hesabı">
+    <span>{inline ? 'Yerel test hesabıyla giriş' : 'Yerel test:'}</span>
     {ROLES.map(([role, label]) => {
       const account = accounts.find(value => value.role === role);
       const selected = account && user?.username === account.username;
