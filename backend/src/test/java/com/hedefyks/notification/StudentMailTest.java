@@ -35,7 +35,7 @@ class StudentMailTest extends TestBase {
         var mail = mock(RegistrationMail.class);
         when(mail.send(any(UUID.class), anyString(), anyString(), anyString()))
                 .thenReturn(new RegistrationMail.Result(true, false, null, "fixture"));
-        var verification = new EmailVerification(client, mail, sender(), "https://example.com", true);
+        var verification = new EmailVerification(client, mail, sender(), "https://example.com", true, false);
         var tx = new TransactionTemplate(transactionManager);
         tx.executeWithoutResult(ignored -> verification.requestSignup("new@example.com"));
         tx.executeWithoutResult(ignored -> verification.requestSignup("new@example.com"));
@@ -62,7 +62,7 @@ class StudentMailTest extends TestBase {
         var mail = mock(RegistrationMail.class);
         when(mail.send(any(UUID.class), anyString(), anyString(), anyString()))
                 .thenReturn(new RegistrationMail.Result(true, false, null, "fixture"));
-        var verification = new EmailVerification(client, mail, sender(), "https://example.com", false);
+        var verification = new EmailVerification(client, mail, sender(), "https://example.com", false, false);
         var report = new StudentProgressMail(client, mail, verification, dashboard, true, "https://example.com");
         var due = LocalDate.of(2026, 1, 4).atTime(8, 0).atZone(StudentStudyDashboard.ZONE);
         var tx = new TransactionTemplate(transactionManager);

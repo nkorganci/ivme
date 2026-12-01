@@ -1,6 +1,6 @@
 package com.hedefyks;
 
-import static org.mockito.Mockito.doNothing;
+import static org.mockito.Mockito.doReturn;
 import static org.springframework.security.test.web.servlet.request.SecurityMockMvcRequestPostProcessors.csrf;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
@@ -38,7 +38,8 @@ class EmailVerificationGateTest extends TestBase {
         String resend = "/api/auth/email-verification/resend";
         send(session, post(resend), "{\"email\":\"new@example.com\",\"password\":\"wrong\"}")
                 .andExpect(status().isBadRequest());
-        doNothing().when(verification).requestExisting(student.getId(), "new@example.com");
+        send(session, post(resend), "{}").andExpect(status().isServiceUnavailable());
+        doReturn(null).when(verification).requestExisting(student.getId(), "new@example.com");
         send(session, post(resend), "{\"email\":\"new@example.com\",\"password\":\"Sifre1234\"}")
                 .andExpect(status().isAccepted());
         var token = UUID.randomUUID();

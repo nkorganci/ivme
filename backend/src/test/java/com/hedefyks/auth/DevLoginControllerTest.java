@@ -27,7 +27,7 @@ class DevLoginControllerTest {
     private final UserRepository users = mock(UserRepository.class);
     private final SecurityContextRepository contexts = mock(SecurityContextRepository.class);
     private final LoginActivity activity = mock(LoginActivity.class);
-    private final DevLoginController controller = new DevLoginController(users, contexts, activity, "nazile", true);
+    private final DevLoginController controller = new DevLoginController(users, contexts, activity, "nazile");
 
     @Test
     void localStudentCanOpenSessionWithoutPassword() {
@@ -42,7 +42,9 @@ class DevLoginControllerTest {
         try {
             var result = controller.login(request, new MockHttpServletResponse());
             assertThat(result.id()).isEqualTo(12L);
-            assertThat(result.emailVerificationRequired()).isTrue();
+            assertThat(result.emailVerificationRequired()).isFalse();
+            assertThat(result.localTestSession()).isTrue();
+            assertThat(result.contactComplete()).isFalse();
             verify(contexts).saveContext(any(), any(), any());
             verify(activity).login(12L, request.getSession(), null);
         } finally {

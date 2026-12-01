@@ -19,6 +19,7 @@ import java.time.Duration;
 import java.util.Locale;
 import java.util.Map;
 import org.springframework.http.HttpStatus;
+import org.springframework.http.CacheControl;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.authentication.AuthenticationManager;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
@@ -76,13 +77,12 @@ public class AuthController {
     public record VerificationConfirmation(@NotNull java.util.UUID token) {}
 
     @PostMapping("/email-verification")
-    public ResponseEntity<Void> requestEmailVerification(@Valid @RequestBody VerificationRequest body,
+    public ResponseEntity<Map<String, String>> requestEmailVerification(@Valid @RequestBody VerificationRequest body,
             HttpServletRequest request) {
         String key = clientIp(request) + "|email";
         if (registerPerIp.isBlocked(key)) throw tooManyRequests("Çok fazla doğrulama isteği gönderildi.");
         registerPerIp.record(key);
-        emailVerification.requestSignup(body.email().trim());
-        return ResponseEntity.accepted().build();
+        return verificationAccepted(emailVerification.requestSignup(body.email().trim()));
     }
 
     @PostMapping("/email-verification/confirm")
@@ -99,7 +99,7 @@ public class AuthController {
 
     @PostMapping("/email-verification/resend")
     @org.springframework.transaction.annotation.Transactional
-    public ResponseEntity<Void> resendEmail(@AuthenticationPrincipal AppUserDetails me,
+    public ResponseEntity<Map<String, String>> resendEmail(@AuthenticationPrincipal AppUserDetails me,
             @Valid @RequestBody ExistingVerificationRequest body, HttpServletRequest request) {
         User user = users.findById(me.id()).orElseThrow();
         if (StudentImpersonation.managerId(request.getSession(false)) != null || !user.requiresEmailVerification()) throw ApiException.badRequest("E-posta adresin zaten doğrulandı.");
@@ -112,8 +112,12 @@ public class AuthController {
             emailVerification.invalidateAddress(user.getId());
             user.setEmail(address);
         }
-        emailVerification.requestExisting(user.getId(), address);
-        return ResponseEntity.accepted().build();
+        return verificationAccepted(emailVerification.requestExisting(user.getId(), address));
+    }
+
+    private ResponseEntity<Map<String, String>> verificationAccepted(String localLink) {
+        if (localLink == null) return ResponseEntity.accepted().build();
+        return ResponseEntity.accepted().cacheControl(CacheControl.noStore()).body(Map.of("localLink", localLink));
     }
 
     @PostMapping("/register")
@@ -261,6 +265,7 @@ public class AuthController {
     public UserDto me(@AuthenticationPrincipal AppUserDetails me, HttpServletRequest request) {
         return UserDto.of(users.findById(me.id())
                 .orElseThrow(() -> ApiException.notFound("Kullanıcı bulunamadı.")),
-                StudentImpersonation.managerId(request.getSession(false)) != null, requireEmail);
+                StudentImpersonation.managerId(request.getSession(false)) != null, requireEmail,
+                DevLoginController.isLocalTestSession(me, request));
     }
 }

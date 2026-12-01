@@ -20,15 +20,18 @@ public class EmailVerification {
     private final RegistrationMailSettings settings;
     private final String site;
     private final boolean inviteExisting;
+    private final boolean localLinks;
 
     public EmailVerification(JdbcClient jdbc, RegistrationMail mail, RegistrationMailSettings settings,
             @Value("${app.public-base-url:}") String site,
-            @Value("${app.student-mail.invite-existing:false}") boolean inviteExisting) {
+            @Value("${app.student-mail.invite-existing:false}") boolean inviteExisting,
+            @Value("${app.student-mail.local-links:false}") boolean localLinks) {
         this.jdbc = jdbc;
         this.mail = mail;
         this.settings = settings;
         this.site = site.replaceAll("/+$", "");
         this.inviteExisting = inviteExisting;
+        this.localLinks = localLinks && site.isBlank();
     }
 
     public boolean ready() {
@@ -44,34 +47,39 @@ public class EmailVerification {
     }
 
     @Transactional
-    public void requestSignup(String email) {
-        if (!ready()) throw new ApiException(HttpStatus.SERVICE_UNAVAILABLE,
+    public String requestSignup(String email) {
+        if (!localLinks && !ready()) throw new ApiException(HttpStatus.SERVICE_UNAVAILABLE,
                 "Doğrulama e-postası şu anda gönderilemiyor. Daha sonra tekrar dene.");
-        if (User.isSharedRoleEmail(email)) return;
+        if (User.isSharedRoleEmail(email)) return null;
         jdbc.sql("SELECT 1 FROM pg_advisory_xact_lock(hashtext(lower(:email)))")
                 .param("email", email).query(Integer.class).single();
-        jdbc.sql("""
-                INSERT INTO email_verification_links(token, email, expires_at)
-                SELECT :token, :email, now() + interval '1 hour'
+        UUID token = UUID.randomUUID();
+        int created = jdbc.sql("""
+                INSERT INTO email_verification_links(token, email, expires_at, sent_at)
+                SELECT :token, :email, now() + interval '1 hour', CASE WHEN :local THEN now() END
                 WHERE NOT EXISTS (SELECT 1 FROM users WHERE lower(email) = lower(:email))
-                  AND NOT EXISTS (SELECT 1 FROM email_verification_links
-                       WHERE lower(email) = lower(:email) AND created_at > now() - interval '2 minutes')
-                """).param("token", UUID.randomUUID()).param("email", email).update();
+                  AND (:local OR NOT EXISTS (SELECT 1 FROM email_verification_links
+                       WHERE lower(email) = lower(:email) AND created_at > now() - interval '2 minutes'))
+                """).param("token", token).param("email", email).param("local", localLinks).update();
+        return localLinks && created == 1 ? "/kayit#kayit=" + token : null;
     }
 
-    public void requestExisting(long userId, String email) {
-        if (!ready()) throw new ApiException(HttpStatus.SERVICE_UNAVAILABLE,
+    public String requestExisting(long userId, String email) {
+        if (!localLinks && !ready()) throw new ApiException(HttpStatus.SERVICE_UNAVAILABLE,
                 "Doğrulama e-postası şu anda gönderilemiyor. Daha sonra tekrar dene.");
         if (!email.matches("^[^ @]+@[^ @]+[.][^ @]+$"))
             throw ApiException.badRequest("Geçerli bir e-posta adresi gir.");
-        jdbc.sql("""
-                INSERT INTO email_verification_links(token, email, user_id, expires_at)
-                VALUES (:token, :email, :user, now() + interval '7 days')
+        UUID token = UUID.randomUUID();
+        int created = jdbc.sql("""
+                INSERT INTO email_verification_links(token, email, user_id, expires_at, sent_at)
+                VALUES (:token, :email, :user, now() + interval '7 days', CASE WHEN :local THEN now() END)
                 ON CONFLICT (user_id) WHERE user_id IS NOT NULL DO UPDATE SET
                     token=excluded.token, email=excluded.email, expires_at=excluded.expires_at,
-                    created_at=now(), sent_at=NULL, failed_at=NULL
-                WHERE email_verification_links.created_at <= now() - interval '2 minutes'
-                """).param("token", UUID.randomUUID()).param("email", email).param("user", userId).update();
+                    created_at=now(), sent_at=excluded.sent_at, failed_at=NULL
+                WHERE :local OR email_verification_links.created_at <= now() - interval '2 minutes'
+                """).param("token", token).param("email", email).param("user", userId)
+                .param("local", localLinks).update();
+        return localLinks && created == 1 ? "/kayit#dogrula=" + token : null;
     }
 
     public void consumeSignup(String email, UUID token) {

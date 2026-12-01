@@ -8,16 +8,21 @@ import org.springframework.security.core.authority.SimpleGrantedAuthority;
 import org.springframework.security.core.userdetails.UserDetails;
 
 /** Oturumda tutulan kullanıcı kimliği (Spring Security principal). */
-public record AppUserDetails(Long id, String username, String email, String passwordHash, Role role, boolean enabled, boolean siteManager)
+public record AppUserDetails(Long id, String username, String email, String passwordHash, Role role,
+                             boolean enabled, boolean siteManager, boolean localTestSession)
         implements UserDetails, Serializable {
 
     public static AppUserDetails of(User u) {
+        return of(u, false);
+    }
+
+    public static AppUserDetails of(User u, boolean localTestSession) {
         return new AppUserDetails(u.getId(), u.getUsername(), u.getEmail(), u.getPasswordHash(), u.getRole(),
-                u.isEnabled() && u.isApproved() && u.getArchivedAt() == null, u.isSiteManager());
+                u.isEnabled() && u.isApproved() && u.getArchivedAt() == null, u.isSiteManager(), localTestSession);
     }
 
     public AppUserDetails(Long id,String username,String email,String passwordHash,Role role,boolean enabled) {
-        this(id,username,email,passwordHash,role,enabled,false);
+        this(id,username,email,passwordHash,role,enabled,false,false);
     }
 
     @Override

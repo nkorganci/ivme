@@ -62,6 +62,7 @@ app:
     gmail-app-password: ${YKS_GMAIL_UYGULAMA_SIFRESI:}
     management-url: ${YKS_KAYIT_BILDIRIM_YONETIM_ADRESI:}
   student-mail:
+    local-links: ${YKS_YEREL_EPOSTA_BAGLANTISI:false}
     require-existing: ${YKS_MEVCUT_EPOSTA_DOGRULAMA_ZORUNLU:true}
     invite-existing: ${YKS_MEVCUT_EPOSTA_DOGRULAMA_ETKIN:${YKS_MEVCUT_EPOSTA_DOGRULAMA_ZORUNLU:false}}
     reports-enabled: ${YKS_OGRENCI_RAPOR_ETKIN:${YKS_MEVCUT_EPOSTA_DOGRULAMA_ZORUNLU:false}}

@@ -118,6 +118,19 @@ class AuthTest extends TestBase {
     }
 
     @Test
+    void accountWithoutPasswordRejectsPasswordLogin() throws Exception {
+        var student = user("fixture_student", Role.USER);
+        jdbc.update("UPDATE users SET password_hash='!' WHERE id=?", student.getId());
+        mvc.perform(post("/api/auth/login").with(csrf()).contentType(MediaType.APPLICATION_JSON)
+                        .content("{\"login\":\"fixture_student\",\"password\":\"!\"}"))
+                .andExpect(status().isUnauthorized());
+        jdbc.update("UPDATE users SET approved=false WHERE id=?", student.getId());
+        mvc.perform(post("/api/auth/login").with(csrf()).contentType(MediaType.APPLICATION_JSON)
+                        .content("{\"login\":\"fixture_student\",\"password\":\"Sifre1234\"}"))
+                .andExpect(status().isUnauthorized());
+    }
+
+    @Test
     void girisCikisAkisi() throws Exception {
         user("ayse", Role.USER);
         mvc.perform(post("/api/auth/login").with(csrf()).contentType(MediaType.APPLICATION_JSON)

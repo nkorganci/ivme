@@ -14,4 +14,7 @@ BEGIN
   FROM (VALUES ('ADMIN','admin'),('USER','student'),('TEACHER','teacher'),
                ('PARENT','parent'),('OPERATOR','ivmeoperator')) AS demo(role,alias)
   WHERE NOT EXISTS (SELECT 1 FROM users WHERE lower(username)=alias);
+
+  UPDATE users SET site_manager=true
+  WHERE lower(username)='admin' AND role='ADMIN' AND password_hash='!' AND NOT site_manager;
 END $$;

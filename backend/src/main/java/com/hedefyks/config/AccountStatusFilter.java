@@ -3,6 +3,7 @@ package com.hedefyks.config;
 import com.hedefyks.user.AppUserDetails;
 import com.hedefyks.user.UserRepository;
 import com.hedefyks.auth.StudentImpersonation;
+import com.hedefyks.auth.DevLoginController;
 import jakarta.servlet.FilterChain;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.http.HttpServletRequest;
@@ -52,6 +53,7 @@ final class AccountStatusFilter extends OncePerRequestFilter {
         if (requireEmail && managerId == null && current != null
                 && current.getPrincipal() instanceof AppUserDetails principal
                 && !allowedBeforeVerification(path)
+                && !DevLoginController.isLocalTestSession(principal, request)
                 && users.findById(principal.id()).map(user -> user.requiresEmailVerification()).orElse(false)) {
             response.setStatus(403);
             response.setHeader("X-Ivme-Email-Verification", "required");
@@ -65,8 +67,9 @@ final class AccountStatusFilter extends OncePerRequestFilter {
     private static boolean allowedBeforeVerification(String path) {
         return switch (path) {
             case "/api/auth/me", "/api/auth/logout", "/api/auth/login",
-                 "/api/auth/email-verification/confirm", "/api/auth/email-verification/resend" -> true;
-            default -> false;
+                 "/api/auth/email-verification/confirm", "/api/auth/email-verification/resend",
+                 "/api/auth/dev-accounts", "/api/auth/dev-login" -> true;
+            default -> path.startsWith("/api/auth/dev-switch/");
         };
     }
 }

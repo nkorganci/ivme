@@ -33,7 +33,6 @@ public class DevLoginController {
     private final SecurityContextRepository contexts;
     private final LoginActivity activity;
     private final String studentLogin;
-    private final boolean requireEmail;
 
     @GetMapping("/dev-review-available")
     public boolean reviewAvailable(HttpServletRequest request) {
@@ -73,13 +72,11 @@ public class DevLoginController {
     }
 
     public DevLoginController(UserRepository users, SecurityContextRepository contexts, LoginActivity activity,
-                              @Value("${app.dev-auto-user:student}") String studentLogin,
-                              @Value("${app.student-mail.require-existing:true}") boolean requireEmail) {
+                              @Value("${app.dev-auto-user:student}") String studentLogin) {
         this.users = users;
         this.contexts = contexts;
         this.activity = activity;
         this.studentLogin = studentLogin;
-        this.requireEmail = requireEmail;
     }
 
     @PostMapping("/dev-login")
@@ -98,7 +95,7 @@ public class DevLoginController {
         User student = users.findByLogin(login)
                 .filter(user -> user.getRole() == role && active(user))
                 .orElseThrow(() -> ApiException.notFound("Bu rol için etkin ve onaylı yerel test hesabı bulunamadı."));
-        AppUserDetails principal = AppUserDetails.of(student);
+        AppUserDetails principal = AppUserDetails.of(student, true);
         Authentication auth = UsernamePasswordAuthenticationToken.authenticated(
                 principal, null, principal.getAuthorities());
         var previousSession = request.getSession(false);
@@ -113,7 +110,11 @@ public class DevLoginController {
         SecurityContextHolder.setContext(context);
         contexts.saveContext(context, request, response);
         activity.login(principal.id(), request.getSession(), null);
-        return UserDto.of(student, false, requireEmail);
+        return UserDto.of(student, false, false, true);
+    }
+
+    public static boolean isLocalTestSession(AppUserDetails principal, HttpServletRequest request) {
+        return principal.localTestSession() && localRequest(request);
     }
 
     private static boolean localRequest(HttpServletRequest request) {

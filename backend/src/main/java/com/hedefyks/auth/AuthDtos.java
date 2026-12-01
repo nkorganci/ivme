@@ -71,7 +71,7 @@ public final class AuthDtos {
     public record UserDto(Long id, String username, String email, Role role,
                           boolean contactComplete, boolean passwordChangeRequired,
                           com.hedefyks.user.AccountCategory category, boolean siteManager, boolean approved,
-                          boolean impersonating, boolean emailVerificationRequired) {
+                          boolean impersonating, boolean emailVerificationRequired, boolean localTestSession) {
         public static UserDto of(User u) {
             return of(u, false);
         }
@@ -81,8 +81,15 @@ public final class AuthDtos {
         }
 
         public static UserDto of(User u, boolean impersonating, boolean requireEmail) {
+            return of(u, impersonating, requireEmail, false);
+        }
+
+        public static UserDto of(User u, boolean impersonating, boolean requireEmail, boolean localTestSession) {
             return new UserDto(u.getId(), u.getUsername(), u.getEmail(), u.getRole(),
-                    u.getPhone() != null && !u.getPhone().isBlank(), u.isPasswordChangeRequired(),u.getCategory(),u.isSiteManager(),u.isApproved(),impersonating,requireEmail && !impersonating && u.requiresEmailVerification());
+                    u.getPhone() != null && !u.getPhone().isBlank(), u.isPasswordChangeRequired(),
+                    u.getCategory(), u.isSiteManager(), u.isApproved(), impersonating,
+                    requireEmail && !impersonating && !localTestSession && u.requiresEmailVerification(),
+                    localTestSession);
         }
 
         @Override public String toString() {
