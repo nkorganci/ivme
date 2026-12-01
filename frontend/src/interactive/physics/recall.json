@@ -1,0 +1,158 @@
+{
+  "01.01": {
+    "prompt": "Bir araç batıya giderken üzerine doğuya doğru sabit bir net kuvvet etkiyor. Dönmeden hemen önce ve hemen sonra ivmesinin işareti nedir?",
+    "solution": "Doğu pozitifse her iki anda da pozitiftir. Hız yön değiştirse de net kuvvetin yönü aynıdır."
+  },
+  "01.02": {
+    "prompt": "Bir koşu bandı geriye 3 m/s giderken koşucu banda göre ileri 3 m/s koşuyor. Salon ve bant gözlemcileri ne ölçer?",
+    "solution": "Salon sıfır hız ölçer. Bant gözlemcisi ileri 3 m/s ölçer. Referanslar dönüşümle ilişkilidir."
+  },
+  "01.03": {
+    "prompt": "İki öğrenci buz üzerinde birbirlerini iter. Hafif öğrenci daha büyük ivmeyle uzaklaşıyor. Temas kuvvetlerini karşılaştır.",
+    "solution": "Temas kuvvetleri aynı büyüklükte ve zıt yönlüdür. İvme farkı kütle farkından gelir."
+  },
+  "01.04": {
+    "prompt": "Düşey atılan topun tepe anında hız ve ivmesi nedir? Aynı soru eğik atışta nasıl değişir?",
+    "solution": "Dirençsiz ortamda düşey hız sıfır, ivme her iki durumda aşağı g. Eğik atışta yatay hız kalır."
+  },
+  "01.05": {
+    "prompt": "Bir asansör aynı yükü aynı yüksekliğe iki kat sürede çıkarıyor. Başlangıç ve son hızları eşit. Yararlı iş ve ortalama güç nasıl değişir?",
+    "solution": "Yararlı iş mgh sabit, ortalama güç yarıya iner."
+  },
+  "01.06": {
+    "prompt": "Durgun iki patenci birbirini itiyor. Kütleleri 1'e 3 oranında. Hız büyüklüklerinin oranı ne olur?",
+    "solution": "Dış itme yoksa momentumlar eşit büyüklükte ve zıttır. Hafif patenci üç kat süratlidir."
+  },
+  "01.07": {
+    "prompt": "Kapıyı menteşeden daha uzakta ama kuvvet doğrultusu menteşeden geçecek şekilde itersen neden dönme başlamaz?",
+    "solution": "Etki doğrultusunun eksene dik uzaklığı sıfır, tork sıfırdır."
+  },
+  "01.08": {
+    "prompt": "Aynı yükü daha uzun sürtünmesiz bir rampayla aynı yüksekliğe çıkarırken hangi kazancı elde edersin?",
+    "solution": "Gerekli kuvvet küçülür. Yol artar ve sabit hızda yapılan iş yine mgh olur."
+  },
+  "01.09": {
+    "prompt": "Bir otomobil sabit süratle viraj alırken hız vektörü ve kinetik enerjisi nasıl değişir?",
+    "solution": "Yön değiştiğinden hız vektörü değişir. Sürat ve kütle sabit olduğundan kinetik enerji sabittir."
+  },
+  "01.10": {
+    "prompt": "Diskle aynı kütle ve yarıçaptaki ince halka aynı açısal süratte dönerse hangisinde dönme enerjisi büyüktür?",
+    "solution": "Halkanın kütlesi eksenden daha uzakta yoğunlaşır, eylemsizlik momenti ve dönme enerjisi büyüktür."
+  },
+  "01.11": {
+    "prompt": "Eliptik yörüngenin iki ucunda eşit sürede süpürülen alanlar eşitken alınan yollar eşit midir?",
+    "solution": "Genelde hayır. Yarıçapın küçük olduğu uçta sürat ve eşit sürede alınan yol daha büyüktür."
+  },
+  "01.12": {
+    "prompt": "Bir yay sabitken kütleyi dörde katladın. Ne zaman yeniden aynı faza gelirsin?",
+    "solution": "Periyot iki kat olur. Aynı faza ilk kez bu yeni periyot sonunda dönülür."
+  },
+  "02.01": {
+    "prompt": "Yüklü yalıtkanla iletkeni aynı noktadan yüklediğinde yükün nerede ölçüleceği neden farklıdır?",
+    "solution": "İletkende serbest yük taşıyıcıları dengelenene kadar yayılabilir. Yalıtkanda yük daha yerel kalır."
+  },
+  "02.02": {
+    "prompt": "Negatif yükü düzgün alana bıraktın. Alan çizgisi ve elektriksel kuvvet hangi yönlerde?",
+    "solution": "Negatif yükün kuvveti alana ters yöndedir. Alanın tanımı pozitif deneme yüküne göredir."
+  },
+  "02.03": {
+    "prompt": "İdeal pile bağlı iki özdeş paralel lambadan biri çıkarılırsa diğerinin parlaklığı nasıl değişir?",
+    "solution": "Gerilimi aynı kaldığından diğer lambanın gücü değişmez. Pilden çekilen toplam akım düşer."
+  },
+  "02.04": {
+    "prompt": "Pile bağlı levhalar arasına dielektrik yerleştirildiğinde ne sabit kalır? Ek yük nereden gelir?",
+    "solution": "Gerilim pil tarafından sabit tutulur. Sığa artınca pil levhalara ek yük taşır."
+  },
+  "02.05": {
+    "prompt": "Aynı süratte dik giren elektron ve pozitronun yalnızca yük işaretleri farklıdır. Yarıçap ve dönme yönünü karşılaştır.",
+    "solution": "Kütle ve yük büyüklükleri aynıysa yarıçaplar eşit, kuvvet ve dönüş yönleri zıttır."
+  },
+  "02.06": {
+    "prompt": "Aynı akı farkını dört saniye yerine bir saniyede oluşturdun. Ortalama emk ne olur?",
+    "solution": "Sarım sayısı aynıysa büyüklük dört katına çıkar. İşaret değişimin yönüne bağlıdır."
+  },
+  "02.07": {
+    "prompt": "Birincil sargıya sabit doğru akım veriliyor. Geçişten uzun süre sonra ikincil sargı sürekli gerilim sağlar mı?",
+    "solution": "İdeal sabit akım sabit akı üretir. Akı değişimi olmayınca ikincilde sürekli indüksiyon gerilimi yoktur."
+  },
+  "03.01": {
+    "prompt": "Noktasal kaynak yerine geniş kaynak koyduğunda perdenin bir noktasından kaynağın yalnız yarısı görünüyorsa o nokta hangi bölgededir?",
+    "solution": "Yarı gölge. Kaynağın ışık gönderebilen bir bölümü engellenmiştir."
+  },
+  "03.02": {
+    "prompt": "Düzlem aynaya doğru 30 cm yürürsen kendinle görüntün arasındaki mesafe nasıl değişir?",
+    "solution": "Ayna sabitse görüntü de aynaya 30 cm yaklaşır, aradaki mesafe 60 cm azalır."
+  },
+  "03.03": {
+    "prompt": "Kırmızı yüzeyi yalnız ideal yeşil ışıkla aydınlatınca göz onu neden koyu görür?",
+    "solution": "Yüzey yeşili soğurur ve yansıtabileceği kırmızı ışık kaynaktan gelmez."
+  },
+  "04.01": {
+    "prompt": "Aynı metalin iki örneğinden birini ikiye bölersen m–V grafiğindeki eğim ve nokta nasıl değişir?",
+    "solution": "Kütle ve hacim aynı oranda küçülür. Nokta aynı özkütle doğrusu üstünde başlangıca yaklaşır."
+  },
+  "04.02": {
+    "prompt": "Küpün boyları iki kat olurken her yüzün alanı ile kütle kaç kat olur?",
+    "solution": "Benzer dolu küpte aynı yoğunlukta alan dört, kütle sekiz kat olur."
+  },
+  "04.03": {
+    "prompt": "Bir sıvı camı ıslatmıyor ve temas açısı 90°yi aşıyor. Dar boruda seviye dışarıya göre nasıldır?",
+    "solution": "Menisküs dışbükey, seviye daha aşağıdadır. Kapiler yükseklik cosθ ile işaret değiştirir."
+  },
+  "04.04": {
+    "prompt": "Bir sıvıdaki üç farklı biçimli kabın tabanları yüzeyden aynı derinlikte. Basınç ve taban kuvvetleri her zaman eşit mi?",
+    "solution": "Aynı açık hava basıncı, yoğunluk ve derinlikte basınçlar eşittir. Taban alanları farklıysa kuvvetler farklı olabilir."
+  },
+  "05.01": {
+    "prompt": "20 ve 80 °C suları eşit kütlede, yalıtılmış kapta karıştırdın. Sıcak su iki kat fazla olsaydı son sıcaklık hangi yöne kayardı?",
+    "solution": "Eşit kütlede 50 °C olur. Sıcak tarafın ısı sığası artınca son değer 80 °C'ye yaklaşır."
+  },
+  "05.02": {
+    "prompt": "Aynı sıcaklıkta metal ve tahta neden ilk dokunuşta farklı hissedilebilir?",
+    "solution": "Elden enerji aktarım hızları farklıdır. Hissedilen fark tek başına başlangıç sıcaklığı farkını göstermez."
+  },
+  "05.03": {
+    "prompt": "Bir dönüştürücü 200 J girişten 50 J kayıp veriyor. İkinci dönüştürücü aynı işi 180 J ile yapıyor. Hangisi daha verimli?",
+    "solution": "İlkinin yararlı çıkışı 150 J ve verimi %75. İkinci aynı çıkışı daha az girişle sağlar."
+  },
+  "06.01": {
+    "prompt": "Gergin ipte kaynak frekansı iki kat oldu, gerilme ve ortam değişmedi. Dalga hızı ve dalga boyu ne olur?",
+    "solution": "Dalga hızı aynı kalır, dalga boyu yarıya iner."
+  },
+  "06.02": {
+    "prompt": "İki eş fazlı kaynaktan aynı uzaklıktaki bir noktaya dalgalar ulaşıyor. Eşit genlikte sonuç nedir?",
+    "solution": "Yol farkı sıfırsa aynı fazda toplanırlar ve genlik iki kat olur."
+  },
+  "06.03": {
+    "prompt": "Aynı notayı daha şiddetli çaldığında, aynı ortamda hangi nicelik esas olarak değişir?",
+    "solution": "Genlik artar. Perdeyi belirleyen frekans ve yayılma hızı aynı kalabilir."
+  },
+  "06.04": {
+    "prompt": "Tek yarıkta merkezî saçağı daraltmak için açıklık mı büyütülmeli, perde mi uzaklaştırılmalı?",
+    "solution": "Sabit dalga boyunda açıklığı büyütmek daraltır. Perdeyi uzaklaştırmak genişletir."
+  },
+  "06.05": {
+    "prompt": "Aynı yıldız çizgisini daha kısa dalga boyunda algılıyorsun. Kaynağın radyal hareketi hangi yönde?",
+    "solution": "Yaklaşıyordur. Alıcı daha yüksek frekans ölçer."
+  },
+  "07.01": {
+    "prompt": "Kozmik mikrodalga artalanı ile hidrojen çizgi tayfı hangi farklı fiziksel ölçeklerde kanıt sunar?",
+    "solution": "İlki erken sıcak evren ve genişleme geçmişiyle, ikincisi atomun ayrık enerji düzeyleriyle ilişkilidir."
+  },
+  "07.02": {
+    "prompt": "Bir çekirdek β⁻ yayımladığında atom ve kütle numarası nasıl değişir?",
+    "solution": "Bir nötron protona dönüşür. Z bir artar, A değişmez."
+  },
+  "07.03": {
+    "prompt": "Hareketli cetvelin kısalması hangi doğrultuda ölçülür ve hangi çerçevede durgun boy elde edilir?",
+    "solution": "Hareket doğrultusunda kısalma ölçülür. Cetvelle birlikte hareket eden çerçeve öz boyu ölçer."
+  },
+  "07.04": {
+    "prompt": "Eşik üstünde sabit frekanslı ışığın şiddetini artırıyorsun. Akım ve kesme gerilimini ayırt et.",
+    "solution": "Daha çok elektron çıkabilir, doyma akımı artar. Maksimum kinetik enerji ve kesme gerilimi aynı kalır."
+  },
+  "07.05": {
+    "prompt": "Kritik sıcaklığın altındaki bir örnekte yalnız çok küçük direnç ölçtün. Süperiletkenlik için hangi ek gözlemi ararsın?",
+    "solution": "Kritik sınırlar içinde manyetik alanın dışlanmasını ve ölçüm duyarlılığı içinde sıfır doğru akım direncini ararım."
+  }
+}

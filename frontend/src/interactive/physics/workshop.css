@@ -1,0 +1,11 @@
+.ph-group { margin-block: .75rem; }
+.ph-group summary, .ph-work summary { cursor: pointer; font-weight: 650; }
+.ph-group li { margin-block: .4rem; }
+.ph-work { display: grid; gap: 1rem; max-width: 65rem; }
+.ph-work .card { min-width: 0; }
+.ph-work label { display: block; margin-block: .8rem; }
+.ph-work select, .ph-work textarea { display: block; max-width: 100%; margin-top: .35rem; }
+.ph-work textarea, .ph-work input[type=range] { width: 100%; }
+.ph-work dl { display: flex; flex-wrap: wrap; gap: 1rem; }
+.ph-work dd { font-weight: 700; margin: .2rem 0; }
+.ph-work details { margin-block: 1rem; }

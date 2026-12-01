@@ -157,6 +157,8 @@ Silmeden önce güncel veritabanı dökümü alınır. Öğrenci kayıtları ve 
 
 ## Fizik öğretim yöntemi (16.04 pilot genişlemesi)
 
+İnteraktif Öğrenme › Fizik kataloğu, yedi ünite grubunda 39 atölye ve 112 konu girişi sunar. Konu kimliği başlangıç düzeneğini, sınav düzeyini, MEBİ kitap sayfasını ve soru pratiğini belirler. Her atölyede tahmin, karşılaştırmalı ölçüm, örnek, bağımsız soru ve gecikmeli aktarım bulunur. Kanıt tarayıcıda oturum hesabına göre tutulur. Teknik kontroller: `node --test testler/interaktif-fizik-atolyeleri.test.mjs` ve `node testler/interaktif-fizik-atolyeleri-ui.mjs` (mobil için `--mobile`). Öğretmen ve öğrenci değerlendirmeleri bütün ünitelerden sonra yapılır.
+
 İnteraktif Öğrenme › Fizik › Mekanik › Hareket için ilk pilot `/interaktif-ogrenme/fizik/hareket?tab=yol` yolundadır. İlk tahmin, cetvel ve rota gözlemi, yeni grafik yanıtı ve üç gün sonra açılan ikinci grafik öğrenciye özel tarayıcı kaydında ayrı tutulur. Masaüstü ve mobil kabulü `node testler/interaktif-yol-ui.mjs` ile çalışır. Öğretmen rubriği ve gerçek gecikmeli aktarım gözlemi açıktır.
 
 **Kullanıcı değerlendirmesi (model konu Hareket):** sayfa soru tiplerinden başlıyor; konuyu hiç bilmeyen öğrenciyi

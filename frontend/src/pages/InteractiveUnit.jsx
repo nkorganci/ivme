@@ -1,9 +1,11 @@
 import { Link, Navigate, useLocation, useParams } from 'react-router-dom';
+import { lazy, Suspense } from 'react';
 import { usePageTitle } from '../hooks.js';
 import { findUnit, subjectOf } from '../interactive/registry.js';
 import MotionUnit from '../interactive/motion/MotionUnit.jsx';
 import ModuleUnit from '../interactive/shell/ModuleUnit.jsx';
 import '../interactive/interactive.css';
+const WorkshopPage = lazy(() => import('../interactive/physics/WorkshopPage.jsx'));
 
 /** Bir ünitenin interaktif ortamı. Fizik · Hareket kendi stüdyosuyla, diğerleri ortak kabukla açılır. */
 export default function InteractiveUnit() {
@@ -11,6 +13,9 @@ export default function InteractiveUnit() {
   const { state } = useLocation();
   const unit = findUnit(subjectId, unitId);
   usePageTitle(unit ? `${unit.title} · İnteraktif Öğrenme` : 'İnteraktif Öğrenme');
+  if (subjectId === 'fizik' && unitId.startsWith('atolye-')) return <Suspense fallback={<p>Atölye yükleniyor…</p>}>
+    <WorkshopPage id={unitId.slice(7)} />
+  </Suspense>;
   if (!unit) return <Navigate to="/interaktif-ogrenme" replace />;
   const subject = subjectOf(subjectId);
   return <div className="il-page il-unit-page">

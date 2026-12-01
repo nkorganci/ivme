@@ -1,0 +1,158 @@
+{
+  "01.01": {
+    "prompt": "Bir bisikletli −3 m/s hızla giderken ivmesi +1 m/s² oluyor. İlk 2 saniyede sürati ve yönü nasıl değişir?",
+    "solution": "Sürat 3’ten 1 m/s’ye düşer ve yön hâlâ negatiftir. İvmenin pozitif olması hızın pozitif olmasını gerektirmez."
+  },
+  "01.02": {
+    "prompt": "Kıyıya göre 5 m/s doğuya giden tekneden 2 m/s batıya yürüyen yolcu kıyıya göre hangi yönde gider?",
+    "solution": "Doğuya 3 m/s. İki hızın hangi gözlemciye göre verildiği belirtilerek vektörler toplanır."
+  },
+  "01.03": {
+    "prompt": "Kaymayan bir sandığa yatay 3 N uygulanıyor. Statik sürtünme sınırı 7 N ise gerçek sürtünme ne olur?",
+    "solution": "3 N ters yönde. 7 N ulaşılabilecek en yüksek statik değerdir."
+  },
+  "01.04": {
+    "prompt": "Bir raftan aynı anda iki misket ayrılıyor. Biri yatay hızla fırlatılıyor, diğeri bırakılıyor. Hangi varsayımda birlikte inerler?",
+    "solution": "Düşey ilk hız ve yükseklik aynıysa, hava direnci ihmal edilirse düşey hareketleri özdeştir."
+  },
+  "01.05": {
+    "prompt": "Patenli, sürtünmeli pistte başladığı yükseklikte durabilir mi? Dışarıdan iş yapılmıyor ve başlangıçta duruyor.",
+    "solution": "Enerjinin bir bölümü ısıya dönüşür. Pozitif kayıpta aynı yüksekliğe ulaşmak için ek enerji gerekir."
+  },
+  "01.06": {
+    "prompt": "Yumurta aynı hızdan iki farklı sürede durduruluyor. İtme ve ortalama net kuvvet nasıl karşılaştırılır?",
+    "solution": "Aynı momentum değişimi aynı itmedir. Daha uzun sürede ortalama net kuvvet daha küçüktür."
+  },
+  "01.07": {
+    "prompt": "Bir direksiyon simidine iki elle zıt yönlü eşit teğetsel kuvvet uygulandığında hangi hareket başlayabilir?",
+    "solution": "Net kuvvet sıfırdır, ayrı etki doğrultuları net tork üretir ve dönme başlayabilir."
+  },
+  "01.08": {
+    "prompt": "İdeal palangada 80 N yükü 20 N ile 50 cm yükseltmek için kaç metre ip çekilir?",
+    "solution": "2 m. Giriş işi 20×2 J, çıkış işi 80×0,5 J olur."
+  },
+  "01.09": {
+    "prompt": "Düz bir virajda sürat sabitken yarıçap yarıya inerse gerekli içe kuvvet nasıl değişir?",
+    "solution": "İki katına çıkar. Aynı kütle ve hızda mv²/r ile ters orantılıdır."
+  },
+  "01.10": {
+    "prompt": "Kollarını kapatan patencinin açısal momentumu sabitse dönüş enerjisi nasıl artabilir?",
+    "solution": "Eylemsizlik momenti azalır, açısal hız artar. Patenci kaslarıyla iş yapar."
+  },
+  "01.11": {
+    "prompt": "Aynı yıldızın çevresinde yarı büyük ekseni diğerinin dört katı olan gezegenin yılı kaç kat uzundur?",
+    "solution": "Sekiz kat. T²/a³ aynı merkez kütle için sabittir."
+  },
+  "01.12": {
+    "prompt": "Ay’da aynı yaylı düzenek ve aynı ipli sarkaç çalıştırılırsa hangi periyot belirgin değişir?",
+    "solution": "Küçük açılı ipli sarkaçta g azaldığı için periyot uzar. İdeal yayda periyot kütle ve yay sabitine bağlıdır."
+  },
+  "02.01": {
+    "prompt": "Negatif çubuğu yalıtılmış nötr metal küreye değdirmeden yaklaştırıp uzaklaştırıyorsun. Son net yük nedir?",
+    "solution": "Sıfır. Geçici ayrışmada yükler yer değiştirir, sisteme yük aktarılmaz."
+  },
+  "02.02": {
+    "prompt": "İki özdeş pozitif yükün orta noktasında potansiyel de alan gibi sıfır mıdır?",
+    "solution": "Alanlar zıt yönlüdür. Sonsuz sıfır seçildiğinde skaler potansiyeller pozitiftir ve toplanır."
+  },
+  "02.03": {
+    "prompt": "6 V’a paralel bağlı 3 Ω ve 6 Ω dirençlerden hangisinde daha çok güç harcanır?",
+    "solution": "3 Ω dirençte 12 W, diğerinde 6 W. Paralel kolların uç gerilimleri eşittir."
+  },
+  "02.04": {
+    "prompt": "Pilden ayrılmış bir sığacın levhaları yaklaştırılıyor. Q ve V ne olur?",
+    "solution": "Kaçak yoksa Q sabittir. Sığa artınca V azalır."
+  },
+  "02.05": {
+    "prompt": "Düzgün manyetik alana paralel giren negatif parçacık neden dairesel yörünge çizmez?",
+    "solution": "Hızın alana dik bileşeni sıfırdır, manyetik kuvvet oluşmaz."
+  },
+  "02.06": {
+    "prompt": "Halkadan yüksek fakat sabit manyetik akı geçiyor. Akım görmek için ne yapabilirsin?",
+    "solution": "Kapalı halkayı döndürerek akıyı değiştir. İndüksiyon emk’si akının değişim hızına bağlıdır."
+  },
+  "02.07": {
+    "prompt": "İdeal trafoda ikincil sarım yarıya indirilip aynı güç aktarılıyor. Akım nasıl değişir?",
+    "solution": "Gerilim yarıya iner, güç sabitken akım iki katına çıkar."
+  },
+  "03.01": {
+    "prompt": "Noktasal lambayı küçük yüzeyden iki kat uzağa taşıdın. Kaynak şiddeti ve yüzey aydınlanması nasıl değişir?",
+    "solution": "Kaynak şiddeti sabit kalır. Dik gelişte aydınlanma dörtte bire iner."
+  },
+  "03.02": {
+    "prompt": "Yakınsak merceğin odağına cisim koyduğunda sonlu uzaklıktaki perdede neden net görüntü bulamazsın?",
+    "solution": "Paraksiyal modelde cisimden gelen ışınlar paralel çıkar, sonlu noktada birleşmez."
+  },
+  "03.03": {
+    "prompt": "Camdan havaya çıkmaya çalışan bir ışın normale yaklaşacak biçimde döndürülürse tam yansıma ne zaman sona erer?",
+    "solution": "Geliş açısı sınır açısının altına inince kırılan ışın havaya geçer."
+  },
+  "04.01": {
+    "prompt": "Düzensiz taş su seviyesini 23 mL’den 31 mL’ye yükseltiyor. Terazi 20 g gösterirse özkütle nedir?",
+    "solution": "Tam batmış, çözünmeyen taşın hacmi 8 cm³ olur. Özkütle 2,5 g/cm³."
+  },
+  "04.02": {
+    "prompt": "Benzer iki sağlam sütundan büyük olanın boyları üç kat. Kesit/hacim oranı nasıl değişir?",
+    "solution": "Kesit 9, hacim 27 kat olur. Oran üçte bire iner."
+  },
+  "04.03": {
+    "prompt": "Aynı ıslatan sıvı ve cam için borunun yarıçapını iki kat yaparsan yükselme nasıl değişir?",
+    "solution": "Aynı temas açısı ve sıcaklıkta yükseklik yarıya düşer."
+  },
+  "04.04": {
+    "prompt": "Yüzen bir cismi daha yoğun sıvıya geçirince kaldırma kuvveti ile batan hacim nasıl değişir?",
+    "solution": "Serbest dengede ağırlık aynı olduğundan kaldırma kuvveti aynı kalır. Batan hacim küçülür."
+  },
+  "05.01": {
+    "prompt": "Sabit güçle ısıtılan saf buzun sıcaklığı erime sırasında sabitken verilen enerji nereye gider?",
+    "solution": "Enerji hâl değişimine gider, sıvı payı büyür. Sıcaklığın sabitliği enerji aktarımının durduğu anlamına gelmez."
+  },
+  "05.02": {
+    "prompt": "Vakum aralıklı termosta sıcak iç yüzeyden dışa enerji nasıl geçebilir?",
+    "solution": "Elektromanyetik ışınım boşluktan geçebilir. Aralıkta temasla iletim ve akışkanla taşınım olmaz."
+  },
+  "05.03": {
+    "prompt": "Aynı 120 kJ yararlı enerjiyi veren %60 ve %80 verimli sistemlerin girişleri nedir?",
+    "solution": "200 ve 150 kJ. Her giriş yararlı enerjinin verime bölünmesiyle bulunur."
+  },
+  "06.01": {
+    "prompt": "İki atma örtüşürken ip bir an düz görünürse sonraki anda ne gözlenebilir?",
+    "solution": "Doğrusal ortamda atmalar birbirinden geçer. Bir andaki zıt uzanımların toplamının sıfır olması dalgaları yok etmez."
+  },
+  "06.02": {
+    "prompt": "Kaynak değişmeden su dalgası daha sığ bölgeye geçiyor. Cephe aralığı niçin azalır?",
+    "solution": "Sığ su koşulunda hız düşer, frekans kaynak tarafından belirlenir. λ=v/f küçülür."
+  },
+  "06.03": {
+    "prompt": "Aynı deprem için iki istasyondan birinde S–P aralığı daha uzunsa ne çıkarabilirsin?",
+    "solution": "Ortak sabit hız modelinde o istasyon kaynaktan daha uzaktır. Tek süre farkı yön vermez."
+  },
+  "06.04": {
+    "prompt": "Çift yarık deseninde yarıklar arası uzaklık iki kat olurken perdeyi de iki kat uzaklaştırırsan saçak aralığı ne olur?",
+    "solution": "Küçük açı koşulunda λL/d sabittir. Saçak aralığı aynı kalır."
+  },
+  "06.05": {
+    "prompt": "Bir yıldızın bilinen tayf çizgisi daha uzun dalga boyunda ölçülüyor. Radyal Doppler modeli ne söyler?",
+    "solution": "Kaynak uzaklaşır. Işığın vakumdaki hızı aynı kalırken gözlenen frekans azalır."
+  },
+  "07.01": {
+    "prompt": "Bir fotonun enerjisi iki izinli düzeyin farkıyla uyuşmuyorsa yalıtılmış hidrojen atomu o geçişi yapar mı?",
+    "solution": "Tek fotonlu bağlı düzey geçişi için enerji farkı uygun olmalıdır."
+  },
+  "07.02": {
+    "prompt": "Yarı ömrü 4 gün olan büyük bir örneklemde 12 gün sonra kaçta kaçının kalması beklenir?",
+    "solution": "Üç yarı ömür sonra 1/8. Tek çekirdeğin ne zaman bozunacağı belirlenmez."
+  },
+  "07.03": {
+    "prompt": "Bir uzay yolcusu kendi saatinde iki olay arasında 4 s ölçüyor. Olaylar gemide aynı yerde ve γ=1,25. Dünya’da süre nedir?",
+    "solution": "5 s. Aynı yerdeki iki olayı yolcu kendi saatiyle ölçtüğü için 4 s öz zamandır."
+  },
+  "07.04": {
+    "prompt": "Bir metalde eşik altı frekansta ışığı iki kat şiddetli yaparsan elektron çıkar mı?",
+    "solution": "Tek fotonlu modelde çıkmaz. Her fotonun enerjisi hâlâ iş fonksiyonunun altındadır."
+  },
+  "07.05": {
+    "prompt": "Bir sensör ultrason yankısından, diğeri X ışınlarının zayıflamasından görüntü kuruyor. Hangisi boşlukta ilerleyebilen sinyal kullanır?",
+    "solution": "X ışını elektromanyetiktir. Ultrasonun ilerlemesi için madde gerekir."
+  }
+}

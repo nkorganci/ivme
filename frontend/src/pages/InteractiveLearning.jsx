@@ -1,4 +1,5 @@
 import { Link, useSearchParams } from 'react-router-dom';
+import { lazy, Suspense } from 'react';
 import { usePageTitle } from '../hooks.js';
 import { SUBJECTS, pastQuestionsOf, subjectOf, unitsOf } from '../interactive/registry.js';
 import '../interactive/interactive.css';
@@ -11,6 +12,8 @@ const METHOD = [
   ['Kalıbı yakala', 'Soruda gördüğün işaret → bakacağın yer → tek cümlelik kural.'],
   ['Aktar', 'Benzer soruyu yardımsız çöz; çıkmış sorularla dene.'],
 ];
+
+const PhysicsCatalog = lazy(() => import('../interactive/physics/Catalog.jsx'));
 
 /** İnteraktif Öğrenme girişi: yöntem ve ders seçimi; seçilen dersin interaktifleri aşağıda listelenir. */
 export default function InteractiveLearning() {
@@ -33,6 +36,7 @@ export default function InteractiveLearning() {
           onClick={(e) => { e.preventDefault(); setParams({ ders: s.id }, { replace: true }); }}>{s.name}&nbsp;<span className="il-count">{unitsOf(s.id).length}</span></a>)}
       </nav>
       <p className="muted il-subject-blurb">{subject.blurb}</p>
+      {subject.id === 'fizik' && <Suspense fallback={<p>Fizik konuları yükleniyor…</p>}><PhysicsCatalog /></Suspense>}
       <div className="il-units">
         {units.map((unit) => {
           const past = pastQuestionsOf(unit);

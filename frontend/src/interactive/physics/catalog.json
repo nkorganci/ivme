@@ -1,0 +1,1468 @@
+[
+  {
+    "id": "01.01",
+    "group": "Mekanik",
+    "title": "Hareket stüdyosunda izden grafiğe geç",
+    "questions": [
+      "TYT-0913",
+      "AYT_Sayisal-0362"
+    ],
+    "topics": [
+      {
+        "exam": "TYT",
+        "unit": "Hareket ve Kuvvet",
+        "title": "Hareket Kavramları",
+        "id": "mebi.tyt.fizik.62ac11b7-314c-435d-9cc6-08dc086eb842",
+        "task": "Gidiş dönüş izinden yol ve yer değiştirmeyi ayrı ölç.",
+        "source": "https://ogm-large-cdn.eba.gov.tr/mebi/pdf/2d35af54b2.pdf#page=1",
+        "bookPage": 28
+      },
+      {
+        "exam": "TYT",
+        "unit": "Hareket ve Kuvvet",
+        "title": "İvme Kavramı",
+        "id": "mebi.tyt.fizik.6db3313d-7385-482d-9cfc-08dc086eb842",
+        "task": "Hızın işareti ile hız değişimini iki zaman işareti arasında karşılaştır.",
+        "source": "https://ogm-large-cdn.eba.gov.tr/mebi/pdf/fb1f1065d3.pdf#page=4",
+        "bookPage": 37
+      },
+      {
+        "exam": "AYT",
+        "unit": "Kuvvet ve Hareket",
+        "title": "Bir Boyutta Sabit İvmeli Hareket",
+        "id": "excel.ayt.fizik.600817ca6d74861e2919",
+        "task": "Hız–zaman alanından sabit ivmeli hareketin yer değiştirmesini tahmin et.",
+        "source": "https://ogm-large-cdn.eba.gov.tr/mebi/pdf/650556df38.pdf#page=1",
+        "bookPage": 39
+      }
+    ],
+    "assessmentFocus": "Önce iz üzerinde yalnız başlangıç ve bitişi bırak. Sonra aynı uçlara farklı yollar çizdir. AYT’de iki aracın hız–zaman grafiğinde seçilen zamana kadarki işaretli alanı karşılaştır."
+  },
+  {
+    "id": "01.02",
+    "group": "Mekanik",
+    "title": "Aynı hareketi iki gözlemciden çiz",
+    "questions": [
+      "AYT_Sayisal-0351",
+      "AYT_Sayisal-0350"
+    ],
+    "topics": [
+      {
+        "exam": "AYT",
+        "unit": "Kuvvet ve Hareket",
+        "title": "Vektörler",
+        "id": "excel.ayt.fizik.929d1cb087086739332d",
+        "task": "Okları uç uca ekle ve izdüşümlerle bileşkeyi yeniden kur.",
+        "source": "https://ogm-large-cdn.eba.gov.tr/mebi/pdf/0a166f47c3.pdf#page=1",
+        "bookPage": 11
+      },
+      {
+        "exam": "AYT",
+        "unit": "Kuvvet ve Hareket",
+        "title": "Bağıl Hareket",
+        "id": "excel.ayt.fizik.0aae42cf447f096aa7eb",
+        "task": "Tren veya kıyı gözlemcisini seçip cismin bağıl hız okunu çiz.",
+        "source": "https://ogm-large-cdn.eba.gov.tr/mebi/pdf/2c3d31f31a.pdf#page=1",
+        "bookPage": 18
+      }
+    ],
+    "assessmentFocus": "Yere göre iki hız oku ver. Öğrenci önce gözlemci okunu ters çevirsin, sonra vektör toplamını yapsın. Yeni durumda kuzey ve batı yönlerini değiştir."
+  },
+  {
+    "id": "01.03",
+    "group": "Mekanik",
+    "title": "Kuvvet diyagramından hareketi öngör",
+    "questions": [
+      "TYT-0918",
+      "AYT_Sayisal-0355"
+    ],
+    "topics": [
+      {
+        "exam": "TYT",
+        "unit": "Hareket ve Kuvvet",
+        "title": "Kuvvet Kavramı",
+        "id": "mebi.tyt.fizik.3a5cc4d6-abc9-420f-9cfd-08dc086eb842",
+        "task": "Etkileşen iki cismi seçip temas ve alan kuvvetlerini etiketle.",
+        "source": "https://ogm-large-cdn.eba.gov.tr/mebi/pdf/ae58af0a0c.pdf#page=1",
+        "bookPage": 38
+      },
+      {
+        "exam": "TYT",
+        "unit": "Hareket ve Kuvvet",
+        "title": "Newton'ın Hareket Yasaları",
+        "id": "mebi.tyt.fizik.4b775802-0c05-4b4a-9cfe-08dc086eb842",
+        "task": "Etki–tepki oklarını ait oldukları cisimlere yerleştir.",
+        "source": "https://ogm-large-cdn.eba.gov.tr/mebi/pdf/b86f4f3d9e.pdf#page=1",
+        "bookPage": 41
+      },
+      {
+        "exam": "TYT",
+        "unit": "Hareket ve Kuvvet",
+        "title": "Sürtünme Kuvveti",
+        "id": "mebi.tyt.fizik.f624f565-a9f5-4dc2-9cff-08dc086eb842",
+        "task": "Uygulanan kuvveti artırıp statik sürtünmenin kayma eşiğini ölç.",
+        "source": "https://ogm-large-cdn.eba.gov.tr/mebi/pdf/91c3da4d28.pdf#page=1",
+        "bookPage": 45
+      },
+      {
+        "exam": "AYT",
+        "unit": "Kuvvet ve Hareket",
+        "title": "Newton'ın Hareket Yasaları (Net Kuvvetin Hesaplanması)",
+        "id": "mebi.ayt.fizik.b07eaa3f-0ae6-49a6-af92-08dc0b6afc03",
+        "task": "Eğik kuvvetleri bileşenlerine ayırıp net kuvvet okunu çiz.",
+        "source": "https://ogm-large-cdn.eba.gov.tr/mebi/pdf/2fd926b382.pdf#page=1",
+        "bookPage": 23
+      },
+      {
+        "exam": "AYT",
+        "unit": "Kuvvet ve Hareket",
+        "title": "Newton'ın Hareket Yasaları (Net Kuvvet Etkisindeki Cismin Hareketi)",
+        "id": "mebi.ayt.fizik.ab3a286b-1100-4897-af94-08dc0b6afc03",
+        "task": "Aynı net kuvvette farklı kütlelerin ivmelerini karşılaştır.",
+        "source": "https://ogm-large-cdn.eba.gov.tr/mebi/pdf/ed16e6b18a.pdf#page=1",
+        "bookPage": 31
+      }
+    ],
+    "assessmentFocus": "Bloklar henüz kaymazken öğrenciden gerçek sürtünmeyi ve ulaşabileceği en büyük değeri ayrı göstermesini iste. Hareket eşiğini geçince hangi eşitliğin değiştiğini sorgula."
+  },
+  {
+    "id": "01.04",
+    "group": "Mekanik",
+    "title": "Atışlar laboratuvarında iki hareketi tek tahminle karşılaştır",
+    "questions": [
+      "AYT_Sayisal-0370",
+      "AYT_Sayisal-0363"
+    ],
+    "topics": [
+      {
+        "exam": "AYT",
+        "unit": "Kuvvet ve Hareket",
+        "title": "Serbest Düşme ve Hava Direnç Kuvveti",
+        "id": "mebi.ayt.fizik.d056defb-8d3e-43dc-bf57-08dc0b81061d",
+        "task": "Vakum ve dirençli düşüşün hız–zaman izlerini karşılaştır.",
+        "source": "https://ogm-large-cdn.eba.gov.tr/mebi/pdf/15473efca2.pdf#page=2",
+        "bookPage": 48
+      },
+      {
+        "exam": "AYT",
+        "unit": "Kuvvet ve Hareket",
+        "title": "Bir Boyutta Yukarı veya Aşağı Atılan Cisimlerin Hareketi",
+        "id": "mebi.ayt.fizik.4c8143a5-2fc0-4ad2-bf59-08dc0b81061d",
+        "task": "Düşey atışın tepesinde hız ve ivme oklarını ayrı çiz.",
+        "source": "https://ogm-large-cdn.eba.gov.tr/mebi/pdf/4e7e3e79a3.pdf#page=1",
+        "bookPage": 50
+      },
+      {
+        "exam": "AYT",
+        "unit": "Kuvvet ve Hareket",
+        "title": "Yatay Atış",
+        "id": "mebi.ayt.fizik.bd0372b5-2b13-46b2-af96-08dc0b6afc03",
+        "task": "Aynı yükseklikten bırakılan ve yatay atılan cisimlerin iniş sırasını tahmin et.",
+        "source": "https://ogm-large-cdn.eba.gov.tr/mebi/pdf/2d08a95fc8.pdf#page=1",
+        "bookPage": 53
+      },
+      {
+        "exam": "AYT",
+        "unit": "Kuvvet ve Hareket",
+        "title": "Eğik Atış",
+        "id": "mebi.ayt.fizik.a91bd4fc-9aa3-4003-af97-08dc0b6afc03",
+        "task": "Eşit kotta iki tümleyen açının menzil ve uçuş sürelerini karşılaştır.",
+        "source": "https://ogm-large-cdn.eba.gov.tr/mebi/pdf/b9e7c70361.pdf#page=1",
+        "bookPage": 56
+      }
+    ],
+    "assessmentFocus": "Hareketli taşıyıcıdan bırakılan nesnenin yatay hızını öğrenci seçsin. Düşey mesafeden zamanı, yatay bağıl hareketten buluşma yerini bulsun. Vakumda kütle karşılaştırmasını ayrı tut. Mevcut ekranda verilen tepe ve menzili tahmin tesliminden sonra aç."
+  },
+  {
+    "id": "01.05",
+    "group": "Mekanik",
+    "title": "Enerji hesabını hareketli bir parkurda tut",
+    "questions": [
+      "AYT_Sayisal-0372",
+      "TYT-0919"
+    ],
+    "topics": [
+      {
+        "exam": "TYT",
+        "unit": "Enerji",
+        "title": "İş, Enerji ve Güç Kavramı",
+        "id": "mebi.tyt.fizik.a8c8dcd6-2489-4fa8-9d00-08dc086eb842",
+        "task": "Aynı yükü iki farklı sürede kaldırıp iş ve gücü ayır.",
+        "source": "https://ogm-large-cdn.eba.gov.tr/mebi/pdf/6c7e8d8c4f.pdf#page=1",
+        "bookPage": 47
+      },
+      {
+        "exam": "TYT",
+        "unit": "Enerji",
+        "title": "Enerji Çeşitleri ve Mekanik Enerji",
+        "id": "mebi.tyt.fizik.5c5444ff-3601-440f-9d01-08dc086eb842",
+        "task": "Rampanın iki noktasında kinetik ve potansiyel enerji paylarını tahmin et.",
+        "source": "https://ogm-large-cdn.eba.gov.tr/mebi/pdf/bc780d6413.pdf#page=1",
+        "bookPage": 49
+      },
+      {
+        "exam": "TYT",
+        "unit": "Enerji",
+        "title": "Enerji Korunumu",
+        "id": "mebi.tyt.fizik.7ce7b6a4-3f70-428a-9d02-08dc086eb842",
+        "task": "Sürtünmeli pistte ısıl enerji dahil toplamı takip et.",
+        "source": "https://ogm-large-cdn.eba.gov.tr/mebi/pdf/98edfad872.pdf#page=1",
+        "bookPage": 52
+      },
+      {
+        "exam": "AYT",
+        "unit": "Kuvvet ve Hareket",
+        "title": "İş Kavramı ve Enerji Türleri",
+        "id": "mebi.ayt.fizik.ec458759-0b21-42e7-af98-08dc0b6afc03",
+        "task": "Kuvvet–yer değiştirme grafiğinin işaretli alanını hesapla.",
+        "source": "https://ogm-large-cdn.eba.gov.tr/mebi/pdf/15e72077a9.pdf#page=1",
+        "bookPage": 59
+      },
+      {
+        "exam": "AYT",
+        "unit": "Kuvvet ve Hareket",
+        "title": "Enerji Korunumu",
+        "id": "mebi.ayt.fizik.3258bc42-879b-4b05-af99-08dc0b6afc03",
+        "task": "Yaydan çıkan cismin ulaşacağı yüksekliği enerji bütçesinden bul.",
+        "source": "https://ogm-large-cdn.eba.gov.tr/mebi/pdf/57635f65e5.pdf#page=1",
+        "bookPage": 67
+      }
+    ],
+    "assessmentFocus": "Aynı yayı tek ve iki taraftan sıkıştırırken enerji için ölçülenin sıkışma miktarı olduğunu sınat. TYT’de eşit iş yapan iki kişinin bitirme süresini değiştirerek güç sıralat."
+  },
+  {
+    "id": "01.06",
+    "group": "Mekanik",
+    "title": "Çarpışma öncesi ve sonrası sistem sınırını koru",
+    "questions": [
+      "AYT_Sayisal-0377",
+      "AYT_Sayisal-0378"
+    ],
+    "topics": [
+      {
+        "exam": "AYT",
+        "unit": "Kuvvet ve Hareket",
+        "title": "İtme ve Çizgisel Momentum",
+        "id": "mebi.ayt.fizik.4a647782-eee9-4faa-af9a-08dc0b6afc03",
+        "task": "Temas darbesinin alanını momentum değişimiyle eşleştir.",
+        "source": "https://ogm-large-cdn.eba.gov.tr/mebi/pdf/49dfab5a0a.pdf#page=1",
+        "bookPage": 72
+      },
+      {
+        "exam": "AYT",
+        "unit": "Kuvvet ve Hareket",
+        "title": "Çizgisel Momentumun Korunumu (Esnek Çarpışmalar)",
+        "id": "mebi.ayt.fizik.fd2dac83-250a-44a2-31e0-08dc0b6b4f46",
+        "task": "Esnek çarpışmada momentum ile kinetik enerjiyi ölç.",
+        "source": "https://ogm-large-cdn.eba.gov.tr/mebi/pdf/a25595f661.pdf#page=1",
+        "bookPage": 75
+      },
+      {
+        "exam": "AYT",
+        "unit": "Kuvvet ve Hareket",
+        "title": "Çizgisel Momentumun Korunumu (Esnek Olmayan Çarpışmalar ve Patlamalar)",
+        "id": "mebi.ayt.fizik.d59eed35-4c38-4239-31e1-08dc0b6b4f46",
+        "task": "Kenetlenme ve ayrılmada ayrı ayrı toplam momentumu hesapla.",
+        "source": "https://ogm-large-cdn.eba.gov.tr/mebi/pdf/1345f84a02.pdf#page=1",
+        "bookPage": 78
+      }
+    ],
+    "assessmentFocus": "Aynı momentum değişimini veren kısa ve uzun temas için kuvvet–zaman alanını sabit tuttur. Yapışmalı deneyde vektörel toplamı koruyup hangi enerjinin azaldığını açıklat."
+  },
+  {
+    "id": "01.07",
+    "group": "Mekanik",
+    "title": "Bir kirişi dengede tut",
+    "questions": [
+      "AYT_Sayisal-0380",
+      "AYT_Sayisal-0383"
+    ],
+    "topics": [
+      {
+        "exam": "AYT",
+        "unit": "Kuvvet ve Hareket",
+        "title": "Tork",
+        "id": "mebi.ayt.fizik.7530ee4d-be07-4a80-31e2-08dc0b6b4f46",
+        "task": "Kuvvet açısını değiştirip dik uzaklığı işaretle.",
+        "source": "https://ogm-large-cdn.eba.gov.tr/mebi/pdf/5e2da0a0c8.pdf#page=1",
+        "bookPage": 82
+      },
+      {
+        "exam": "AYT",
+        "unit": "Kuvvet ve Hareket",
+        "title": "Denge ve Denge Şartları",
+        "id": "mebi.ayt.fizik.03000ca2-6eaf-4fe7-31e3-08dc0b6b4f46",
+        "task": "Kuvvet toplamı sıfırken momenti sıfır olmayan düzenek kur.",
+        "source": "https://ogm-large-cdn.eba.gov.tr/mebi/pdf/9b6e2dff14.pdf#page=1",
+        "bookPage": 87
+      },
+      {
+        "exam": "AYT",
+        "unit": "Kuvvet ve Hareket",
+        "title": "Kütle ve Ağırlık Merkezi",
+        "id": "excel.ayt.fizik.633511d769bd55b3b628",
+        "task": "Dağıtılmış kütleleri kaydırarak ortak ağırlık doğrultusunu ve devrilme sınırını bul.",
+        "source": "https://ogm-large-cdn.eba.gov.tr/mebi/pdf/5eb9fdb246.pdf#page=1",
+        "bookPage": 92
+      }
+    ],
+    "assessmentFocus": "Öğrenci destek noktasını seçip kuvvetin etki doğrultusuna dik uzaklığı çizer. Net kuvvetin sıfır olduğu başka bir düzende iki farklı tork sonucu kurar."
+  },
+  {
+    "id": "01.08",
+    "group": "Mekanik",
+    "title": "Yükü daha küçük kuvvetle kaldırmanın bedelini ölç",
+    "questions": [
+      "AYT_Sayisal-0386",
+      "AYT_Sayisal-0387"
+    ],
+    "topics": [
+      {
+        "exam": "AYT",
+        "unit": "Kuvvet ve Hareket",
+        "title": "Basit Makineler (Basit Makinelerin Özellikleri, Kaldıraçlar, Makaralar)",
+        "id": "mebi.ayt.fizik.4ec1efac-299e-476d-31e5-08dc0b6b4f46",
+        "task": "Kaldıraç ve makara kurup ip gerilmesini ve yol oranını ölç.",
+        "source": "https://ogm-large-cdn.eba.gov.tr/mebi/pdf/2a4e896395.pdf#page=1",
+        "bookPage": 97
+      },
+      {
+        "exam": "AYT",
+        "unit": "Kuvvet ve Hareket",
+        "title": "Basit Makineler (Palanga, Eğik Düzlem, Vida, Çıkrık, Çark, Kasnaklar ve Basit Makinelerde Verim)",
+        "id": "mebi.ayt.fizik.2489c520-b851-49b1-31e6-08dc0b6b4f46",
+        "task": "Palangada taşıyan ipleri say, eğik düzlem ve vidada yolu, çıkrık ve çark–kasnakta yarıçap oranını değiştir, sürtünmeli verimi karşılaştır.",
+        "source": "https://ogm-large-cdn.eba.gov.tr/mebi/pdf/02e5f4d284.pdf#page=3",
+        "bookPage": 102
+      }
+    ],
+    "assessmentFocus": "Makas üzerinde telin konumunu değiştirt. İkinci bağlamda aynı yükseklik için eğik düzlemin yolunu uzat. Kuvvet kazancını iş kazancı sanan öğrenciye kuvvet–yol çarpımını ölçtür."
+  },
+  {
+    "id": "01.09",
+    "group": "Mekanik",
+    "title": "Virajda hangi kuvvetin merkeze yöneldiğini bul",
+    "questions": [
+      "AYT_Sayisal-0416",
+      "AYT_Sayisal-0415"
+    ],
+    "topics": [
+      {
+        "exam": "AYT",
+        "unit": "Çembersel Hareket",
+        "title": "Düzgün Çembersel Hareket Kavramları",
+        "id": "mebi.ayt.fizik.428cdf57-eabf-4d9b-31fb-08dc0b6b4f46",
+        "task": "Bir turda süre ve yay uzunluğundan açısal ve çizgisel hız bul.",
+        "source": "https://ogm-large-cdn.eba.gov.tr/mebi/pdf/9984ce18a1.pdf#page=2",
+        "bookPage": 140
+      },
+      {
+        "exam": "AYT",
+        "unit": "Çembersel Hareket",
+        "title": "Merkezcil Kuvvet",
+        "id": "mebi.ayt.fizik.0ada832c-9bcc-45c7-31fc-08dc0b6b4f46",
+        "task": "Net içe kuvveti çizip yarıçap ve hız etkisini ölç.",
+        "source": "https://ogm-large-cdn.eba.gov.tr/mebi/pdf/91af45043a.pdf#page=1",
+        "bookPage": 146
+      },
+      {
+        "exam": "AYT",
+        "unit": "Çembersel Hareket",
+        "title": "Virajlarda Emniyetli Dönüş Şartları",
+        "id": "mebi.ayt.fizik.b231961e-63a5-43a2-31fd-08dc0b6b4f46",
+        "task": "Düz ve eğimli virajda sürtünme sınırına göre güvenli hızı incele.",
+        "source": "https://ogm-large-cdn.eba.gov.tr/mebi/pdf/f8ee090f12.pdf#page=1",
+        "bookPage": 153
+      }
+    ],
+    "assessmentFocus": "Virajda teğetsel hız okunu ve içe ivme okunu ayrı çizdir. Yarıçap, sürat ve yol özelliğini tek tek değiştirerek hangi değişikliğin kaymayı geciktirdiğini buldur."
+  },
+  {
+    "id": "01.10",
+    "group": "Mekanik",
+    "title": "Dönen cismin kütlesini yeniden dağıt",
+    "questions": [
+      "AYT_Sayisal-0427",
+      "AYT_Sayisal-0425"
+    ],
+    "topics": [
+      {
+        "exam": "AYT",
+        "unit": "Çembersel Hareket",
+        "title": "Öteleme ve Dönme Hareketi",
+        "id": "mebi.ayt.fizik.892ebf07-7516-4dd8-31fe-08dc0b6b4f46",
+        "task": "Kaymadan yuvarlanan tekerde merkez, tepe ve temas noktasının hızını çiz.",
+        "source": "https://ogm-large-cdn.eba.gov.tr/mebi/pdf/5506f58356.pdf#page=1",
+        "bookPage": 156
+      },
+      {
+        "exam": "AYT",
+        "unit": "Çembersel Hareket",
+        "title": "Eylemsizlik Momenti ve Dönme Kinetik Enerjisi",
+        "id": "mebi.ayt.fizik.f8143fa6-d4b4-4176-31ff-08dc0b6b4f46",
+        "task": "Aynı kütle ve yarıçapta halka ile diskin rampadaki enerjilerini karşılaştır.",
+        "source": "https://ogm-large-cdn.eba.gov.tr/mebi/pdf/1348b70f39.pdf#page=2",
+        "bookPage": 160
+      },
+      {
+        "exam": "AYT",
+        "unit": "Çembersel Hareket",
+        "title": "Açısal Momentum",
+        "id": "mebi.ayt.fizik.3b07dd08-943c-47fd-3200-08dc0b6b4f46",
+        "task": "Döner tablaya bağlı kütleleri merkeze çekip açısal hızı öngör.",
+        "source": "https://ogm-large-cdn.eba.gov.tr/mebi/pdf/e98c38d29b.pdf#page=1",
+        "bookPage": 163
+      }
+    ],
+    "assessmentFocus": "Dönme eksenini sabit tutarak kütleyi içe kaydır. Öğrenci açısal momentum ile eylemsizlik momentinin değişimlerini ayrı işaretlesin."
+  },
+  {
+    "id": "01.11",
+    "group": "Mekanik",
+    "title": "Yörüngede eşit zamanların alanını ölç",
+    "questions": [
+      "AYT_Sayisal-0432",
+      "AYT_Sayisal-0434"
+    ],
+    "topics": [
+      {
+        "exam": "AYT",
+        "unit": "Çembersel Hareket",
+        "title": "Kütle Çekim Kuvveti",
+        "id": "mebi.ayt.fizik.a83ca149-a246-469c-3201-08dc0b6b4f46",
+        "task": "Merkezden uzaklığı değiştirip çekim kuvveti oranını bul.",
+        "source": "https://ogm-large-cdn.eba.gov.tr/mebi/pdf/62b0fd5de1.pdf#page=1",
+        "bookPage": 168
+      },
+      {
+        "exam": "AYT",
+        "unit": "Çembersel Hareket",
+        "title": "Kepler Kanunları",
+        "id": "mebi.ayt.fizik.e85a5066-ccfe-48b4-3202-08dc0b6b4f46",
+        "task": "Eşit zaman aralıklarında süpürülen alanları ve farklı yörüngelerde T²/a³ oranını ölç.",
+        "source": "https://ogm-large-cdn.eba.gov.tr/mebi/pdf/10d10ced15.pdf#page=2",
+        "bookPage": 175
+      }
+    ],
+    "assessmentFocus": "Elips üzerinde eşit zamanlı iki parçayı alan ölçerle karşılaştır. Güneş’e yakın ve uzak konumlarda sürat değişirken açısal momentumun nasıl davrandığını gerekçelendir."
+  },
+  {
+    "id": "01.12",
+    "group": "Mekanik",
+    "title": "Salınım grafiğini gerçek hareketle eşleştir",
+    "questions": [
+      "AYT_Sayisal-0437",
+      "AYT_Sayisal-0438"
+    ],
+    "topics": [
+      {
+        "exam": "AYT",
+        "unit": "Basit Harmonik Hareket",
+        "title": "Basit Harmonik Hareket Kavramları",
+        "id": "mebi.ayt.fizik.d7ae4a98-80e5-4645-3203-08dc0b6b4f46",
+        "task": "Uç ve denge noktalarında x, v ve a işaretlerini tahmin et.",
+        "source": "https://ogm-large-cdn.eba.gov.tr/mebi/pdf/27a0e8c926.pdf#page=1",
+        "bookPage": 177
+      },
+      {
+        "exam": "AYT",
+        "unit": "Basit Harmonik Hareket",
+        "title": "Basit Sarkaç ve Yay Sarkacı",
+        "id": "mebi.ayt.fizik.89f8f32b-21fe-485a-3204-08dc0b6b4f46",
+        "task": "Küçük açıda sarkaç boyunu ve yay sisteminde kütleyi ayrı ayrı değiştirip periyodu ölç.",
+        "source": "https://ogm-large-cdn.eba.gov.tr/mebi/pdf/24f693e0ef.pdf#page=3",
+        "bookPage": 186
+      }
+    ],
+    "assessmentFocus": "Aynı iki osilatörü yerçekimi farklı bir ortama taşı. Periyodu değişen sistemi öğrencinin seçmesini iste. Sonra konum grafiğinden bir tam çevrimi süreyle işaretlet."
+  },
+  {
+    "id": "02.01",
+    "group": "Elektrik ve manyetizma",
+    "title": "Yükleri taşı ve dağılımını gözle",
+    "questions": [
+      "TYT-0930",
+      "TYT-0932"
+    ],
+    "topics": [
+      {
+        "exam": "TYT",
+        "unit": "Elektrostatik",
+        "title": "Elektrik Yüklerinin Özellikleri ve Elektrikle Yüklenme Çeşitleri",
+        "id": "mebi.tyt.fizik.ba3ec29e-43af-44b2-9cd6-08dc086eb842",
+        "task": "Sürtünme, dokunma ve etkiyle yüklenmede elektron alışverişini sırala.",
+        "source": "https://ogm-large-cdn.eba.gov.tr/mebi/pdf/6f9c188977.pdf#page=1",
+        "bookPage": 89
+      },
+      {
+        "exam": "TYT",
+        "unit": "Elektrostatik",
+        "title": "İletken ve Yalıtkanlarda Yük Dağılımı",
+        "id": "mebi.tyt.fizik.8201424f-4ef6-4143-9d0c-08dc086eb842",
+        "task": "Aynı yükü iletkene ve yalıtkana verip işaretli bölgeleri karşılaştır.",
+        "source": "https://ogm-large-cdn.eba.gov.tr/mebi/pdf/b052abb00d.pdf#page=1",
+        "bookPage": 97
+      }
+    ],
+    "assessmentFocus": "Elektroskobun ilk yükünü görünür kıl. Yaprak davranışını iki ilk durumda tekrarlatıp hangi gözlemin yük işaretini belirlemeye yettiğini seçtir."
+  },
+  {
+    "id": "02.02",
+    "group": "Elektrik ve manyetizma",
+    "title": "Alan haritasında kuvveti ve işi ölç",
+    "questions": [
+      "AYT_Sayisal-0388",
+      "AYT_Sayisal-0392"
+    ],
+    "topics": [
+      {
+        "exam": "TYT",
+        "unit": "Elektrostatik",
+        "title": "Elektriksel Kuvvet ve Elektrik Alan",
+        "id": "mebi.tyt.fizik.f730f63d-7429-475d-9d0d-08dc086eb842",
+        "task": "Pozitif deneme yükünün okunu çiz.",
+        "source": "https://ogm-large-cdn.eba.gov.tr/mebi/pdf/c65005211a.pdf#page=2",
+        "bookPage": 102
+      },
+      {
+        "exam": "AYT",
+        "unit": "Elektrik ve Manyetizma",
+        "title": "Elektriksel Kuvvet",
+        "id": "mebi.ayt.fizik.db6896c7-78bf-4ec2-31e7-08dc0b6b4f46",
+        "task": "İki yükün uzaklığını iki katına çıkarıp kuvvet oranını ölç.",
+        "source": "https://ogm-large-cdn.eba.gov.tr/mebi/pdf/a203fe3f53.pdf#page=1",
+        "bookPage": 103
+      },
+      {
+        "exam": "AYT",
+        "unit": "Elektrik ve Manyetizma",
+        "title": "Elektrik Alan",
+        "id": "mebi.ayt.fizik.21e7ff26-49fa-4cd2-31e9-08dc0b6b4f46",
+        "task": "İki kaynak için alanların vektörel toplamını probla sınayıp sıfır alanı bul.",
+        "source": "https://ogm-large-cdn.eba.gov.tr/mebi/pdf/5b466473b3.pdf#page=1",
+        "bookPage": 105
+      },
+      {
+        "exam": "AYT",
+        "unit": "Elektrik ve Manyetizma",
+        "title": "Elektriksel Potansiyel Enerji ve Elektriksel Potansiyel",
+        "id": "mebi.ayt.fizik.a0b3abf8-e8c3-4e4d-31eb-08dc0b6b4f46",
+        "task": "Aynı noktadaki potansiyeli iki farklı deneme yükünün enerjisiyle karşılaştır.",
+        "source": "https://ogm-large-cdn.eba.gov.tr/mebi/pdf/0948aac7a0.pdf#page=1",
+        "bookPage": 107
+      },
+      {
+        "exam": "AYT",
+        "unit": "Elektrik ve Manyetizma",
+        "title": "Elektriksel Potansiyel Farkı ve Elektriksel İş",
+        "id": "mebi.ayt.fizik.bd15797d-3ffb-4785-31ec-08dc0b6b4f46",
+        "task": "İki farklı yolda alanın yaptığı işi karşılaştır.",
+        "source": "https://ogm-large-cdn.eba.gov.tr/mebi/pdf/448ede71ca.pdf#page=2",
+        "bookPage": 110
+      },
+      {
+        "exam": "AYT",
+        "unit": "Elektrik ve Manyetizma",
+        "title": "Düzgün Elektrik Alan",
+        "id": "mebi.ayt.fizik.3c263877-ce5b-471d-31ed-08dc0b6b4f46",
+        "task": "Paralel levhalar arasında yükün sapma yönünü ve büyüklüğünü tahmin et.",
+        "source": "https://ogm-large-cdn.eba.gov.tr/mebi/pdf/a60819ac03.pdf#page=1",
+        "bookPage": 112
+      }
+    ],
+    "assessmentFocus": "Bir görünümde kuvvet oklarını vektörel topla, diğerinde iki uç noktanın potansiyelini oku. Yolu uzatmanın işi hangi koşulda değiştirmediğini karşı örnekle sına."
+  },
+  {
+    "id": "02.03",
+    "group": "Elektrik ve manyetizma",
+    "title": "Devre laboratuvarında parlaklığı ölçerek açıkla",
+    "questions": [
+      "TYT-0938",
+      "TYT-0937"
+    ],
+    "topics": [
+      {
+        "exam": "TYT",
+        "unit": "Elektrik ve Manyetizma",
+        "title": "Elektrik Akımı ve Direnç",
+        "id": "mebi.tyt.fizik.027e84ab-c211-4fff-9d0e-08dc086eb842",
+        "task": "Tel boyu ve kesitiyle direnci değiştirip akımı ölç.",
+        "source": "https://ogm-large-cdn.eba.gov.tr/mebi/pdf/9eec58f6dc.pdf#page=4",
+        "bookPage": 108
+      },
+      {
+        "exam": "TYT",
+        "unit": "Elektrik ve Manyetizma",
+        "title": "Ohm Yasası ve Dirençlerin Bağlanması",
+        "id": "mebi.tyt.fizik.e1d60dec-45a6-48ae-9d0f-08dc086eb842",
+        "task": "Seri ve paralel kollar kurup düğüm akımlarını ve uç gerilimlerini ölç.",
+        "source": "https://ogm-large-cdn.eba.gov.tr/mebi/pdf/849ac711be.pdf#page=4",
+        "bookPage": 113
+      },
+      {
+        "exam": "TYT",
+        "unit": "Elektrik ve Manyetizma",
+        "title": "Üreteçler",
+        "id": "mebi.tyt.fizik.4189c832-481f-481e-9d10-08dc086eb842",
+        "task": "Özdeş ideal üreteçlerin seri ve paralel bağlantısında yük gerilimini karşılaştır.",
+        "source": "https://ogm-large-cdn.eba.gov.tr/mebi/pdf/bc1f79a6be.pdf#page=1",
+        "bookPage": 116
+      },
+      {
+        "exam": "TYT",
+        "unit": "Elektrik ve Manyetizma",
+        "title": "Elektrik Enerjisi, Elektriksel Güç ve Lamba Parlaklıkları",
+        "id": "mebi.tyt.fizik.cde775ea-1730-4709-9d11-08dc086eb842",
+        "task": "Bir anahtarı açmadan önce özdeş dirençli lambaların güç sırasını yaz.",
+        "source": "https://ogm-large-cdn.eba.gov.tr/mebi/pdf/129f0d7902.pdf#page=3",
+        "bookPage": 122
+      }
+    ],
+    "assessmentFocus": "Öğrenci V–I eksenlerini okuyup telleri dirençlerine göre sıralar. Teller paralel bağlanınca ortak gerilimi işaretler ve güç sırasını tahmin eder. Anahtar değiştiğinde sıralamayı yeni devre için tekrar kurar."
+  },
+  {
+    "id": "02.04",
+    "group": "Elektrik ve manyetizma",
+    "title": "Sığacı pil bağlıyken ve ayrılmışken değiştir",
+    "questions": [
+      "AYT_Sayisal-0395"
+    ],
+    "topics": [
+      {
+        "exam": "AYT",
+        "unit": "Elektrik ve Manyetizma",
+        "title": "Sığa Kavramı ve Sığaçlar",
+        "id": "mebi.ayt.fizik.8cb2f15c-c0c6-4ae3-31ee-08dc0b6b4f46",
+        "task": "Alanı, aralığı ve dielektriği değiştir, Q–V–C değerlerinde sabit kalan niceliği belirle.",
+        "source": "https://ogm-large-cdn.eba.gov.tr/mebi/pdf/ba070333a8.pdf#page=1",
+        "bookPage": 115
+      }
+    ],
+    "assessmentFocus": "Flaşın dolma ve boşalma anlarında hangi elemanın enerji verdiğini seçtir. Sığa ile depolanan yükün aynı şey olduğu yanılgısını pil bağlı ve ayrılmış iki durumda ölçtür."
+  },
+  {
+    "id": "02.05",
+    "group": "Elektrik ve manyetizma",
+    "title": "Manyetik alan yönünü ölç ve kuvveti çiz",
+    "questions": [
+      "AYT_Sayisal-0396",
+      "AYT_Sayisal-0402"
+    ],
+    "topics": [
+      {
+        "exam": "TYT",
+        "unit": "Elektrik ve Manyetizma",
+        "title": "Mıknatıslar ve Manyetik Alan",
+        "id": "mebi.tyt.fizik.5ebd1a19-1258-471c-9d12-08dc086eb842",
+        "task": "Çubuk mıknatıs etrafında pusulayı gezdir.",
+        "source": "https://ogm-large-cdn.eba.gov.tr/mebi/pdf/00d222dc7d.pdf#page=1",
+        "bookPage": 124
+      },
+      {
+        "exam": "TYT",
+        "unit": "Elektrik ve Manyetizma",
+        "title": "Akım ve Manyetik Alan",
+        "id": "mebi.tyt.fizik.6d37589a-dfc6-4b5e-9d13-08dc086eb842",
+        "task": "Tel akımını ters çevirip pusula yönünü karşılaştır.",
+        "source": "https://ogm-large-cdn.eba.gov.tr/mebi/pdf/69c5d7efc3.pdf#page=1",
+        "bookPage": 128
+      },
+      {
+        "exam": "AYT",
+        "unit": "Elektrik ve Manyetizma",
+        "title": "Manyetik Alan",
+        "id": "mebi.ayt.fizik.5a3c04d8-f7da-49e9-31ef-08dc0b6b4f46",
+        "task": "Tel, halka ve bobinde alanı örnekle.",
+        "source": "https://ogm-large-cdn.eba.gov.tr/mebi/pdf/a07c370e01.pdf#page=1",
+        "bookPage": 118
+      },
+      {
+        "exam": "AYT",
+        "unit": "Elektrik ve Manyetizma",
+        "title": "Düz Tele Etki Eden Manyetik Kuvvet ve Manyetik Kuvvetin Döndürme Etkisi",
+        "id": "mebi.ayt.fizik.8c8f62f5-2559-4f10-31f0-08dc0b6b4f46",
+        "task": "Alan içindeki telde kuvveti, çerçevede kuvvet çiftini çiz.",
+        "source": "https://ogm-large-cdn.eba.gov.tr/mebi/pdf/af8a9ce104.pdf#page=2",
+        "bookPage": 123
+      },
+      {
+        "exam": "AYT",
+        "unit": "Elektrik ve Manyetizma",
+        "title": "Yüklü Parçacıkların Manyetik Alan İçindeki Hareketi",
+        "id": "mebi.ayt.fizik.e842826b-b433-4135-31f2-08dc0b6b4f46",
+        "task": "İki yük işareti için aynı ilk hızla yörüngeyi tahmin et.",
+        "source": "https://ogm-large-cdn.eba.gov.tr/mebi/pdf/46b5386ce4.pdf#page=2",
+        "bookPage": 125
+      }
+    ],
+    "assessmentFocus": "Tel veya parçacık için akım, hız ve alan okları verilir. Öğrenci işaret değişince yönü yeniden çizer. Düz izden yük hakkında hangi başka açıklamaların mümkün olduğunu koşullarıyla tartışır."
+  },
+  {
+    "id": "02.06",
+    "group": "Elektrik ve manyetizma",
+    "title": "Akı değişiminden indüksiyon yönü çıkar",
+    "questions": [
+      "AYT_Sayisal-0404",
+      "AYT_Sayisal-0398"
+    ],
+    "topics": [
+      {
+        "exam": "AYT",
+        "unit": "Elektrik ve Manyetizma",
+        "title": "Manyetik Akı ve İndüksiyon Akımı",
+        "id": "mebi.ayt.fizik.65aa4293-e2f8-4f61-31f4-08dc0b6b4f46",
+        "task": "Halkayı döndürüp akı grafiğinin eğiminden emk işaretini seç.",
+        "source": "https://ogm-large-cdn.eba.gov.tr/mebi/pdf/37841cbaba.pdf#page=2",
+        "bookPage": 127
+      },
+      {
+        "exam": "AYT",
+        "unit": "Elektrik ve Manyetizma",
+        "title": "Öz İndüksiyon Akımı, Lorentz Kuvveti ve Elektromotor Kuvveti",
+        "id": "mebi.ayt.fizik.fb49c9d0-b581-4c25-31f5-08dc0b6b4f46",
+        "task": "Anahtarlanan bobinde öz indüksiyonu ve hareketli telde yükler üzerindeki Lorentz kuvvetini ayrı incele.",
+        "source": "https://ogm-large-cdn.eba.gov.tr/mebi/pdf/be9e06873a.pdf#page=1",
+        "bookPage": 128
+      }
+    ],
+    "assessmentFocus": "Yüzey normali ile alan doğrultusunu ayırdıktan sonra hareketli çubukta yüklerin ayrılma yönünü tahmin ettir. Akının büyük olduğu durum ile hızlı değiştiği durumu yan yana koy."
+  },
+  {
+    "id": "02.07",
+    "group": "Elektrik ve manyetizma",
+    "title": "Alternatif akımı osiloskopta çözümle",
+    "questions": [
+      "AYT_Sayisal-0407",
+      "AYT_Sayisal-0411"
+    ],
+    "topics": [
+      {
+        "exam": "AYT",
+        "unit": "Elektrik ve Manyetizma",
+        "title": "Alternatif Akım",
+        "id": "mebi.ayt.fizik.b710378f-93fd-4238-31f6-08dc0b6b4f46",
+        "task": "R, L ve C elemanlarında frekansı değiştirip akım–gerilim fazını eşleştir.",
+        "source": "https://ogm-large-cdn.eba.gov.tr/mebi/pdf/5f63726def.pdf#page=1",
+        "bookPage": 132
+      },
+      {
+        "exam": "AYT",
+        "unit": "Elektrik ve Manyetizma",
+        "title": "Transformatörler",
+        "id": "mebi.ayt.fizik.1c17ecab-59ac-4319-31f7-08dc0b6b4f46",
+        "task": "İdeal transformatörde sarım oranını ayarlayıp yüklü ikincil sargıda gerilim ve akımı ölç.",
+        "source": "https://ogm-large-cdn.eba.gov.tr/mebi/pdf/10da9c8581.pdf#page=1",
+        "bookPage": 137
+      }
+    ],
+    "assessmentFocus": "Bilinmeyen elemanı verilen ölçümlerden teşhis ettir. Transformatör için anahtarlama anı geçtikten sonra DC ile sürekli AC’yi karşılaştır. Sarım oranını uygulamadan önce akı değişimi var mı diye sor."
+  },
+  {
+    "id": "03.01",
+    "group": "Optik",
+    "title": "Bir perde üzerinde ışığı ve gölgeyi ölç",
+    "questions": [
+      "TYT-0951",
+      "TYT-0953"
+    ],
+    "topics": [
+      {
+        "exam": "TYT",
+        "unit": "Optik",
+        "title": "Işık, Işık Şiddeti, Işık Akısı ve Aydınlanma Şiddeti",
+        "id": "mebi.tyt.fizik.e4110177-c5e1-40b2-9cec-08dc086eb842",
+        "task": "Noktasal kaynağın uzaklığını ve yüzey açısını değiştirip aydınlanmayı ölç, şiddet ile akıyı birimlerinden ayır.",
+        "source": "https://ogm-large-cdn.eba.gov.tr/mebi/pdf/9267e611e5.pdf#page=2",
+        "bookPage": 170
+      },
+      {
+        "exam": "TYT",
+        "unit": "Optik",
+        "title": "Gölge",
+        "id": "mebi.tyt.fizik.8d1938ed-2e9d-4bdd-9d20-08dc086eb842",
+        "task": "Noktasal ve geniş kaynak için tam ve yarı gölge sınırlarını çiz.",
+        "source": "https://ogm-large-cdn.eba.gov.tr/mebi/pdf/a7ac86c586.pdf#page=1",
+        "bookPage": 172
+      }
+    ],
+    "assessmentFocus": "Kaynak değişmeden alıcı yüzeyi uzaklaştır. Akı ölçümü için tüm kapalı yüzeyi, aydınlanma için küçük alanı seçtir. Gölge görevinde sınır ışınlarını öğrenci çizsin."
+  },
+  {
+    "id": "03.02",
+    "group": "Optik",
+    "title": "Görüntüyü özel ışınlarla önce kendin kur",
+    "questions": [
+      "TYT-0957",
+      "TYT-0960"
+    ],
+    "topics": [
+      {
+        "exam": "TYT",
+        "unit": "Optik",
+        "title": "Işığın Yansıması ve Düzlem Aynalar",
+        "id": "mebi.tyt.fizik.b40b7540-e7b4-43c1-9d21-08dc086eb842",
+        "task": "Düzlem aynada sanal görüntüyü geri uzantılarla bul.",
+        "source": "https://ogm-large-cdn.eba.gov.tr/mebi/pdf/953bff0a4b.pdf#page=2",
+        "bookPage": 177
+      },
+      {
+        "exam": "TYT",
+        "unit": "Optik",
+        "title": "Küresel Aynaların Özellikleri ve Küresel Aynalarda Özel Işınlar",
+        "id": "mebi.tyt.fizik.e02f14b7-83e9-4f55-9d23-08dc086eb842",
+        "task": "Küresel aynada paralel ve odaktan geçen ışınları tamamla.",
+        "source": "https://ogm-large-cdn.eba.gov.tr/mebi/pdf/ae7df41d29.pdf#page=1",
+        "bookPage": 180
+      },
+      {
+        "exam": "TYT",
+        "unit": "Optik",
+        "title": "Küresel Aynalarda Görüntü Oluşumu",
+        "id": "mebi.tyt.fizik.dbb1a626-25c9-4f72-9d24-08dc086eb842",
+        "task": "Cismi odağın iki yanına taşıyıp görüntünün türünü ve yönünü tahmin et.",
+        "source": "https://ogm-large-cdn.eba.gov.tr/mebi/pdf/c5f7dbf683.pdf#page=1",
+        "bookPage": 184
+      },
+      {
+        "exam": "TYT",
+        "unit": "Optik",
+        "title": "Merceklerin Özellikleri ve Merceklerde Özel Işınlar",
+        "id": "mebi.tyt.fizik.cc9cf725-d629-4dbc-9d27-08dc086eb842",
+        "task": "İnce ve kalın kenarlı mercekte asal ışınları tamamla.",
+        "source": "https://ogm-large-cdn.eba.gov.tr/mebi/pdf/59260e38a7.pdf#page=2",
+        "bookPage": 192
+      },
+      {
+        "exam": "TYT",
+        "unit": "Optik",
+        "title": "Merceklerde Görüntü Oluşumu",
+        "id": "mebi.tyt.fizik.ff99e87d-21e7-4aa5-9d28-08dc086eb842",
+        "task": "Perdeyi gezdirip gerçek görüntünün nerede yakalanacağını bul.",
+        "source": "https://ogm-large-cdn.eba.gov.tr/mebi/pdf/528ed7a1c7.pdf#page=1",
+        "bookPage": 195
+      }
+    ],
+    "assessmentFocus": "Önce görüntü özelliğinden olası optik elemanı seçtir. Sonra deneme perdesini yerleştir. Perdenin görüntü yakalayabildiği konumla gözün gördüğü sanal görüntüyü ayırt ettir."
+  },
+  {
+    "id": "03.03",
+    "group": "Optik",
+    "title": "Ortam ve renk değişince ışığın yolunu izle",
+    "questions": [
+      "TYT-0959",
+      "TYT-0962"
+    ],
+    "topics": [
+      {
+        "exam": "TYT",
+        "unit": "Optik",
+        "title": "Işığın Kırılması",
+        "id": "excel.tyt.fizik.aa3aa45093beac4342b9",
+        "task": "Ortam çiftini seçip açıları normale göre ölç.",
+        "source": "https://ogm-large-cdn.eba.gov.tr/mebi/pdf/70f4a49deb.pdf#page=2",
+        "bookPage": 188
+      },
+      {
+        "exam": "TYT",
+        "unit": "Optik",
+        "title": "Tam Yansıma, Sınır Açısı ve Görünür Uzaklık",
+        "id": "mebi.tyt.fizik.a7b9ec6d-7370-43ee-9d26-08dc086eb842",
+        "task": "Yoğun ortamdan az yoğuna geçerken sınır açısını bul ve görünen derinliği ışın uzantısıyla tahmin et.",
+        "source": "https://ogm-large-cdn.eba.gov.tr/mebi/pdf/2b19e80ff2.pdf#page=1",
+        "bookPage": 189
+      },
+      {
+        "exam": "TYT",
+        "unit": "Optik",
+        "title": "Işık Prizmaları",
+        "id": "mebi.tyt.fizik.9882b4ff-3c2a-448f-9d29-08dc086eb842",
+        "task": "Prizmada kırılma indisinin dalga boyuna bağlılığını açıp tayfı gözle.",
+        "source": "https://ogm-large-cdn.eba.gov.tr/mebi/pdf/3ddaeaab6b.pdf#page=1",
+        "bookPage": 197
+      },
+      {
+        "exam": "TYT",
+        "unit": "Optik",
+        "title": "Renk",
+        "id": "mebi.tyt.fizik.fcaa1342-aeac-47c7-9d2a-08dc086eb842",
+        "task": "RGB kaynakları ve pigment filtrelerini ayrı kiplerde birleştir.",
+        "source": "https://ogm-large-cdn.eba.gov.tr/mebi/pdf/496defd693.pdf#page=1",
+        "bookPage": 198
+      }
+    ],
+    "assessmentFocus": "Gözlemciyi suyun iki tarafında değiştir. Son ışının geri uzantısını öğrenci çizsin. Renk görevinde aydınlatan kaynağı ve yüzeyin yansıtabildiği bileşenleri ayrı ayrı seçtir."
+  },
+  {
+    "id": "04.01",
+    "group": "Madde, ölçme ve akışkanlar",
+    "title": "Ölçüm masasından özkütle grafiği çıkar",
+    "questions": [
+      "TYT-0902"
+    ],
+    "topics": [
+      {
+        "exam": "TYT",
+        "unit": "Fizik Bilimine Giriş",
+        "title": "Fizik Bilimine Giriş",
+        "id": "excel.tyt.fizik.8eb0a742280ebb0a7287",
+        "task": "Deneyde bağımsız değişkeni ve kontrol edilen niceliği seç.",
+        "source": "https://ogm-large-cdn.eba.gov.tr/mebi/pdf/6722c23d61.pdf#page=1",
+        "bookPage": 11
+      },
+      {
+        "exam": "TYT",
+        "unit": "Madde ve Özellikleri",
+        "title": "Kütle ve Hacim",
+        "id": "mebi.tyt.fizik.f1f9d908-9756-416e-9cc2-08dc086eb842",
+        "task": "Düzensiz taşın hacmini dereceli silindirde iki okuma yaparak bul.",
+        "source": "https://ogm-large-cdn.eba.gov.tr/mebi/pdf/9117ccf4fd.pdf#page=2",
+        "bookPage": 18
+      },
+      {
+        "exam": "TYT",
+        "unit": "Madde ve Özellikleri",
+        "title": "Özkütle",
+        "id": "mebi.tyt.fizik.5cd32219-a4a1-478f-9cf9-08dc086eb842",
+        "task": "Bilinmeyen örneği kütle–hacim doğrusunun eğiminden tanı.",
+        "source": "https://ogm-large-cdn.eba.gov.tr/mebi/pdf/d497096e91.pdf#page=1",
+        "bookPage": 19
+      }
+    ],
+    "assessmentFocus": "Aynı maddeden daha çok bilye kullanınca toplam hacim değişir. Öğrenci ölçümden önce d–V eğrisini çizer, ardından m–V eğrisiyle neden farklı olduğunu açıklar."
+  },
+  {
+    "id": "04.02",
+    "group": "Madde, ölçme ve akışkanlar",
+    "title": "Ölçek değişince yapının dayanıklılığını karşılaştır",
+    "questions": [],
+    "topics": [
+      {
+        "exam": "TYT",
+        "unit": "Madde ve Özellikleri",
+        "title": "Dayanıklılık",
+        "id": "mebi.tyt.fizik.25c397b8-3d3f-4117-9cfa-08dc086eb842",
+        "task": "Benzer iki sütunun boylarını ölçekle, kesit ve hacim oranlarını ayrı göster.",
+        "source": "https://ogm-large-cdn.eba.gov.tr/mebi/pdf/619002261b.pdf#page=1",
+        "bookPage": 22
+      }
+    ],
+    "assessmentFocus": "Dayanıklılık için bu incelemede doğrudan çıkmış soru eşlenmedi. Aynı şeklin iki ölçeğinde kesit, hacim ve öz ağırlığı etiketlet. Çıkışta boşluklu veya farklı malzemeli yapıya aynı oranı uygulamanın koşulunu sor."
+  },
+  {
+    "id": "04.03",
+    "group": "Madde, ölçme ve akışkanlar",
+    "title": "Bir damladan kılcal boruya geç",
+    "questions": [
+      "TYT-0908"
+    ],
+    "topics": [
+      {
+        "exam": "TYT",
+        "unit": "Madde ve Özellikleri",
+        "title": "Adezyon, Kohezyon, Yüzey Gerilimi ve Kılcallık",
+        "id": "mebi.tyt.fizik.278780d6-a908-4685-9cfb-08dc086eb842",
+        "task": "Yüzey ve sıvı çiftini seç, damla şeklini karşılaştır, aynı sıvıda boru yarıçapını değiştirerek menisküsü ölç.",
+        "source": "https://ogm-large-cdn.eba.gov.tr/mebi/pdf/6c4461a1e1.pdf#page=4",
+        "bookPage": 27
+      }
+    ],
+    "assessmentFocus": "Benzer görünümlü üç gündelik olayı gerekçeleriyle ayırt ettir. Öğrenci damlanın şeklini sıvı içi etkileşimle, yüzey farkını sıvı–katı etkileşimiyle ilişkilendirsin."
+  },
+  {
+    "id": "04.04",
+    "group": "Madde, ölçme ve akışkanlar",
+    "title": "Basıncı ve kaldırmayı doğru ölçüm noktasıyla açıkla",
+    "questions": [
+      "TYT-0941",
+      "TYT-0942"
+    ],
+    "topics": [
+      {
+        "exam": "TYT",
+        "unit": "Basınç ve Kaldırma Kuvveti",
+        "title": "Basınç Kavramı, Katılarda Basınç ve Basınç Kuvveti",
+        "id": "mebi.tyt.fizik.c48fca6f-e5c8-492c-9cdf-08dc086eb842",
+        "task": "Bloğu çevirip temas alanı ile toplam kuvveti ayır.",
+        "source": "https://ogm-large-cdn.eba.gov.tr/mebi/pdf/07bb4061a4.pdf#page=3",
+        "bookPage": 134
+      },
+      {
+        "exam": "TYT",
+        "unit": "Basınç ve Kaldırma Kuvveti",
+        "title": "Durgun Sıvılarda Basınç ve Basınç Kuvveti, Pascal Prensibi",
+        "id": "mebi.tyt.fizik.f4923265-b43d-4802-9d15-08dc086eb842",
+        "task": "Aynı derinlikte kap şekillerini karşılaştırıp hidrolik pistonda kuvveti hesapla.",
+        "source": "https://ogm-large-cdn.eba.gov.tr/mebi/pdf/665930e772.pdf#page=2",
+        "bookPage": 136
+      },
+      {
+        "exam": "TYT",
+        "unit": "Basınç ve Kaldırma Kuvveti",
+        "title": "Gaz Basıncı, Atmosfer Basıncı ve Basınç Ölçen Aletler",
+        "id": "mebi.tyt.fizik.a425dbcc-d785-49bd-9d16-08dc086eb842",
+        "task": "Açık ve kapalı kollu manometre okumalarını atmosfer referansına göre yorumla.",
+        "source": "https://ogm-large-cdn.eba.gov.tr/mebi/pdf/db9e8fba55.pdf#page=4",
+        "bookPage": 142
+      },
+      {
+        "exam": "TYT",
+        "unit": "Basınç ve Kaldırma Kuvveti",
+        "title": "Akışkan Basıncı (Bernoulli İlkesi)",
+        "id": "mebi.tyt.fizik.7231e917-e35e-4613-9d17-08dc086eb842",
+        "task": "Yatay daralan boruda hız ve statik basıncı ayrı ölç.",
+        "source": "https://ogm-large-cdn.eba.gov.tr/mebi/pdf/206d81ab26.pdf#page=1",
+        "bookPage": 144
+      },
+      {
+        "exam": "TYT",
+        "unit": "Basınç ve Kaldırma Kuvveti",
+        "title": "Kaldırma Kuvveti",
+        "id": "excel.tyt.fizik.60627fab0e22c302995a",
+        "task": "Yüzen ve tamamen batmış cisimde yer değiştiren sıvıyı tart.",
+        "source": "https://ogm-large-cdn.eba.gov.tr/mebi/pdf/f8a3d12691.pdf#page=1",
+        "bookPage": 146
+      }
+    ],
+    "assessmentFocus": "Aynı sıvıda eşit taşan hacimle farklı toplam cisim hacimleri kurdur. Öğrenci zorunlu sonucu seçsin. İkinci görevde yüzen cismin ağırlığını sabit tutup sıvı yoğunluğunu değiştirerek batan hacmi öngörsün."
+  },
+  {
+    "id": "05.01",
+    "group": "Isı, sıcaklık ve enerji kullanımı",
+    "title": "Kalorimetrede sıcaklık eğrisini açıkla",
+    "questions": [
+      "TYT-0921",
+      "TYT-0922"
+    ],
+    "topics": [
+      {
+        "exam": "TYT",
+        "unit": "Isı ve Sıcaklık",
+        "title": "Isı ve Sıcaklık Kavramları, Termometreler",
+        "id": "mebi.tyt.fizik.23fc75b2-6a60-473c-9ccf-08dc086eb842",
+        "task": "İki sabit noktayla termometre ölçeğini kalibre et.",
+        "source": "https://ogm-large-cdn.eba.gov.tr/mebi/pdf/b4ab632c83.pdf#page=2",
+        "bookPage": 62
+      },
+      {
+        "exam": "TYT",
+        "unit": "Isı ve Sıcaklık",
+        "title": "Isı Alışverişi",
+        "id": "mebi.tyt.fizik.de7109a0-22c0-4fdb-9d05-08dc086eb842",
+        "task": "Kütle ve özısıyı seçip alınan ve verilen ısıyı karşılaştır.",
+        "source": "https://ogm-large-cdn.eba.gov.tr/mebi/pdf/b3a10a2273.pdf#page=1",
+        "bookPage": 65
+      },
+      {
+        "exam": "TYT",
+        "unit": "Isı ve Sıcaklık",
+        "title": "Hal Değişimi",
+        "id": "mebi.tyt.fizik.3020d8bb-2164-4afb-9d06-08dc086eb842",
+        "task": "Sabit güçte saf maddenin hâl değişim aralığını eğride bul.",
+        "source": "https://ogm-large-cdn.eba.gov.tr/mebi/pdf/d02ca5378a.pdf#page=1",
+        "bookPage": 69
+      },
+      {
+        "exam": "TYT",
+        "unit": "Isı ve Sıcaklık",
+        "title": "Isıl Denge",
+        "id": "mebi.tyt.fizik.81881a8b-9b28-4c58-9d07-08dc086eb842",
+        "task": "Yalıtılmış iki örneğin son sıcaklığını tahmin et.",
+        "source": "https://ogm-large-cdn.eba.gov.tr/mebi/pdf/775b6d9fc9.pdf#page=1",
+        "bookPage": 72
+      }
+    ],
+    "assessmentFocus": "Aynı içeceği farklı büyüklükte iki kaba böl. Sıcaklık ve ısı sığasını ayrı sıralat. Ardından aynı son sıcaklığın eşit enerji alışverişi anlamına gelip gelmediğini sorgula."
+  },
+  {
+    "id": "05.02",
+    "group": "Isı, sıcaklık ve enerji kullanımı",
+    "title": "Isının yayılmasını ve genleşmeyi gözlemle",
+    "questions": [
+      "TYT-0925",
+      "TYT-0927"
+    ],
+    "topics": [
+      {
+        "exam": "TYT",
+        "unit": "Isı ve Sıcaklık",
+        "title": "Enerji İletim Yolları",
+        "id": "mebi.tyt.fizik.73086710-43e0-4c5b-9d08-08dc086eb842",
+        "task": "Düzeneklerde temas, akış ve ışınımı ayır, vakumda hangisinin sürdüğünü sına.",
+        "source": "https://ogm-large-cdn.eba.gov.tr/mebi/pdf/fc9908d2d0.pdf#page=1",
+        "bookPage": 74
+      },
+      {
+        "exam": "TYT",
+        "unit": "Isı ve Sıcaklık",
+        "title": "Genleşme",
+        "id": "mebi.tyt.fizik.6eed2d95-2bbd-4b77-9d0a-08dc086eb842",
+        "task": "Aynı başlangıç boyunda iki çubuğu ısıtıp köprü boşluğu için uzamayı ölç.",
+        "source": "https://ogm-large-cdn.eba.gov.tr/mebi/pdf/c210ef1a97.pdf#page=1",
+        "bookPage": 82
+      }
+    ],
+    "assessmentFocus": "Aynı sıcaklıktaki yüzeyler için temas öncesi termometreyi okut. İlk temas anındaki enerji akışıyla hissedilen farkı açıkla. Genleşme görevinde sonuç olarak uzunluk ölçülür."
+  },
+  {
+    "id": "05.03",
+    "group": "Isı, sıcaklık ve enerji kullanımı",
+    "title": "Aynı ihtiyacı iki enerji sistemiyle karşıla",
+    "questions": [
+      "TYT-0936"
+    ],
+    "topics": [
+      {
+        "exam": "TYT",
+        "unit": "Enerji",
+        "title": "Verim ve Enerji Kaynakları",
+        "id": "mebi.tyt.fizik.3ef6c69d-e0d7-447e-9d03-08dc086eb842",
+        "task": "Kaynak ve dönüştürücü seç, eşit yararlı çıkış için gerekli girdiyi ve kaybı karşılaştır.",
+        "source": "https://ogm-large-cdn.eba.gov.tr/mebi/pdf/4acfd255ce.pdf#page=1",
+        "bookPage": 56
+      }
+    ],
+    "assessmentFocus": "Ev aletinde güç ile çalışma süresinden enerji tüketimi çıkarılır. Bu soru giriş enerjisine geçiş sağlar. Kaynak tercihi ve verim için ayrıca doğrudan kanıt aranır. Çıkışta aynı hizmeti farklı kayıpla sağlayan iki aygıt seçtir."
+  },
+  {
+    "id": "06.01",
+    "group": "Dalgalar ve dalga optiği",
+    "title": "Yayda atmanın nerede ve nasıl birleşeceğini çiz",
+    "questions": [
+      "TYT-0948"
+    ],
+    "topics": [
+      {
+        "exam": "TYT",
+        "unit": "Dalgalar",
+        "title": "Dalgalarda Temel Kavramlar ve Özellikleri",
+        "id": "mebi.tyt.fizik.abe8fbdb-94e4-42e8-9ce4-08dc086eb842",
+        "task": "İşaretli taneciğin hareketini dalganın ilerlemesiyle karşılaştır.",
+        "source": "https://ogm-large-cdn.eba.gov.tr/mebi/pdf/c2dd01fba2.pdf#page=1",
+        "bookPage": 149
+      },
+      {
+        "exam": "TYT",
+        "unit": "Dalgalar",
+        "title": "Yay Dalgalarının Hızı ve Yansıması",
+        "id": "mebi.tyt.fizik.99c5ce98-a689-437a-9d1a-08dc086eb842",
+        "task": "Sabit ve serbest uçta yansıyan atmayı çiz.",
+        "source": "https://ogm-large-cdn.eba.gov.tr/mebi/pdf/715230e0a1.pdf#page=3",
+        "bookPage": 155
+      },
+      {
+        "exam": "TYT",
+        "unit": "Dalgalar",
+        "title": "Yay Dalgalarının Farklı Ortamlara Geçişi ve Yay Dalgalarının Girişimi",
+        "id": "mebi.tyt.fizik.31a48106-9d76-4026-9d1b-08dc086eb842",
+        "task": "İki yay sınırında iletilen ve yansıyan atmayı, üst üste gelen atmalarda bileşkeyi çiz.",
+        "source": "https://ogm-large-cdn.eba.gov.tr/mebi/pdf/189682471a.pdf#page=1",
+        "bookPage": 156
+      }
+    ],
+    "assessmentFocus": "Tek karede ilerleme okunu göster ve işaretli taneciğin sonraki konumunu çizdir. Sonraki kareyi açınca atmanın ilerleme yönüyle taneciğin titreşim yönünü karşılaştırsın."
+  },
+  {
+    "id": "06.02",
+    "group": "Dalgalar ve dalga optiği",
+    "title": "Dalga leğeninde cepheleri takip et",
+    "questions": [
+      "TYT-0949",
+      "AYT_Sayisal-0444"
+    ],
+    "topics": [
+      {
+        "exam": "TYT",
+        "unit": "Dalgalar",
+        "title": "Su Dalgalarının Özellikleri ve Yansıması",
+        "id": "mebi.tyt.fizik.c2eb5895-7923-4eb4-9d1c-08dc086eb842",
+        "task": "Düz ve dairesel dalganın engelden yansıyan cephesini çiz.",
+        "source": "https://ogm-large-cdn.eba.gov.tr/mebi/pdf/aa01a35c23.pdf#page=2",
+        "bookPage": 159
+      },
+      {
+        "exam": "TYT",
+        "unit": "Dalgalar",
+        "title": "Su Dalgalarının Hızı ve Kırılması",
+        "id": "mebi.tyt.fizik.f66a2052-eead-4f4c-9d1d-08dc086eb842",
+        "task": "Derinlik basamağında frekans, hız ve dalga boyunu karşılaştır.",
+        "source": "https://ogm-large-cdn.eba.gov.tr/mebi/pdf/17c2801927.pdf#page=1",
+        "bookPage": 161
+      },
+      {
+        "exam": "AYT",
+        "unit": "Dalga Mekaniği",
+        "title": "Su Dalgalarında Kırınım ve Girişim",
+        "id": "mebi.ayt.fizik.f34d4245-6d7a-4249-3205-08dc0b6b4f46",
+        "task": "Yarık genişliği ile dalga boyu oranını ve iki kaynağın yol farkını değiştir.",
+        "source": "https://ogm-large-cdn.eba.gov.tr/mebi/pdf/d2e9365fd1.pdf#page=2",
+        "bookPage": 188
+      }
+    ],
+    "assessmentFocus": "Ardışık cephelerin aralığından dalga boyunu ölçtür. İki kaynak kipinde dalgalara rağmen hareketsiz kalan noktayı buldur. İki sonucun hangi farklı ilkeye dayandığını sordur."
+  },
+  {
+    "id": "06.03",
+    "group": "Dalgalar ve dalga optiği",
+    "title": "Titreşim kaydını okuyarak kaynağı yorumla",
+    "questions": [
+      "AYT_Sayisal-0448"
+    ],
+    "topics": [
+      {
+        "exam": "TYT",
+        "unit": "Dalgalar",
+        "title": "Ses Dalgaları",
+        "id": "mebi.tyt.fizik.ee415160-edff-4135-9d1e-08dc086eb842",
+        "task": "Frekans ve genliği ayrı değiştirerek perde ve şiddeti görsel kayıtla eşleştir.",
+        "source": "https://ogm-large-cdn.eba.gov.tr/mebi/pdf/6c0b3846d2.pdf#page=1",
+        "bookPage": 163
+      },
+      {
+        "exam": "TYT",
+        "unit": "Dalgalar",
+        "title": "Deprem Dalgaları",
+        "id": "mebi.tyt.fizik.2b7bc55d-61c9-474c-9d1f-08dc086eb842",
+        "task": "P ve S varışlarını üç istasyonda işaretleyip verilen kalibrasyonla merkez üssünü kestir.",
+        "source": "https://ogm-large-cdn.eba.gov.tr/mebi/pdf/1d9dd0be45.pdf#page=1",
+        "bookPage": 167
+      }
+    ],
+    "assessmentFocus": "AYT’deki siren sorusu akustik bağlam sağlar. TYT’de kaynağın frekansı, algılanan perde ve genliği ayrı kontrollerle ayır. Deprem görevinde öğrenciye hız veya kalibrasyon eğrisi ver. Doğrudan TYT soru eşlemesi ayrıca incelenecek."
+  },
+  {
+    "id": "06.04",
+    "group": "Dalgalar ve dalga optiği",
+    "title": "Ekrandaki desenden yarık düzenini tanı",
+    "questions": [
+      "AYT_Sayisal-0445",
+      "AYT_Sayisal-0449"
+    ],
+    "topics": [
+      {
+        "exam": "AYT",
+        "unit": "Dalga Mekaniği",
+        "title": "Işığın Çift Yarıkta Girişimi",
+        "id": "mebi.ayt.fizik.fe7f6f21-690e-471c-3207-08dc0b6b4f46",
+        "task": "Çift yarıkta aralığı ve dalga boyunu değiştirip saçak aralığını ölç.",
+        "source": "https://ogm-large-cdn.eba.gov.tr/mebi/pdf/7294b4b9a0.pdf#page=2",
+        "bookPage": 193
+      },
+      {
+        "exam": "AYT",
+        "unit": "Dalga Mekaniği",
+        "title": "Işığın Tek Yarıkta Kırınımı",
+        "id": "mebi.ayt.fizik.c8d97bcc-5b4a-41b3-3208-08dc0b6b4f46",
+        "task": "Tek yarıkta açıklığı değiştirip merkezî aydınlık genişliğini ölç.",
+        "source": "https://ogm-large-cdn.eba.gov.tr/mebi/pdf/bdafcf2612.pdf#page=1",
+        "bookPage": 196
+      }
+    ],
+    "assessmentFocus": "Çift yarıkta ekran üzerindeki deseni önce çizdir. Tek yarıkta merkezî saçak genişliğini işaretlet. İki deseni yalnız aydınlık çizgi sayısıyla sınıflandıran öğrenciye ölçü cetveli ver."
+  },
+  {
+    "id": "06.05",
+    "group": "Dalgalar ve dalga optiği",
+    "title": "Spektrumda dalga boyundan gözleme geç",
+    "questions": [
+      "AYT_Sayisal-0446",
+      "AYT_Sayisal-0451"
+    ],
+    "topics": [
+      {
+        "exam": "AYT",
+        "unit": "Dalga Mekaniği",
+        "title": "Işığın Dalga Doğası ve Doppler Olayı",
+        "id": "mebi.ayt.fizik.6875bd4b-74c1-4a8d-3209-08dc0b6b4f46",
+        "task": "Yaklaşan ve uzaklaşan ışık kaynağının gözlenen spektral çizgisini karşılaştırıp Doppler kaymasını yorumla.",
+        "source": "https://ogm-large-cdn.eba.gov.tr/mebi/pdf/610f6b66c6.pdf#page=1",
+        "bookPage": 199
+      },
+      {
+        "exam": "AYT",
+        "unit": "Dalga Mekaniği",
+        "title": "Elektromanyetik Dalgalar",
+        "id": "mebi.ayt.fizik.e33759a9-4dbb-4b5d-320a-08dc0b6b4f46",
+        "task": "Frekans ve dalga boyu çiftlerini tayfta konumlandırıp kullanım alanıyla eşleştir.",
+        "source": "https://ogm-large-cdn.eba.gov.tr/mebi/pdf/c29d7b653d.pdf#page=1",
+        "bookPage": 202
+      }
+    ],
+    "assessmentFocus": "Mekanik ve elektromanyetik dalgaların yayılma koşullarını karşılaştır. Kaynak–alıcı bağıl hareketinin etkisini, ortam gereksinimiyle karıştıran cevabı yeni bir radyo örneğiyle sına."
+  },
+  {
+    "id": "07.01",
+    "group": "Atom, modern fizik ve uygulamaları",
+    "title": "Atom ve evren modellerini gözlemle sınayarak seç",
+    "questions": [
+      "AYT_Sayisal-0456",
+      "AYT_Sayisal-0458"
+    ],
+    "topics": [
+      {
+        "exam": "AYT",
+        "unit": "Atom Fiziğine Giriş ve Radyoaktivite",
+        "title": "Atom Modelleri, Bohr Atom Teorisi ve Atomun Uyarılma Yolları",
+        "id": "mebi.ayt.fizik.7aaea6c1-05d9-4fa1-320e-08dc0b6b4f46",
+        "task": "Saçılma ve çizgi tayfı verisini ilgili atom modeliyle ilişkilendirip izinli uyarılma geçişini seç.",
+        "source": "https://ogm-large-cdn.eba.gov.tr/mebi/pdf/f6ecb82ca0.pdf#page=4",
+        "bookPage": 213
+      },
+      {
+        "exam": "AYT",
+        "unit": "Atom Fiziğine Giriş ve Radyoaktivite",
+        "title": "Büyük Patlama Teorisi ve Atomaltı Parçacıklar",
+        "id": "mebi.ayt.fizik.88200ce3-2610-4a85-3210-08dc0b6b4f46",
+        "task": "Genişleme ve kozmik artalan verilerini yorumla, temel ve bileşik parçacıkları sınıflandır.",
+        "source": "https://ogm-large-cdn.eba.gov.tr/mebi/pdf/31bac7c79b.pdf#page=2",
+        "bookPage": 227
+      }
+    ],
+    "assessmentFocus": "Gözlemi hangi atom modelinin açıklayabildiğini ve neyi açıklayamadığını seçtir. İkinci istasyonda temel etkileşimleri etkili oldukları olaylarla eşleştir. Kozmolojik kanıt için ayrıca kaynak doğrula."
+  },
+  {
+    "id": "07.02",
+    "group": "Atom, modern fizik ve uygulamaları",
+    "title": "Tek çekirdek ile örneklemin yarı ömrünü ayır",
+    "questions": [
+      "AYT_Sayisal-0460"
+    ],
+    "topics": [
+      {
+        "exam": "AYT",
+        "unit": "Atom Fiziğine Giriş ve Radyoaktivite",
+        "title": "Radyoaktivite",
+        "id": "excel.ayt.fizik.8efedccf225ecb04654a",
+        "task": "Başlangıç örneklemini değiştirip aynı yarı ömürle çoklu bozunma eğrilerini karşılaştır, alfa/beta/gama için çekirdek etiketlerini tamamla.",
+        "source": "https://ogm-large-cdn.eba.gov.tr/mebi/pdf/c05b750c62.pdf#page=1",
+        "bookPage": 237
+      }
+    ],
+    "assessmentFocus": "İki ardışık bozunmada öğrenci her adımda kütle ve atom numarasını günceller. Ayrı ekranda yarı ömrün tek çekirdek için zaman tahmini vermediğini tekrarlı deneyle gösterir."
+  },
+  {
+    "id": "07.03",
+    "group": "Atom, modern fizik ve uygulamaları",
+    "title": "Işık saatini iki gözlemciden oku",
+    "questions": [
+      "AYT_Sayisal-0463"
+    ],
+    "topics": [
+      {
+        "exam": "AYT",
+        "unit": "Modern Fizik",
+        "title": "Özel Görelilik",
+        "id": "excel.ayt.fizik.df7b88b5391a5cf236d2",
+        "task": "Saatin öz zamanını tanımla, bağıl hızı değiştirip zaman aralığını ve hareket doğrultusundaki boyu karşılaştır.",
+        "source": "https://ogm-large-cdn.eba.gov.tr/mebi/pdf/cc6404ae0f.pdf#page=2",
+        "bookPage": 245
+      }
+    ],
+    "assessmentFocus": "Bir ifadeyi postüla mı, postülalardan çıkarılan sonuç mu diye sınıflandır. Sonra iki eylemsiz gözlemci için aynı ışık darbesini kaydet. Ölçülen ışık hızıyla zaman aralığını ayırt ettir."
+  },
+  {
+    "id": "07.04",
+    "group": "Atom, modern fizik ve uygulamaları",
+    "title": "Foton deneylerinde hangi niceliğin değiştiğini ölç",
+    "questions": [
+      "AYT_Sayisal-0464",
+      "AYT_Sayisal-0469"
+    ],
+    "topics": [
+      {
+        "exam": "AYT",
+        "unit": "Modern Fizik",
+        "title": "Siyah Cisim Işıması ve Planck Hipotezi",
+        "id": "mebi.ayt.fizik.04127067-9ffd-4f6c-3216-08dc0b6b4f46",
+        "task": "Isınan cismin tayfındaki tepeyi ölçüp frekansı foton enerjisiyle ilişkilendir.",
+        "source": "https://ogm-large-cdn.eba.gov.tr/mebi/pdf/2501f73007.pdf#page=2",
+        "bookPage": 249
+      },
+      {
+        "exam": "AYT",
+        "unit": "Modern Fizik",
+        "title": "Fotoelektrik Olay",
+        "id": "excel.ayt.fizik.032d437277760ea79036",
+        "task": "Eşik altı ışığın şiddetini artırıp elektron çıkışını test et.",
+        "source": "https://ogm-large-cdn.eba.gov.tr/mebi/pdf/ddb987bc5c.pdf#page=1",
+        "bookPage": 251
+      },
+      {
+        "exam": "AYT",
+        "unit": "Modern Fizik",
+        "title": "Fotoelektrik Olay Uygulamaları ve Kesme Gerilimi",
+        "id": "mebi.ayt.fizik.5b6ef97b-67b6-455a-3218-08dc0b6b4f46",
+        "task": "Akım–gerilim eğrisinden kesme gerilimini okuyup fotosel kullanımını açıkla.",
+        "source": "https://ogm-large-cdn.eba.gov.tr/mebi/pdf/c3e032f4b7.pdf#page=3",
+        "bookPage": 257
+      },
+      {
+        "exam": "AYT",
+        "unit": "Modern Fizik",
+        "title": "Compton Saçılması ve De Broglie Dalga Boyu",
+        "id": "excel.ayt.fizik.48477a3166178efe4eb7",
+        "task": "Saçılma açısının foton dalga boyuna etkisini ve parçacık momentumunun de Broglie dalga boyuna etkisini ayrı çiz.",
+        "source": "https://ogm-large-cdn.eba.gov.tr/mebi/pdf/2b475d6cb4.pdf#page=1",
+        "bookPage": 260
+      }
+    ],
+    "assessmentFocus": "Fotoelektrik grafiğinde yatay eksen kesişimi ve eğimin neyi temsil ettiğini öğrenci işaretler. Compton deneyinde fotonun frekans, momentum ve yayılma hızını ayrı karşılaştırır."
+  },
+  {
+    "id": "07.05",
+    "group": "Atom, modern fizik ve uygulamaları",
+    "title": "Bir teknolojiyi fiziksel kanıtına göre seç",
+    "questions": [
+      "AYT_Sayisal-0472",
+      "AYT_Sayisal-0474",
+      "AYT_Sayisal-0475"
+    ],
+    "topics": [
+      {
+        "exam": "AYT",
+        "unit": "Modern Fiziğin Teknolojideki Uygulamaları",
+        "title": "Görüntüleme Cihazları, LCD ve Plazma",
+        "id": "mebi.ayt.fizik.8bc0906f-c853-47a1-bf97-08dc0b81061d",
+        "task": "Görüntüleme cihazlarında algılanan sinyali, LCD ve plazmada görüntü üretimini kesit üzerinde eşleştir.",
+        "source": "https://ogm-large-cdn.eba.gov.tr/mebi/pdf/4137429ada.pdf#page=3",
+        "bookPage": 265
+      },
+      {
+        "exam": "AYT",
+        "unit": "Modern Fiziğin Teknolojideki Uygulamaları",
+        "title": "Yarı İletken Teknolojisi",
+        "id": "mebi.ayt.fizik.9896cfca-e378-4a92-321c-08dc0b6b4f46",
+        "task": "Diyodun yönünü değiştirip akım–gerilim eğrisini oku.",
+        "source": "https://ogm-large-cdn.eba.gov.tr/mebi/pdf/767dadc313.pdf#page=2",
+        "bookPage": 268
+      },
+      {
+        "exam": "AYT",
+        "unit": "Modern Fiziğin Teknolojideki Uygulamaları",
+        "title": "Süper İletkenler",
+        "id": "mebi.ayt.fizik.fa5e6d62-5b16-48d7-321d-08dc0b6b4f46",
+        "task": "Kritik sıcaklık çevresinde direnç grafiği ve alan dışlama gözlemini eşleştir.",
+        "source": "https://ogm-large-cdn.eba.gov.tr/mebi/pdf/de62de84e6.pdf#page=1",
+        "bookPage": 271
+      },
+      {
+        "exam": "AYT",
+        "unit": "Modern Fiziğin Teknolojideki Uygulamaları",
+        "title": "Nanoteknoloji",
+        "id": "mebi.ayt.fizik.dd8c80ac-fdaf-4be5-321e-08dc0b6b4f46",
+        "task": "Aynı hacmi küçük küplere ayırıp toplam yüzey alanındaki değişimden uygulama seç.",
+        "source": "https://ogm-large-cdn.eba.gov.tr/mebi/pdf/e0931292a6.pdf#page=1",
+        "bookPage": 273
+      },
+      {
+        "exam": "AYT",
+        "unit": "Modern Fiziğin Teknolojideki Uygulamaları",
+        "title": "LASER Işınları",
+        "id": "mebi.ayt.fizik.e9992c66-a204-4c71-321f-08dc0b6b4f46",
+        "task": "Uyarılmış yayımda gelen ve çıkan fotonların özelliklerini karşılaştır.",
+        "source": "https://ogm-large-cdn.eba.gov.tr/mebi/pdf/a0161acda6.pdf#page=1",
+        "bookPage": 277
+      }
+    ],
+    "assessmentFocus": "Önce cihazın kullandığı sinyali seçtir. Süperiletken istasyonunda direnç–sıcaklık eğrisinden koşulu buldur. Lazer istasyonunda atom geçişlerini sırala. Nanoteknoloji ve yarı iletken görevi için kendi soru kanıtı aranır."
+  }
+]

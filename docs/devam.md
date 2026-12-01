@@ -4,6 +4,7 @@
 
 | Alan | Değer |
 |---|---|
+| İnteraktif fizik | 39 atölye ve 112 konu girişinin uygulaması hazır. Sıradaki insan çalışması: öğretmen rubriği ve gecikmeli öğrenci aktarımı. Giriş: `/interaktif-ogrenme?ders=fizik`. |
 | Sıradaki görev | 16.05 TYT ve AYT Fizik ders taslaklarının öğretmen incelemesi. Hareket 16.04 A8 banka eşlemesi ve gecikmeli öğrenci ölçümü açık. |
 | Son kapanan | `16.04` bağımsız yeniden denetim (`testler/kanit/konu/16-04-opus-yeniden-denetim.json`); `16.03` silme kısmı (video/ses, tekrar dosya, kapanmış YKS/Pratik 2 betikleri; taşımalar ertelendi); model konu arayüzü (`/konuyu-ogrenelim/ogren/fizik-hareket`) |
 | Sıradaki komut | `node --test testler/konu-paketi.test.mjs`; sayfa `python scripts/ivme.py sayfa "/konuyu-ogrenelim/ogren/fizik-hareket" --bekle Hareket --ekran` |
