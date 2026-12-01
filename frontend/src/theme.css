@@ -31,6 +31,33 @@
   --lr-due: #c2410c;
   --lr-due-soft: #ffedd5;
   --lr-gold: #b45309;
+
+  /* Live lab (physics) scene colors */
+  --live-091821: #091821;
+  --live-112536: #112536;
+  --live-193746: #193746;
+  --live-253a48: #253a48;
+  --live-26667c: #26667c;
+  --live-27424e: #27424e;
+  --live-345363: #345363;
+  --live-3869aa: #3869aa;
+  --live-407780: #407780;
+  --live-52626b: #52626b;
+  --live-655b4c: #655b4c;
+  --live-66ddd1: #66ddd1;
+  --live-677984: #677984;
+  --live-72937a: #72937a;
+  --live-a3c3bb: #a3c3bb;
+  --live-a9bec5: #a9bec5;
+  --live-cb613d: #cb613d;
+  --live-cf5350: #cf5350;
+  --live-d5edf1: #d5edf1;
+  --live-dbeaf1: #dbeaf1;
+  --live-dbeef0: #dbeef0;
+  --live-edf1e9: #edf1e9;
+  --live-f7a354: #f7a354;
+  --live-ffc888: #ffc888;
+  --live-ffe1ad: #ffe1ad;
 }
 /* Keep the acting account and the return action visible on desktop and mobile. */
 .student-account-banner {
