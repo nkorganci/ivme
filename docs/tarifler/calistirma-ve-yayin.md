@@ -1,5 +1,7 @@
 # Çalıştırma, yayın ve pgvector
 
+**Tek klasör, tek dal:** Çalışma klasörü yalnız `uygulama/`dır (yerel dal `test`). Ayrı `uygulama-production` klasörü ve yerel `production` dalı yoktur. `git push` (`remote.ivme.push = test:production`) yerel `test`i uzak `production` dalına iter; uzakta `test` dalı tutulmaz. Diğer projelerle aynı düzendir.
+
 ## Yerel uygulama
 
 Java 21, Maven, Node.js 22+ ve PostgreSQL gerekir. Üst dizindeki `Ivme Baslat.bat`, yerel `test` dalını `http://localhost:1010` adresinde ve `ivme_local` veritabanıyla açar. İlk açılış veritabanını ve örnek görselleri hazırlar. Yerel bağlantı ayarları Git dışındaki `.codex/local-environment.json`'dadır. Geçici otomatik testler `ivme_test` kullanır.
