@@ -316,6 +316,7 @@ Eski hesaplara geriye dönük iş oluşturulmaz. Kurulum, hata giderme ve test k
 [bildirim tarifinde](../tarifler/izleme.md).
 
 Yeni kayıt, alıcının kendi adresine gelen tek kullanımlık bağlantıyla doğrulanır.
+Yerel başlatıcıda kayıt ve mevcut hesap doğrulama bağlantıları doğrulama ekranında gösterilir.
 V109 ortak adresi beş rol hesabıyla sınırlar ve diğer adreslerin tekilliğini korur.
 Kalan somut adım, Gmail uygulama şifresiyle VPS yapılandırmasını
 tamamlamak ve yeni bir kaydın posta kutusuna ulaştığını doğrulamaktır.

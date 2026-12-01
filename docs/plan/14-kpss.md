@@ -3,7 +3,8 @@
 Bağımlılık: sınav seçimi altyapısı (V79 `exam_tracks`, `user_exam_tracks`,
 `GET/PUT /api/exam-tracks`, “Sınavım” seçicisi ve `ExamTrackGate`) çalışır. Beş KPSS
 sınavı sırayla hazırlanır: Ortaöğretim (yayında), Ön Lisans, Lisans, A Grubu,
-DHBT. Öğretmenlik AGS/ÖABT ayrı `OGRETMENLIK` ailesindedir. Her sınav bitince test edilir, DB doğrulanır ve ayrı commit
+DHBT. Öğretmenlik AGS/ÖABT, seçicide KPSS altında birleşik seçenek olarak gösterilir.
+Her sınav bitince test edilir, DB doğrulanır ve ayrı commit
 atılır. 7/12 sırası ve YKS kayıtları korunur.
 
 Yayındaki sınavlar: **KPSS Ortaöğretim** — 6 ders, 23 ünite, 85 konu; 2006–2024 arasındaki
@@ -57,16 +58,21 @@ GY/GK (Lisans oturumu); tam kitapçıklar ve sonraki yılların %10 örnekleri.
 Lisans GY/GK ve alan bilgisi testleri (Hukuk, İktisat, İşletme, Maliye, Muhasebe,
 Çalışma Ekonomisi, İstatistik, Kamu Yönetimi, Uluslararası İlişkiler...).
 
-## 14.05 — Öğretmenlik AGS / ÖABT (KPSS dışında)
+## 14.05 — Öğretmenlik AGS / ÖABT
 
 Kaynak kökü `Kaynaklar/Ogretmenlik/ogretmen-AGS` ve `ogretmen-OABT`.
 AGS 2025'te başlar; 2006–2024 Eğitim Bilimleri tarihsel kaynak olarak ayrıdır.
 2013–2024 ÖABT eski sınav adını kaynak kanıtında korur; güncel ailesi öğretmenliktir.
-`KPSS_OABT` teknik kimliği eski yabancı anahtarlar için korunur; adı Öğretmen ÖABT,
-ailesi `OGRETMENLIK`; AGS kimliği `OGRETMEN_AGS`. İkisi de `PLANNED` kalır.
+`KPSS_OABT` teknik kimliği korunur ve öğrenci seçicisinde KPSS altında tek `Öğretmenlik Sınavı`
+seçeneği olur; bölümleri tarihsel Eğitim Bilimleri, AGS ve ÖABT'dir.
+Eski `OGRETMEN_AGS` hesabı bu birleşik seçeneğe taşınır ve yinelenen seçenek olarak gösterilmez.
 Kaynaklar `exam_source_documents` ve `source_research.teacher_documents` içindedir;
 yol eşlemesi `source_research.teacher_source_moves`, resmî eksikler `teacher_expected_documents`.
-Kanıt ve tekrar komutu `veri-hatti/ogretmen-sinavlari/`; sorular bankaya aktarılmış sayılmaz.
+Öğrenci havuzunda yıl filtresi ve ortak konu kataloğu kullanılır; yıl seçimi soru/pratik oturumuna taşınır.
+Öğretmenlik PDF envanteri `/dersler-ve-konular/pdf-envanteri` ekranında kitap adı, yayınevi/marka, sınav, yıl, branş, kaynak türü ve sayfa sayısını gösterir; PDF içeriği sunulmaz.
+ÖSYM kaynakları öğrenci ekranında resmî sayfalarına bağlantı olarak verilir; uygulama kitapçık/cevap görsellerini kopyalamaz.
+İzin inceleme kaydı `docs/kaynak-denetimi/ogretmenlik-yayin-izin-incelemesi.json`; yeniden üretim `scripts/ogretmen-kaynak-metadata-ollama.py` ile yalnız katalog metaverisini işler.
+Tam sınav kanıtı soru görsellerini öğrenci bankasına aktarma izni değildir.
 ÖSYM PDF erişim engeli ve cevap/tamlık açıkları kaynak kökündeki `ARSIV_DURUMU.md` içindedir.
 
 ## 14.06 — KPSS DHBT

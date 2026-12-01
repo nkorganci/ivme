@@ -41,6 +41,7 @@ function Publish-FrontendOnly {
     $frontend = Join-Path $repo 'frontend'
     $next = Join-Path $frontend 'dist-yeni'
     $dist = Join-Path $frontend 'dist'
+    $env:VITE_CSRF_COOKIE_NAME = $settings.CsrfCookie
     if (Test-Path -LiteralPath $next) { Remove-Item -LiteralPath $next -Recurse -Force }
     $process = Start-Process -FilePath 'node.exe' -ArgumentList @('node_modules/vite/bin/vite.js', 'build', '--outDir', 'dist-yeni', '--emptyOutDir') `
         -WorkingDirectory $frontend -WindowStyle Hidden -PassThru -RedirectStandardOutput $buildOut -RedirectStandardError $buildErr

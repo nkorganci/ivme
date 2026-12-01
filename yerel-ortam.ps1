@@ -77,5 +77,6 @@ function Set-IvmeLocalEnvironment {
     $env:YKS_FLYWAY_ETKIN = 'true'
     $env:YKS_KAYIT_BILDIRIM_ETKIN = 'false'
     $env:YKS_SITE_ADRESI = ''
+    $env:YKS_YEREL_EPOSTA_BAGLANTISI = 'true'
     $env:YKS_IMPORT_DOSYASI = ''
 }

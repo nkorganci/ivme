@@ -4,7 +4,7 @@ React/Vite ön yüzü, Spring Boot API'si ve PostgreSQL ile çalışan YKS/KPSS 
 
 ## Çalıştırma
 
-Java 21, Maven, Node.js 22+, PostgreSQL ve veri hattı için Python gerekir. Windows'ta yerel `test` dalı `http://localhost:1012` adresinde `ivme_local` veritabanıyla çalışır. Geçici otomatik testler `ivme_test` kullanır. Linux kurulumu için [VPS yayını](docs/tarifler/vps-yayini.md) tarifine bak.
+Java 21, Maven, Node.js 22+, PostgreSQL ve veri hattı için Python gerekir. Yerel `test` dalında `Ivme Baslat.bat` uygulamayı `http://localhost:1010` adresinde `ivme_local` veritabanıyla açar. HMR sunucusu `http://localhost:1110` adresindedir. Geçici otomatik testler `ivme_test` kullanır. VPS yayını, `production` dalındaki dağıtım tarifiyle yapılır. [Yerel çalıştırma](docs/tarifler/calistirma-ve-yayin.md)
 
 ## Klasörler
 
