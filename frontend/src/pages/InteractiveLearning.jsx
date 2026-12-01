@@ -41,6 +41,7 @@ export default function InteractiveLearning() {
             <h3>{unit.title}</h3>
             {unit.topics && <p className="muted small">{unit.topics}</p>}
             <p>{unit.summary}</p>
+            {unit.kind === 'motion' && <p><Link to="/interaktif-ogrenme/fizik/hareket?tab=yol">Mekanik › Hareket › Yol ve yer değiştirme (TYT)</Link></p>}
             <Link className="btn btn-primary btn-block" to={`/interaktif-ogrenme/${unit.subject}/${unit.id}`}>Aç</Link>
           </article>;
         })}

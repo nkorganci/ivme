@@ -157,6 +157,8 @@ Silmeden önce güncel veritabanı dökümü alınır. Öğrenci kayıtları ve 
 
 ## Fizik öğretim yöntemi (16.04 pilot genişlemesi)
 
+İnteraktif Öğrenme › Fizik › Mekanik › Hareket için ilk pilot `/interaktif-ogrenme/fizik/hareket?tab=yol` yolundadır. İlk tahmin, cetvel ve rota gözlemi, yeni grafik yanıtı ve üç gün sonra açılan ikinci grafik öğrenciye özel tarayıcı kaydında ayrı tutulur. Masaüstü ve mobil kabulü `node testler/interaktif-yol-ui.mjs` ile çalışır. Öğretmen rubriği ve gerçek gecikmeli aktarım gözlemi açıktır.
+
 **Kullanıcı değerlendirmesi (model konu Hareket):** sayfa soru tiplerinden başlıyor; konuyu hiç bilmeyen öğrenciyi
 sıfırdan alıp kavram, grafik, formül ve soru çözümüyle ileri düzeye taşıyan adım adım **konu eğitimi** eksik. PDF
 yalnız en sonda kaynak. Hedef: öğrenci PDF okumadan, her adımda bir şey yaparak kavramı, bakış açısını ve sorunun
