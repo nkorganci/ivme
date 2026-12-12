@@ -67,9 +67,10 @@ public class StudySessionService {
         boolean officialMix=tracks.examTypes(userId).equals(List.of(ExamType.YURT_DISI_MY))
                 && filter.subject()==null && filter.topic()==null && !filter.hasSharedSelection()
                 && Boolean.TRUE.equals(filter.includeCandidates())
-                && req.topicPdfId()==null && history.isEmpty() && filter.myDifficulty()==null && filter.mark()==null
+                && filter.year()==null && req.topicPdfId()==null && history.isEmpty() && filter.myDifficulty()==null && filter.mark()==null
                 && filter.teacherDifficulty()==null && filter.questionTypeId()==null && filter.bank()!=com.hedefyks.question.QuestionBank.OGM;
         List<Long> ids = officialMix ? officialPracticeIds(userId,selection,req.questionCount())
+                : selection == QuestionSelectionMode.MIXED ? availability.adaptivePracticeIds(userId, filter, req.questionCount(), req.topicPdfId())
                 : availability.randomIds(userId, filter, selection, req.questionCount(), req.topicPdfId(), history);
         if (ids.size() != req.questionCount()) throw ApiException.conflict("Soru havuzu değişti. Yeniden dene.");
 
@@ -131,12 +132,23 @@ public class StudySessionService {
     private List<Long> officialPracticeIds(Long userId,QuestionSelectionMode selection,int count) {
         var plan=examPlans.plan(userId,com.hedefyks.question.QuestionBank.CIKMIS,ExamType.YURT_DISI_MY,
             com.hedefyks.exam.ExamTrack.SAYISAL,selection,count);
-        var ids=new ArrayList<Long>();
+        var groups=new ArrayList<List<Long>>();
         for(var quota:plan.subjects()) {
             var filter=new QuestionFilter(com.hedefyks.question.QuestionBank.CIKMIS,ExamType.YURT_DISI_MY,quota.subject(),null).forPractice();
-            var selected=availability.balancedExamIds(userId,filter,selection,quota.target(),null);
+            var selected=selection == QuestionSelectionMode.MIXED
+                    ? availability.adaptivePracticeIds(userId,filter,quota.target(),null)
+                    : availability.balancedExamIds(userId,filter,selection,quota.target(),null);
             if(selected.size()!=quota.target())throw ApiException.badRequest(quota.subject()+": bu dağılım için "+quota.target()+" uygun soru gerekiyor. Kişisel tercihlerini veya soru sayısını değiştirebilirsin.");
-            ids.addAll(selected);
+            groups.add(selected);
+        }
+        var ids=new ArrayList<Long>();
+        if (selection == QuestionSelectionMode.MIXED) {
+            int longest = groups.stream().mapToInt(List::size).max().orElse(0);
+            for (int turn=0; turn<longest; turn++) {
+                for (var group : groups) if (turn<group.size()) ids.add(group.get(turn));
+            }
+        } else {
+            groups.forEach(ids::addAll);
         }
         return ids;
     }

@@ -46,6 +46,35 @@ class QuestionPreferenceTest extends TestBase {
         return read(send(who, get("/api/study-sessions/" + sessionId), null)).path("questions").findValuesAsText("code");
     }
 
+    private void answerDaysAgo(long userId, Question q, boolean correct, int days) {
+        jdbc.update("""
+                INSERT INTO question_attempts(user_id,question_id,client_event_id,event_type,
+                    selected_answer,correct_answer,is_correct,created_at)
+                VALUES (?,?,?,'ANSWER',?,'A',?,now()-interval '1 day' * ?)
+                """, userId, q.getId(), UUID.randomUUID(), correct ? "A" : "B", correct, days);
+    }
+
+    @Test
+    void karmaPratikZamaniGelenTekrariVeAyniKonudanYeniSoruyuSecer() throws Exception {
+        long userId = user("ayse", Role.USER).getId();
+        var a = login("ayse", "Sifre1234");
+        var hard = question("HARD", "Türkçe", "A");
+        var easy = question("EASY", "Türkçe", "A");
+        var sibling = question("SIBLING", "Türkçe", "A");
+        var other = question("OTHER", "Türkçe", "A");
+        jdbc.update("UPDATE questions SET topic='Diğer' WHERE id IN (?,?)", easy.getId(), other.getId());
+        change(a, hard, "{\"difficulty\":\"ZOR\"}");
+        change(a, easy, "{\"difficulty\":\"KOLAY\"}");
+        answerDaysAgo(userId, hard, true, 2);
+        answerDaysAgo(userId, easy, true, 2);
+        assertThat(codes(a,session(a,2,""))).containsExactly(hard.getCode(),sibling.getCode());
+
+        // A second successful day extends the interval. A lapse overrides even an easy vote.
+        answerDaysAgo(userId, hard, true, 0);
+        answerDaysAgo(userId, easy, false, 2);
+        assertThat(codes(a,session(a,1,""))).containsExactly(easy.getCode());
+    }
+
     @Test
     void kisiselZorlukEtiketiTekKayittaSaklanirTemizlenirVeBaskasiGormez() throws Exception {
         Question q = question("P-1", "Türkçe", "A");

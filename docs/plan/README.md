@@ -19,6 +19,7 @@ Tek güncel durum kaydı bu dosyadır; ayrıntılı gereksinim yalnız açık ad
 | MAT-TYT / 12.02 | SURUYOR (etkin) | Önce TYT konu içerikleri, lab en son; sıradaki konu `node scripts/konu-ogrenme-kapsam.mjs --liste --kontrol` ile bulunur ([liste](../urun/matematik-konu-listesi.md); TYT 29/32, Sayma dersinde 4/4 keşif bağlı) |
 | MAT-LAB-02 / 12.02 | BEKLEMEDE | TYT 16/32 lab TEKNİK HAZIR; TYT içerikleri bitince ilk eksik lab `hareket-problemleri` |
 | PHYS-PILOT-01, PHYS-INTERACTIVE-02 / 12.02 | Kullanıcı değerlendirmesi bekliyor | `/konuyu-ogrenelim/fizik/hareket-kuvvet` (8 bölüm, MotionLab); kabul `python scripts/ivme.py kalite calistir PHYS-PILOT-01`; kullanıcı onaylamadan başka konuya geçme |
+| TAS-06 / 12.10 | Karışık pratik | [Kişisel zorluk, aralıklı tekrar ve konu seçimi](../sistem/ilerleme.md#kişisel-zorluk-ve-tekrar-tercihleri-tas-06) |
 | TAS-08 / 12.12 | KISMI | Öğretmen kararı (8 bölüm, 4 soru) ve görülmemiş öğrenciyle gözlem; `teacherApproved`/`studentTransferObserved` insan girdisi olmadan değişmez |
 | TAS-09 / 12.13 | TAMAMLANDI; insan girdisi açık | İki konunun (bölme, EBOB–EKOK) öğretmen incelemesi (`icerik karar`) |
 | TAS-10 / 12.14 | KISMI | Yerelde ekrandan e-posta doğrulaması, beş rol hesabı için ortak adres kuralı ve Gmail SMTP; canlı kabul için Gmail uygulama şifresi ve gerçek teslim denemesi ([tarif](../tarifler/izleme.md)) |

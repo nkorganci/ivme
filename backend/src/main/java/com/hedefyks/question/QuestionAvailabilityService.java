@@ -325,6 +325,57 @@ public class QuestionAvailabilityService {
                 rs.getLong("previous_count"),rs.getLong("last_exam"))).list();
     }
 
+    /** Mixed practice alternates scheduled reviews and unseen questions within the requested pool. */
+    public List<Long> adaptivePracticeIds(Long userId, QuestionFilter filter, int limit, Integer topicPdfId) {
+        var params = new HashMap<String,Object>();
+        params.put("userId", userId);
+        params.put("limit", limit);
+        var sql = new StringBuilder(MINE).append("""
+            , daily AS (
+              SELECT question_id, (occurred_at AT TIME ZONE 'Europe/Istanbul')::date AS day,
+                max(occurred_at) AS last_at, bool_and(is_correct) AS recalled
+              FROM answers GROUP BY question_id, day
+            ), history AS (
+              SELECT *, max(day) FILTER (WHERE NOT recalled) OVER (PARTITION BY question_id) AS last_lapse
+              FROM daily
+            ), progress AS (
+              SELECT question_id, max(last_at) AS last_at, max(day) = last_lapse AS missed,
+                count(*) FILTER (WHERE last_lapse IS NULL OR day > last_lapse) AS streak
+              FROM history GROUP BY question_id,last_lapse
+            ), pool AS (
+              SELECT q.id,q.exam_type,q.subject,q.topic,f.difficulty_vote,p.missed,
+                p.last_at + interval '1 day' * CASE WHEN p.missed THEN 1 ELSE
+                  least(90, (CASE f.difficulty_vote WHEN 'ZOR' THEN 1 WHEN 'KOLAY' THEN 7 ELSE 3 END)
+                    * power(2, least(7,p.streak-1))) END AS due_at,
+            """).append(QuestionPreferenceService.AGAIN_PENDING).append("""
+               AS requested
+              FROM questions q LEFT JOIN progress p ON p.question_id=q.id
+              LEFT JOIN feedback f ON f.question_id=q.id AND f.user_id=:userId AND f.category='RATING'
+              WHERE q.active
+            """);
+        addFilters(sql, params, effectiveFilter(filter, topicPdfId), topicPdfId);
+        sql.append("""
+            ), priorities AS (
+              SELECT *, CASE WHEN requested THEN 0 WHEN due_at <= now() THEN 1
+                             WHEN due_at IS NULL THEN 2 ELSE 3 END AS lane,
+                topic IS NOT NULL AND bool_or(missed OR difficulty_vote='ZOR')
+                  OVER (PARTITION BY exam_type,subject,topic) AS weak_topic
+              FROM pool
+            ), topics AS (
+              SELECT *, row_number() OVER (PARTITION BY lane,exam_type,subject,topic
+                ORDER BY due_at NULLS LAST,random()) AS topic_turn
+              FROM priorities
+            ), turns AS (
+              SELECT *, row_number() OVER (PARTITION BY lane ORDER BY topic_turn,
+                CASE WHEN lane=2 AND weak_topic THEN 0 ELSE 1 END,due_at NULLS LAST,random()) AS turn
+              FROM topics
+            )
+            SELECT id FROM turns ORDER BY CASE lane WHEN 0 THEN 0 WHEN 3 THEN 2 ELSE 1 END,
+              turn,lane LIMIT :limit
+            """);
+        return jdbc.sql(sql.toString()).params(params).query(Long.class).list();
+    }
+
     public List<Long> randomIds(Long userId, QuestionFilter filter, QuestionSelectionMode mode, int limit) {
         return randomIds(userId, filter, mode, limit, null);
     }

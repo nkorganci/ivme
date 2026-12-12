@@ -217,7 +217,7 @@ Durum: `TAMAMLANDI`. Öğrenci her soru için kendi zorluk etiketini (mevcut oy 
 ve tekrar tercihini (`student_question_preferences`) saklar; öğretmen zorluğundan ve topluluk özetinden ayrıdır. Gizlenen
 sorular otomatik pratik havuzundan, motor setlerinden ve önerilerin örnek sorusundan çıkar; “tekrar göster” sonraki
 otomatik seçimde öne alınır. Soru Çöz & Pratik'te Öğrenci zorluk etiketi ve Kişisel işaret süzgeçleri, sayılar oturumla
-aynı; toplu sıfırlama, hesap dışa aktarma/silme ve denetim izi. Cevap geçmişi ve denemeler değişmez. Ayrıntı ve kanıt
+aynı. Karışık pratik kişisel zorluk ve tamamlanmış geçmişle aralıklı tekrar ve yeni soruyu konu sırasına yayar; toplu sıfırlama, hesap dışa aktarma/silme ve denetim izi. Cevap geçmişi ve denemeler değişmez. Ayrıntı ve kanıt
 [ortak sözleşmede](../sistem/ilerleme.md#kişisel-zorluk-ve-tekrar-tercihleri-tas-06) ve [görev tablosunda](README.md).
 
 ## 12.09 — TAS-05 ortak PRATIK seti
