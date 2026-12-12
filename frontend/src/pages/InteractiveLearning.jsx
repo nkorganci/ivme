@@ -2,6 +2,7 @@ import { Link, useSearchParams } from 'react-router-dom';
 import { lazy, Suspense } from 'react';
 import { usePageTitle } from '../hooks.js';
 import { SUBJECTS, pastQuestionsOf, subjectOf, unitsOf } from '../interactive/registry.js';
+import { electricCards } from '../interactive/physics/electricExperiments.js';
 import { mechanicsCards } from '../interactive/physics/mechanicsCards.js';
 import '../interactive/interactive.css';
 
@@ -35,7 +36,7 @@ export default function InteractiveLearning() {
       <h2 id="il-dersler" className="section-title">Dersler</h2>
       <nav className="tabs study-tabs il-subject-tabs" aria-label="Ders seç">
         {SUBJECTS.map((s) => <a key={s.id} href={`?ders=${s.id}`} className={s.id === subject.id ? 'active' : ''} aria-current={s.id === subject.id ? 'page' : undefined}
-          onClick={(e) => { e.preventDefault(); setParams({ ders: s.id }, { replace: true }); }}>{s.name}&nbsp;<span className="il-count">{unitsOf(s.id).length + (s.id === 'fizik' ? Object.keys(mechanicsCards).length : 0)}</span></a>)}
+          onClick={(e) => { e.preventDefault(); setParams({ ders: s.id }, { replace: true }); }}>{s.name}&nbsp;<span className="il-count">{unitsOf(s.id).length + (s.id === 'fizik' ? Object.keys(mechanicsCards).length + Object.keys(electricCards).length : 0)}</span></a>)}
       </nav>
       <p className="muted il-subject-blurb">{subject.blurb}</p>
       {subject.id === 'fizik' && <Suspense fallback={<p>Fizik konuları yükleniyor…</p>}><PhysicsCatalog /></Suspense>}
@@ -47,6 +48,7 @@ export default function InteractiveLearning() {
             <h3>{unit.title}</h3>
             {unit.topics && <p className="muted small">{unit.topics}</p>}
             <p>{unit.summary}</p>
+            {unit.subject === 'fizik' && unit.id === 'elektrik' && <p><Link to="/interaktif-ogrenme/fizik/atolye-02.03">Akım, gerilim ve lamba gücünü ölç →</Link></p>}
             {unit.kind === 'motion' && <p><Link to="/interaktif-ogrenme/fizik/hareket?tab=yol">Mekanik › Hareket › Yol ve yer değiştirme (TYT)</Link></p>}
             <Link className="btn btn-primary btn-block" to={`/interaktif-ogrenme/${unit.subject}/${unit.id}`}>Aç</Link>
           </article>;

@@ -4,7 +4,7 @@ export default {
   "02.01": [
     {
       title: "Yük aktarımını izle",
-      condition: "Özdeş metal küreler yalıtkan ayaklarda. A başlangıçta negatif, B nötr. Etkide dışarıyla yük alışverişi yok.",
+      condition: "Özdeş metal küreler yalıtkan ayaklarda. A başlangıçta negatif, B nötr. Yalnız yaklaştırmada iki küre de çevreden yalıtılmıştır. Topraklama işleminde B ile yer arasında elektron geçebilir.",
       controls: [
         range("A üzerindeki fazla elektron birimi", 2, 12, 2, 6),
         options("İşlem", ["Yaklaştır","Dokundur ve ayır","Etki altında B topraklanıp önce toprak kesilsin"]),
@@ -107,7 +107,7 @@ export default {
   "02.05": [
     {
       title: "Yüklü parçacık ve tel",
-      condition: "Düzgün alan sayfadan dışarıdır. Parçacık sağa girer. Dik hız ve aynı kütle için işaret ve hızın etkisini incele.",
+      condition: "Düzgün alan sayfadan dışarıdır. Dik girişte parçacık sağa, paralel girişte alan doğrultusunda ilerler. Dik hız ve aynı kütle için işaret ve hızın etkisini incele.",
       controls: [
         options("Yük işareti", ["Pozitif","Negatif"]),
         range("Hız (birim)", 1, 8, 1, 3),
@@ -123,10 +123,10 @@ export default {
       title: "Pusula ile alanı örnekle",
       condition: "Gözlemci üstten bakar. Bir çubuk mıknatısın ekseninde kuzey kutbunun önünde veya akım taşıyan telin hemen sağında ölç.",
       controls: [
-        options("Kaynak", ["Mıknatısın kuzey ucu","Yukarı akımlı tel","Aşağı akımlı tel"]),
+        options("Kaynak", ["Mıknatısın kuzey ucu","Akım sayfadan dışarı ⊙","Akım sayfaya içeri ⊗"]),
       ],
       measure: (k) => [
-        ["Pusulanın kuzey ucu", k===0?'Kutuptan dışarı':k===1?'Sayfanın üstüne':'Sayfanın altına'],
+        ["Pusulanın kuzey ucu", k===0?'Kutuptan dışarı':k===1?'Sayfa düzleminde yukarı':'Sayfa düzleminde aşağı'],
       ],
     },
     {

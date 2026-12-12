@@ -1,6 +1,9 @@
 import { Link, useSearchParams } from 'react-router-dom';
 import { mechanicsCards } from './mechanicsCards.js';
+import { electricCards } from './electricExperiments.js';
 import catalog from './catalog.json';
+
+const cardsByStory={...mechanicsCards,...electricCards};
 
 export function stationUrl(story, topic) {
   return '/interaktif-ogrenme/fizik/atolye-' + story.id + '?konu=' + encodeURIComponent(topic.id);
@@ -9,10 +12,10 @@ export function stationUrl(story, topic) {
 export default function PhysicsCatalog({ cards = false }) {
   const [params, setParams] = useSearchParams();
   const exam = params.get('sinav') || 'Tümü';
-  if (cards) return catalog.filter(story => mechanicsCards[story.id]).map(story => {
+  if (cards) return catalog.filter(story => cardsByStory[story.id]).map(story => {
     const topics = story.topics.filter(topic => exam === 'Tümü' || topic.exam === exam);
     if (!topics.length) return null;
-    const [title, summary] = mechanicsCards[story.id];
+    const [title, summary] = cardsByStory[story.id];
     return <article key={story.id} className="card il-unit ready">
       <header><span className="badge badge-primary">{[...new Set(topics.map(t => t.exam))].join(' · ')}</span>
         <span className="badge badge-muted">{topics.length} konu</span></header>

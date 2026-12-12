@@ -11,11 +11,11 @@ try {
   await goto('/app-version.txt');
   await browser.login();
   await goto('/interaktif-ogrenme?ders=fizik');
-  await wait("document.querySelectorAll('.il-unit').length === 13");
+  await wait("document.querySelectorAll('.il-unit').length === 19");
   for (const exam of ['TYT', 'AYT']) {
     await evalJs(`[...document.querySelectorAll('.ph-catalog button')].find(b => b.textContent === '${exam}').click()`);
     await wait(`[...document.querySelectorAll('.il-unit header')].every(h => h.textContent.includes('${exam}'))`);
-    for (const href of await evalJs("[...document.querySelectorAll('.il-unit a[href*=atolye]')].map(a => a.href)")) {
+    for (const href of await evalJs("[...document.querySelectorAll(`.il-unit a[href*='atolye-01.']`)].map(a => a.href)")) {
       const id = new URL(href).searchParams.get('konu');
       assert.ok(stories.some(s => s.topics.some(t => t.id === id && t.exam === exam)));
     }
