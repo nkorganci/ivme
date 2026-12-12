@@ -64,3 +64,31 @@ test('Esnek olmayan çarpışma konusunun ilk düzeneğinde arabalar kenetlenir'
   const [[,v1],[,v2]]=model.measure(...values);
   assert.equal(v1,v2);
 });
+
+test('37 sınav düzeneği, ters görevleri ve tüm ölçüm eğrileri modelle uyumludur', async () => {
+  const { examCases,targetFor }=await import('../frontend/src/interactive/physics/examCases.js');
+  const { instrument }=await import('../frontend/src/interactive/physics/instrument.js');
+  const { evidence }=await import('../frontend/src/interactive/physics/mechanicsEvidence.js');
+  for(const story of stories.filter(s=>s.group==='Mekanik')) {
+    const modes=modesOf(story.id), cases=examCases[story.id];
+    assert.equal(cases.length,story.topics.length);
+    for(const q of cases) {
+      const m=modes[q.mode],task=targetFor(q,m);
+      assert.equal(q.inputs.length,m.controls.length,q.name);
+      q.inputs.forEach((v,i)=>{const c=m.controls[i];assert.ok(c.choices?!!c.choices[v]:v>=c.min && v<=c.max,q.name);});
+      assert.ok(task && Number.isFinite(task.target),q.name);
+      assert.ok(Math.abs(m.measure(...task.start)[q.output][1]-task.target)>.015,q.name);
+    }
+    for(const [mode,m] of modes.entries()) {
+      const combinations=m.controls.reduce((sets,c)=>sets.flatMap(args=>(c.choices?c.choices.map((_,i)=>i):[c.min,c.initial,c.max]).map(v=>[...args,v])),[[]]);
+      for(const values of combinations) {
+        const chart=instrument(story.id,mode,values,m);
+        const info=evidence(story.id,mode,values,m.measure(...values));
+        assert.ok(info.every(t=>typeof t==='string' && !/NaN|undefined/.test(t)),m.title);
+        if(!chart)continue;
+        for(const curve of chart.series) for(const t of [chart.min,(chart.min+chart.max)/2,chart.max])
+          assert.ok(Number.isFinite(curve.at(t)),m.title+' '+curve.label);
+      }
+    }
+  }
+});

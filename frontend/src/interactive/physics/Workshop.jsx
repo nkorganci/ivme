@@ -10,6 +10,7 @@ import recall from './recall.json';
 import lessons from '../../learn/konu/paketler/fizik-dersleri.json';
 import { entryMode, initialValues, modesOf } from './models.js';
 import { PhysicalScene } from './Scenes.jsx';
+import MechanicsStudio from './MechanicsStudio.jsx';
 import MechanicsScene from './MechanicsScene.jsx';
 import Construction from './Construction.jsx';
 import ExtraScenes from './ExtraScenes.jsx';
@@ -164,9 +165,14 @@ export default function Workshop({ id }) {
   const story=catalog.find(s=>s.id===id);
   const index=Math.max(0,story.topics.findIndex(t=>t.id===params.get('konu')));
   const topic=story.topics[index];
+  if(story.group==='Mekanik') {
+    const lesson=Object.values(lessons).find(l=>l.categoryId===topic.id);
+    const notebook=story.id==='01.01' && index===0 ? <Pilot/> : <Activity story={story} topic={topic} index={index}/>;
+    return <MechanicsStudio key={topic.id+':'+user?.id} story={story} topic={topic} index={index} lesson={lesson} notebook={notebook}/>;
+  }
   return <><p>{story.group} › {topic.unit} · {topic.exam}</p>
     <nav className="tabs" aria-label="Atölye konuları">{story.topics.map(t=><Link key={t.id} aria-current={t===topic?'page':undefined}
       className={t===topic?'active':''} to={stationUrl(story,t)}>{t.exam} · {t.title}</Link>)}</nav>
-    {story.id==='01.01' && index===0 ? <Pilot key={user?.id}/> : <Activity key={topic.id+':'+user?.id} story={story} topic={topic} index={index}/>}
+    <Activity key={topic.id+':'+user?.id} story={story} topic={topic} index={index}/>
   </>;
 }

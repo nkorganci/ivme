@@ -9,11 +9,18 @@ function Line({ x, y, X, Y, color=ink, dash }) {
   return <line x1={x} y1={y} x2={X} y2={Y} stroke={color} strokeWidth="2.5" strokeDasharray={dash}/>;
 }
 function Ball({ x, y, r=8, color=blue }) {
-  return <circle cx={x} cy={y} r={r} fill={color}/>;
+  return <g><circle cx={x} cy={y} r={r} fill={color} stroke={ink} strokeWidth=".8"/>
+    {r>=5 && <circle cx={x-r*.32} cy={y-r*.34} r={r*.2} fill="white" opacity=".8"/>}</g>;
 }
 function Block({ x, y, label, color=blue, width=42 }) {
-  return <g><rect x={x-width/2} y={y-24} width={width} height="24" rx="4" fill={color}/>
+  return <g><rect x={x-width/2} y={y-24} width={width} height="24" rx="4" fill={color} stroke={ink} strokeWidth="1.4"/>
+    <path d={`M${x-width/2+3} ${y-21}h${width-6}`} stroke="white" opacity=".45" strokeWidth="2"/>
     <text x={x} y={y-8} textAnchor="middle" fill="white">{label}</text></g>;
+}
+function Cart({x,label,color=blue}) {
+  return <g transform={`translate(${x} 115)`}><path d="M-21 -9v-11l7 -2 7 -12h17l7 12 4 3v10Z" fill={color} stroke={ink} strokeWidth="1.5"/>
+    <path d="M-10 -23l5 -9h12l5 9Z" fill="var(--tint)"/><text x="0" y="-11" textAnchor="middle" fill="white" fontSize="9">{label}</text>
+    {[-13,13].map(dx=><g key={dx}><circle cx={dx} cy="-6" r="6" fill={ink}/><circle cx={dx} cy="-6" r="2.4" fill="white"/></g>)}</g>;
 }
 function Arrow({ x, y, dx, dy, color=red }) {
   const length=Math.hypot(dx,dy);
@@ -24,7 +31,9 @@ function Arrow({ x, y, dx, dy, color=red }) {
     <path d={`M${length} 0 l${-head} ${head/2} v${-head} Z`} fill={color}/></g>;
 }
 function Track() {
-  return <Line x={15} y={116} X={465} Y={116} color={thin}/>;
+  return <g><rect x="8" y="115" width="464" height="15" rx="4" fill="var(--tint)" stroke={thin}/>
+    {Array.from({length:33},(_,i)=><path key={i} d={`M${15+i*14} 127l6 -8`} stroke={thin}/>)}
+    <Line x={10} y={115} X={470} Y={115}/></g>;
 }
 function Spring({ x, end, y }) {
   const points=Array.from({length:19},(_,i)=>[x+(end-x)*i/18,y+(i===0||i===18?0:i%2?6:-6)].join(','));
@@ -32,13 +41,13 @@ function Spring({ x, end, y }) {
 }
 
 // seconds = fiziksel süre; yörüngede birim yıl. Süresiz düzenekler girişe doğrudan tepki verir.
-function apparatus(story,mode,[a,b,c],results) {
+export function apparatus(story,mode,[a,b,c],results) {
   const [first,second,third]=results.map(([,v])=>v);
   if(story==='01.01') {
     const position=110+2.8*second;
     return {caption:'Süreyi kaydır. İlk hız sola doğruysa cisim önce başlangıç çizgisinin soluna gider. Dönüş anını hız grafiğinde bul.',
       frame:()=><><Track/><Line x={110} y={74} X={110} Y={125} dash="4 4"/>
-        <Block x={position} y={115} label="m"/><Arrow x={position} y={75} dx={2*first} dy={0} color={blue}/>
+        <Cart x={position} label="K"/><Arrow x={position} y={75} dx={2*first} dy={0} color={blue}/>
         <text x="18" y="36">Konum = {n(second)} m · Hız = {n(first)} m/s</text></>};
   }
   if(story==='01.04' && mode===0) {
@@ -70,7 +79,7 @@ function apparatus(story,mode,[a,b,c],results) {
   }
   if(story==='01.02' && mode===1) return {
     duration:2, caption:'Gözlemci orta çizgide sabit. Aracın gözlemciye göre aldığı yolu izle.',
-    frame:t=><><Track/><Line x={240} y={55} X={240} Y={126} dash="4 4"/><Block x={240+4*first*t} y={115} label="Araç"/>
+    frame:t=><><Track/><Line x={240} y={55} X={240} Y={126} dash="4 4"/><Cart x={240+4*first*t} label="K"/>
       <text x="18" y="40">Bağıl yer değiştirme = {n(first*t)} m</text></>};
   if(story==='01.03' && mode<=1) {
     const accel=second;
@@ -88,7 +97,7 @@ function apparatus(story,mode,[a,b,c],results) {
         <Arrow x={b?260:218} y={78} dx={first*7} dy={0}/></>};
   }
   if(story==='01.05' && mode===0) return {caption:'Yüksekliği kaydır. Cisim aşağı indikçe potansiyel enerji kinetik enerjiye ve ısıya dönüşür.',
-    frame:()=><><Line x={35} y={40} X={300} Y={135}/><Ball x={300-53*a} y={126-19*a}/>
+    frame:()=><><path d="M35 40L300 135H35Z" fill="var(--tint)" stroke={blue}/><Line x={35} y={40} X={300} Y={135}/><Ball x={300-53*a} y={126-19*a}/>
       {[first,second,third].map((v,i)=><g key={i}><text x="320" y={45+i*36}>{['Potansiyel','Kinetik','Isıl'][i]} · {n(v)} J</text>
         <rect x="320" y={50+i*36} width={1.2*v} height="7" fill={[blue,green,red][i]}/></g>)}</>};
   if(story==='01.05' && mode===1) return {duration:c,caption:'Cisim seçilen yolu sabit hızla alıyor. Ok, işini ölçtüğün kuvveti gösterir. Kuvveti ters çevirip işin işaretine bak.',
@@ -102,13 +111,13 @@ function apparatus(story,mode,[a,b,c],results) {
     const impact=6/a, duration=impact+4/a;
     return {duration, landmark:[impact,'Temas anı'],caption:'Mavi araba 1 kg, yeşil araba 2 kg. Temas anında durdur ve çarpışma türünü değiştir.',
       frame:t=>{const after=Math.max(0,t-impact);
-        return <><Track/><Block x={70+20*(a*Math.min(t,impact)+first*after)} y={115} label="1"/>
-          <Block x={232+20*second*after} y={115} label="2" color={green}/>
+        return <><Track/><Cart x={70+20*(a*Math.min(t,impact)+first*after)} label="K"/>
+          <Cart x={232+20*second*after} label="L" color={green}/>
           <text x="18" y="40">{t<impact?'Temastan önce':'Temastan sonra'} · Toplam momentum = {n(a)} kg·m/s</text></>;}}
   }
   if(story==='01.06') return {duration:b+1,landmark:[b,'Temasın sonu'],caption:'Ortalama kuvveti temas boyunca sabit al. Yay iki arabayı zıt yönlere iter. Temas bitince hızlarını korurlar.',
     frame:t=>{const u=Math.min(t,b), distance=a*u*u/2+a*u*Math.max(0,t-b);
-      return <><Track/><Block x={260+8*distance} y={115} label="1"/><Block x={218-4*distance} y={115} label="2" color={green}/>
+      return <><Track/><Cart x={260+8*distance} label="K"/><Cart x={218-4*distance} label="L" color={green}/>
         <text x="18" y="40">Birinci arabaya aktarılan itme = {n(a*u)} N·s</text></>;}}
   if(story==='01.07') {
     const center=238;
@@ -135,13 +144,14 @@ function apparatus(story,mode,[a,b,c],results) {
     const radius=34+b*.55;
     return {duration:results[3][1],caption:'Üstten görünüm. Mavi hız oku yola teğet, kırmızı ivme oku merkeze doğrudur. Oklar farklı birimlerde ölçeklenmiştir.',
       frame:t=>{const angle=a*t/b, cos=Math.cos(angle), sin=Math.sin(angle), x=240+radius*cos,y=86-radius*sin;
-        return <><circle cx="240" cy="86" r={radius} stroke={thin} strokeWidth="6" fill="none"/><Ball x={240} y={86} r={3} color={ink}/>
+        return <><circle cx="240" cy="86" r={radius} stroke={ink} strokeWidth="13" fill="none"/><circle cx="240" cy="86" r={radius} stroke="white" strokeDasharray="5 6" fill="none"/><Ball x={240} y={86} r={3} color={ink}/>
           <Ball x={x} y={y}/><Arrow x={x} y={y} dx={-2*a*sin} dy={-2*a*cos} color={blue}/>
           <Arrow x={x} y={y} dx={-.72*first*cos} dy={.72*first*sin}/></>;}}
   }
   if(story==='01.10' && mode===0) return {duration:2,caption:'İşaretli nokta tekerlekle birlikte döner. Yere değdiği anda noktanın yere göre hızını kontrol et.',
     frame:t=>{const x=48+24*a*t, angle=a*t;
-      return <><Track/><circle cx={x} cy="92" r="24" fill="none" stroke={blue} strokeWidth={b?5:2}/>
+      return <><Track/><circle cx={x} cy="92" r="24" fill="var(--tint)" stroke={ink} strokeWidth={b?5:2}/>
+        {[0,1,2,3,4,5].map(i=><Line key={i} x={x} y={92} X={x+22*Math.cos(angle+i*tau/6)} Y={92+22*Math.sin(angle+i*tau/6)} color={blue}/>)}
         <Line x={x} y={92} X={x-24*Math.sin(angle)} Y={92+24*Math.cos(angle)}/><Ball x={x-24*Math.sin(angle)} y={92+24*Math.cos(angle)} r={5} color={red}/></>;}}
   if(story==='01.10') return {duration:4,caption:'Kütlenin eksene uzaklığını küçült. Dış tork yokken aynı sürede aldığı açı nasıl değişiyor?',
     frame:t=>{const r=17*a, angle=second*t,x=240+r*Math.cos(angle),y=87-r*Math.sin(angle);

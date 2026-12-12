@@ -8,5 +8,5 @@ export default function WorkshopPage({ id }) {
   usePageTitle(story?.title ?? 'Fizik atölyeleri');
   if(!story) return <Navigate replace to="/interaktif-ogrenme?ders=fizik"/>;
   return <main className="il-page"><Link to="/interaktif-ogrenme?ders=fizik">← İnteraktif Öğrenme › Fizik</Link>
-    <h1>{story.title}</h1><Workshop id={id}/></main>;
+    {story.group!=='Mekanik' && <h1>{story.title}</h1>}<Workshop id={id}/></main>;
 }

@@ -8,6 +8,7 @@ const stories = JSON.parse(readFileSync(new URL('../frontend/src/interactive/phy
 const browser = await tarayiciAc({ mobile: process.argv.includes('--mobile') });
 const { evalJs, goto, wait } = browser;
 try {
+  await goto('/app-version.txt');
   await browser.login();
   await goto('/interaktif-ogrenme?ders=fizik');
   await wait("document.querySelectorAll('.il-unit').length === 13");
@@ -23,39 +24,50 @@ try {
   for (const story of stories) {
     for (const [index, topic] of story.topics.entries()) {
       await goto('/interaktif-ogrenme/fizik/atolye-' + story.id + '?konu=' + topic.id);
-      if (story.id === '01.01' && index === 0) {
-        await wait("document.querySelector('input[name=path]')");
-        continue;
+      await wait("document.querySelector('.ms-stage svg')");
+      assert.equal(await evalJs("document.querySelector('.ms-top h1').textContent"), topic.title);
+      assert.equal(await evalJs("document.querySelector('.ms-settings select').selectedIndex"), entryMode(story.id,index));
+      await evalJs("document.querySelectorAll('.ms-nav button')[1].click()");
+      await wait("document.querySelector('.ms-exam h2')");
+      assert.ok(await evalJs("document.querySelector('.ms-exam p').textContent.length>20"));
+      if(story.id==='01.12' && index===0) {
+        const typeAnswer=async value=>evalJs(`{const el=document.querySelector('.ms-exam form input');Object.getOwnPropertyDescriptor(HTMLInputElement.prototype,'value').set.call(el,${JSON.stringify(value)});el.dispatchEvent(new Event('input',{bubbles:true}));el.form.requestSubmit();}`);
+        await typeAnswer('12');
+        await wait("document.querySelector('.ms-exam [role=status]').textContent.includes('Tekrar dene')");
+        await typeAnswer('−12');
+        await wait("document.querySelector('.ms-exam [role=status]').textContent.includes('Doğru.')");
       }
-      await wait("document.querySelector('.ph-work dd')");
-      assert.equal(await evalJs("document.querySelector('.ph-work h2').textContent"), topic.title);
-      assert.equal(await evalJs("document.querySelector('.ph-work select').selectedIndex"), entryMode(story.id,index));
+      await evalJs("document.querySelectorAll('.ms-nav button')[2].click()");
+      await wait("document.querySelector('.ms-exam button')?.textContent.includes('Görevi')");
+      await evalJs("document.querySelector('.ms-exam button').click()");
+      try { await wait("document.querySelector('.ms-settings select').disabled"); }
+      catch(error) { throw new Error(topic.title+' '+await evalJs('location.href')+' '+browser.errors.join(' | '),{cause:error}); }
+      await evalJs("document.querySelectorAll('.ms-exam button')[1].click()");
+      await wait("document.querySelector('.ms-exam [role=status]').textContent.includes('hedefin')");
+      if(story.id==='01.12' && index===0) {
+        await evalJs(`{const el=document.querySelector('.ms-controls input:not(:disabled)');Object.getOwnPropertyDescriptor(HTMLInputElement.prototype,'value').set.call(el,'6');el.dispatchEvent(new Event('input',{bubbles:true}));}`);
+        await evalJs("document.querySelectorAll('.ms-exam button')[1].click()");
+        await wait("document.querySelector('.ms-exam [role=status]').textContent.includes('Hedefe ulaştın')");
+      }
+      await evalJs("document.querySelectorAll('.ms-nav button')[0].click()");
     }
-    for (const [mode, m] of modesOf(story.id).entries()) {
-      await evalJs(`{const s=document.querySelector('.ph-work select');s.value=${mode};s.dispatchEvent(new Event('change',{bubbles:true}));}`);
-      await wait(`document.querySelector('.ph-work').textContent.includes(${JSON.stringify(m.condition)})`);
-      assert.ok(await evalJs("!!document.querySelector('.ph-work svg')"), story.id+' '+m.title);
-      if (story.id === '01.03' && mode === 0) {
-        const force = "document.querySelector('.ph-work input[type=range]')";
-        await evalJs(force + '.focus()');
-        await browser.cdp('Input.dispatchKeyEvent',{type:'keyDown', key:'End', windowsVirtualKeyCode:35});
-        await browser.cdp('Input.dispatchKeyEvent',{type:'keyUp', key:'End', windowsVirtualKeyCode:35});
-        await wait("document.querySelectorAll('.ph-work dd')[1].textContent === '7'");
-        assert.ok(await evalJs("!!document.querySelector('.mech-scene svg path')"), 'Net kuvvet oku');
+    for (const [mode, model] of modesOf(story.id).entries()) {
+      await evalJs(`{const s=document.querySelector('.ms-settings select');s.value=${mode};s.dispatchEvent(new Event('change',{bubbles:true}));}`);
+      await wait(`document.querySelector('.ms-stage h2').textContent===${JSON.stringify(model.title)}`);
+      assert.ok(await evalJs("!!document.querySelector('.ms-stage svg')"),model.title);
+      if(await evalJs("!!document.querySelector('.ms-transport')")) {
+        const slider="document.querySelector('.ms-transport input')";
+        await evalJs("document.querySelectorAll('.ms-transport button')[1].click()");
+        await evalJs("document.querySelector('.ms-transport button').click()");
+        await wait(`Number(${slider}.value)>Number(${slider}.min)`);
+        await evalJs("document.querySelectorAll('.ms-transport button')[1].click()");
+        await wait(`Number(${slider}.value)===Number(${slider}.min)`);
       }
-      if (await evalJs("!!document.querySelector('.mech-clock')")) {
-        await evalJs("document.querySelector('.mech-clock button').click()");
-        await wait("Number(document.querySelector('.mech-clock input').value)>0");
-        await evalJs("document.querySelectorAll('.mech-clock button')[1].click()");
-        await wait("Number(document.querySelector('.mech-clock input').value)===0");
-      }
-      if (story.id === '01.06' && mode === 0) {
-        await evalJs("document.querySelectorAll('.mech-clock button')[2].click()");
-        await wait("document.querySelector('.mech-scene svg').textContent.includes('Temastan sonra')");
-      }
-      assert.equal(await evalJs("document.documentElement.scrollWidth > innerWidth+1"), false, m.title);
+      await evalJs("document.querySelector('.ms-measures button').click()");
+      await wait("document.querySelector('.ms-reference')");
+      assert.equal(await evalJs("document.documentElement.scrollWidth>document.documentElement.clientWidth+1"),false,model.title);
     }
   }
   assert.deepEqual(browser.errors, []);
-  console.log('13 fizik kartı, sınav filtreleri, 37 mekanik konu girişi, düzenekler ve oynatma denetimleri geçti.');
-} finally { browser.close(); }
+  console.log('37 konu, tüm düzenekler, 37 sınav ve hedef girişi, zaman/parametre oynatma, ölçüm karşılaştırması geçti.');
+} finally {browser.close();}

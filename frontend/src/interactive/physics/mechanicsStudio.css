@@ -1,0 +1,89 @@
+.ms-work { --ms-gap: clamp(.75rem,1.5vw,1.25rem); color:var(--ink); }
+.ms-top,.ms-stage header,.ms-chart header { display:flex; align-items:center; justify-content:space-between; gap:1rem; }
+.ms-top { margin:1rem 0; }
+.ms-top span,.ms-eyebrow { color:var(--navy); font-weight:700; font-size:.78rem; }
+.ms-top h1 { margin:.2rem 0; font-size:clamp(1.3rem,2.2vw,1.85rem); line-height:1.2; }
+.ms-top label,.ms-picker,.ms-controls label { display:grid; gap:.35rem; min-width:0; font-size:.86rem; font-weight:650; }
+.ms-work select,.ms-exam input { padding:.5rem .6rem; border:1px solid var(--line); border-radius:.45rem; background:var(--surface); color:var(--ink); min-width:0; max-width:100%; font:inherit; }
+.ms-top label { max-width:min(35%,27rem); }
+.ms-nav,.ms-pills,.ms-transport { display:flex; align-items:center; gap:.45rem; flex-wrap:wrap; }
+.ms-nav { margin:.85rem 0 1rem; }
+.ms-nav button,.ms-pills button,.ms-transport button:not(.btn) { border:1px solid var(--line); color:var(--navy); background:var(--surface); border-radius:.5rem; padding:.42rem .7rem; cursor:pointer; }
+.ms-nav button { text-align:start; }
+.ms-nav strong,.ms-nav small { display:block; }
+.ms-nav small { font-size:.74rem; }
+.ms-nav [aria-current],.ms-pills [aria-pressed=true] { background:var(--navy); color:var(--surface); border-color:var(--navy); }
+.ms-grid { display:grid; grid-template-columns:minmax(0,1.95fr) minmax(16rem,1fr); gap:var(--ms-gap); align-items:start; }
+.ms-panel { min-width:0; padding:clamp(.75rem,1.5vw,1.15rem); border:1px solid var(--line); border-radius:.85rem; background:var(--surface); }
+.ms-panel h2,.ms-panel h3 { margin:0; color:var(--ink); line-height:1.2; }
+.ms-panel h2 { font-size:clamp(1.08rem,1.5vw,1.45rem); }
+.ms-panel h3 { font-size:1.04rem; }
+.ms-stage { overflow:hidden; padding:0; align-self:stretch; }
+.ms-stage header { padding:.7rem 1rem; border-bottom:1px solid var(--line); }
+.ms-stage output,.ms-chart header>strong { font-variant-numeric:tabular-nums; white-space:nowrap; color:var(--navy); background:var(--tint); border-radius:.4rem; padding:.24rem .6rem; font-weight:750; }
+.ms-diagram { display:block; width:100%; height:clamp(10.5rem,20vw,18rem); background:linear-gradient(var(--surface),var(--tint)); color:var(--ink); }
+.ms-diagram text { font-size:10px; font-weight:650; }
+.ms-diagram text:not([fill]) { fill:var(--ink); }
+.ms-ghost text,.ms-ghost rect[width="464"] { display:none; }
+.ms-task { padding:.5rem 1rem; font-size:.88rem; color:var(--navy); border-block:1px solid var(--line); }
+.ms-transport { padding:.6rem .85rem; }
+.ms-transport input { flex:1 1 5rem; min-width:3.5rem; width:0; }
+.ms-work input[type=range] { accent-color:var(--navy); cursor:pointer; }
+.ms-transport button:disabled,.ms-work input:disabled { cursor:default; opacity:.55; }
+.ms-events { margin:0 .85rem .7rem; }
+.ms-pills button { font-size:.8rem; padding:.3rem .55rem; }
+.ms-settings { display:grid; gap:.8rem; }
+.ms-settings>label:not(.ms-picker) { font-size:.83rem; }
+.ms-controls { display:grid; gap:.75rem; }
+.ms-controls label>span { display:flex; align-items:center; justify-content:space-between; gap:.5rem; }
+.ms-controls b { font-variant-numeric:tabular-nums; color:var(--navy); background:var(--tint); border-radius:.3rem; padding:.1rem .4rem; }
+.ms-controls input { width:100%; margin:.3rem 0; }
+.ms-settings .btn { justify-self:start; }
+.ms-note,.ms-chart header p { margin:.25rem 0; font-size:.83rem; color:var(--navy); }
+.ms-chart .ms-pills { margin:.7rem 0 .45rem; }
+.ms-measures dl { margin:.7rem 0; }
+.ms-measures dl>div { padding:.45rem 0; border-bottom:1px solid var(--line); }
+.ms-reading { display:flex; justify-content:space-between; align-items:baseline; gap:1rem; }
+.ms-reading dt { font-size:.87rem; }
+.ms-reading dd { margin:0; text-align:end; color:var(--navy); font-weight:750; font-variant-numeric:tabular-nums; }
+.ms-reading { display:grid; grid-template-columns:1fr auto; gap:.2rem .8rem; }
+.ms-reading .ms-reference { grid-column:1/-1; font-size:.8rem; color:var(--pen-red); }
+.ms-measures .ms-picker { margin-top:.75rem; }
+.ms-exam { margin-bottom:var(--ms-gap); border-left:.3rem solid var(--pen-blue); }
+.ms-exam .ms-picker { margin-bottom:.75rem; max-width:27rem; }
+.ms-exam form { display:flex; gap:.55rem; align-items:end; flex-wrap:wrap; margin-bottom:.8rem; }
+.ms-exam form label { display:grid; gap:.25rem; }
+.ms-exam form input { width:12rem; }
+.ms-exam details,.ms-map details { margin:.7rem 0; }
+.ms-exam>.btn+.btn { margin-left:.45rem; }
+.ms-map article { border-top:1px solid var(--line); margin-top:.8rem; padding-top:.8rem; }
+.ms-work button:focus-visible,.ms-work input:focus-visible,.ms-work select:focus-visible { outline:2px solid var(--pen-blue); outline-offset:2px; }
+@media(max-width:770px) {
+  .ms-grid { grid-template-columns:minmax(0,1fr); }
+  .ms-top { align-items:start; flex-direction:column; gap:.5rem; }
+  .ms-top label { max-width:100%; width:100%; }
+  .ms-nav { flex-wrap:nowrap; overflow:auto; padding-bottom:.25rem; }
+  .ms-nav button { flex:0 0 auto; }
+  .ms-chart { grid-row:3; }
+  .ms-diagram { height:auto; aspect-ratio:480/180; }
+}
+.ms-evidence { grid-column:1/-1; display:flex; align-items:center; gap:1rem; padding:.65rem .9rem; border-left:3px solid var(--pen-blue); border-radius:.3rem; background:var(--surface); font-size:.88rem; }
+.ms-evidence strong { color:var(--navy); flex-shrink:0; }
+@media(max-width:770px) { .ms-evidence { display:grid; gap:.2rem; } .ms-chart { grid-row:auto; } }
+.ms-handle { cursor:grab; touch-action:none; }
+.ms-handle:active { cursor:grabbing; }
+.ms-drag-note { padding:.2rem 1rem; color:var(--navy); background:var(--tint); font-size:.78rem; }
+.ms-analysis { display:flex; gap:.7rem; flex-wrap:wrap; font-size:.84rem; }
+.ms-assumptions { font-size:.85rem; }
+.ms-stage { align-self:start; }
+.ms-balance { grid-column:1/-1; }
+.ms-bar-row { display:grid; grid-template-columns:minmax(5rem,12rem) minmax(3rem,1fr) minmax(4rem,auto); gap:.7rem; align-items:center; margin-top:.65rem; font-size:.85rem; }
+.ms-bar-row strong { text-align:right; font-variant-numeric:tabular-nums; }
+.ms-bar-track { height:.65rem; border-radius:.2rem; background:var(--tint); position:relative; overflow:hidden; }
+.ms-bar-track.signed:after { content:''; position:absolute; top:0; bottom:0; left:50%; border-left:1px solid var(--navy); }
+.ms-bar-track i { position:absolute; top:0; bottom:0; border-radius:.18rem; }
+.ms-work { min-width:0; width:100%; }
+@media(max-width:770px) {
+  .ms-controls input,.ms-transport input { min-height:24px; }
+  .ms-diagram text { font-size:12px; }
+}
