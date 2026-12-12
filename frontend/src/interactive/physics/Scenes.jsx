@@ -1,3 +1,4 @@
+import { orbitalPosition } from './mechanics.js';
 import Plot from '../kit/Plot.jsx';
 
 const arrow = (from, to, color) => ({ type: 'arrow', from, to, color });
@@ -10,10 +11,12 @@ function scene(x, y, items, xLabel, yLabel) {
 }
 
 // Sahnelerde fizik koordinatları kullanılır. Sayısal karşılıklar ayrıca ölçüm listesinde sunulur.
-export function PhysicalScene({ story, mode, values }) {
+export function PhysicalScene({ story, mode, values, setValues }) {
   const [a,b,c] = values;
   if (story === '01.02' && mode === 0) return scene([-10,10],[-10,10],[
-    arrow([0,0],[a,0],'blue'), arrow([a,0],[a,b],'green'), arrow([0,0],[a,b],'red')], 'Doğu (m)','Kuzey (m)');
+    arrow([0,0],[a,0],'blue'), arrow([a,0],[a,b],'green'), arrow([0,0],[a,b],'red'),
+    {type:'point',x:a,y:b,r:7,color:'red',snap:1,onDrag:(x,y)=>
+      setValues([x,y].map(v=>Math.max(-8,Math.min(8,v))))}], 'Doğu (m)','Kuzey (m)');
   if (story === '01.04' && mode === 0) return scene([0,8],[0,82],[
     wave(t=>10*t,'blue'),wave(t=>20*(1-Math.exp(-t/2)),'red'),
     {type:'vline',x:a}], 'Süre (s)','Hız (m/s) · mavi vakum, kırmızı direnç');
@@ -30,10 +33,8 @@ export function PhysicalScene({ story, mode, values }) {
     const points=Array.from({length:101},(_,i)=>[a*Math.cos(i*Math.PI/50)-a*b,semiMinor*Math.sin(i*Math.PI/50)]);
     // Eksenlerde eşit Kepler süresi: M = E − e sin E.
     const marks=Array.from({length:12},(_,i)=>{
-      const mean=i*Math.PI/6;
-      let E=mean;
-      for(let j=0;j<10;j++) E-=(E-b*Math.sin(E)-mean)/(1-b*Math.cos(E));
-      return {type:'point',x:a*(Math.cos(E)-b),y:semiMinor*Math.sin(E),color:'blue',r:3};
+      const [x,y]=orbitalPosition(a,b,i/12);
+      return {type:'point',x,y,color:'blue',r:3};
     });
     return scene([-2*a,1.2*a],[-1.2*a,1.2*a],[{type:'poly',points,color:'navy'},...marks,{type:'point',x:0,y:0,r:6,color:'red'}],'Konum (AB)','Eşit zaman işaretleri');
   }

@@ -39,3 +39,28 @@ test('Fiziksel sınır durumları',()=>{
   assert.deepEqual(outputs('04.04',0,40,.5),[20,.2,.2]);
   assert.equal(outputs('07.03',0,.6,4)[0],5);
 });
+
+test('Kepler yörüngesinde odak uzaklıkları ve eşit sürede taranan alan', async () => {
+  const { orbitalPosition } = await import('../frontend/src/interactive/physics/mechanics.js');
+  const axis=4, eccentricity=.8;
+  const near=orbitalPosition(axis,eccentricity,0), far=orbitalPosition(axis,eccentricity,.5);
+  assert.ok(Math.abs(near[0]-axis*(1-eccentricity))<1e-10);
+  assert.ok(Math.abs(far[0]+axis*(1+eccentricity))<1e-10);
+  function sweptArea(start) {
+    let area=0, previous=orbitalPosition(axis,eccentricity,start);
+    for(let i=1;i<=500;i++) {
+      const point=orbitalPosition(axis,eccentricity,start+i/6000);
+      area+=(previous[0]*point[1]-previous[1]*point[0])/2;
+      previous=point;
+    }
+    return area;
+  }
+  assert.ok(Math.abs(sweptArea(0)-sweptArea(.5))<.0001);
+});
+
+test('Esnek olmayan çarpışma konusunun ilk düzeneğinde arabalar kenetlenir', () => {
+  const mode=entryMode('01.06',2), model=modesOf('01.06')[mode];
+  const values=initialValues('01.06',2,mode,model.controls);
+  const [[,v1],[,v2]]=model.measure(...values);
+  assert.equal(v1,v2);
+});

@@ -10,6 +10,7 @@ import recall from './recall.json';
 import lessons from '../../learn/konu/paketler/fizik-dersleri.json';
 import { entryMode, initialValues, modesOf } from './models.js';
 import { PhysicalScene } from './Scenes.jsx';
+import MechanicsScene from './MechanicsScene.jsx';
 import Construction from './Construction.jsx';
 import ExtraScenes from './ExtraScenes.jsx';
 import { stationUrl } from './Catalog.jsx';
@@ -56,20 +57,23 @@ function Bench({ story, index, mode, experiment, capture }) {
         : <><strong> {show(values[i])}</strong><input type="range" min={c.min} max={c.max} step={c.step} value={values[i]}
           onChange={e=>setValues(values.map((v,j)=>j===i?Number(e.target.value):v))}/></>}
     </label>)}
-    <PhysicalScene story={story.id} mode={mode} values={values}/>
+    <MechanicsScene key={mode} story={story.id} mode={mode} values={values} result={result}/>
+    {story.id === '01.02' && mode === 0 && <p>Kırmızı ucu sürükle veya bileşenleri kaydırıcılarla değiştir.</p>}
+    <PhysicalScene story={story.id} mode={mode} values={values} setValues={setValues}/>
     <ExtraScenes story={story.id} mode={mode} values={values}/>
     <Construction story={story.id} mode={mode} values={values}/>
     <dl aria-live="polite">{result.map(([label,value])=><div key={label}><dt>{label}</dt><dd>{show(value)}</dd></div>)}</dl>
-    {axis>=0 && result.some(([,v])=>typeof v==='number') && <details><summary>Değişkenlerin grafiğini incele</summary>
+    {axis>=0 && result.some(([,v])=>typeof v==='number') && <details open={story.group === 'Mekanik' || undefined}><summary>Değişkenlerin grafiğini incele</summary>
       <label>Yatay eksen<select value={axis} onChange={e=>setAxis(Number(e.target.value))}>{experiment.controls.map((c,i)=>!c.choices && <option key={c.label} value={i}>{c.label}</option>)}</select></label>
       <label>Düşey eksen<select value={series} onChange={e=>setSeries(Number(e.target.value))}>{result.map(([label],i)=><option key={label} value={i}>{label}</option>)}</select></label>
-      {sample.length ? <Plot x={[axisControl.min,axisControl.max]} y={[ymin-pad,ymax+pad]} height={245} items={sample}
+      {sample.length ? <Plot x={[axisControl.min,axisControl.max]} y={[ymin-pad,ymax+pad]} height={245} items={Number.isFinite(result[series][1]) ? [...sample,
+          {type:'point', x:values[axis], y:result[series][1], r:5, color:'red'}] : sample}
         ariaLabel={axisControl.label+' ve '+result[series][0]} xLabel={axisControl.label} yLabel={result[series][0]}/> : <p>Bu ölçüm sözel bir sonuç veriyor.</p>}
     </details>}
-    <button className="btn btn-secondary" onClick={()=>capture({
+    {capture && <button className="btn btn-secondary" onClick={()=>capture({
       title:experiment.title, inputs:experiment.controls.map((c,i)=>c.label+' '+(c.choices?.[values[i]] ?? show(values[i]))).join(', '),
       outputs:result.map(([k,v])=>k+' '+show(v)).join(' · '),
-    })}>Ölçümü deftere al</button>
+    })}>Ölçümü deftere al</button>}
   </div>;
 }
 
@@ -97,21 +101,21 @@ function Activity({ story, topic, index }) {
   const sample=saved.bridge?.sample ?? measurements.at(-1);
   return <div className="ph-work">
     <section className="card"><h2>{topic.title}</h2><p>{topic.task}</p>
-      {!saved.prediction ? <Reason label="Hangi nicelik değişir? Tahminini ve nedenini yaz." button="Deneyi aç"
+      {!saved.prediction ? <Reason label="Hangi nicelik değişir? Tahminini ve nedenini yaz." button={story.group === 'Mekanik' ? 'Tahminimi kaydet' : 'Deneyi aç'}
         onSubmit={prediction=>save({prediction})}/> : <p>İlk tahminin · {saved.prediction}</p>}
     </section>
-    {saved.prediction && <>
+    {(saved.prediction || story.group === 'Mekanik') && <>
       <section className="card"><h3>Laboratuvar</h3>
         <label>Düzenek<select value={mode} onChange={e=>setMode(Number(e.target.value))}>{modes.map((m,i)=><option key={m.title} value={i}>{m.title}</option>)}</select></label>
         <Bench key={mode} story={story} index={index} mode={mode} experiment={modes[mode]}
-          capture={sample=>{if(!measurements.some(m=>m.title===sample.title && m.inputs===sample.inputs))save({measurements:[...measurements.slice(-5),sample]});}}/>
+          capture={saved.prediction && (sample=>{if(!measurements.some(m=>m.title===sample.title && m.inputs===sample.inputs))save({measurements:[...measurements.slice(-5),sample]});})}/>
         {extras[story.id] && <p><Link to={'/interaktif-ogrenme/fizik/'+extras[story.id][0]}>{extras[story.id][1]}</Link></p>}
       </section>
-      <section className="card"><h3>Deney defteri</h3>
+      {saved.prediction && <section className="card"><h3>Deney defteri</h3>
         {measurements.length ? <ol>{measurements.map(m=><li key={m.title+m.inputs}><strong>{m.title}</strong> · {m.inputs}<br/>{m.outputs}</li>)}</ol> : <p>Bir başlangıç ölçümü al. Tek bir koşulu değiştirip ikinci ölçümü kaydet.</p>}
         {measurements.length>=2 && !saved.observation && <Reason label="Ölçümlerin tahminini nasıl etkiledi? İlkenin geçerli olduğu koşulu belirt." button="Gözlemimi kaydet" onSubmit={observation=>save({observation})}/>}
         {saved.observation && <p>{saved.observation}</p>}
-      </section>
+      </section>}
     </>}
     {saved.observation && <section className="card"><h3>Örnekten sınav sorusuna</h3>
       <details><summary>{question.example}</summary><p>{question.solution}</p><p>{question.rule}</p></details>

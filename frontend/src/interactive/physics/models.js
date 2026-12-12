@@ -30,6 +30,7 @@ export function entryMode(id, index) {
 
 export function initialValues(story, topicIndex, modeIndex, controls) {
   const values = controls.map(control => control.initial);
+  if (story === '01.06' && modeIndex === 0 && topicIndex === 2) values[1] = 1;
   if (story === '03.02' && modeIndex === 0) values[0] = [4,2,2,0,0][topicIndex];
   if (story === '06.04') values[0] = topicIndex;
   if (story === '01.04' && modeIndex === 1) {

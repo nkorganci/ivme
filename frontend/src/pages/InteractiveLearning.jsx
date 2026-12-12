@@ -2,6 +2,7 @@ import { Link, useSearchParams } from 'react-router-dom';
 import { lazy, Suspense } from 'react';
 import { usePageTitle } from '../hooks.js';
 import { SUBJECTS, pastQuestionsOf, subjectOf, unitsOf } from '../interactive/registry.js';
+import { mechanicsCards } from '../interactive/physics/mechanicsCards.js';
 import '../interactive/interactive.css';
 
 const METHOD = [
@@ -20,7 +21,8 @@ export default function InteractiveLearning() {
   usePageTitle('İnteraktif Öğrenme');
   const [params, setParams] = useSearchParams();
   const subject = subjectOf(params.get('ders')) ?? SUBJECTS[0];
-  const units = unitsOf(subject.id);
+  const exam = params.get('sinav') || 'Tümü';
+  const units = unitsOf(subject.id).filter(unit => subject.id !== 'fizik' || exam === 'Tümü' || unit.exam.includes(exam));
   return <div className="il-page">
     <div className="page-head"><h1>İnteraktif Öğrenme</h1><span className="muted">Konuyu simülasyonla öğren, soruyu laboratuvarda çöz</span></div>
     <section className="card il-intro">
@@ -33,7 +35,7 @@ export default function InteractiveLearning() {
       <h2 id="il-dersler" className="section-title">Dersler</h2>
       <nav className="tabs study-tabs il-subject-tabs" aria-label="Ders seç">
         {SUBJECTS.map((s) => <a key={s.id} href={`?ders=${s.id}`} className={s.id === subject.id ? 'active' : ''} aria-current={s.id === subject.id ? 'page' : undefined}
-          onClick={(e) => { e.preventDefault(); setParams({ ders: s.id }, { replace: true }); }}>{s.name}&nbsp;<span className="il-count">{unitsOf(s.id).length}</span></a>)}
+          onClick={(e) => { e.preventDefault(); setParams({ ders: s.id }, { replace: true }); }}>{s.name}&nbsp;<span className="il-count">{unitsOf(s.id).length + (s.id === 'fizik' ? Object.keys(mechanicsCards).length : 0)}</span></a>)}
       </nav>
       <p className="muted il-subject-blurb">{subject.blurb}</p>
       {subject.id === 'fizik' && <Suspense fallback={<p>Fizik konuları yükleniyor…</p>}><PhysicsCatalog /></Suspense>}
@@ -49,6 +51,7 @@ export default function InteractiveLearning() {
             <Link className="btn btn-primary btn-block" to={`/interaktif-ogrenme/${unit.subject}/${unit.id}`}>Aç</Link>
           </article>;
         })}
+        {subject.id === 'fizik' && <Suspense fallback={null}><PhysicsCatalog cards /></Suspense>}
         {units.length === 0 && <p className="muted">Bu dersin interaktifleri hazırlanıyor.</p>}
       </div>
     </section>

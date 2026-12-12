@@ -1,5 +1,19 @@
 import { range, options } from './controls.js';
 
+// Position relative to the occupied focus, in the same units as the semi-major axis.
+export function orbitalPosition(axis, eccentricity, turns) {
+  const mean = 2 * Math.PI * turns;
+  let anomaly = mean;
+  for (let i = 0; i < 12; i++) {
+    anomaly -= (anomaly - eccentricity * Math.sin(anomaly) - mean)
+      / (1 - eccentricity * Math.cos(anomaly));
+  }
+  return [
+    axis * (Math.cos(anomaly) - eccentricity),
+    axis * Math.sqrt(1 - eccentricity ** 2) * Math.sin(anomaly),
+  ];
+}
+
 export default {
   "01.01": [
     {

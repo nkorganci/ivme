@@ -1,13 +1,25 @@
 import { Link, useSearchParams } from 'react-router-dom';
+import { mechanicsCards } from './mechanicsCards.js';
 import catalog from './catalog.json';
 
 export function stationUrl(story, topic) {
   return '/interaktif-ogrenme/fizik/atolye-' + story.id + '?konu=' + encodeURIComponent(topic.id);
 }
 
-export default function PhysicsCatalog() {
+export default function PhysicsCatalog({ cards = false }) {
   const [params, setParams] = useSearchParams();
   const exam = params.get('sinav') || 'Tümü';
+  if (cards) return catalog.filter(story => mechanicsCards[story.id]).map(story => {
+    const topics = story.topics.filter(topic => exam === 'Tümü' || topic.exam === exam);
+    if (!topics.length) return null;
+    const [title, summary] = mechanicsCards[story.id];
+    return <article key={story.id} className="card il-unit ready">
+      <header><span className="badge badge-primary">{[...new Set(topics.map(t => t.exam))].join(' · ')}</span>
+        <span className="badge badge-muted">{topics.length} konu</span></header>
+      <h3>{title}</h3><p>{summary}</p>
+      <Link className="btn btn-primary btn-block" aria-label={title + ' atölyesini aç'} to={stationUrl(story, topics[0])}>Aç</Link>
+    </article>;
+  });
   const groups = [...new Set(catalog.map(story => story.group))];
   return <section className="ph-catalog" aria-label="Ünitelere göre fizik deneyleri">
     <h2>Fizik atölyeleri</h2>
