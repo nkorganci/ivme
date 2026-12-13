@@ -172,3 +172,6 @@ export function waveRGB(nm) {
 export const rgbCss = ([r, g, b]) => `rgb(${[r, g, b].map((v) => Math.round(255 * Math.max(0, Math.min(1, v)) ** 0.8)).join(', ')})`;
 /** Görünür ışık dalga boyunu (nm) yaklaşık renge çevirir. */
 export const waveColor = (nm) => rgbCss(waveRGB(nm));
+/** Üs gösterimi: 3·10⁸ biçimi. */
+export const sup = (n) => String(n).replace(/-/g, '⁻').replace(/\d/g, (d) => '⁰¹²³⁴⁵⁶⁷⁸⁹'[d]);
+export const sci = (x, digits = 2) => { if (!x) return '0'; const e = Math.floor(Math.log10(Math.abs(x))); const m = x / 10 ** e; return e === 0 ? fmt(x, digits) : `${fmt(m, digits)}·10${sup(e)}`; };

@@ -1,6 +1,6 @@
 import Plot from '../../kit/Plot.jsx';
 import { Choice, LabGrid, Panel, Readouts, Slider, Steps } from '../../kit/controls.jsx';
-import { Bars, PlayBar, clamp, fmt, q, rad, sample, useClock, waveColor } from '../labkit.jsx';
+import { Bars, PlayBar, clamp, fmt, q, rad, sample, sci, useClock, waveColor } from '../labkit.jsx';
 
 const MODES = [{ value: 'doppler', label: 'Doppler (ses)' }, { value: 'kayma', label: 'Işıkta kayma' }, { value: 'polar', label: 'Kutuplanma' }, { value: 'spektrum', label: 'EM spektrum' }];
 const V = 3; // dalga hızı (birim/s)
@@ -15,8 +15,6 @@ const REGIONS = [
   ['Radyo', Math.log10(0.3), 4, 'var(--chart-cyan)', 'Antendeki ivmeli elektronlar', 'Radyo, TV yayını, telsiz'],
 ];
 const regionOf = (lg) => REGIONS.find(([, a, b]) => lg >= a && lg < b) ?? REGIONS[lg < -11 ? 0 : 6];
-const sup = (n) => String(n).replace(/-/g, '⁻').replace(/\d/g, (d) => '⁰¹²³⁴⁵⁶⁷⁸⁹'[d]);
-const sci = (x, digits = 2) => { if (x === 0) return '0'; const e = Math.floor(Math.log10(Math.abs(x))); const m = x / 10 ** e; return e === 0 ? fmt(x, digits) : `${fmt(m, digits)}·10${sup(e)}`; };
 
 function Doppler({ s, t }) {
   const vs = s.ratio * V; const T = 1 / s.f;
