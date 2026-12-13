@@ -38,7 +38,7 @@ function sampleFn(f, from, to, sy, yspan, count = 700) {
  * Koordinatlar veri biriminde; equal = true iken bir birim x ve y'de aynı uzunluktadır.
  */
 export default function Plot({ x: [x0, x1], y: [y0, y1], width = 640, height = 380, equal = false, items = [], xLabel, yLabel,
-  xTickStep, yTickStep, piTicks = false, grid = true, onClick, ariaLabel = 'Grafik', className = '', axisLabelsAtEdge = false }) {
+  xTickStep, yTickStep, piTicks = false, grid = true, axes = true, onClick, ariaLabel = 'Grafik', className = '', axisLabelsAtEdge = false }) {
   const svgRef = useRef(null);
   const dragRef = useRef(null);
   const uid = useId().replace(/:/g, '');
@@ -207,12 +207,14 @@ export default function Plot({ x: [x0, x1], y: [y0, y1], width = 640, height = 3
     <rect x={M.left} y={M.top} width={width - M.left - M.right} height={H - M.top - M.bottom} fill="var(--surface)" />
     {grid && xs.map((v) => <line key={`gx${v}`} x1={sx(v)} x2={sx(v)} y1={M.top} y2={H - M.bottom} stroke="var(--line)" strokeWidth=".7" />)}
     {grid && ys.map((v) => <line key={`gy${v}`} x1={M.left} x2={width - M.right} y1={sy(v)} y2={sy(v)} stroke="var(--line)" strokeWidth=".7" />)}
+    {axes && <>
     <line x1={M.left} x2={width - M.right} y1={axisY} y2={axisY} stroke="var(--ink)" strokeWidth="1.4" />
     <line x1={axisX} x2={axisX} y1={M.top} y2={H - M.bottom} stroke="var(--ink)" strokeWidth="1.4" />
     {xs.map((v) => (Math.abs(v) < 1e-9 && axisX !== M.left ? null : <text key={`lx${v}`} x={sx(v)} y={Math.min(H - 6, axisY + 16)} textAnchor="middle" className="kit-small">{piTicks ? piText(v) : fmt(v, 2)}</text>))}
     {ys.map((v) => (Math.abs(v) < 1e-9 && axisY !== H - M.bottom ? null : <text key={`ly${v}`} x={Math.max(M.left - 4, axisX - 5)} y={sy(v) + 4} textAnchor="end" className="kit-small">{fmt(v, 2)}</text>))}
     {xLabel && <text x={width - M.right - 2} y={axisY - 6} textAnchor="end" className="kit-axis">{xLabel}</text>}
     {yLabel && <text x={axisX + 6} y={M.top + 12} className="kit-axis">{yLabel}</text>}
+    </>}
     <g clipPath={`url(#${uid}-clip)`}>{items.filter((it) => !['point', 'text'].includes(it.type) && !it.noClip).map(render)}</g>
     {items.filter((it) => it.noClip && !['point', 'text'].includes(it.type)).map(render)}
     {items.filter((it) => it.type === 'text').map(render)}

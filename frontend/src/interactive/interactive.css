@@ -449,3 +449,22 @@ button.dna-base:disabled { cursor: default; opacity: 1; }
 .fig-q.on { border-color: var(--navy); background: var(--tint); }
 .fig-q.right { border-color: var(--ok); background: var(--ok-soft); }
 .fig-q.wrong { border-color: var(--bad); background: var(--bad-soft); }
+
+/* Konu anlatımı adımları ve fizik stüdyoları */
+.ls-step { display: grid; gap: 8px; }
+.ls-title { margin: 0; font-size: var(--fs-lg, 1.15rem); color: var(--navy); }
+.ls-context { margin: 0; padding: 6px 10px; border-left: 4px solid var(--warn); background: var(--surface); border-radius: 6px; font-style: italic; }
+.ls-rule { padding: 8px 10px; border-left: 5px solid var(--navy); background: var(--tint); border-radius: 8px; margin: 0; }
+.ls-check { margin: 0; font-size: var(--fs-sm); }
+.ls-nav { display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+.ph-studio-head { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: end; justify-content: space-between; }
+.ph-studio-head h1 { margin: 0; }
+.ph-topics { display: flex; flex-wrap: wrap; gap: 6px; }
+.ph-topics a { text-decoration: none; }
+.ph-topics a[aria-current="page"] { background: var(--navy); color: var(--surface); border-color: var(--navy); }
+.ph-studio-foot { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: var(--fs-sm); }
+.ph-bars { display: grid; gap: 4px; font-size: var(--fs-sm); }
+.ph-bar { display: grid; grid-template-columns: minmax(90px, max-content) 1fr minmax(64px, max-content); gap: 8px; align-items: center; }
+.ph-bar-track { position: relative; height: 16px; background: var(--tint); border-radius: 6px; overflow: hidden; }
+.ph-bar-fill { position: absolute; top: 0; bottom: 0; border-radius: 6px; }
+.ph-bar-value { text-align: right; font-variant-numeric: tabular-nums; font-weight: 600; }

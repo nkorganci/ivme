@@ -3,8 +3,11 @@ import { mechanicsCards } from './mechanicsCards.js';
 import { opticCards } from './opticTrials.js';
 import { electricCards } from './electricExperiments.js';
 import catalog from './catalog.json';
+import { STUDIOS } from './studios.js';
 
-const cardsByStory={...mechanicsCards,...electricCards,...opticCards};
+const legacyCards={...mechanicsCards,...electricCards,...opticCards};
+// 01.01 Hareket ünitesi kartıyla gösterilir; diğer atölyeler stüdyo kartıyla.
+export const cardOf = id => id === '01.01' ? null : STUDIOS[id] ? [STUDIOS[id].title, STUDIOS[id].summary] : legacyCards[id];
 
 export function stationUrl(story, topic) {
   return '/interaktif-ogrenme/fizik/atolye-' + story.id + '?konu=' + encodeURIComponent(topic.id);
@@ -13,10 +16,10 @@ export function stationUrl(story, topic) {
 export default function PhysicsCatalog({ cards = false }) {
   const [params, setParams] = useSearchParams();
   const exam = params.get('sinav') || 'Tümü';
-  if (cards) return catalog.filter(story => cardsByStory[story.id]).map(story => {
+  if (cards) return catalog.filter(story => cardOf(story.id)).map(story => {
     const topics = story.topics.filter(topic => exam === 'Tümü' || topic.exam === exam);
     if (!topics.length) return null;
-    const [title, summary] = cardsByStory[story.id];
+    const [title, summary] = cardOf(story.id);
     return <article key={story.id} className="card il-unit ready">
       <header><span className="badge badge-primary">{[...new Set(topics.map(t => t.exam))].join(' · ')}</span>
         <span className="badge badge-muted">{topics.length} konu</span></header>

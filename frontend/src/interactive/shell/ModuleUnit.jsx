@@ -4,7 +4,9 @@ import { ErrorBox, Loading } from '../../components/States.jsx';
 import { MathText } from '../kit/controls.jsx';
 import { pastQuestionsOf, unitKey } from '../registry.js';
 import { useUnitProgress } from '../progress.js';
+import LessonRunner from './LessonRunner.jsx';
 
+const LESSON_TAB = ['ogren', 'Konu anlatımı', 'Adım adım öğren'];
 const TABS = [
   ['lab', 'Laboratuvar', 'Değerleri gir, değiştir, izle'],
   ['sorular', 'Sınav soruları', 'Soruyu laboratuvarda çöz'],
@@ -50,7 +52,10 @@ function QuestionRunner({ question, onSetup, record, onResult }) {
   </section>;
 }
 
-/** Laboratuvar + sınav soruları + kalıplar + çıkmış sorular: modül tabanlı ünitelerin ortak kabuğu. */
+/**
+ * Konu anlatımı + laboratuvar + sınav soruları + kalıplar + çıkmış sorular: modül tabanlı ünitelerin ortak kabuğu.
+ * unit.focus (konu sırası) varsa modülün focus[konu] ayarı başlangıç düzeneğine eklenir; unit.past çıkmış soru listesini değiştirir.
+ */
 export default function ModuleUnit({ unit }) {
   const [params, setParams] = useSearchParams();
   const [mod, setMod] = useState(null);
@@ -58,36 +63,64 @@ export default function ModuleUnit({ unit }) {
   const [state, setState] = useState(null);
   const [showQuestion, setShowQuestion] = useState(true);
   const [progress, record] = useUnitProgress(unitKey(unit).replace('/', '-'));
-  const tab = TABS.some(([id]) => id === params.get('tab')) ? params.get('tab') : 'lab';
-  const past = pastQuestionsOf(unit);
+  const tabs = mod?.lesson?.length ? [LESSON_TAB, ...TABS] : TABS;
+  const tab = tabs.some(([id]) => id === params.get('tab')) ? params.get('tab') : tabs[0][0];
+  const past = unit.past ?? pastQuestionsOf(unit);
+  const focus = unit.focus ?? 0;
+  const start = useMemo(() => (mod ? { ...mod.initial, ...(mod.focus?.[focus] ?? {}) } : null), [mod, focus]);
 
   useEffect(() => {
     let active = true;
     setMod(null); setError(null);
-    unit.load().then((loaded) => { if (!active) return; setMod(loaded.default); setState(loaded.default.initial); })
+    unit.load().then((loaded) => { if (!active) return; const m = loaded.default; setMod(m); setState({ ...m.initial, ...(m.focus?.[unit.focus ?? 0] ?? {}) }); })
       .catch((err) => active && setError(err));
     return () => { active = false; };
   }, [unit]);
 
-  const questions = mod?.questions ?? [];
+  const questions = useMemo(() => {
+    const all = mod?.questions ?? [];
+    // Seçili konunun soruları öne gelir; diğer konular ardından.
+    return [...all.filter((q) => q.t === undefined || q.t === focus), ...all.filter((q) => q.t !== undefined && q.t !== focus)];
+  }, [mod, focus]);
+  const steps = useMemo(() => (mod?.lesson ?? []).filter((s) => s.t === undefined || s.t === focus), [mod, focus]);
   const activeQuestion = useMemo(() => questions.find((q) => q.id === params.get('soru')) ?? questions[0], [questions, params]);
+  const stepIndex = Math.min(Math.max(0, Number(params.get('adim') ?? 1) - 1), Math.max(0, steps.length - 1));
   const go = (next) => setParams((current) => { const p = new URLSearchParams(current); for (const [k, v] of Object.entries(next)) p.set(k, v); return p; }, { replace: true });
+  const applySetup = (setup) => setState(typeof setup === 'function' ? setup(start) : { ...start, ...setup });
 
   if (error) return <ErrorBox error={error} />;
   if (!mod || !state) return <Loading text="Laboratuvar yükleniyor…" />;
   const { Lab } = mod;
   const doneCount = questions.filter((q) => progress.questions?.[q.id]?.done).length;
+  const lessonDone = steps.filter((s) => progress.lesson?.[s.id]?.done).length;
+  const topicTitle = unit.topics?.[focus]?.title;
 
   return <>
     <nav className="tabs study-tabs il-tabs" aria-label="Ünite bölümleri">
-      {TABS.map(([id, label, hint]) => <a key={id} href={`?tab=${id}`} className={tab === id ? 'active' : ''} aria-current={tab === id ? 'page' : undefined}
-        onClick={(e) => { e.preventDefault(); go({ tab: id }); }}><span><strong>{label}{id === 'sorular' ? ` (${questions.length})` : id === 'cikmis' ? ` (${past.length})` : ''}</strong><small>{hint}</small></span></a>)}
+      {tabs.map(([id, label, hint]) => <a key={id} href={`?tab=${id}`} className={tab === id ? 'active' : ''} aria-current={tab === id ? 'page' : undefined}
+        onClick={(e) => { e.preventDefault(); go({ tab: id }); }}><span><strong>{label}{id === 'sorular' ? ` (${questions.length})` : id === 'cikmis' ? ` (${past.length})` : id === 'ogren' ? ` (${steps.length})` : ''}</strong><small>{hint}</small></span></a>)}
     </nav>
+
+    {tab === 'ogren' && <div className="st">
+      <nav className="st-list" aria-label="Anlatım adımları">
+        <p className="muted small">{lessonDone}/{steps.length} adım · Her adımda düzenek kendiliğinden kurulur; önce tahmin et, sonra laboratuvarda değerleri değiştirerek doğrula.</p>
+        {steps.map((s, i) => <button key={s.id} type="button" className={`st-list-item${i === stepIndex ? ' active' : ''}${progress.lesson?.[s.id]?.done ? ' done' : ''}`}
+          onClick={() => go({ adim: String(i + 1) })} aria-current={i === stepIndex ? 'true' : undefined}>
+          <span className="st-step-no">{progress.lesson?.[s.id]?.done ? '✓' : i + 1}</span>
+          <span><strong>{s.title}</strong>{s.kind && <small>{s.kind}</small>}</span>
+        </button>)}
+      </nav>
+      <div className="st-item"><div className="st-work">
+        <LessonRunner steps={steps} step={stepIndex} topicTitle={topicTitle} progress={progress.lesson} record={record} onSetup={applySetup}
+          onStep={(i, finished) => go(finished ? { tab: 'sorular' } : { adim: String(i + 1) })} />
+        <div className="st-stage"><Lab value={state} onChange={setState} /></div>
+      </div></div>
+    </div>}
 
     {tab === 'lab' && <div className="mu-lab">
       {mod.intro && <p className="muted mu-intro"><MathText text={mod.intro} /></p>}
       <Lab value={state} onChange={setState} />
-      <div className="mu-reset"><button type="button" className="btn btn-secondary btn-sm" onClick={() => setState(mod.initial)}>Başlangıç hâline dön</button></div>
+      <div className="mu-reset"><button type="button" className="btn btn-secondary btn-sm" onClick={() => setState(start)}>Başlangıç hâline dön</button></div>
     </div>}
 
     {tab === 'sorular' && <div className="st">
@@ -104,7 +137,7 @@ export default function ModuleUnit({ unit }) {
           {showQuestion ? 'Soruyu gizle (laboratuvarı genişlet)' : 'Soruyu göster'}</button></div>
         <div className={`st-work${showQuestion ? '' : ' solo'}`}>
           {showQuestion && <QuestionRunner key={activeQuestion.id} question={activeQuestion} record={progress.questions?.[activeQuestion.id]}
-            onSetup={(setup) => setState(typeof setup === 'function' ? setup(mod.initial) : { ...mod.initial, ...setup })}
+            onSetup={applySetup}
             onResult={(value) => record('questions', activeQuestion.id, value)} />}
           <div className="st-stage"><Lab value={state} onChange={setState} /></div>
         </div>
@@ -127,9 +160,8 @@ export default function ModuleUnit({ unit }) {
     {tab === 'cikmis' && <div className="mu-past card">
       {past.length === 0 ? <p>Bu konu için veri setinde çıkmış soru yok; laboratuvar ve sınav soruları konuyu kapsar.</p> : <>
         <p className="muted">Bu konudaki gerçek sınav soruları ({past.length}). Bir soruyu aç, kalıbını bul, aynı durumu laboratuvarda kur.</p>
-        <div className="mu-past-list">{past.map((q) => <Link key={q.code} className="ml-event-chip" to={`/soru/${encodeURIComponent(q.code)}`}>{q.exam} {q.year} · {q.code}</Link>)}</div>
+        <div className="mu-past-list">{past.map((q) => <Link key={q.code} className="ml-event-chip" to={`/soru/${encodeURIComponent(q.code)}`}>{[q.exam, q.year].filter(Boolean).join(' ')} · {q.code}</Link>)}</div>
       </>}
     </div>}
   </>;
 }
-

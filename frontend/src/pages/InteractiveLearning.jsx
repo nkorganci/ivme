@@ -2,9 +2,9 @@ import { Link, useSearchParams } from 'react-router-dom';
 import { lazy, Suspense } from 'react';
 import { usePageTitle } from '../hooks.js';
 import { SUBJECTS, pastQuestionsOf, subjectOf, unitsOf } from '../interactive/registry.js';
-import { opticCards } from '../interactive/physics/opticTrials.js';
-import { electricCards } from '../interactive/physics/electricExperiments.js';
-import { mechanicsCards } from '../interactive/physics/mechanicsCards.js';
+import catalog from '../interactive/physics/catalog.json';
+import { cardOf } from '../interactive/physics/Catalog.jsx';
+import { STUDIOS } from '../interactive/physics/studios.js';
 import '../interactive/interactive.css';
 
 const METHOD = [
@@ -16,6 +16,10 @@ const METHOD = [
   ['Aktar', 'Benzer soruyu yardımsız çöz; çıkmış sorularla dene.'],
 ];
 
+// Bu fizik üniteleri, aynı konuları da kapsayan stüdyolara taşındı.
+const SUPERSEDED = { atislar: '01.04', elektrik: '02.03' };
+const physicsCount = () => unitsOf('fizik').filter((unit) => !STUDIOS[SUPERSEDED[unit.id]]).length + catalog.filter((story) => cardOf(story.id)).length;
+
 const PhysicsCatalog = lazy(() => import('../interactive/physics/Catalog.jsx'));
 
 /** İnteraktif Öğrenme girişi: yöntem ve ders seçimi; seçilen dersin interaktifleri aşağıda listelenir. */
@@ -24,7 +28,7 @@ export default function InteractiveLearning() {
   const [params, setParams] = useSearchParams();
   const subject = subjectOf(params.get('ders')) ?? SUBJECTS[0];
   const exam = params.get('sinav') || 'Tümü';
-  const units = unitsOf(subject.id).filter(unit => subject.id !== 'fizik' || exam === 'Tümü' || unit.exam.includes(exam));
+  const units = unitsOf(subject.id).filter(unit => subject.id !== 'fizik' || ((exam === 'Tümü' || unit.exam.includes(exam)) && !STUDIOS[SUPERSEDED[unit.id]]));
   return <div className="il-page">
     <div className="page-head"><h1>İnteraktif Öğrenme</h1><span className="muted">Konuyu simülasyonla öğren, soruyu laboratuvarda çöz</span></div>
     <section className="card il-intro">
@@ -37,7 +41,7 @@ export default function InteractiveLearning() {
       <h2 id="il-dersler" className="section-title">Dersler</h2>
       <nav className="tabs study-tabs il-subject-tabs" aria-label="Ders seç">
         {SUBJECTS.map((s) => <a key={s.id} href={`?ders=${s.id}`} className={s.id === subject.id ? 'active' : ''} aria-current={s.id === subject.id ? 'page' : undefined}
-          onClick={(e) => { e.preventDefault(); setParams({ ders: s.id }, { replace: true }); }}>{s.name}&nbsp;<span className="il-count">{unitsOf(s.id).length + (s.id === 'fizik' ? Object.keys(mechanicsCards).length + Object.keys(electricCards).length + Object.keys(opticCards).length : 0)}</span></a>)}
+          onClick={(e) => { e.preventDefault(); setParams({ ders: s.id }, { replace: true }); }}>{s.name}&nbsp;<span className="il-count">{s.id === 'fizik' ? physicsCount() : unitsOf(s.id).length}</span></a>)}
       </nav>
       <p className="muted il-subject-blurb">{subject.blurb}</p>
       {subject.id === 'fizik' && <Suspense fallback={<p>Fizik konuları yükleniyor…</p>}><PhysicsCatalog /></Suspense>}
