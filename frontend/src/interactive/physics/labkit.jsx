@@ -2,6 +2,7 @@
 // Sahneler kit/Plot öğeleriyle (veri koordinatı) çizilir; renkler yalnız tema değişkenleridir.
 import { useEffect, useRef, useState } from 'react';
 import { Toggle } from '../kit/controls.jsx';
+import { COLORS } from '../kit/Plot.jsx';
 import { fmt } from '../kit/num.js';
 
 export { fmt };
@@ -69,7 +70,7 @@ export function Bars({ title, items, unit = '', max, digits = 1 }) {
       const left = anyNeg ? (value < 0 ? 50 - w : 50) : 0;
       return <div key={label} className="ph-bar"><span>{label}</span>
         <span className="ph-bar-track">{anyNeg && <i className="ph-bar-fill" style={{ left: '50%', width: 1, background: 'var(--ink)' }} />}
-          <i className="ph-bar-fill" style={{ left: `${left}%`, width: `${w}%`, background: `var(--${color ?? 'navy'}, ${color})` }} /></span>
+          <i className="ph-bar-fill" style={{ left: `${left}%`, width: `${w}%`, background: COLORS[color ?? 'navy'] ?? color }} /></span>
         <span className="ph-bar-value">{fmt(value, digits)}{unit ? ` ${unit}` : ''}</span></div>;
     })}
   </section>;
@@ -152,3 +153,22 @@ export function arcArrow(cx, cy, r, from, to, color = 'warn', label) {
 }
 /** Nokta (cx, cy) çevresinde açı kadar döndürme. */
 export const rotate = ([x, y], [cx, cy], deg) => { const c = Math.cos(rad(deg)); const s = Math.sin(rad(deg)); return [cx + (x - cx) * c - (y - cy) * s, cy + (x - cx) * s + (y - cy) * c]; };
+/** n·p = c doğrusunu [x0, x1] × [y0, y1] dikdörtgenine kırpar; parça yoksa null. */
+export function clipLine([nx, ny], c, [x0, x1, y0, y1]) {
+  const pts = [];
+  const add = (x, y) => { if (x >= x0 - 1e-9 && x <= x1 + 1e-9 && y >= y0 - 1e-9 && y <= y1 + 1e-9 && !pts.some(([a, b]) => Math.abs(a - x) < 1e-7 && Math.abs(b - y) < 1e-7)) pts.push([x, y]); };
+  if (Math.abs(ny) > 1e-12) { add(x0, (c - nx * x0) / ny); add(x1, (c - nx * x1) / ny); }
+  if (Math.abs(nx) > 1e-12) { add((c - ny * y0) / nx, y0); add((c - ny * y1) / nx, y1); }
+  return pts.length >= 2 ? [pts[0], pts[1]] : null;
+}
+/** Görünür ışık dalga boyunu (nm) yaklaşık [r, g, b] (0–1) bileşenlerine çevirir. */
+export function waveRGB(nm) {
+  let r = 0; let g = 0; let b = 0;
+  if (nm < 440) { r = (440 - nm) / 60; b = 1; } else if (nm < 490) { g = (nm - 440) / 50; b = 1; } else if (nm < 510) { g = 1; b = (510 - nm) / 20; }
+  else if (nm < 580) { r = (nm - 510) / 70; g = 1; } else if (nm < 645) { r = 1; g = (645 - nm) / 65; } else { r = 1; }
+  const f = nm < 420 ? 0.4 + (0.6 * (nm - 380)) / 40 : nm > 700 ? 0.4 + (0.6 * (780 - nm)) / 80 : 1;
+  return [r * f, g * f, b * f].map((v) => Math.max(0, Math.min(1, v)));
+}
+export const rgbCss = ([r, g, b]) => `rgb(${[r, g, b].map((v) => Math.round(255 * Math.max(0, Math.min(1, v)) ** 0.8)).join(', ')})`;
+/** Görünür ışık dalga boyunu (nm) yaklaşık renge çevirir. */
+export const waveColor = (nm) => rgbCss(waveRGB(nm));

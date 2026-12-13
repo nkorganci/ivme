@@ -468,3 +468,7 @@ button.dna-base:disabled { cursor: default; opacity: 1; }
 .ph-bar-track { position: relative; height: 16px; background: var(--tint); border-radius: 6px; overflow: hidden; }
 .ph-bar-fill { position: absolute; top: 0; bottom: 0; border-radius: 6px; }
 .ph-bar-value { text-align: right; font-variant-numeric: tabular-nums; font-weight: 600; }
+
+.kit-stack { display: grid; gap: 10px; min-width: 0; }
+.ses-res { display: grid; grid-template-columns: minmax(180px, 260px) 1fr; gap: 10px; align-items: center; min-width: 0; }
+@container (max-width: 640px) { .ses-res { grid-template-columns: 1fr; } }

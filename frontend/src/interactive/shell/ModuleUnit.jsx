@@ -97,7 +97,7 @@ export default function ModuleUnit({ unit }) {
 
   return <>
     <nav className="tabs study-tabs il-tabs" aria-label="Ünite bölümleri">
-      {tabs.map(([id, label, hint]) => <a key={id} href={`?tab=${id}`} className={tab === id ? 'active' : ''} aria-current={tab === id ? 'page' : undefined}
+      {tabs.map(([id, label, hint]) => <a key={id} href={`?${new URLSearchParams({ ...Object.fromEntries(params), tab: id })}`} className={tab === id ? 'active' : ''} aria-current={tab === id ? 'page' : undefined}
         onClick={(e) => { e.preventDefault(); go({ tab: id }); }}><span><strong>{label}{id === 'sorular' ? ` (${questions.length})` : id === 'cikmis' ? ` (${past.length})` : id === 'ogren' ? ` (${steps.length})` : ''}</strong><small>{hint}</small></span></a>)}
     </nav>
 
