@@ -239,6 +239,8 @@
 .kit-visual { min-width: 0; display: grid; gap: 8px; }
 .kit-visual > svg, .kit-visual .kit-card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); }
 .kit-side { display: grid; gap: 8px; align-content: start; min-width: 0; }
+.kit-side > * { min-width: 0; }
+.kit-panel select { max-width: 100%; min-width: 0; text-overflow: ellipsis; }
 .kit-plot { width: 100%; height: auto; display: block; font-family: var(--font); user-select: none; -webkit-user-select: none; }
 .kit-plot-drag { touch-action: none; }
 .kit-drag { cursor: grab; outline: none; }
