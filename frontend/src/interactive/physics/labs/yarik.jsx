@@ -112,7 +112,7 @@ function Lab({ value: s, onChange }) {
     ]} />
     <Steps title="Kural" lines={s.mode === 'cift' ? ['Yol farkı nλ → n. aydınlık; (n − ½)λ → n. karanlık. Merkez aydınlıkta yol farkı 0.', 'Δx = λL/d: λ veya L artarsa saçaklar genişler, d artarsa daralır.', 'Ortama (n) daldırılırsa λ\' = λ/n → Δx küçülür; frekans değişmez.', 'Kaynak bir yöne kayarsa merkez aydınlık ters yöne kayar; Δx değişmez.', 'Beyaz ışıkta merkez beyaz, yanlarda içte mor, dışta kırmızı.'] :
       ['Tek yarıkta karanlıklar: a·y/L = nλ (n = 1, 2, …).', 'Merkez aydınlık 2λL/a genişliğinde, diğerlerinin iki katı ve en parlak.', 'Yarık daralırsa (a ↓) ya da λ büyürse desen genişler: kırınım artar.', 'Yarık genişliği λ\'ya göre çok büyükse kırınım fark edilmez.']} />
-    {s.mode === 'cift' && s.white && <Note>Beyaz ışıkta yalnız merkez saçak beyazdır: her renk kendi Δx\'i ile dizildiği için yanlardaki saçaklar renklenir.</Note>}
+    {s.mode === 'cift' && s.white && <Note>Beyaz ışıkta yalnız merkez saçak beyazdır: her renk kendi Δx'i ile dizildiği için yanlardaki saçaklar renklenir.</Note>}
   </>;
   return <div className="kit-lab"><Choice options={MODES} value={s.mode} onChange={(mode) => set({ mode, py: 0 })} /><LabGrid visual={visual} side={side} /></div>;
 }
