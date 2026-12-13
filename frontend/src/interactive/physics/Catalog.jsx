@@ -1,9 +1,10 @@
 import { Link, useSearchParams } from 'react-router-dom';
 import { mechanicsCards } from './mechanicsCards.js';
+import { opticCards } from './opticTrials.js';
 import { electricCards } from './electricExperiments.js';
 import catalog from './catalog.json';
 
-const cardsByStory={...mechanicsCards,...electricCards};
+const cardsByStory={...mechanicsCards,...electricCards,...opticCards};
 
 export function stationUrl(story, topic) {
   return '/interaktif-ogrenme/fizik/atolye-' + story.id + '?konu=' + encodeURIComponent(topic.id);

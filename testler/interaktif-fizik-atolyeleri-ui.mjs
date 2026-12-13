@@ -20,7 +20,7 @@ try {
   await evalJs("[...document.querySelectorAll('.ph-catalog button')].find(el=>el.textContent==='AYT').click()");
   await wait("document.querySelectorAll('.ph-group li a').length===60");
   for (const story of stories) for (const topic of story.topics) {
-    await goto('/interaktif-ogrenme/fizik/atolye-'+story.id+'?konu='+topic.id+(story.group==='Mekanik' || story.id.startsWith('02.')?'&bolum=defter':''));
+    await goto('/interaktif-ogrenme/fizik/atolye-'+story.id+'?konu='+topic.id+(story.group==='Mekanik' || /^0[23]\./.test(story.id)?'&bolum=defter':''));
     if (story.id==='01.01' && topic===story.topics[0]) {
       await wait("document.querySelector('input[name=path]')");
       continue;
@@ -45,7 +45,7 @@ try {
       await wait("document.body.textContent.includes('Yeni bağlama aktar')");
       await submitReason('Pilden ayrılınca yük korunur.');
       await wait("document.body.textContent.includes('Tekrar günü')");
-      await goto('/interaktif-ogrenme/fizik/atolye-'+story.id+'?konu='+topic.id+(story.group==='Mekanik' || story.id.startsWith('02.')?'&bolum=defter':''));
+      await goto('/interaktif-ogrenme/fizik/atolye-'+story.id+'?konu='+topic.id+(story.group==='Mekanik' || /^0[23]\./.test(story.id)?'&bolum=defter':''));
       await wait("document.body.textContent.includes('Pilden ayrılınca yük korunur.')");
     }
   }

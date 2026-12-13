@@ -10,7 +10,7 @@ const click=selector=>evalJs(`document.querySelector(${JSON.stringify(selector)}
 try{
   await goto('/app-version.txt');await browser.login();
   await goto('/interaktif-ogrenme?ders=fizik');
-  await wait("document.querySelectorAll('.il-unit').length===19");
+  await wait("document.querySelectorAll('.il-unit').length===22");
   for(const story of catalog.filter(s=>s.id.startsWith('02.'))){
     for(const [i,topic] of story.topics.entries()){
       await goto('/interaktif-ogrenme/fizik/atolye-'+story.id+'?konu='+topic.id);

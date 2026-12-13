@@ -1,0 +1,4 @@
+.opt-handle { cursor: grab; touch-action: none; }
+.opt-handle:active { cursor: grabbing; }
+.opt-button { cursor: pointer; }
+.opt-button:focus-visible { outline: 2px solid var(--navy); }

@@ -11,7 +11,7 @@ try {
   await goto('/app-version.txt');
   await browser.login();
   await goto('/interaktif-ogrenme?ders=fizik');
-  await wait("document.querySelectorAll('.il-unit').length === 19");
+  await wait("document.querySelectorAll('.il-unit').length === 22");
   for (const exam of ['TYT', 'AYT']) {
     await evalJs(`[...document.querySelectorAll('.ph-catalog button')].find(b => b.textContent === '${exam}').click()`);
     await wait(`[...document.querySelectorAll('.il-unit header')].every(h => h.textContent.includes('${exam}'))`);

@@ -1,3 +1,4 @@
+import { criticalAngle, refractedAngle, imageBench, shadowEdges } from './opticGeometry.js';
 import { range, options } from './controls.js';
 
 export default {
@@ -22,8 +23,8 @@ export default {
         range("Engel–perde arası (m)", 0.5, 3, 0.5, 1),
       ],
       measure: (s, d) => [
-        ["Tam gölge genişliği (cm)", Math.max(0,4*(1+d)-s*d)],
-        ["Dış sınırlar arası (cm)", 4*(1+d)+s*d],
+        ["Tam gölge genişliği (cm)", shadowEdges(s,d).inner],
+        ["Dış sınırlar arası (cm)", shadowEdges(s,d).outer],
       ],
     }
   ],
@@ -36,11 +37,14 @@ export default {
         range("Cisim uzaklığı (cm)", 5, 40, 1, 20),
         range("Odak büyüklüğü (cm)", 5, 15, 1, 10),
       ],
-      measure: (k, u, f) => [
-        ["Görüntü uzaklığı (cm)", k===4 ? -u : (k===0 || k===2) ? (u===f ? 'Sonsuz' : f*u/(u-f)) : -f*u/(u+f)],
-        ["Görüntü yönü", k===4 || k===1 || k===3 || u<f ? 'Düz' : u===f ? 'Sonlu görüntü yok' : 'Ters'],
-        ["Perdede yakalanır mı?", (k===0 || k===2) && u>f ? 'Evet' : 'Hayır'],
-      ],
+      measure: (k, u, f) => {
+        const {v,m}=imageBench(k,u,f);
+        return [
+          ["Görüntü uzaklığı (cm)", v ?? 'Sonsuz'],
+          ["Görüntü yönü", m===null?'Sonlu görüntü yok':m<0?'Ters':'Düz'],
+          ["Perdede yakalanır mı?", v!==null && v>0?'Evet':'Hayır'],
+        ];
+      },
     }
   ],
   "03.03": [
@@ -52,8 +56,8 @@ export default {
         range("Geliş açısı (°)", 0, 80, 1, 35),
       ],
       measure: (k, a) => [
-        ["Kırılma açısı (°)", Math.sin(a*Math.PI/180)*(k===0?2/3:1.5)>1?'Tam yansıma':Math.asin(Math.sin(a*Math.PI/180)*(k===0?2/3:1.5))*180/Math.PI],
-        ["Sınır açısı (°)", k===1?Math.asin(2/3)*180/Math.PI:'Yok'],
+        ["Kırılma açısı (°)", refractedAngle(k,a) ?? 'Tam yansıma'],
+        ["Sınır açısı (°)", k===1?criticalAngle:'Yok'],
       ],
     },
     {
