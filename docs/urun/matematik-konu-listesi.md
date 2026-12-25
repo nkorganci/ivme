@@ -114,6 +114,8 @@ etkili temsil veya etkileşim seçilebilir; aynı ekran veya etkinlik bütün ko
 zorlanmaz. Ortak model birden çok satıra hizmet edebilir; her satırın hedef ve
 aktarım kabulü ayrı tamamlanır. Kurallar [lab sözleşmesindedir](ogretim-standardi.md).
 
+**Matematik Laboratuvarı stüdyoları:** İnteraktif Öğrenme'deki duraklı stüdyolar aşağıdaki tablodan ayrıdır ve onun kabul durumunu değiştirmez. Hangi konunun hazır olduğu `frontend/src/interactive/math/catalog.js` içindeki `stops` alanından okunur; konu haritası da aynı alanı gösterir.
+
 ### TYT ve ortak konuların labları
 
 | Konu kimliği | Lab durumu / kabul kanıtı | İlk hedef ve uygun model adayı |

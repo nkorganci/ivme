@@ -2,10 +2,12 @@ import { Link, Navigate, useLocation, useParams } from 'react-router-dom';
 import { lazy, Suspense } from 'react';
 import { usePageTitle } from '../hooks.js';
 import { findUnit, subjectOf } from '../interactive/registry.js';
+import { topicOf } from '../interactive/math/catalog.js';
 import MotionUnit from '../interactive/motion/MotionUnit.jsx';
 import ModuleUnit from '../interactive/shell/ModuleUnit.jsx';
 import '../interactive/interactive.css';
 const WorkshopPage = lazy(() => import('../interactive/physics/WorkshopPage.jsx'));
+const MathRoute = lazy(() => import('../interactive/math/MathRoute.jsx'));
 
 /** Bir ünitenin interaktif ortamı. Fizik · Hareket kendi stüdyosuyla, diğerleri ortak kabukla açılır. */
 export default function InteractiveUnit() {
@@ -15,6 +17,9 @@ export default function InteractiveUnit() {
   usePageTitle(unit ? `${unit.title} · İnteraktif Öğrenme` : 'İnteraktif Öğrenme');
   if (subjectId === 'fizik' && unitId.startsWith('atolye-')) return <Suspense fallback={<p>Atölye yükleniyor…</p>}>
     <WorkshopPage id={unitId.slice(7)} />
+  </Suspense>;
+  if (subjectId === 'matematik' && (unitId === 'tekrar' || topicOf(unitId)?.stops)) return <Suspense fallback={<p>Laboratuvar yükleniyor…</p>}>
+    <MathRoute id={unitId} />
   </Suspense>;
   if (!unit) return <Navigate to="/interaktif-ogrenme" replace />;
   const subject = subjectOf(subjectId);

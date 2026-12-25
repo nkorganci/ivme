@@ -1,0 +1,130 @@
+// Matematik laboratuvarı soru üreticilerinin ortak araçları: tohumlu rastgelelik, kesir, sayı yazımı, şık kurma.
+// React içermez; aynı dosyayı Node testleri de kullanır.
+
+/** Tohumdan tekrarlanabilir 0–1 üreteci (mulberry32). */
+export function rngFrom(seed) {
+  let a = (seed >>> 0) || 1;
+  return () => {
+    a = (a + 0x6d2b79f5) >>> 0;
+    let t = a;
+    t = Math.imul(t ^ (t >>> 15), t | 1);
+    t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
+
+export const int = (rng, low, high) => low + Math.floor(rng() * (high - low + 1));
+export const pick = (rng, list) => list[Math.floor(rng() * list.length)];
+export function shuffle(rng, list) {
+  const out = [...list];
+  for (let i = out.length - 1; i > 0; i -= 1) {
+    const j = Math.floor(rng() * (i + 1));
+    [out[i], out[j]] = [out[j], out[i]];
+  }
+  return out;
+}
+/** Koşulu sağlayan ilk örnek; üretici sonsuz döngüye girmesin diye deneme sayısı sınırlıdır. */
+export function until(rng, make, ok, limit = 4000) {
+  for (let i = 0; i < limit; i += 1) {
+    const value = make(rng);
+    if (ok(value)) return value;
+  }
+  throw new Error('Üretici koşulu sağlayan değer bulamadı');
+}
+
+export const gcd = (a, b) => {
+  let x = Math.abs(a); let y = Math.abs(b);
+  while (y) [x, y] = [y, x % y];
+  return x;
+};
+export const lcm = (a, b) => (a && b ? Math.abs(a * b) / gcd(a, b) : 0);
+export const range = (from, to, step = 1) => {
+  const out = [];
+  for (let v = from; step > 0 ? v <= to + 1e-9 : v >= to - 1e-9; v += step) out.push(v);
+  return out;
+};
+
+/** Sadeleştirilmiş kesir: { n, d }, payda pozitif. */
+export function rat(n, d = 1) {
+  const g = gcd(n, d) || 1;
+  const s = d < 0 ? -1 : 1;
+  return { n: (s * n) / g, d: (s * d) / g };
+}
+const isRat = (v) => v !== null && typeof v === 'object' && 'n' in v && 'd' in v;
+export const numeric = (v) => (typeof v === 'number' ? v : isRat(v) ? v.n / v.d : NaN);
+
+/** Düz metin içinde sayı: gerçek eksi işareti ve ondalık virgül. */
+export function say(v, digits = 4) {
+  if (typeof v !== 'number') return isRat(v) ? (v.d === 1 ? say(v.n) : `${say(v.n)}/${v.d}`) : String(v);
+  const text = Number.isInteger(v) ? String(v) : String(Number(v.toFixed(digits)));
+  return text.replace('-', '−').replace('.', ',');
+}
+/** KaTeX içinde sayı. */
+export function tex(v, digits = 4) {
+  if (isRat(v)) return v.d === 1 ? tex(v.n) : `${v.n < 0 ? '-' : ''}\\dfrac{${Math.abs(v.n)}}{${v.d}}`;
+  if (typeof v !== 'number') return String(v);
+  const text = Number.isInteger(v) ? String(v) : String(Number(v.toFixed(digits)));
+  return text.replace('.', '{,}');
+}
+/** Şık metni: tam sayı düz yazılır, kesir KaTeX olur, metin olduğu gibi kalır. */
+export const show = (v) => (isRat(v) && v.d !== 1 ? `$${tex(v)}$` : say(v));
+/** İşaretli terim: signed(3) → "+ 3", signed(-3) → "- 3" (KaTeX için). */
+export const signed = (v) => (numeric(v) < 0 ? `- ${tex(isRat(v) ? { n: -v.n, d: v.d } : -v)}` : `+ ${tex(v)}`);
+/** Katsayılı terim: coef(1,'x') → x, coef(-1,'x') → -x, coef(3,'x') → 3x (KaTeX için). */
+export const coef = (k, letter) => (k === 1 ? letter : k === -1 ? `-${letter}` : `${tex(k)}${letter}`);
+
+const keyOf = (v) => {
+  const n = numeric(v);
+  return Number.isNaN(n) ? String(v) : `#${n.toFixed(9)}`;
+};
+
+/**
+ * Çoktan seçmeli soru kurar. wrong: [[değer, neden yanlış], …]; doğru cevapla ya da birbiriyle aynı olanlar düşer.
+ * Sayısal şıklar ÖSYM'deki gibi küçükten büyüğe dizilir, metin şıkları karışır (keep: verilen sıra korunur).
+ * data ve value bağımsız doğrulama testleri içindir.
+ */
+export function quiz(rng, { stem, lines, ask, right, wrong = [], count = 5, valid, step = 1, format = show, keep = false, first, solution, lab, data }) {
+  const seen = new Set([keyOf(right)]);
+  const options = [{ value: right, note: null, ok: true }];
+  const add = (value, note) => {
+    if (value === undefined || value === null || options.length >= count) return;
+    const n = numeric(value);
+    if (typeof value === 'number' && !Number.isFinite(value)) return;
+    if (valid && !Number.isNaN(n) && !valid(n)) return;
+    const key = keyOf(value);
+    if (seen.has(key)) return;
+    seen.add(key);
+    options.push({ value, note, ok: false });
+  };
+  for (const [value, note] of wrong) add(value, note);
+  if (typeof right === 'number') for (const k of [1, -1, 2, -2, 3, -3, 4, 5, 6, 7, 8]) add(Number((right + k * step).toFixed(6)), null);
+  const sortable = !keep && options.every((o) => !Number.isNaN(numeric(o.value)));
+  const ordered = sortable ? options.sort((a, b) => numeric(a.value) - numeric(b.value)) : keep ? options : shuffle(rng, options);
+  return {
+    stem, lines, ask, first, solution, lab, data, value: right,
+    options: ordered.map((o) => ({ text: format(o.value), note: o.note, value: o.value })),
+    answer: ordered.findIndex((o) => o.ok),
+  };
+}
+
+const SETS = { 1: 'Yalnız I', 2: 'Yalnız II', 3: 'Yalnız III', 12: 'I ve II', 13: 'I ve III', 23: 'II ve III', 123: 'I, II ve III' };
+/** Öncüllü soru: items [[metin, doğru mu, neden], …]. En az bir öncül doğru olmalıdır. */
+export function statements(rng, { stem, items, ask = 'ifadelerinden hangileri **her zaman** doğrudur?', solution = [], lab, data, first }) {
+  const roman = ['I', 'II', 'III'];
+  const key = items.map(([, ok], i) => (ok ? i + 1 : '')).join('');
+  if (!SETS[key]) throw new Error('Öncüllü soruda en az bir doğru gerekir');
+  const others = shuffle(rng, Object.keys(SETS).filter((k) => k !== key)).slice(0, 4);
+  const order = Object.keys(SETS).filter((k) => k === key || others.includes(k))
+    .sort((a, b) => a.length - b.length || Number(a) - Number(b));
+  const note = (k) => items.map(([, ok, why], i) => {
+    const chosen = k.includes(String(i + 1));
+    return chosen === ok ? null : `${roman[i]} ${ok ? 'doğrudur' : 'her zaman doğru değildir'}: ${why}`;
+  }).filter(Boolean).join(' ');
+  return {
+    stem, ask, first, lab, data, value: SETS[key], truth: items.map(([, ok]) => ok),
+    lines: items.map(([text], i) => `**${roman[i]}.** ${text}`),
+    solution: [...solution, ...items.map(([, ok, why], i) => `**${roman[i]}** ${ok ? 'doğru' : 'yanlış'}: ${why}`)],
+    options: order.map((k) => ({ text: SETS[k], note: k === key ? null : note(k), value: SETS[k] })),
+    answer: order.indexOf(key),
+  };
+}
