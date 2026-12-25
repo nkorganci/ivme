@@ -1,9 +1,9 @@
 // Matematik laboratuvarı konu verisi: yapı, görev algılama ve soru üreticileri.
-// Her üretici çok sayıda tohumla çalışır; doğru cevap testler/lib/matematik-cozucu.mjs içindeki
-// üreticiden bağımsız kaba kuvvet çözücüsüyle karşılaştırılır.
+// Her üretici çok sayıda tohumla çalışır; doğru cevap testler/lib/matematik-cozucu.mjs ve lib/cozucu/<konu>.mjs
+// içindeki, üreticiden bağımsız kaba kuvvet çözücüsüyle karşılaştırılır.
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync, readdirSync } from 'node:fs';
+import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { GROUPS, READY, TOPICS } from '../frontend/src/interactive/math/catalog.js';
 import { dueCards, hookKey, interleave, isDue, parseKey, quizKey, rate, ratingOf } from '../frontend/src/interactive/math/deck.js';
 import { numeric, rngFrom } from '../frontend/src/interactive/math/make.js';
@@ -13,6 +13,8 @@ const dir = new URL('../frontend/src/interactive/math/', import.meta.url);
 const only = process.env.KONU;
 const files = readdirSync(new URL('topics/', dir)).filter((f) => f.endsWith('.js')).map((f) => f.slice(0, -3));
 const topics = await Promise.all(files.filter((id) => !only || id === only).map(async (id) => (await import(new URL(`topics/${id}.js`, dir))).default));
+const solverFile = (id) => new URL(`./lib/cozucu/${id}.mjs`, import.meta.url);
+const solvers = Object.fromEntries(await Promise.all(topics.map(async ({ id }) => [id, existsSync(solverFile(id)) ? (await import(solverFile(id))).default : {}])));
 const csv = readFileSync(new URL('../veri/sorular-tum.csv', import.meta.url), 'utf8');
 const SEEDS = Number(process.env.TOHUM || 240);
 
@@ -72,7 +74,7 @@ for (const topic of topics) {
   const makers = [...topic.stops.map((s) => [s.id, s.check]), ...topic.patterns.map((p) => [p.id, p.make])];
   for (const [id, make] of makers) {
     test(`${topic.id}/${id}: üretici bağımsız çözümle uyuşuyor`, () => {
-      const solve = SOLVE[`${topic.id}/${id}`];
+      const solve = solvers[topic.id][id] ?? SOLVE[`${topic.id}/${id}`];
       assert.ok(solve, 'bağımsız çözücü yazılmamış');
       const stems = new Set();
       for (let seed = 1; seed <= SEEDS; seed += 1) {

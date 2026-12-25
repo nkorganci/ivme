@@ -26,7 +26,7 @@ export default function Bench({ topic, views, sceneId, scene, veil, tag }) {
   const View = views[sceneId];
   return <section className={`mx-bench${veil ? ' veiled' : ''}`} aria-label={topic.scenes[sceneId].title}>
     <header><h3>{topic.scenes[sceneId].title}</h3>{tag && <span className="mx-tag">{tag}</span>}
-      <button type="button" className="mx-reset" onClick={() => scene.go(scene.start())}>↺ Baştan kur</button></header>
+      <button type="button" className="mx-reset" aria-label="Baştan kur" onClick={() => scene.go(scene.start())}>↺ <span>Baştan kur</span></button></header>
     <div className="mx-scene" inert={veil ? true : undefined}><View s={scene.s} set={scene.set} go={scene.go} /></div>
     {veil && <p className="mx-veil">{veil}</p>}
   </section>;

@@ -128,3 +128,25 @@ export function statements(rng, { stem, items, ask = 'ifadelerinden hangileri **
     answer: order.indexOf(key),
   };
 }
+
+// ---------- Türkçe sayı ekleri: ek(4, 'in') → 4’ün, ek(9, 'e') → 9’a, ek(6, 'er') → 6’şar ----------
+const ONES = ['', 'bir', 'iki', 'üç', 'dört', 'beş', 'altı', 'yedi', 'sekiz', 'dokuz'];
+const TENS = ['', 'on', 'yirmi', 'otuz', 'kırk', 'elli', 'altmış', 'yetmiş', 'seksen', 'doksan'];
+function lastWord(n) {
+  const digits = String(n).replace(/\D/g, '');
+  if (!Number(digits)) return 'sıfır';
+  if (digits.at(-1) !== '0') return ONES[digits.at(-1)];
+  const zeros = digits.match(/0+$/)[0].length;
+  return zeros === 1 ? TENS[digits.at(-2)] : zeros === 2 ? 'yüz' : zeros < 6 ? 'bin' : 'milyon';
+}
+/** Sayıya okunuşuna uyan ek: in, i, si, e, de, den, er, erli, li, lik. */
+export function ek(n, kind) {
+  const word = lastWord(n);
+  const vowel = word.match(/[aıoueiöü]/g).at(-1);
+  const back = 'aıou'.includes(vowel); const round = 'ouöü'.includes(vowel);
+  const I = back ? (round ? 'u' : 'ı') : (round ? 'ü' : 'i'); const A = back ? 'a' : 'e';
+  const open = /[aıoueiöü]$/.test(word); const D = /[çşkt]$/.test(word) ? 't' : 'd'; const er = `${open ? 'ş' : ''}${A}r`;
+  const tail = { in: `${open ? 'n' : ''}${I}n`, i: `${open ? 'y' : ''}${I}`, si: `${open ? 's' : ''}${I}`, e: `${open ? 'y' : ''}${A}`, de: `${D}${A}`, den: `${D}${A}n`, er, erli: `${er}l${back ? 'ı' : 'i'}`, li: `l${I}`, lik: `l${I}k` }[kind];
+  if (!tail) throw new Error(`Bilinmeyen ek: ${kind}`);
+  return `${say(n)}’${tail}`;
+}

@@ -32,14 +32,15 @@ Bunlar tasarım gerekçesidir; İvme öğrencisinde ölçülmüş etki değildir
 - `topics/<id>.js`: React'siz veri. `scenes` (başlık, `initial`, canlanan sayı alanları `smooth`), `stops`, `patterns`, `real`. Node testleri aynı dosyayı okur.
 - `scenes/<id>.jsx`: `export default { sahneKimliği: Bileşen }`; bileşen `({ s, set, go })` alır ve yalnız `s`'yi çizer. Deneme izi gerekiyorsa `s.seen` içinde tut.
 - `kit.jsx`: `Stage`, `T`, `Dot`, `Tile`, `Move`, `Axis`, `Hop`, `Span`, `Arrow`, `Handle`, `Stepper`, `Range`, `Pills`, `Switch`, `Act`, `Live`. Grafik için `interactive/kit/Plot.jsx`.
-- `make.js`: `quiz`, `statements`, `rat`, `until`, `show`, `tex`, `signed`, `coef`. `deck.js`: tekrar planı.
-- `testler/lib/matematik-cozucu.mjs`: `SOLVE['konu/durak']` bağımsız çözücüler.
+- `make.js`: `quiz`, `statements`, `rat`, `until`, `show`, `tex`, `signed`, `coef`; değişen sayıya Türkçe ek `ek(9, 'e')` → 9’a. `deck.js`: tekrar planı.
+- `testler/lib/cozucu/<id>.mjs`: bağımsız çözücüler, `export default { '<durak ya da kalıp kimliği>': (data, q) => değer }`. Ortak araçlar ve ilk üç konunun çözücüleri `testler/lib/matematik-cozucu.mjs`.
 
 ## Yazma kuralları
 
 - Durak sayısı 3–5, kalıp sayısı 3–5. Kalıp: soruda görülen işaret (`see`) → ilk hamle (`move`) → tuzak (`trap`).
 - Sahnede her renk, uzunluk ve hareket bir matematik bilgisi taşır. `Live` cümlesi görülen durumu sayılarla söyler. Ölçekli çizim yapılamıyorsa bunu yaz.
 - Görev başlangıç durumunda tamamlanmış olmamalı; `mission.sample` son görevi sağlamalı.
+- Sahne yazısı her ekranda aynı pikseldedir; 390 px genişlikte bir birim yazı 1,7 sahne birimi kaplar. Alt alta yazılara en az 2,1 × boyut aralık bırak, yan yana etiket yerine tek satırda renkli `tspan` kullan.
 - Türkçe kısa ve konuşma dilinde: ölçü ve sayı birlikte, eş anlamlı süs yok. “Kesinlikle” ve “her zaman” yalnız ispatı olan yerde.
 - Formüller `$…$`; ondalık `{,}`; düz metinde gerçek eksi `−`. Renkler yalnız `TONE` adlarıyla.
 - Üreticinin çözücüsü üreticinin formülünü kopyalamaz: sayarak, deneyerek ya da `data` içindeki ifadeyi hesaplayarak bulur.

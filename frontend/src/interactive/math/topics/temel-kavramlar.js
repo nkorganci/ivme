@@ -315,7 +315,16 @@ export default {
   real: [
     { code: 'TYT-0554', stop: 'tek-cift', first: 'Üç ifadenin ikisi tek, biri çift. Harflere 0 ve 1 vererek hangi durumun buna uyduğunu ara.' },
     { code: 'TYT-0582', stop: 'carpim', first: 'Bölümü çarpım gibi yaz: pay = payda × sonuç. Çift çarpan varsa pay çifttir.' },
-    { code: 'TYT-0588', stop: 'en-buyuk', first: 'Yanlış ve doğru işlemi iki ayrı denklem olarak yaz, sonra eşitle.' },
-    { code: 'AYT_Sayisal-0012', stop: 'carpim', first: 'Zincirdeki her eşitsizliği “işaret” cümlesine çevir; çift kuvvetler pozitiftir.' },
+    { code: 'TYT-0545', stop: 'carpim', first: 'Çarpım tekse her çarpan tektir. Üs almak tek/çift durumunu değiştirmez.' },
+    { code: 'AYT_Sayisal-0024', stop: 'en-buyuk', first: 'Çarpan çiftlerini yaz, sonra sınırlarla ele.' },
+    { code: 'AYT_Sayisal-0033', stop: 'en-buyuk', first: 'Çarpımın aralığına düşen rakam çiftlerini listele.' },
+    { code: 'AYT_Sayisal-0020', stop: 'ardisik', first: 'Çarpımı sıfır yapan sayı hangisi olabilir? Ardışık dörtlüde sıfırın yerini dene.' },
+    { code: 'TYT-0565', stop: 'tek-cift', first: 'İki çift, bir tek ifadeden hangi harfin tek olduğunu durum ayırarak bul.' },
+    { code: 'TYT-0572', first: 'Döngünün her adımında tek/çift durumunu yaz.' },
+    { code: 'TYT-0576', first: 'Cümleleri “kasa − 3” ve “kasa + 2” gibi ifadelere çevir, sonra tek/çift bak.' },
+    { code: 'AYT_Sayisal-0008', first: '$|a|$ için iki durum aç; $a$’nın işareti çıkınca sırala.' },
+    { code: 'AYT_Sayisal-0037', first: 'Aralıkları ayır: 0 ile 1 arası, 1’den büyük, negatifler. Her birinde sırala.' },
+    { code: 'TYT-0588', first: 'Yanlış ve doğru işlemi iki ayrı denklem olarak yaz, sonra eşitle.' },
+    { code: 'AYT_Sayisal-0012', first: 'Zincirdeki her eşitsizliği “işaret” cümlesine çevir; çift kuvvetler pozitiftir.' },
   ],
 };

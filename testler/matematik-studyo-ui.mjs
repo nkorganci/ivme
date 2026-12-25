@@ -24,7 +24,7 @@ const LAYOUT = `(() => {
   const out = [];
   const doc = document.documentElement;
   if (doc.scrollWidth - doc.clientWidth > 1) out.push('yatay taşma ' + (doc.scrollWidth - doc.clientWidth));
-  for (const svg of document.querySelectorAll('.mx-bench svg')) {
+  for (const svg of [...document.querySelectorAll('.mx-bench svg')].filter((x) => !x.closest('.katex'))) {
     const box = svg.getBoundingClientRect(); if (!box.width) continue;
     const seen = (e) => { for (let n = e; n && n !== svg; n = n.parentElement) { const c = getComputedStyle(n); if (Number(c.opacity) < 0.05 || c.display === 'none' || c.visibility === 'hidden') return false; } return true; };
     const clipped = (e) => !!e.closest('[clip-path]') || !!e.closest('.may-overflow');

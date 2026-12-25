@@ -76,8 +76,8 @@ export function Stage({ w = 560, h = 300, label, children }) {
 }
 
 /** Sahne yazısı; size ekran pikselidir. */
-export function T({ x, y, children, size = 15, anchor = 'middle', color = 'ink', bold = false, halo = false, opacity, className = '' }) {
-  return <text x={x} y={y} textAnchor={anchor} opacity={opacity} className={`mx-t${bold ? ' bold' : ''}${halo ? ' halo' : ''} ${className}`}
+export function T({ x, y, dy, children, size = 15, anchor = 'middle', color = 'ink', bold = false, halo = false, opacity, className = '' }) {
+  return <text x={x} y={y} dy={dy} textAnchor={anchor} opacity={opacity} className={`mx-t${bold ? ' bold' : ''}${halo ? ' halo' : ''} ${className}`}
     style={{ fontSize: `calc(${size}px * var(--u))`, fill: tone(color) }}>{children}</text>;
 }
 
@@ -126,7 +126,7 @@ export function Hop({ from, to, y, up = 34, color = 'blue', label, size = 14, wi
 export function Span({ from, to, y, label, color = 'ink', size = 14, below = false }) {
   const d = below ? 7 : -7;
   return <g><path d={`M${from},${y}v${d}H${to}v${-d}`} fill="none" stroke={tone(color)} strokeWidth="1.8" />
-    {label !== undefined && <T x={(from + to) / 2} y={y + (below ? 24 : -13)} size={size} color={color} bold halo>{label}</T>}</g>;
+    {label !== undefined && <T x={(from + to) / 2} y={y + (below ? 11 : -13)} dy={below ? '.85em' : undefined} size={size} color={color} bold halo>{label}</T>}</g>;
 }
 
 /** Sayı doğrusu: map(v) → x. */
