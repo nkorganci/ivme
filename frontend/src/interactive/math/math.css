@@ -156,7 +156,12 @@ a.mx-tile:hover, a.mx-tile:focus-visible { transform: translateY(-3px); border-c
 .mx-range { --tone: var(--navy); flex: 1 1 190px; min-width: 0; display: grid; gap: 2px; }
 .mx-range label { display: flex; justify-content: space-between; gap: 8px; font-weight: 700; color: var(--tone); }
 .mx-range output { color: var(--ink); font-variant-numeric: tabular-nums; }
-.mx-range input { width: 100%; min-height: 32px; accent-color: var(--tone); }
+.mx-range input { width: 100%; min-height: 32px; margin: 0; appearance: none; background: transparent; cursor: pointer; }
+.mx-range input::-webkit-slider-runnable-track { height: 8px; border-radius: 4px; background: linear-gradient(to right, var(--tone) var(--fill), var(--tone-line) var(--fill)); }
+.mx-range input::-moz-range-track { height: 8px; border-radius: 4px; background: linear-gradient(to right, var(--tone) var(--fill), var(--tone-line) var(--fill)); }
+.mx-range input::-webkit-slider-thumb { appearance: none; width: 22px; height: 22px; margin-top: -7px; border: 3px solid var(--surface); border-radius: 50%; background: var(--tone); box-shadow: 0 0 0 1.5px var(--tone); }
+.mx-range input::-moz-range-thumb { width: 16px; height: 16px; border: 3px solid var(--surface); border-radius: 50%; background: var(--tone); box-shadow: 0 0 0 1.5px var(--tone); }
+.mx-range input:focus-visible { outline: 2px solid var(--tone); outline-offset: 2px; border-radius: 8px; }
 .mx-pills { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 6px; }
 .mx-pills-label { font-weight: 700; font-size: var(--fs-sm); }
 .mx-pills button, .mx-chips button { min-height: 42px; padding: 6px 14px; border-radius: 999px; border: 1.5px solid var(--line); background: var(--surface); color: var(--ink); font-weight: 600; cursor: pointer; }

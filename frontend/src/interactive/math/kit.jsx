@@ -177,7 +177,8 @@ export function Stepper({ label, value, onChange, min = 0, max = 10, step = 1, f
 
 export function Range({ label, value, onChange, min, max, step = 1, format = say, color }) {
   const id = useId();
-  return <div className="mx-range" style={color ? { '--tone': tone(color) } : undefined}>
+  const fill = `${(100 * (clamp(value, min, max) - min)) / (max - min || 1)}%`;
+  return <div className="mx-range" style={{ '--fill': fill, ...(color ? { '--tone': tone(color) } : {}) }}>
     <label htmlFor={id}><MathText text={label} /><output><MathText text={String(format(value))} /></output></label>
     <input id={id} type="range" min={min} max={max} step={step} value={clamp(value, min, max)} onChange={(e) => onChange(Number(e.target.value))} />
   </div>;
