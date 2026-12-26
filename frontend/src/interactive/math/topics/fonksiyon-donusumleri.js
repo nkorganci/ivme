@@ -34,6 +34,7 @@ export default {
     ayna: { title: 'İki ayna', initial: { dx: 1, dy: 1 }, smooth: ['dx', 'dy'] },
     ger: { title: 'Büyüt ya da hızlandır', initial: { k: 1, c: 1 }, smooth: ['k', 'c'] },
     otur: { title: 'Grafiği hedefe oturt', initial: { hedef: 0, a: 0, k: 1, b: 0 }, smooth: ['a', 'k', 'b'] },
+    katla: { title: 'Katla ya da döndür', initial: { egri: 0, mod: 'kat', t: 0 }, smooth: ['t'] },
   },
   stops: [
     {

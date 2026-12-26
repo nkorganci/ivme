@@ -73,7 +73,10 @@ function Why({ topic, type, views, onNext }) {
   const scene = useScene(topic, film.scene, film.setup);
   const [beat, setBeatState] = useState(0);
   const { go, start } = scene;
-  const setBeat = (i) => { setBeatState(i); go(film.story.slice(0, i + 1).reduce((acc, b) => ({ ...acc, ...b.set }), start()), 1000); };
+  const stateAt = (i) => film.story.slice(0, i + 1).reduce((acc, b) => ({ ...acc, ...b.set }), start());
+  const setBeat = (i) => { setBeatState(i); go(stateAt(i), 1000); };
+  // Film açılırken sahne ilk karenin sözüne göre kurulur; yoksa ilk cümle ile çizim birbirini tutmaz.
+  useEffect(() => { go(stateAt(0), 900); }, []);
   return <div className="mx-whygrid">
     <section className="mx-side"><p className="mx-why"><MathText text={type.why} /></p>
       <p className="mx-hookbar"><span aria-hidden="true">🪝</span><strong><MathText text={type.hook} /></strong></p>

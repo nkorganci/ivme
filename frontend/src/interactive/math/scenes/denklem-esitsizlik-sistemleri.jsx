@@ -91,7 +91,7 @@ function Bolge({ s, set }) {
     <Plot x={xr} y={yr} height={330} xTickStep={1} yTickStep={2} xLabel="x" yLabel="y" ariaLabel={`(${say(x)}, ${say(y)}) noktası; birinci koşul ${p ? 'doğru' : 'yanlış'}, ikinci koşul ${q ? 'doğru' : 'yanlış'}`} items={[
       ...(boya & 1 ? [{ type: 'area', f: PARA, base: () => 8, from: -Math.sqrt(12), to: Math.sqrt(12), color: 'blue', opacity: 0.2 }] : []), ...(boya & 2 ? [{ type: 'area', f: LIN, base: () => -6, color: 'red', opacity: 0.16 }] : []),
       { type: 'fn', f: PARA, color: 'blue', width: 3.4 }, { type: 'fn', f: LIN, color: 'red', width: 3.4 }, ...(boya === 3 ? [[-2, 0], [3, 5]].map(([a, b]) => ({ type: 'point', x: a, y: b, color: 'navy', r: 5 })) : []),
-      { type: 'point', x, y, color: tone(c), r: 10, snap: 1, onDrag: (a, b) => set({ x: a, y: b }), ariaLabel: 'Denenecek nokta' },
+      { type: 'point', x, y, color: tone(c), r: 10, snap: 1, onDrag: (a, b) => set({ x: a, y: b }), aria: 'Denenecek nokta' },
     ]} />
     <Stage h={56} label="Koşul ışıkları"><Tile x={6} y={4} w={268} h={48} color={p ? 'green' : 'bad'} strong label={`1. koşul ${p ? 'tutuyor' : 'tutmuyor'}`} size={16} rx={12} /><Tile x={286} y={4} w={268} h={48} color={q ? 'green' : 'bad'} strong label={`2. koşul ${q ? 'tutuyor' : 'tutmuyor'}`} size={16} rx={12} /></Stage>
     <Pills label="Boya" value={boya} onChange={(v) => set({ boya: v })} options={[[0, 'yok'], [1, '1.'], [2, '2.'], [3, 'ikisi']]} />

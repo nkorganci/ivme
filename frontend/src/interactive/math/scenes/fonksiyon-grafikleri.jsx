@@ -107,4 +107,20 @@ function Yaris({ s, set, go }) {
   </>;
 }
 
-export default { oku: Oku, cetvel: Cetvel, isaret: Isaret, merdiven: Merdiven, yaris: Yaris };
+const CUP = (x) => x * x - 4 * x + 2;
+const par = (v) => (v < 0 ? `(${num(v)})` : num(v));
+/** Eğri üstünde iki nokta; kırmızı yürüyüş, mor tırmanış. Oranları kirişin eğimi: ortalama değişim hızı. */
+function Kiris({ s, set, go }) {
+  const { a, b } = s; const [p, q] = [CUP(a), CUP(b)]; const m = (q - p) / (b - a); const c = q > p ? 'green' : q < p ? 'bad' : 'warn'; const left = (v) => Math.max(-1, Math.min(Math.round(b) - 1, v)); const right = (v) => Math.min(5, Math.max(Math.round(a) + 1, v)); const [A, B] = [Math.round(a), Math.round(b)];
+  return <>
+    <Plot x={[-2, 6]} y={[-4, 9]} height={340} xTickStep={1} yTickStep={1} xLabel="x" yLabel="y" ariaLabel={`x = ${say(one(a))} ile x = ${say(one(b))} arasında kirişin eğimi ${say(one(m))}`} items={[
+      { type: 'fn', f: CUP, color: 'blue', width: 3.6 }, { type: 'line', a: m, b: -1, c: m * a - p, color: tone(c), width: 2, dashed: true }, { type: 'segment', from: [a, p], to: [b, p], color: 'red', width: 5 }, { type: 'segment', from: [b, p], to: [b, q], color: tone('purple'), width: 5 },
+      { type: 'text', x: (a + b) / 2, y: p, text: say(one(b - a)), color: 'red', dy: q >= p ? 20 : -9, anchor: 'middle' }, ...(Math.abs(q - p) > 0.4 ? [{ type: 'text', x: b, y: (p + q) / 2, text: say(one(q - p)), color: tone('purple'), dx: 9, dy: 5 }] : []),
+      { type: 'point', x: a, y: p, color: 'navy', r: 8, snap: 1, onDrag: (v) => set({ a: left(v) }), aria: 'Sol nokta' }, { type: 'point', x: b, y: q, color: 'navy', r: 8, snap: 1, onDrag: (v) => set({ b: right(v) }), aria: 'Sağ nokta' },
+    ]} />
+    <Tools><Stepper label="sol uç" value={A} min={-1} max={B - 1} onChange={(v) => go({ ...s, a: v }, 400)} color="navy" /><Stepper label="sağ uç" value={B} min={A + 1} max={5} onChange={(v) => go({ ...s, b: v }, 400)} color="navy" /></Tools>
+    <Live color={c}>{`$\\dfrac{f(${num(b)}) - f(${num(a)})}{${num(b)} - ${par(a)}} = \\dfrac{${num(q)} - ${par(p)}}{${num(b - a)}} = ${num(m)}$. ${q > p ? 'Ortalama olarak **çıkıyor**.' : q < p ? 'Ortalama olarak **iniyor**.' : 'İki uç aynı yükseklikte: ortalama **0**.'}`}</Live>
+  </>;
+}
+
+export default { oku: Oku, cetvel: Cetvel, isaret: Isaret, merdiven: Merdiven, yaris: Yaris, kiris: Kiris };

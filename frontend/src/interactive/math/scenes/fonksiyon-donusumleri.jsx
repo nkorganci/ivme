@@ -1,6 +1,6 @@
 import Plot from '../../kit/Plot.jsx';
-import { Arrow, Live, Pills, Stage, Stepper, Switch, T, Tile, Tools, say, tone } from '../kit.jsx';
-import { tex } from '../make.js';
+import { Act, Arrow, Live, Pills, Range, Stage, Stepper, Switch, T, Tile, Tools, say, tone } from '../kit.jsx';
+import { range, tex } from '../make.js';
 import { TARGETS, V, f, formula, moved } from '../topics/fonksiyon-donusumleri.js';
 
 const one = (v) => Number(v.toFixed(1)) || 0;
@@ -92,4 +92,26 @@ function Otur({ s, set, go }) {
   </>;
 }
 
-export default { kaydir: Kaydir, ayna: Ayna, ger: Ger, otur: Otur };
+const FOLD = [
+  { ad: '$\\dfrac{x^2}{2} - 2$', g: (x) => (x * x) / 2 - 2, to: 3.3, kind: 'cift' },
+  { ad: '$\\dfrac{x^3 - 4x}{3}$', g: (x) => (x ** 3 - 4 * x) / 3, to: 2.8, kind: 'tek' },
+  { ad: '$\\dfrac{(x - 1)^2}{2} - 2$', g: (x) => ((x - 1) ** 2) / 2 - 2, to: 2.5, kind: '' },
+];
+/** Sağ yarı y ekseninden katlanır ya da orijin çevresinde yarım tur döner; sol yarıya oturursa simetri vardır. */
+function Katla({ s, set, go }) {
+  const { egri, mod, t } = s; const { g, to, kind } = FOLD[egri]; const fold = mod === 'kat'; const A = Math.PI * t; const [C, S] = [Math.cos(A), Math.sin(A)]; const at = (x) => (fold ? [x * C, g(x)] : [x * C - g(x) * S, x * S + g(x) * C]);
+  const half = (u) => range(0, 60).map((i) => { const x = (u * to * i) / 60; return [x, g(x)]; }); const done = t > 0.999; const fit = kind === (fold ? 'cift' : 'tek'); const c = done ? (fit ? 'ok' : 'bad') : 'warn'; const mark = to * 0.82; const [px, py] = at(mark);
+  return <>
+    <Plot equal x={[-6.6, 6.6]} y={[-4.3, 4.3]} xTickStep={1} yTickStep={1} xLabel="x" yLabel="y" ariaLabel={`Grafiğin sağ yarısı ${fold ? 'y ekseninden katlanıyor' : 'orijin çevresinde dönüyor'}: yüzde ${Math.round(t * 100)}${done ? (fit ? ', sol yarıya oturdu' : ', sol yarıya oturmadı') : ''}`} items={[
+      ...(fold ? [{ type: 'vline', x: 0, color: tone('purple'), width: 6, dashed: false }] : []), { type: 'poly', points: half(-1), color: 'blue', width: 7 }, { type: 'poly', points: half(1), color: 'blue', width: 2.2, dashed: true },
+      { type: 'poly', points: half(1).map(([x]) => at(x)), color: c, width: 3.6 }, { type: 'point', x: mark, y: g(mark), color: 'blue', r: 5 }, { type: 'point', x: px, y: py, color: c, r: 8 }, ...(fold ? [] : [{ type: 'point', x: 0, y: 0, color: tone('purple'), r: 8 }]),
+    ]} />
+    <Pills label="Grafik" value={egri} onChange={(v) => set({ egri: v, t: 0 })} options={FOLD.map(({ ad }, i) => [i, ad])} />
+    <Pills label="Hareket" value={mod} onChange={(v) => set({ mod: v, t: 0 })} options={[['kat', '$y$ ekseninden katla'], ['don', 'orijinde yarım tur döndür']]} />
+    <Range label="hareketin ne kadarı bitti" value={t} min={0} max={1} step={0.05} onChange={(v) => set({ t: v })} format={(v) => `%${Math.round(v * 100)}`} color="warn" />
+    <Tools><Act main onClick={() => go({ ...s, t: done ? 0 : 1 }, 1300)}>{done ? 'Geri al' : fold ? 'Katla' : 'Döndür'}</Act></Tools>
+    <Live color={c}>{!done ? `Sağ yarı ${fold ? '$y$ ekseninden katlanıyor' : 'orijin çevresinde dönüyor'}. Kalın mavi sol yarıya oturacak mı?` : fit ? `**Tam oturdu**: ${fold ? '$f(-x) = f(x)$, fonksiyon **çift**.' : '$f(-x) = -f(x)$, fonksiyon **tek**.'}` : `Oturmadı: fonksiyon ${fold ? 'çift' : 'tek'} **değil**.`}</Live>
+  </>;
+}
+
+export default { kaydir: Kaydir, ayna: Ayna, ger: Ger, otur: Otur, katla: Katla };

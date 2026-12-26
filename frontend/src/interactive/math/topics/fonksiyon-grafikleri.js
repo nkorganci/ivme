@@ -59,6 +59,7 @@ export default {
     isaret: { title: 'Kara ve deniz', initial: { x: -4, row: [0, 0, 0, 0] }, smooth: ['x'] },
     merdiven: { title: 'Doğrunun merdiveni', initial: { m: 1, n: 1, hedef: 'nokta' }, smooth: ['m', 'n'] },
     yaris: { title: 'Üç koşucu', initial: { mod: 'dikey', a: 1, k: 2 }, smooth: ['a', 'k'] },
+    kiris: { title: 'İki nokta, bir kiriş', initial: { a: 0, b: 3 }, smooth: ['a', 'b'] },
   },
   stops: [
     {

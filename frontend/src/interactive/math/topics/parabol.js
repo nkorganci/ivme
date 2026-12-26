@@ -30,6 +30,12 @@ export default {
     bicim: { title: 'Tek parabol, üç yazım', initial: { p: 1, q: 5, a: 1, tab: 'carpan' }, smooth: ['p', 'q'] },
     yaz: { title: 'Aileden birini seç', initial: { mod: 'kok', a: 1 }, smooth: ['a'] },
     bahce: { title: 'Duvar kenarındaki bahçe', initial: { x: 1 }, smooth: ['x'] },
+    pencere: { title: 'Pencereden bak', initial: { l: -1, r: 4 }, smooth: ['l', 'r'] },
+    kopru: { title: 'Köprüde tepeden ölç', initial: { tur: 'kemer', x: 2 }, smooth: ['x'] },
+    kose: { title: 'Köşesi eğride gezen dikdörtgen', initial: { tur: 'tek', t: 1 }, smooth: ['t'] },
+    dogru: { title: 'Doğruyu parabole yaklaştır', initial: { m: 2, n: 4 }, smooth: ['n'] },
+    iz: { title: 'Tepelerin izi', initial: { m: 0, iz: 0 }, smooth: ['m'] },
+    gelir: { title: 'Zam yap, geliri izle', initial: { x: 0 }, smooth: ['x'] },
   },
   stops: [
     {
