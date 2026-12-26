@@ -3,6 +3,7 @@
 // --tekrar: konu durakları yerine laboratuvar girişi ve tekrar sayfası gezilir (kartlar seçilen konulardan kurulur).
 // --cikmis: konulara bağlı bütün ÖSYM sorularının kaydı ve görseli yalnız okunarak, cevaplama ve çözüm akışı sahte cevap ucuyla sınanır.
 // --tipler: her soru tipi dört adımıyla gezilir (tanı, mantığı, birlikte çöz, sen çöz); cevaplar sahte uca gider.
+//   --metin eklenirse her film karesinin sözü sahnenin canlı cümlesiyle yan yana yazılır (çelişki okuması için).
 // --kodlar: tip dosyalarındaki her banka sorusu uygulamadaki soru listesinde var mı, yalnız okunarak denetlenir.
 // Her durakta tahmin → görev → bütün anlatım kareleri → kanca → soru gezilir; konsol hatası, yatay taşma,
 // sahneden taşan çizim, üst üste binen yazı ve ekranda ham kalan $ ya da ** aranır.
@@ -159,6 +160,8 @@ async function solveReal(where, wrongFirst = false) {
   await choose('C'); await clickText('Cevabımı kontrol et', '.mx-real'); await b.wait("document.querySelector('.mx-real .mx-feedback.ok')", 4000);
 }
 
+/** Film karesinin altında sahnenin söylediği canlı cümle; formüller kaynak yazımıyla. */
+const liveText = () => b.evalJs(`(() => { const e = document.querySelector('.mx-whygrid .mx-live')?.cloneNode(true); if (!e) return ''; for (const k of e.querySelectorAll('.katex')) k.replaceWith('$' + (k.querySelector('annotation')?.textContent ?? '') + '$'); return e.textContent.replace(/\\s+/g, ' ').trim(); })()`);
 /** Soru tipleri: atlas, hamle tablosu, bakışta tanı turu ve her tipin dört adımı. */
 async function typeTour() {
   await practiceFixture(b);
@@ -187,8 +190,10 @@ async function typeTour() {
         await picture(type.sample.code, '.mx-picture'); await inspect(`${at} tanı`);
         await click('.mx-guess button'); await pause(30); await inspect(`${at} hamle`); if (i < 2) await capture(`tip-${t.id}-${type.id}-1`);
         await clickText('Neden böyle?'); await b.wait("document.querySelector('.mx-spark')", 4000); await inspect(`${at} mantığı`);
+        const told = async (k) => { if (type.show && args.includes('--metin')) { if (k === 1) await pause(900); console.log(`film ${type.id} ${k} [${type.scene}] ${type.show[k - 1].say}\n     sahne: ${await liveText()}`); } };
+        await told(1);
         // Tipin kendi filmi varsa her karesi görülür.
-        for (let k = 1; k < (type.show?.length ?? 0); k += 1) { expect(await click('[aria-label="Sonraki kare"]'), `${at}: ${k + 1}. kare yok`); await pause(1100); await inspect(`${at} film ${k + 1}`); }
+        for (let k = 1; k < (type.show?.length ?? 0); k += 1) { expect(await click('[aria-label="Sonraki kare"]'), `${at}: ${k + 1}. kare yok`); await pause(1100); await inspect(`${at} film ${k + 1}`); await told(k + 1); }
         if (i < 2 || type.show) await capture(`tip-${t.id}-${type.id}-2`);
         await clickText('Birlikte çöz →'); await pause(40);
         for (let k = 0; k < type.sample.steps.length; k += 1) expect(await clickText(`(${k + 1}/${type.sample.steps.length})`), `${at}: ${k + 1}. adım açılmadı`);

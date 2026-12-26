@@ -10,6 +10,8 @@ export const common = (A, B) => A.flatMap(([a, b, l, h]) => B.map(([c, d, m, k])
 /** y = x² ile y = mx + n: Δ ve ortak noktaların apsisleri. */
 export const meet = ({ m, n }) => { const D = m * m + 4 * n; const r = Math.sqrt(Math.max(D, 0)); return { D, xs: D > 1e-9 ? [(m - r) / 2, (m + r) / 2] : D > -1e-9 ? [m / 2] : [] }; };
 export const PAIRS = [{ S: 7, P: 12 }, { S: 10, P: 21 }, { S: 8, P: 17 }];
+/** Uzun denklem alan, kısa denklem kenar (known); aranan öteki kenar (ask). Sonuncuda iki şerit birleşip kare olur. */
+export const AREAS = [{ long: 'x^2 - y^2 = 21', known: 'x + y', ask: 'x − y', P: 21 }, { long: 'x^2 + xy + 2x + 2y = 42', known: 'x + y', ask: 'x + 2', P: 42 }, { long: 'x^2 + xy = 28,\\ y^2 + xy = 21', ask: 'x + y', P: 49, top: 28 }];
 /** Satırlar: [x² katsayısı, y² katsayısı, sayı]. */
 export const ROWS = [[1, 2, 17], [3, 1, 31]];
 export const mix = ({ k1, k2 }) => ROWS[0].map((v, i) => k1 * v + k2 * ROWS[1][i]);
@@ -33,6 +35,7 @@ export default {
   scenes: {
     kesisim: { title: 'Doğru parabole kaç kez dokunur?', initial: { m: 2, n: 3 }, smooth: ['m', 'n'] },
     dikdortgen: { title: 'Toplamı sabit, çarpımı hedef', initial: { soru: 0, x: 1 } },
+    kenar: { title: 'Uzun denklem bir alandır', initial: { soru: 0, k: 1 } },
     yoket: { title: 'Satırları birleştir, harfi yok et', initial: { k1: 1, k2: 1 } },
     ortak: { title: 'İki şeridi üst üste koy', initial: { r: 0, t: 2, yon: '\\ge' } },
     bolge: { title: 'İki koşul, tek bölge', initial: { x: 4, y: -2, boya: 0 } },

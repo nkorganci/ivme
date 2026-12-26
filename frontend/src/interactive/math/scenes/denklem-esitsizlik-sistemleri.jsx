@@ -1,7 +1,7 @@
 import Plot from '../../kit/Plot.jsx';
 import { Axis, Handle, Line, Live, Pills, Stage, Stepper, Strip, T, Tile, Tools, say, scaleOf, soft, tone } from '../kit.jsx';
 import { coef, range, signed, tex } from '../make.js';
-import { FIRST, PAIRS, ROWS, above, bands, below, meet, mix } from '../topics/denklem-esitsizlik-sistemleri.js';
+import { AREAS, FIRST, PAIRS, ROWS, above, bands, below, meet, mix } from '../topics/denklem-esitsizlik-sistemleri.js';
 import { fac, setTex } from '../topics/ikinci-derece-esitsizlikler.js';
 
 const one = (v) => Number(v.toFixed(2));
@@ -33,6 +33,24 @@ function Dikdortgen({ s, set }) {
     <Pills label="Sistem" value={soru} onChange={(v) => set({ soru: v, x: 1 })} options={PAIRS.map((q, i) => [i, `$x + y = ${q.S},\\ xy = ${q.P}$`])} />
     <Tools><Stepper label="$x$" value={x} min={1} max={S - 1} onChange={(v) => set({ x: v })} color="blue" /></Tools>
     <Live color={c}>{hit ? `$(${x}, ${y})$ bir çözüm; $(${y}, ${x})$ de öyle. $t^2 - ${S}t + ${P} = 0$ denkleminin kökleri.` : S * S < 4 * P ? `$t^2 - ${S}t + ${P} = 0$ için $\\Delta = ${S * S - 4 * P}$. Alan en çok ${(S * S) / 4} olur; hedefe ulaşılmaz.` : `$${x} \\cdot ${y} = ${x * y}$. Hedef ${P}.`}</Live>
+  </>;
+}
+
+/** Uzun denklem dikdörtgenin alanı, kısa denklem bir kenarı; sıra ekleyerek öteki kenar aranır. */
+function Kenar({ s, set }) {
+  const { soru, k } = s; const { known, ask, P, top } = AREAS[soru]; const w = top ? k : 7; const area = w * k; const hit = area === P; const c = hit ? 'green' : 'navy';
+  const u = 26; const [x0, y0] = [58, 34]; const cell = (row) => (top && hit ? (row < top / k ? 'blue' : 'red') : c); const names = top ? [`x·(x + y) = ${top}`, `y·(x + y) = ${P - top}`] : [`${known} = 7`, `${ask} = ${k}`];
+  return <>
+    <Stage h={262} label={`Kenarları ${w} ve ${k} olan dikdörtgen, alanı ${area}, hedef ${P}`}>
+      {range(0, k - 1).flatMap((j) => range(0, w - 1).map((i) => <rect key={`${i}-${j}`} x={x0 + i * u} y={y0 + j * u} width={u - 2} height={u - 2} rx="4" fill={soft(cell(j), 34)} stroke={tone(cell(j))} strokeWidth="1.2" />))}
+      <Line from={[x0, y0 - 6]} to={[x0 + w * u - 2, y0 - 6]} color={top ? 'red' : 'blue'} width={6} /><T x={x0 + (w * u) / 2} y={y0 - 21} dy=".35em" size={16} bold color={top ? 'red' : 'blue'}>{w}</T>
+      <Line from={[x0 - 7, y0]} to={[x0 - 7, y0 + k * u - 2]} color="red" width={6} /><T x={26} y={y0 + (k * u) / 2} dy=".35em" size={17} bold color="red">{k}</T>
+      <Tile x={308} y={14} w={240} h={50} color="blue" label={names[0]} size={16} rx={11} /><Tile x={308} y={72} w={240} h={50} color="red" label={names[1]} size={16} rx={11} />
+      <Tile x={308} y={134} w={240} h={62} color={c} strong label={`${w} · ${k} = ${area}`} size={20} rx={13} /><Tile x={308} y={206} w={240} h={46} color="warn" label={`hedef alan ${P}`} size={16} rx={11} />
+    </Stage>
+    <Pills label="Uzun denklem" value={soru} onChange={(v) => set({ soru: v, k: 1 })} options={AREAS.map((q, i) => [i, `$${q.long}$`])} />
+    <Tools><Stepper label={`$${ask.replace('−', '-')}$`} value={k} min={1} max={8} onChange={(v) => set({ k: v })} color="red" /></Tools>
+    <Live color={c}>{hit ? ['$x + y = 7$ ve $x - y = 3$. Topla: $2x = 10$, $x = 5$, $y = 2$.', '$x + 2 = 6$: $x = 4$. $x + y = 7$: $y = 3$.', '$x + y = 7$. Mavi 28 karo 4 sıra: $x = 4$. Kırmızı 21 karo 3 sıra: $y = 3$.'][soru] : `$${w} \\cdot ${k} = ${area}$. Hedef ${P}: kenarı ${area < P ? 'uzat' : 'kısalt'}.`}</Live>
   </>;
 }
 
@@ -82,4 +100,4 @@ function Bolge({ s, set }) {
   </>;
 }
 
-export default { kesisim: Kesisim, dikdortgen: Dikdortgen, yoket: Yoket, ortak: Ortak, bolge: Bolge };
+export default { kesisim: Kesisim, dikdortgen: Dikdortgen, kenar: Kenar, yoket: Yoket, ortak: Ortak, bolge: Bolge };
