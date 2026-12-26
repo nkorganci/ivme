@@ -121,12 +121,13 @@ export function statements(rng, { stem, items, ask = 'ifadelerinden hangileri **
   const roman = ['I', 'II', 'III'];
   const key = items.map(([, ok], i) => (ok ? i + 1 : '')).join('');
   if (!SETS[key]) throw new Error('Öncüllü soruda en az bir doğru gerekir');
+  const wrong = ask.includes('her zaman') ? 'her zaman doğru değildir' : 'yanlıştır';
   const others = shuffle(rng, Object.keys(SETS).filter((k) => k !== key)).slice(0, 4);
   const order = Object.keys(SETS).filter((k) => k === key || others.includes(k))
     .sort((a, b) => a.length - b.length || Number(a) - Number(b));
   const note = (k) => items.map(([, ok, why], i) => {
     const chosen = k.includes(String(i + 1));
-    return chosen === ok ? null : `${roman[i]} ${ok ? 'doğrudur' : 'her zaman doğru değildir'}: ${why}`;
+    return chosen === ok ? null : `${roman[i]} ${ok ? 'doğrudur' : wrong}: ${why}`;
   }).filter(Boolean).join(' ');
   return {
     stem, ask, first, figure, lab, data, value: SETS[key], truth: items.map(([, ok]) => ok),

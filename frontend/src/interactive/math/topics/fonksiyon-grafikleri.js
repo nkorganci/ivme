@@ -364,5 +364,7 @@ export default {
     { code: 'TYT-0787', stop: 'oku', first: '$f(a) = f(b) = f(c)$: $f$’yi üç yerde kesen yatay bir çizgi çek. Soldan sağa kesişimler $a$, $b$, $c$.' },
     { code: 'TYT-0790', stop: 'karsilastir', first: 'Önce renkleri eşle: $x = 1$’de buluşan ikisi $f$ ile $g$, üçüncüsü $h$.' },
     { code: 'TYT-0789', stop: 'karsilastir', first: 'Çarpım negatifse iki fark ters işaretli: $x = 1$’de $f$ ötekilerin **arasında**.' },
+    { code: 'AYT_Sayisal-0074', first: 'Her eşitsizlik bir bölgedir: dikey çizgide üç grafiğin sırasına bak.', steps: ['$a$: en üstte $g$, ortada $f$, altta $y = x$. En soldaki bölge.', '$c$: en üstte $f$, sonra $g$, altta $y = x$. $f$ ile $g$’nin kesişiminden hemen sonraki bölge.', '$b$: üstte $f$, ortada $y = x$, altta $g$. $g$’nin $y = x$ doğrusunun altına indiği bölge.', '$a < c < b$.'] },
+    { code: 'AYT_Sayisal-0078', first: 'Önce azalanı bul: $f(a) < f(b)$ ve $h(a) < h(b)$ olduğundan $f$ ile $h$ artıyor, azalan siyah doğru $g$.', steps: ['$g(a) < h(a)$ ve $f(b) < g(b)$: $a$’da siyah $h$’nin altında, $b$’de $f$’nin üstünde.', '$h$ kırmızı, $f$ mavi ise: siyah kırmızının altına 2’den sonra iner, mavinin üstünde 3’e kadar kalır. $2 < a < b < 3$.', 'Tersi olsaydı $a > 3$ ve $b < 2$ gerekirdi; $a < b$ ile çelişir.', '$a + b$, 4 ile 6 arasında: 5.'] },
   ],
 };

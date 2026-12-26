@@ -12,14 +12,19 @@ const SETS = { '100': 'Yalnız I', '010': 'Yalnız II', '001': 'Yalnız III', '1
 /** Öncüllerin doğruluk değerlerinden şık metni. */
 const roman = (truth) => SETS[truth.map((t) => (t ? 1 : 0)).join('')];
 
-/** Basit KaTeX aritmetiği: \cdot, üs, örtük çarpma, iç içe \sqrt ve \dfrac, baştaki eksi. */
-export function evalTex(tex, vars = {}) {
+/** KaTeX aritmetiğini JS ifadesine çevirir: \cdot, üs, örtük çarpma, iç içe \sqrt ve \dfrac, baştaki eksi. */
+function toJs(tex) {
   let js = tex.replace(/\{,\}/g, '.').replace(/\\cdot/g, '*').replace(/\\div/g, '/').replace(/\\left|\\right/g, '').replace(/\^\{([^{}]+)\}/g, '**($1)').replace(/\^(\w)/g, '**($1)');
   for (let old = ''; old !== js;) { old = js; js = js.replace(/\\sqrt\{([^{}]+)\}/g, '§($1)').replace(/\\d?frac\{([^{}]+)\}\{([^{}]+)\}/g, '(($1)/($2))'); }
-  js = js.replace(/(\d|[a-z)])\s*(?=[a-z(§])/g, '$1*').replace(/(^|\()\s*-/g, (_, open) => `${open}0-`);
-  js = js.replace(/[a-z]+/gi, (name) => (name in vars ? `(${vars[name]})` : name)).replace(/§/g, 'Math.sqrt');
+  return js.replace(/(\d|[a-z)])\s*(?=[a-z(§])/g, '$1*').replace(/(^|\()\s*-/g, (_, open) => `${open}0-`);
+}
+/** Basit KaTeX aritmetiğini verilen harf değerleriyle hesaplar. */
+export function evalTex(tex, vars = {}) {
+  const js = toJs(tex).replace(/[a-z]+/gi, (name) => (name in vars ? `(${vars[name]})` : name)).replace(/§/g, 'Math.sqrt');
   return Function('Math', `return (${js});`)(Math);
 }
+/** Aynı ifadeyi çok sayıda değerle hesaplamak için bir kez derler: compileTex('x^2 + m', ['x', 'm'])(3, 1). */
+export const compileTex = (tex, names) => Function('Math', ...names, `return (${toJs(tex).replace(/§/g, 'Math.sqrt')});`).bind(null, Math);
 
 const NUMBER_KIND = {
   '$\\sqrt{2}$': 'I', '$\\sqrt{5}$': 'I', '$\\pi$': 'I', '$\\sqrt{12}$': 'I', '$2+\\sqrt{3}$': 'I', '$\\dfrac{3}{5}$': 0.6, '$-0{,}25$': -0.25, '$0{,}\\overline{3}$': 1 / 3, '$-\\dfrac{7}{4}$': -1.75, '$\\sqrt{\\dfrac{4}{9}}$': 2 / 3,

@@ -326,5 +326,7 @@ export default {
     { code: 'TYT-0785', stop: 'zincir', first: '$f(2) = 1$ belli. $f(g(f(2)))$ ifadesini iki yoldan hesapla.' },
     { code: 'TYT-0783', stop: 'grafik', first: '$a$ 0 ile 1 arasında: önce $g(a)$ ve $f(a)$ hangi iki sayının arasında, grafikten oku.' },
     { code: 'TYT-0791', stop: 'grafik', first: '$f(g(1)) = f(h(1))$: üç doğrudan ikisi $x = 1$’de buluşuyor, onlar $g$ ile $h$.' },
+    { code: 'AYT_Sayisal-0073', stop: 'zincir', first: 'İçteki değerler grafikte belli: $g(1) = 5$, $h(1) = 4$. Eşitsizliği yeniden yaz.', steps: ['Verilen: $f(5) < f(4) < g(4)$.', '$f(5) < f(4)$: $f$, 3 ile 6 arasında azalan. III artıyor; $f$ ya I ya II.', '$f(4) < g(4)$: $x = 4$’te $g$, $f$’nin üstünde. Öyleyse $g$ I, $f$ II, kalan $h$ III.', '$g - f - h$.'] },
+    { code: 'AYT_Sayisal-0072', first: 'En dıştan geriye yürü: $f(u)$ en büyük değerini hangi $u$’da alıyor?', steps: ['$f$’nin en büyük değeri 5; onu 1 ile 2 arasında bir $u$’da alıyor. $f(f(a)) = u$ olmalı.', '$f(v) = u$: değer 1 ile 2 arasındaysa grafikte $v$, 3 ile 4 arasında.', '$f(a) = v$: değer 3 ile 4 arasındaysa grafikte $a$, 2 ile 3 arasında.', '$a \\in (2, 3)$.'] },
   ],
 };

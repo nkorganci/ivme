@@ -145,6 +145,17 @@ export function Axis({ map, min, max, y, step = 1, labels = true, format = say, 
   </g>;
 }
 
+/** Sayı doğrusunda çözüm şeridi. runs: [alt, üst, alt kapalı, üst kapalı]; dolu uç dahil, boş uç hariç. */
+export function Strip({ map, min, max, y, runs, color = 'warn', width = 10, r = 9 }) {
+  const ends = runs.flatMap(([a, b, l, h]) => [[a, l], [b, h]]).filter(([v]) => v > min && v < max);
+  return <g><Line from={[map(min), y]} to={[map(max), y]} color="line" width={3} />
+    {runs.map(([a, b], i) => Math.max(a, min) < Math.min(b, max) && <Line key={i} from={[map(Math.max(a, min)), y]} to={[map(Math.min(b, max)), y]} color={color} width={width} />)}
+    {ends.map(([v, full], i) => <Dot key={i} x={map(v)} y={y} r={r} color={color} hollow={!full} />)}</g>;
+}
+/** Aynı şeridin Plot için x ekseni üstündeki karşılığı. */
+export const onAxis = (runs, [lo, hi], color = 'warn') => [...runs.filter(([a, b]) => a !== b).map(([a, b]) => ({ type: 'segment', from: [Math.max(a, lo), 0], to: [Math.min(b, hi), 0], color, width: 8 })),
+  ...runs.flatMap(([a, b, l, h]) => [[a, l], [b, h]]).filter(([v]) => Number.isFinite(v)).map(([v, full]) => ({ type: 'point', x: v, y: 0, color, r: 7, hollow: !full }))];
+
 /** Sürüklenebilir tutamaç: fare, dokunma ve ok tuşları. onMove([x, y]) sahne koordinatı alır. */
 export function Handle({ x, y, onMove, onStep, label, now, min, max, text, color = 'navy', r = 11, children }) {
   const active = useRef(false);
