@@ -1,5 +1,10 @@
 {
-  "birinci-derece-denklemler": [15, 176],
-  "esitsizlikler": [16, 125],
-  "mutlak-deger": [17, 151]
+  "birinci-derece-denklemler": [15, 187],
+  "esitsizlikler": [16, 140],
+  "koklu-ifadeler": [17, 155],
+  "mutlak-deger": [17, 166],
+  "rasyonel-sayilar": [14, 71],
+  "sayi-basamaklari": [15, 106],
+  "temel-kavramlar": [18, 218],
+  "uslu-ifadeler": [20, 167]
 }
