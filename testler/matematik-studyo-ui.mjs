@@ -186,7 +186,10 @@ async function typeTour() {
         await b.goto(`${topicPath(t.id)}?bolum=kalip&tip=${type.id}`); await b.wait("document.querySelector('.mx-typepage .mx-guess button')");
         await picture(type.sample.code, '.mx-picture'); await inspect(`${at} tanı`);
         await click('.mx-guess button'); await pause(30); await inspect(`${at} hamle`); if (i < 2) await capture(`tip-${t.id}-${type.id}-1`);
-        await clickText('Neden böyle?'); await b.wait("document.querySelector('.mx-spark')", 4000); await inspect(`${at} mantığı`); if (i < 2) await capture(`tip-${t.id}-${type.id}-2`);
+        await clickText('Neden böyle?'); await b.wait("document.querySelector('.mx-spark')", 4000); await inspect(`${at} mantığı`);
+        // Tipin kendi filmi varsa her karesi görülür.
+        for (let k = 1; k < (type.show?.length ?? 0); k += 1) { expect(await click('[aria-label="Sonraki kare"]'), `${at}: ${k + 1}. kare yok`); await pause(1100); await inspect(`${at} film ${k + 1}`); }
+        if (i < 2 || type.show) await capture(`tip-${t.id}-${type.id}-2`);
         await clickText('Birlikte çöz →'); await pause(40);
         for (let k = 0; k < type.sample.steps.length; k += 1) expect(await clickText(`(${k + 1}/${type.sample.steps.length})`), `${at}: ${k + 1}. adım açılmadı`);
         expect(await count('.mx-solution li') === type.sample.steps.length, `${at}: adım sayısı`); await inspect(`${at} birlikte`); if (i < 2) await capture(`tip-${t.id}-${type.id}-3`);

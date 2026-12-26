@@ -28,19 +28,21 @@ function Yol({ s, set, go }) {
   </>;
 }
 
-/** İki araç aynı yolu iki uçtan yer. */
+/** İki araç aynı yolu iki uçtan yer; buluştuktan sonra birbirini geçip uzaklaşırlar. */
 function Karsi({ s, set, go }) {
-  const { a, b } = s; const T0 = 360 / (a + b); const t = Math.min(s.t, T0); const W = 448; const u = W / 360; const x0 = 56; const [p, q] = [a * t, b * t]; const left = 360 - p - q; const met = left < 0.01;
+  const { a, b } = s; const T0 = 360 / (a + b); const t = Math.min(s.t, 360 / Math.max(a, b)); const W = 448; const u = W / 360; const x0 = 56; const [p, q] = [a * t, b * t];
+  const left = Math.abs(360 - p - q); const met = left < 0.01; const past = !met && t > T0; const red = x0 + W - q * u;
   return <>
     <Stage h={200} label={`${say(nice(t))} saat sonra arada ${say(nice(left))} km`}>
-      <T x={280} y={30} size={18} bold>{say(nice(t))} saat: {met ? <tspan fill={tone('green')}>karşılaştılar ✓</tspan> : `arada ${say(nice(left))} km`}</T>
-      <Car x={x0 + p * u} y={98} color="blue" /><Car x={x0 + W - q * u} y={98} color="red" flip />
-      <rect x={x0} y={100} width={W} height={30} rx="4" fill={soft('slate', 14)} /><rect x={x0} y={100} width={p * u} height={30} rx="4" fill={tone('blue')} /><rect x={x0 + W - q * u} y={100} width={q * u} height={30} rx="4" fill={tone('red')} />
-      <T x={280} y={154} dy=".6em" size={17} bold><tspan fill={tone('blue')}>{say(nice(p))} km</tspan> + <tspan fill={tone('red')}>{say(nice(q))} km</tspan>{met ? ' = 360 km' : ''}</T>
+      <T x={280} y={30} size={18} bold>{say(nice(t))} saat: {met ? <tspan fill={tone('green')}>karşılaştılar ✓</tspan> : `${past ? 'geçtiler, ' : ''}arada ${say(nice(left))} km`}</T>
+      <Car x={x0 + p * u} y={98} color="blue" /><Car x={red} y={98} color="red" flip />
+      <rect x={x0} y={100} width={W} height={30} rx="4" fill={soft('slate', 14)} /><rect x={x0} y={100} width={past ? red - x0 : p * u} height={30} rx="4" fill={tone('blue')} /><rect x={red} y={100} width={q * u} height={30} rx="4" fill={tone('red')} />
+      {past && <rect x={red} y={100} width={x0 + p * u - red} height={15} fill={tone('blue')} />}
+      <T x={280} y={154} dy=".6em" size={17} bold><tspan fill={tone('blue')}>{say(nice(p))} km</tspan> + <tspan fill={tone('red')}>{say(nice(q))} km</tspan>{met ? ' = 360 km' : past ? ` = 360 + ${say(nice(left))} km` : ''}</T>
     </Stage>
     <Tools><Stepper label="Mavi (km/sa)" color="blue" value={a} min={30} max={100} step={10} onChange={(v) => set({ a: v, t: 0 })} /><Stepper label="Kırmızı (km/sa)" color="red" value={b} min={30} max={100} step={10} onChange={(v) => set({ b: v, t: 0 })} /></Tools>
     <Range label="Geçen süre (saat)" value={nice(t)} min={0} max={6} step={0.25} onChange={(v) => set({ t: v })} />
-    <Tools><Act main disabled={met} onClick={() => go({ ...s, t: T0 }, 2400)}>Karşılaşana kadar yürüt</Act></Tools>
+    <Tools><Act main disabled={t > T0 - EPS} onClick={() => go({ ...s, t: T0 }, 2400)}>Karşılaşana kadar yürüt</Act></Tools>
     <Live color="navy">{`Ara saatte $${a} + ${b} = ${a + b}$ km kapanır: $360 \\div ${a + b} ${Math.abs(nice(T0) - T0) < 1e-9 ? '=' : '\\approx'} ${tex(nice(T0))}$ saat.`}</Live>
   </>;
 }
@@ -66,7 +68,8 @@ function Ortalama({ s, set }) {
   return <>
     <Stage h={252} label={`Gidiş ${p}, dönüş ${q}, ortalama ${say(nice(avg))}`}>
       <T x={280} y={24} size={17} bold color="green">ortalama {nice(avg) === avg ? '' : '≈ '}{say(nice(avg))} km/sa</T>
-      <Tile x={x0} y={base - p * k} w={w1 - 2} h={p * k} rx={2} color="blue" label={p} size={18} /><Tile x={x0 + w1} y={base - q * k} w={w2 - 2} h={q * k} rx={2} color="red" label={q} size={18} />
+      <Tile x={x0} y={base - p * k} w={w1 - 2} h={p * k} rx={2} color="blue" /><Tile x={x0 + w1} y={base - q * k} w={w2 - 2} h={q * k} rx={2} color="red" />
+      <T x={x0 + w1 / 2} y={base - 18} size={18} bold color="blue" className="mid">{p}</T><T x={x0 + w1 + w2 / 2} y={base - 18} size={18} bold color="red" className="mid">{q}</T>
       <Line from={[x0 - 8, base - avg * k]} to={[x0 + w1 + w2 + 8, base - avg * k]} color="green" width={3.4} dashed />
       <Line from={[x0 - 10, base]} to={[x0 + 12 * u + 6, base]} width={2} />
       <T x={x0 + w1 / 2} y={base + 12} dy=".85em" size={15} bold color="blue">{say(nice(t1))} sa</T><T x={x0 + w1 + w2 / 2} y={base + 12} dy=".85em" size={15} bold color="red">{say(nice(t2))} sa</T>
