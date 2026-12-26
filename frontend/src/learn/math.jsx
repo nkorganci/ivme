@@ -64,8 +64,16 @@ export function MathText({ text, className = '' }) {
   return <span className={className}>{out}</span>;
 }
 
+const BASE = '<span class="katex-base">';
 /** Satır sonunda ekinden ayrılmayacak formül: kısa ya da KaTeX'in zaten bölmediği tek parça. */
-const compact = (tex) => tex.length <= 14 || (renderTex(tex, false) ?? '').split('class="katex-base"').length < 3;
+const compact = (tex) => tex.length <= 14 || (renderTex(tex, false) ?? '').split(BASE).length < 3;
+/** Uzun formülün [başı, son parçası]: bitişik ek ya da noktalama yalnız son parçaya yapışır, formül yine satır sonunda bölünebilir. */
+function lastPart(tex) {
+  const html = renderTex(tex, false);
+  const at = html.lastIndexOf(BASE);
+  return [`${html.slice(0, at)}</span></span>`, `<span class="katex"><span class="katex-html" aria-hidden="true">${html.slice(at)}`]
+    .map((part) => <span key={part.length} className="lr-math" dangerouslySetInnerHTML={{ __html: part }} />);
+}
 
 function mathRun(value, keyBase) {
   const out = [];
@@ -76,8 +84,10 @@ function mathRun(value, keyBase) {
     const formula = <Tex key={`${keyBase}m${i}`} tex={match[1] ?? match[2]} display={!!match[1]} />;
     last = match.index + match[0].length;
     // Formüle bitişik ek ya da noktalama ($A$’nın, $x$,) alt satıra tek başına düşmez.
-    const tail = match[2] && compact(match[2]) ? value.slice(last).match(/^[^\s$*`]+/)?.[0] ?? '' : '';
-    out.push(tail ? <span key={`${keyBase}g${i}`} style={{ whiteSpace: 'nowrap' }}>{formula}{tail}</span> : formula);
+    const tail = match[2] ? value.slice(last).match(/^[^\s$*`]+/)?.[0] ?? '' : '';
+    const [head, end] = tail && !compact(match[2]) ? lastPart(match[2]) : [null, formula];
+    if (head) out.push(<Fragment key={`${keyBase}h${i}`}>{head}</Fragment>);
+    out.push(tail ? <span key={`${keyBase}g${i}`} style={{ whiteSpace: 'nowrap' }}>{end}{tail}</span> : formula);
     last += tail.length;
     i += 1;
   }

@@ -113,7 +113,7 @@ function Cit({ s, set, go }) {
   const bw = Math.min(30, 236 / list.length);
   const ty = 236;
   return <>
-    <Stage h={268} label="Dikdörtgen ve seçenek çubukları">
+    <Stage h={284} label="Dikdörtgen ve seçenek çubukları">
       <rect x={24} y={ty - h} width={w} height={h} rx="3" fill={soft('green', 26)} stroke={tone('green')} strokeWidth="2.6" />
       <Span from={24} to={24 + w} y={ty + 6} below label={say1(na)} color="ink" />
       <T x={24 + w + 10} y={ty - h / 2 + 5} size={14} anchor="start" bold>{say1(nb)}</T>

@@ -180,16 +180,18 @@ export function Handle({ x, y, onMove, onStep, label, now, min, max, text, color
 }
 
 // ---------- Sahne altındaki denetimler ----------
+/** Ekran okuyucu için formül işaretsiz etiket. */
+const spoken = (label) => (typeof label === 'string' ? label.replace(/\$/g, '') : undefined);
 export const Tools = ({ children }) => <div className="mx-tools">{children}</div>;
 
 /** − değer + */
 export function Stepper({ label, value, onChange, min = 0, max = 10, step = 1, format = say, color }) {
   const go = (d) => onChange(clamp(Number((value + d * step).toFixed(6)), min, max));
-  return <div className="mx-stepper" style={color ? { '--tone': tone(color) } : undefined} role="group" aria-label={typeof label === 'string' ? label : undefined}>
+  return <div className="mx-stepper" style={color ? { '--tone': tone(color) } : undefined} role="group" aria-label={spoken(label)}>
     <span className="mx-stepper-label"><MathText text={label} /></span>
-    <button type="button" onClick={() => go(-1)} disabled={value <= min} aria-label={`${label} azalt`}>−</button>
+    <button type="button" onClick={() => go(-1)} disabled={value <= min} aria-label={`${spoken(label)} azalt`}>−</button>
     <output><MathText text={String(format(value))} /></output>
-    <button type="button" onClick={() => go(1)} disabled={value >= max} aria-label={`${label} artır`}>+</button>
+    <button type="button" onClick={() => go(1)} disabled={value >= max} aria-label={`${spoken(label)} artır`}>+</button>
   </div>;
 }
 
@@ -203,7 +205,7 @@ export function Range({ label, value, onChange, min, max, step = 1, format = say
 }
 
 export function Pills({ label, options, value, onChange }) {
-  return <div className="mx-pills" role="group" aria-label={label}>{label && <span className="mx-pills-label">{label}</span>}
+  return <div className="mx-pills" role="group" aria-label={spoken(label)}>{label && <span className="mx-pills-label"><MathText text={label} /></span>}
     {options.map((o) => { const [v, text] = Array.isArray(o) ? o : [o, say(o)]; return <button key={String(v)} type="button" aria-pressed={v === value} onClick={() => onChange(v)}><MathText text={text} /></button>; })}</div>;
 }
 

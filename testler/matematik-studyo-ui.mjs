@@ -1,7 +1,7 @@
 // Matematik laboratuvarı arayüz turu (gerçek uygulama, yalnız okuma; öğrenci cevabı göndermez).
 // Kullanım: node testler/matematik-studyo-ui.mjs [konu …] [--mobil] [--ekran=klasör] [--parca=1/4]
 // Her durakta tahmin → görev → bütün anlatım kareleri → kanca → soru gezilir; konsol hatası, yatay taşma,
-// sahneden taşan çizim ve üst üste binen yazı aranır.
+// sahneden taşan çizim, üst üste binen yazı ve ekranda ham kalan $ ya da ** aranır.
 import fs from 'node:fs';
 import { join } from 'node:path';
 import { READY, topicPath } from '../frontend/src/interactive/math/catalog.js';
@@ -24,6 +24,10 @@ const LAYOUT = `(() => {
   const out = [];
   const doc = document.documentElement;
   if (doc.scrollWidth - doc.clientWidth > 1) out.push('yatay taşma ' + (doc.scrollWidth - doc.clientWidth));
+  // Çizilmemiş formül ya da kalın yazı işareti ekranda ham kalmasın.
+  const walk = document.createTreeWalker(document.querySelector('.mx') ?? document.body, NodeFilter.SHOW_TEXT);
+  while (walk.nextNode()) { const e = walk.currentNode.parentElement; if (/[$]|[*][*]/.test(walk.currentNode.data) && !e.closest('.katex, style, script')) { out.push('ham işaret: ' + walk.currentNode.data.trim().slice(0, 40)); break; } }
+  const spoken = document.querySelector('.mx [aria-label*="$"]'); if (spoken) out.push('ham işaret (aria-label): ' + spoken.getAttribute('aria-label').slice(0, 40));
   for (const svg of [...document.querySelectorAll('.mx-bench svg, .mx-figure')].filter((x) => !x.closest('.katex'))) {
     const box = svg.getBoundingClientRect(); if (!box.width) continue;
     const seen = (e) => { for (let n = e; n && n !== svg; n = n.parentElement) { const c = getComputedStyle(n); if (Number(c.opacity) < 0.05 || c.display === 'none' || c.visibility === 'hidden') return false; } return true; };
