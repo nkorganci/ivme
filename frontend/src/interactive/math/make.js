@@ -83,6 +83,30 @@ export const polyAt = (c, x) => c.reduceRight((sum, k) => sum * x + k, 0);
 /** Polinomda x yerine sayı koymanın açık yazımı: plug([5, -4, 6], -2) → 24 + 8 + 5 = 37 (KaTeX için). */
 export const plug = (c, x) => { const terms = c.map((k, i) => k * x ** i).reverse().filter(Boolean); return `${terms.length > 1 ? `${terms.map((v, i) => (i ? signed(v) : tex(v))).join(' ')} = ` : ''}${tex(polyAt(c, x))}`; };
 
+/**
+ * Grafikteki eğri adlarının yeri: [{ h, text, color }] → Plot metinleri. Ad kendi eğrisinin yanında durur; 320 px genişlikte bile
+ * şeklin içinde, eksen yazılarından, öbür eğriden ve öbür addan en uzak kalan nokta seçilir. height Plot'a verilen yüksekliktir.
+ */
+export function curveNames(curves, { x: [x0, x1], y: [y0, y1], height = 320 }) {
+  const [W, H] = [266, height * 0.62 - 40]; const X = (v) => ((v - x0) / (x1 - x0)) * W; const Y = (v) => ((y1 - v) / (y1 - y0)) * H;
+  const lines = curves.map(({ h }) => range(0, 300).map((i) => { const v = x0 + ((x1 - x0) * i) / 300; return [X(v), Y(h(v))]; }));
+  const off = (v, low, high) => Math.max(low - v, v - high); const names = [];
+  return curves.map(({ h, text, color }, own) => {
+    let best = { score: -Infinity };
+    for (const i of range(1, 47)) for (const [dx, dy] of [[0, -13], [0, 13], [12, 0], [-12, 0]]) {
+      const v = x0 + ((x1 - x0) * i) / 48; const [cx, cy] = [X(v) + dx, Y(h(v)) + dy];
+      const score = Math.min(cx - 7, W - 7 - cx, cy - 8, H - 8 - cy,
+        off(cx, X(0) - 24, X(0) + 3) - 6, off(cy, Y(0) - 2, Y(0) + 20) - 8,
+        Math.max(off(cx, X(0), X(0) + 16), off(cy, 0, 16)) - 7, Math.max(off(cx, W - 12, W), off(cy, Y(0) - 18, Y(0))) - 7,
+        ...names.map(([a, b]) => Math.max(Math.abs(a - cx) - 12, Math.abs(b - cy) - 15)),
+        ...lines.map((line, k) => Math.min(...line.map(([a, b]) => Math.hypot(a - cx, b - cy))) - (k === own ? 7 : 10)));
+      if (score > best.score + 1e-9) best = { score, at: [cx, cy], item: { type: 'text', x: v, y: h(v), text, color, anchor: 'middle', dx, dy: dy + 4.5 } };
+    }
+    names.push(best.at);
+    return best.item;
+  });
+}
+
 const keyOf = (v) => {
   const n = numeric(v);
   return Number.isNaN(n) ? String(v) : `#${n.toFixed(9)}`;

@@ -269,12 +269,12 @@ export default {
   real: [
     { code: 'TYT-0701', stop: 'sabit-k', first: 'Gittiği $k$, gitmediği $2k$. Gezilen 12 müze bir gruptan öbürüne geçer.' },
     { code: 'TYT-0723', stop: 'sabit-k', first: 'Adet oranını $3k$ ve $2k$ yaz; kütle = adet · bir tanesinin kütlesi.' },
-    { code: 'TYT-0652', stop: 'dogru', first: 'İki çift ver: birim artış sabit mi, oran sabit mi?' },
+    { code: 'TYT-0652', stop: 'dogru', first: 'İki çift ver: birim artış sabit mi, oran sabit mi?', steps: ['A standardı $46 - 34 = 12$ artarken B standardı $13 - 7 = 6$ artıyor: B’deki 1, A’da 2 demek.', '$11{,}5 - 7 = 4{,}5$; A’da $4{,}5 \\cdot 2 = 9$.', '$34 + 9 = 43$.'] },
     { code: 'TYT-0740', stop: 'dogru', first: 'Aidat iki parçanın toplamı: biri alanla, biri katla orantılı.' },
-    { code: 'TYT-0715', stop: 'ters', first: 'Toplam ücret aynıysa kişi sayısı ile bilet fiyatı ters orantılıdır.' },
+    { code: 'TYT-0715', stop: 'ters', first: 'Toplam ücret aynıysa kişi sayısı ile bilet fiyatı ters orantılıdır.', steps: ['Uçak: $108 : 6 = 18$ kişi.', 'Uçak ücreti trenin $\\dfrac{750}{300} = \\dfrac{5}{2}$ katı. Toplam aynı, tren yolcusu da $\\dfrac{5}{2}$ kat: $18 \\cdot \\dfrac{5}{2} = 45$.', '$45 + 108 + 18 = 171$.'] },
     { code: 'TYT-0680', stop: 'paylastirma', first: 'Kutuları $3k$, $4k$, $6k$ yaz; toplamdan $k$’yi bul.' },
-    { code: 'TYT-0707', stop: 'paylastirma', first: 'İlk iki sefer $4k$ ve $5k$; üçüncüyü toplamdan çıkar.' },
-    { code: 'TYT-0702', first: 'İlk imalathanenin tarif oranını bul; ikincide hangi malzeme önce biter?' },
-    { code: 'TYT-0726', first: 'Bir sütundaki fayans sayılarını kullan; alan oranından sütun sayılarına geç.' },
+    { code: 'TYT-0707', stop: 'paylastirma', first: 'İlk iki sefer $4k$ ve $5k$; üçüncüyü toplamdan çıkar.', steps: ['İlk iki sefer $4k$ ve $5k$. $4k \\ge 20$ ve $5k \\le 35$: $k$ 5, 6 ya da 7.', 'Üçüncü sefer $91 - 9k$: 46, 37 ya da 28.', 'En fazla 35 yolcu olabilir: $k = 7$, üçüncü sefer 28.'] },
+    { code: 'TYT-0702', first: 'İlk imalathanenin tarif oranını bul; ikincide hangi malzeme önce biter?', steps: ['Birincide kullanılan şeker $21 - 9 = 12$ kg, fındık 42 kg. Oran $12 : 42 = 2 : 7$.', 'İkincide şeker bitiyor: 16 kg şekere $16 \\cdot \\dfrac{7}{2} = 56$ kg fındık gerekir.', '$64 - 56 = 8$ kg.'] },
+    { code: 'TYT-0726', first: 'Bir sıradaki fayans sayılarını kullan; alan oranından sıra sayılarına geç.', steps: ['Bir sarı sırada 4, bir mavi sırada 6 fayans var. Sarı sıra $s$, mavi sıra $m$ tane olsun.', 'Fayanslar özdeş, alan oranı adet oranıdır: $\\dfrac{4s}{6m} = \\dfrac{3}{4}$, $\\dfrac{s}{m} = \\dfrac{9}{8}$.', 'Sıralar birer birer değişiyor ve sarıyla başlıyor, fark en çok 1: $s = 9$, $m = 8$.', '$9 \\cdot 4 + 8 \\cdot 6 = 36 + 48 = 84$.'] },
   ],
 };

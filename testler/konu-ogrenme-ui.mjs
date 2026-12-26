@@ -18,7 +18,7 @@ import { runLaboratory } from './matematik-laboratuvari-ui.mjs';
 
 const ROOT = fileURLToPath(new URL('..', import.meta.url));
 const dist = process.env.IVME_TEST_DIST ? resolve(process.env.IVME_TEST_DIST) : join(ROOT, 'frontend/dist');
-const out = join(ROOT, 'veri/ui-denetim/konu-ogrenme');
+const out = process.env.IVME_UI_OUTPUT_DIR ? resolve(process.env.IVME_UI_OUTPUT_DIR) : join(ROOT, 'veri/ui-denetim/konu-ogrenme');
 mkdirSync(out, { recursive: true });
 const live = process.argv.includes('--live');
 const laboratoryOnly = process.argv.includes('--laboratuvar');

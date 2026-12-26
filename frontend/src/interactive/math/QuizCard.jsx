@@ -15,8 +15,8 @@ export function Stem({ q }) {
 }
 
 /** Her açılışta yeni sayılarla kurulan soru. İki deneme vardır; yanlış şık kendi hatasını söyler. */
-export default function QuizCard({ make, hint, onResult, onLab, onNext, nextLabel, eyebrow = 'Kendin çöz' }) {
-  const [seed, setSeed] = useState(newSeed);
+export default function QuizCard({ make, hint, seed: start, onResult, onLab, onNext, nextLabel, eyebrow = 'Kendin çöz' }) {
+  const [seed, setSeed] = useState(() => start ?? newSeed());
   const [picks, setPicks] = useState([]);
   const [helped, setHelped] = useState(false);
   const q = useMemo(() => make(rngFrom(seed)), [make, seed]);

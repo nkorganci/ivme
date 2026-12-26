@@ -1,10 +1,15 @@
 // Matematik laboratuvarı arayüz turu (gerçek uygulama, yalnız okuma; öğrenci cevabı göndermez).
-// Kullanım: node testler/matematik-studyo-ui.mjs [konu …] [--mobil] [--ekran=klasör] [--parca=1/4]
+// Kullanım: node testler/matematik-studyo-ui.mjs [konu …] [--tekrar | --cikmis] [--mobil] [--ekran=klasör] [--parca=1/4]
+// --tekrar: konu durakları yerine laboratuvar girişi ve tekrar sayfası gezilir (kartlar seçilen konulardan kurulur).
+// --cikmis: konulara bağlı bütün ÖSYM sorularının kaydı ve görseli yalnız okunarak, cevaplama ve çözüm akışı sahte cevap ucuyla sınanır.
 // Her durakta tahmin → görev → bütün anlatım kareleri → kanca → soru gezilir; konsol hatası, yatay taşma,
 // sahneden taşan çizim, üst üste binen yazı ve ekranda ham kalan $ ya da ** aranır.
 import fs from 'node:fs';
 import { join } from 'node:path';
 import { READY, topicPath } from '../frontend/src/interactive/math/catalog.js';
+import { hookKey, quizKey, rate } from '../frontend/src/interactive/math/deck.js';
+import { RATING } from '../frontend/src/learn/engine/cards.js';
+import { practiceFixture } from './lib/practice-fixture.mjs';
 import { pause, tarayiciAc } from './lib/tarayici.mjs';
 
 const args = process.argv.slice(2);
@@ -23,10 +28,17 @@ const b = await tarayiciAc({ mobile });
 const LAYOUT = `(() => {
   const out = [];
   const doc = document.documentElement;
-  if (doc.scrollWidth - doc.clientWidth > 1) out.push('yatay taşma ' + (doc.scrollWidth - doc.clientWidth));
+  if (doc.scrollWidth - doc.clientWidth > 1) {
+    // Taşıran öğe: sağ kenarı ekranı aşan en içteki kutu.
+    const wide = [...document.querySelectorAll('.mx *')].filter((e) => !e.closest('.katex-mathml') && e.getBoundingClientRect().right > doc.clientWidth + 1).at(-1);
+    const near = wide?.closest('li, p, button, .lr-math-display, .mx-rule') ?? wide;
+    out.push('yatay taşma ' + (doc.scrollWidth - doc.clientWidth) + ' px: ' + (near?.querySelector('annotation')?.textContent ?? near?.textContent ?? '').trim().slice(0, 110));
+  }
   // Çizilmemiş formül ya da kalın yazı işareti ekranda ham kalmasın.
   const walk = document.createTreeWalker(document.querySelector('.mx') ?? document.body, NodeFilter.SHOW_TEXT);
   while (walk.nextNode()) { const e = walk.currentNode.parentElement; if (/[$]|[*][*]/.test(walk.currentNode.data) && !e.closest('.katex, style, script')) { out.push('ham işaret: ' + walk.currentNode.data.trim().slice(0, 40)); break; } }
+  for (const e of document.querySelectorAll('.mx .mx-glyph, .mx .mx-exam, .mx button:not(.choice), .mx a.btn')) if (e.clientWidth && e.scrollWidth - e.clientWidth > 2) { out.push('yazı kutusundan taşıyor: "' + e.textContent.trim().slice(0, 40) + '" ' + (e.scrollWidth - e.clientWidth) + ' px'); break; }
+  for (const e of document.querySelectorAll('.mx .lr-math-display')) if (e.scrollWidth - e.clientWidth > 2) { out.push('formül kaydırma istiyor ' + (e.scrollWidth - e.clientWidth) + ' px: ' + (e.querySelector('annotation')?.textContent ?? '').slice(0, 110)); if (out.length > 5) return out; }
   const spoken = document.querySelector('.mx [aria-label*="$"]'); if (spoken) out.push('ham işaret (aria-label): ' + spoken.getAttribute('aria-label').slice(0, 40));
   for (const svg of [...document.querySelectorAll('.mx-bench svg, .mx-figure')].filter((x) => !x.closest('.katex'))) {
     const box = svg.getBoundingClientRect(); if (!box.width) continue;
@@ -58,20 +70,171 @@ async function inspect(where) {
 }
 async function capture(name) {
   if (!shots) return;
-  const box = await b.evalJs(`(() => { const r = document.querySelector('.mx-grid, .mx-free, .mx-patterns, .mx-hooks, .mx-home')?.getBoundingClientRect(); return r && { x: r.left - 8, y: r.top + scrollY - 8, width: r.width + 16, height: Math.min(r.height + 16, 2600) }; })()`);
-  const { data } = await b.cdp('Page.captureScreenshot', { format: 'png', captureBeyondViewport: true, clip: { ...box, scale: 1 } });
+  const box = await b.evalJs(`(() => { const r = document.querySelector('.mx-grid, .mx-free, .mx-patterns, .mx-hooks, .mx-home, .mx-review, .mx-realtab')?.getBoundingClientRect(); return r && { x: r.left - 8, y: r.top + scrollY - 8, width: r.width + 16, height: Math.min(r.height + 16, 2600) }; })()`);
+  // Ekrana sığan alan pencere büyütülmeden çekilir; büyütme, soru görselini görüntüde geçici olarak daraltıyor.
+  const beyond = !(await b.evalJs(`scrollY === 0 && innerHeight >= ${box.y + box.height}`));
+  const { data } = await b.cdp('Page.captureScreenshot', { format: 'png', captureBeyondViewport: beyond, clip: { ...box, scale: 1 } });
   fs.writeFileSync(join(shots, `${name}${mobile ? '-m' : ''}.png`), Buffer.from(data, 'base64'));
 }
 function expect(ok, text) { if (!ok) problems.push(text); }
+const read = (sel) => b.evalJs(`document.querySelector(${JSON.stringify(sel)})?.textContent ?? ''`);
+const topicData = async (id) => (await import(`../frontend/src/interactive/math/topics/${id}.js`)).default;
+const clearProgress = () => b.evalJs(`(() => { for (const k of Object.keys(localStorage)) if (k.startsWith('ivme:matlab:')) localStorage.removeItem(k); })()`);
+/** Soru ve şıkların işaretsiz hali; aynı soru yeniden geldi mi diye karşılaştırılır. */
+const face = async () => ((await read('.mx-quiz .mx-stem')) + (await read('.mx-options'))).replace(/[✓✗]/g, '');
+async function solve(where, wrongFirst = false) {
+  const answer = Number(await b.evalJs("document.querySelector('.mx-quiz')?.dataset.answer ?? -1"));
+  if (wrongFirst) { await click(`.mx-options li:nth-child(${answer ? 1 : 2}) button`); await pause(40); expect(await count('.mx-quiz .mx-feedback.bad'), `${where}: yanlış şıkka söz yok`); await inspect(`${where} yanlış`); }
+  await click(`.mx-options li:nth-child(${answer + 1}) button`); await pause(50);
+  expect(await count('.mx-quiz .mx-feedback.ok'), `${where}: doğru şık kabul edilmedi`);
+}
+/** Yeni sayılar düğmesi soruyu gerçekten değiştirmeli; az çeşitli soruda aynı metin denk gelebilir, birkaç kez basılır. */
+async function freshNumbers(where) {
+  const before = await face();
+  for (let i = 0; i < 6; i += 1) {
+    expect(await clickText('Yeni sayılarla'), `${where}: yeni sayılar düğmesi yok`); await pause(40);
+    const after = await face();
+    await solve(where);
+    if (after !== before) return;
+  }
+  problems.push(`${where}: "Yeni sayılarla" hep aynı soruyu getiriyor`);
+}
+
+/** Bağlı her ÖSYM sorusu bulunmalı, görseli açılmalı; yanlış ve doğru cevaptan sonra çözümü görünmeli. */
+async function examQuestions() {
+  const used = new Map();
+  for (const t of topics) for (const r of (await topicData(t.id)).real) used.set(r.code, `${t.id} ${r.code}`);
+  const found = await b.evalJs(`(async () => {
+    const list = ${JSON.stringify([...used.keys()])}; const out = [];
+    const one = async (code) => {
+      const answer = await fetch('/api/questions/code/' + encodeURIComponent(code)); if (!answer.ok) return code + '|soru ' + answer.status;
+      const q = await answer.json(); if (!['TYT', 'AYT'].includes(q.examType) || q.subject !== 'Matematik') return code + '|' + q.examType + ' ' + q.subject;
+      const size = await new Promise((done) => { const i = new Image(); i.onload = () => done(i.naturalWidth); i.onerror = () => done(0); i.src = '/api/questions/' + q.id + '/image'; });
+      if (size < 100) return code + '|görsel ' + size + ' px';
+      const practice = await fetch('/api/questions/' + q.id + '/practice'); if (!practice.ok) return code + '|çalışma ' + practice.status;
+      const state = await practice.json(); return state.canAnswer || state.correctAnswer || state.attempts?.length ? null : code + '|cevaplanamıyor';
+    };
+    while (list.length) out.push(...await Promise.all(list.splice(0, 6).map(one)));
+    return out.filter(Boolean);
+  })()`);
+  const lost = new Set(found.map((line) => line.split('|')[0]));
+  for (const line of found) { const [code, why] = line.split('|'); problems.push(`${used.get(code)}: ${why}`); }
+  // Buradan sonra cevaplar sahte uca gider (doğru şık hep C); öğrenci kaydı oluşmaz.
+  await practiceFixture(b);
+  if (shots) await b.cdp('Emulation.setDeviceMetricsOverride', { width, height: 2800, deviceScaleFactor: 1, mobile });
+  const choose = (letter) => b.evalJs(`(() => { const e = [...document.querySelectorAll('.mx-real .choice')].find((x) => x.textContent.trim().startsWith('${letter}')); if (!e || e.disabled) return false; e.click(); return true; })()`);
+  let solved = 0;
+  for (const t of topics) {
+    const { real } = await topicData(t.id); if (!real.length) continue;
+    await b.goto(`${topicPath(t.id)}?bolum=cikmis`); await b.wait("document.querySelector('.mx-realtab .mx-chips button')");
+    for (const [i, r] of real.entries()) {
+      const where = `${t.id} ${r.code}${mobile ? ' (mobil)' : ''}`; if (lost.has(r.code)) continue;
+      await click(`.mx-realtab .mx-chips button:nth-child(${i + 1})`);
+      try {
+        await b.wait(`document.querySelector('.mx-real')?.dataset.code === ${JSON.stringify(r.code)} && document.querySelector('.mx-real img')?.naturalWidth > 50 && document.querySelector('.mx-real .choice')`, 8000);
+        if (r.first) { expect(await clickText('İlk hamle ipucu', '.mx-real'), `${where}: ipucu düğmesi yok`); await inspect(`${where} ipucu`); }
+        await choose('A'); await clickText('Cevabımı kontrol et', '.mx-real'); await b.wait("document.querySelector('.mx-real .mx-feedback.bad')", 4000);
+        await choose('C'); await clickText('Cevabımı kontrol et', '.mx-real'); await b.wait("document.querySelector('.mx-real .mx-feedback.ok')", 4000);
+        await b.wait("document.querySelector('.mx-real .mx-solution li')", 4000);
+      } catch (e) { problems.push(`${where}: ${e.message.slice(0, 160)}`); continue; }
+      await inspect(`${where} çözüm`); if (i === 0 || wanted.length) await capture(`cikmis-${t.id}-${r.code}`);
+      solved += 1;
+    }
+  }
+  console.log(`${used.size} çıkmış sorudan ${used.size - lost.size} tanesi açıldı, ${solved} kez cevaplanıp çözümü görüldü`);
+}
+
+/** Giriş haritası, günü gelen kartlar ve karışık tur. Kayıt yalnız bu betiğin geçici tarayıcı profilinde durur. */
+async function reviewTour() {
+  const tag = mobile ? ' (mobil)' : '';
+  const home = '/interaktif-ogrenme?ders=matematik';
+  await clearProgress();
+  await b.goto(home); await b.wait("document.querySelector('.mx-home .mx-tile')");
+  expect(await count('.mx-home a.mx-tile') === READY.length, `giriş${tag}: konu kutusu sayısı`);
+  await inspect(`giriş${tag} boş`); await capture('giris-bos');
+  for (const exam of ['TYT', 'AYT']) {
+    await b.evalJs(`[...document.querySelectorAll('.mx-map-head label')].find((x) => x.textContent === '${exam}').querySelector('input').click()`); await inspect(`giriş${tag} ${exam}`);
+    expect(await count('.mx-home a.mx-tile') === READY.filter((t) => t.exam === exam).length, `giriş${tag}: ${exam} süzgeci`);
+  }
+  await b.goto(topicPath('tekrar')); await b.wait("document.querySelector('.mx-modes button')");
+  expect(await count('.mx-modes button:disabled') === 2, `tekrar${tag}: hiç durak bitmemişken tur açık`);
+  await inspect(`tekrar${tag} boş`);
+  // Gerçek anahtar adı uygulamadan okunur; kartlar yaklaşık bir ay önce çalışılmış gibi kurulur.
+  await b.goto(topicPath(topics[0].id)); await b.wait("Object.keys(localStorage).some((k) => k.startsWith('ivme:matlab:'))");
+  const state = { stops: {}, patterns: {}, hooks: {}, cards: {}, last: { topic: topics[0].id } };
+  for (const [i, t] of topics.entries()) {
+    const data = await topicData(t.id);
+    const stop = data.stops[i % data.stops.length]; const pattern = data.patterns[i % data.patterns.length];
+    const then = Date.now() - (30 + (i % 7)) * 86400000;
+    state.stops[`${t.id}/${stop.id}`] = { done: true, at: then };
+    if (i % 5 === 0) state.hooks[`${t.id}/${stop.id}`] = 'Kendi cümlem: önce bak, sonra yaz.';
+    // Dar ekranda bütün kancalar, geniş ekranda konu başına bir kanca; ayrıca birer durak ve kalıp sorusu.
+    const hooks = (mobile ? data.stops : [stop]).map((x) => hookKey(t.id, x.id));
+    for (const key of [...hooks, quizKey(t.id, stop.id), quizKey(t.id, pattern.id)]) state.cards = rate(state.cards, key, RATING.good, then);
+  }
+  const total = Object.keys(state.cards).length;
+  await b.evalJs(`localStorage.setItem(Object.keys(localStorage).find((k) => k.startsWith('ivme:matlab:')), ${JSON.stringify(JSON.stringify(state))})`);
+  await b.goto(home); await b.wait("document.querySelector('.mx-home .mx-tile')");
+  expect((await read('.mx-hero')).includes(`Bugünkü tekrar: ${total} kart`), `giriş${tag}: bekleyen kart sayısı ${total} değil`);
+  await inspect(`giriş${tag} dolu`); await capture('giris-dolu');
+  await b.goto(topicPath('tekrar')); await b.wait("document.querySelector('.mx-modes button')");
+  let seen = 0;
+  for (let round = 1; round < 40 && !(await b.evalJs("document.querySelector('.mx-modes button').disabled")); round += 1) {
+    await inspect(`tekrar${tag} seçim`); if (round === 1) await capture('tekrar-secim');
+    await click('.mx-modes button'); await b.wait("document.querySelector('.mx-flash, .mx-quiz')");
+    const size = Number((await read('.mx-count strong')).split('/')[1]); let clean = size;
+    for (let k = 0; k < size; k += 1) {
+      const where = `tekrar${tag} tur ${round} kart ${k + 1}`;
+      expect((await read('.mx-count strong')) === `${k + 1}/${size}`, `${where}: sayaç ${await read('.mx-count strong')}`);
+      expect(await b.evalJs('scrollY < 5'), `${where}: yeni kart sayfanın ortasında açıldı`);
+      if (await count('.mx-flash')) {
+        await inspect(where); await clickText('Kartı çevir'); await inspect(`${where} arka (${(await read('.mx-hookline')).slice(0, 40)})`);
+        if (round === 1 && k < 4) await capture(`tekrar-kanca-${k + 1}`);
+        await clickText('Hatırladım', '.mx-rate');
+      } else {
+        const wrong = k % 5 === 2; if (wrong) clean -= 1;
+        await solve(where, wrong); await inspect(where);
+        if (round === 1 && k < 6) await capture(`tekrar-soru-${k + 1}`);
+        if (round === 1 && k < 6) await freshNumbers(where);
+        await b.evalJs('scrollTo(0, 400)'); expect(await clickText(k + 1 < size ? 'Sonraki kart' : 'Turu bitir'), `${where}: ilerleme düğmesi yok`);
+      }
+      seen += 1; await pause(60);
+    }
+    await b.wait("document.querySelector('.mx-end')", 4000);
+    expect((await read('.mx-end strong')) === `${clean}/${size}`, `tekrar${tag} tur ${round}: sonuç ${await read('.mx-end strong')}, beklenen ${clean}/${size}`);
+    await inspect(`tekrar${tag} bitti`); await clickText('Yeni tur'); await b.wait("document.querySelector('.mx-modes button')");
+  }
+  expect(seen === total, `tekrar${tag}: ${total} karttan ${seen} tanesi geldi`);
+  await clickText('Karışık tur', '.mx-modes'); await b.wait("document.querySelector('.mx-move-first')");
+  const size = Number((await read('.mx-count strong')).split('/')[1]);
+  for (let k = 0; k < size; k += 1) {
+    const where = `karışık${tag} soru ${k + 1}`;
+    await b.wait("document.querySelector('.mx-move-first')", 4000); await inspect(where);
+    const stem = await read('.mx-quiz .mx-stem');
+    if (k < 2) await capture(`karisik-${k + 1}a`);
+    await click('.mx-guess button'); await pause(40);
+    expect(await count('.mx-guess button.right') === 1, `${where}: doğru ilk hamle tek değil`);
+    await inspect(`${where} hamle`); if (k < 2) await capture(`karisik-${k + 1}b`);
+    await clickText('Şimdi çöz'); await pause(40);
+    expect((await read('.mx-quiz .mx-stem')) === stem, `${where}: çözerken soru değişti`);
+    await solve(where); if (k < 3) await freshNumbers(where);
+    await inspect(`${where} çözüm`);
+    expect(await clickText(k + 1 < size ? 'Sonraki soru' : 'Turu bitir'), `${where}: ilerleme düğmesi yok`); await pause(60);
+  }
+  expect((await read('.mx-end strong')) === `${size}/${size}`, `karışık${tag}: sonuç ${await read('.mx-end strong')}, beklenen ${size}/${size}`);
+  console.log(`giriş ve tekrar: ${seen} kart, ${size} karışık soru gezildi${tag}`);
+}
 
 try {
   await b.cdp('Emulation.setDeviceMetricsOverride', { width, height: 900, deviceScaleFactor: 1, mobile });
   await b.goto('/'); await b.login('student');
   // Geçişler anında tamamlanır: her karenin son hali denetlenir.
   await b.cdp('Emulation.setEmulatedMedia', { features: [{ name: 'prefers-reduced-motion', value: 'reduce' }] });
-  for (const topic of topics) {
-    const data = (await import(`../frontend/src/interactive/math/topics/${topic.id}.js`)).default;
-    await b.evalJs(`(() => { for (const k of Object.keys(localStorage)) if (k.startsWith('ivme:matlab:')) localStorage.removeItem(k); })()`);
+  if (args.includes('--cikmis')) await examQuestions();
+  else if (args.includes('--tekrar')) await reviewTour();
+  else for (const topic of topics) {
+    const data = await topicData(topic.id);
+    await clearProgress();
     await b.goto(topicPath(topic.id));
     await b.wait("document.querySelector('.mx-rail button')");
     for (const [i, stop] of data.stops.entries()) {

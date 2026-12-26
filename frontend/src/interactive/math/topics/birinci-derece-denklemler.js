@@ -220,12 +220,12 @@ export default {
   real: [
     { code: 'TYT-0604', stop: 'terazi', first: 'Ağırlık yer değiştirince iki kefe arasındaki fark kaç değişir?' },
     { code: 'TYT-0607', stop: 'terazi', first: 'İki şişe eşit: $3b + f = 2b + 3f$. Ortak olanları iki taraftan at.' },
-    { code: 'TYT-0617', stop: 'iki-bilinmeyen', first: 'Her içecek için bir eşitlik yaz; ortak bileşenleri çıkararak yok et.' },
-    { code: 'TYT-0626', stop: 'iki-bilinmeyen', first: 'Doğru ve yanlış hesap iki denklemdir; topla ve çıkar.' },
+    { code: 'TYT-0617', stop: 'iki-bilinmeyen', first: 'Her içecek için bir eşitlik yaz; ortak bileşenleri çıkararak yok et.', steps: ['Kahve $k$, su $s$, süt $m$: $3s + k = 9$, $s + 3k = 15$, $3m + k = 12$.', 'İkinciyi 3 ile çarp, birinciyi çıkar: $8k = 36$, $k = 4{,}5$. Sonra $s = 1{,}5$, $m = 2{,}5$.', 'Kahvesel: $s + m + 2k = 1{,}5 + 2{,}5 + 9 = 13$ TL.'] },
+    { code: 'TYT-0626', stop: 'iki-bilinmeyen', first: 'Doğru ve yanlış hesap iki denklemdir; topla ve çıkar.', steps: ['Doğru tutar $100 + 4 = 104$: $r + 30 + 3t = 104$, yani $r + 3t = 74$.', 'Yanlış hesap: $t + 30 + 3r = 100$, yani $3r + t = 70$.', 'Topla: $4(r + t) = 144$, $r + t = 36$. Çıkar: $2(t - r) = 4$, $t - r = 2$.', '$2t = 36 + 2 = 38$, $t = 19$.'] },
     { code: 'TYT-0611', first: 'Hangisinin uzun olduğu söylenmiyor: iki durumu ayrı yaz.' },
-    { code: 'TYT-0603', first: 'İki cetvelin uzunluğunu birim · adet + boşluk olarak yaz ve eşitle.' },
-    { code: 'TYT-0609', first: 'Eş aralık $\\theta$, son boşluk $g$ olsun: iki eşitlik kur.' },
-    { code: 'TYT-0624', first: 'Üç şeridin aynı hizadaki sayılarını eşitle, sonra sırala.' },
-    { code: 'TYT-0629', first: 'Satır denklemlerini taraf tarafa çıkar; kenar boşlukları sadeleşir.' },
+    { code: 'TYT-0603', first: 'İki cetvelin uzunluğunu birim · adet + boşluk olarak yaz ve eşitle.', steps: ['Üstteki cetvelin boyu $10 + 2 \\cdot 0{,}8 = 11{,}6$ cm.', 'Alttaki bir cetvel $6 + 2 \\cdot 0{,}2 = 6{,}4$ cm; ikincinin 0’ı $6{,}4 + 0{,}2 = 6{,}6$ cm’de.', '$11{,}6 - 6{,}6 = 5$.'] },
+    { code: 'TYT-0609', first: 'Eş aralık $\\theta$, son boşluk $g$ olsun: iki eşitlik kur.', steps: ['1’den saat yönünde 8’e 7 eş aralık, 8’den 1’e son boşluk: $7\\theta + g = 360$.', '7’den 1’e saat yönünde: $\\theta + g = 150$.', 'Taraf tarafa çıkar: $6\\theta = 210$, $\\theta = 35$.', '$140 = 4 \\cdot 35$: 1’den 4 çizgi sonra 5.'] },
+    { code: 'TYT-0624', first: 'Üç şeridin aynı hizadaki sayılarını eşitle, sonra sırala.', steps: ['Son sayılar: $a - 5 + 4 = a - 1$; $b + 5 + 3 - 4 - 1 = b + 3$; $c + 1 - 3 = c - 2$.', '$a - 1 = b + 3 = c - 2$.', 'Ortak değere $k$ de: $a = k + 1$, $b = k - 3$, $c = k + 2$. $b < a < c$.'] },
+    { code: 'TYT-0629', first: 'Satır denklemlerini taraf tarafa çıkar; kenar boşlukları sadeleşir.', steps: ['Tablo kenarı $s$, ara $d$. Üst sırada genişlik $108 + s$.', 'Orta sıra: $66 + 2s + d = 108 + s$, $s + d = 42$.', 'Alt sırada aranan uzunluk $x$: $10 + 3s + 2d + x = 108 + s$, $x = 98 - 2(s + d)$.', '$98 - 84 = 14$ cm.'] },
   ],
 };

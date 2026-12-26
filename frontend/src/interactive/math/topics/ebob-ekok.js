@@ -38,7 +38,7 @@ export default {
         { say: '$36 = 2^2 \\cdot 3^2$: 3 · 3 = 9 bölen. Üsler çift olunca satır ve sütun tek, bölen sayısı da tek.', set: { a: 2, b: 2 } },
         { say: 'Harfle: $N = p^a \\cdot q^b$ ise bölen sayısı $(a + 1)(b + 1)$. +1, “hiç alma” seçeneğidir.', set: {} },
       ],
-      rule: '$$N = p^a \\cdot q^b \\cdot r^c \\;\\Rightarrow\\; (a+1)(b+1)(c+1) \\text{ pozitif bölen}$$\nTam sayı bölenleri bunun 2 katıdır (eksi işaretliler de girer).',
+      rule: '$N = p^a \\cdot q^b \\cdot r^c$ ise pozitif bölen sayısı:\n$$(a+1)(b+1)(c+1)$$\nTam sayı bölenleri bunun 2 katıdır (eksi işaretliler de girer).',
       hook: { icon: '🍕', cue: 'Bölen sayısında üsse neden 1 eklenir?', line: 'Hiç almamak da bir seçimdir.', means: '$2^3$’ten 0, 1, 2 ya da 3 tane alabilirsin: 4 seçenek. Üsten bir fazla.' },
       check: (rng) => {
         const [a, b, c] = until(rng, () => [int(rng, 1, 4), int(rng, 0, 3), int(rng, 0, 2)], ([x, y, z]) => 2 ** x * 3 ** y * 5 ** z >= 24 && 2 ** x * 3 ** y * 5 ** z <= 900 && (y > 0 || z > 0));
@@ -147,7 +147,7 @@ export default {
         { say: '$12 \\cdot 120 = 1440 = 24 \\cdot 60$. Orta bölge iki sayıda da var, bu yüzden iki kez sayılır.', set: {} },
         { say: 'Orta boşsa EBOB 1, EKOK çarpıma eşit. Bu sayılara **aralarında asal** denir.', set: { A: 24, B: 35 } },
       ],
-      rule: '$$\\text{EBOB}(A,B) \\cdot \\text{EKOK}(A,B) = A \\cdot B$$\nSayıları $A = d \\cdot x$, $B = d \\cdot y$ yaz; $d$ EBOB, $x$ ile $y$ aralarında asal. EKOK $= d \\cdot x \\cdot y$.',
+      rule: '$A$ ve $B$ pozitif tam sayıysa:\n$$\\text{EBOB} \\cdot \\text{EKOK} = A \\cdot B$$\nSayıları $A = d \\cdot x$, $B = d \\cdot y$ yaz; $d$ EBOB, $x$ ile $y$ aralarında asal. EKOK $= d \\cdot x \\cdot y$.',
       hook: { icon: '⭕', cue: 'EBOB, EKOK ve iki sayının çarpımı nasıl bağlı?', line: 'Orta EBOB, tamamı EKOK; ikisinin çarpımı iki sayının çarpımı.', means: 'Orta bölge hem $A$’da hem $B$’de sayılır. EBOB · EKOK de onu iki kez sayar.' },
       check: (rng) => {
         const [d, x, y] = until(rng, () => [int(rng, 3, 14), int(rng, 2, 9), int(rng, 2, 9)], ([, a, b]) => a < b && coprime(a, b)); const A = d * x; const B = d * y; const L = d * x * y;
@@ -256,12 +256,12 @@ export default {
   ],
   real: [
     { code: 'AYT_Sayisal-0022', stop: 'bolenler', first: '66 ve 70’i asallarına ayır; $n$ hangi yeni asalları getirebilir?' },
-    { code: 'AYT_Sayisal-0016', stop: 'bolenler', first: 'Kesri 2, 3 ve 5’in kuvvetleriyle yaz. Tam sayı olması için hiçbir üs eksi olamaz.' },
+    { code: 'AYT_Sayisal-0016', stop: 'bolenler', first: 'Kesri 2, 3 ve 5’in kuvvetleriyle yaz. Tam sayı olması için hiçbir üs eksi olamaz.', steps: ['Asallara ayır: $\\dfrac{2^a 3^a \\cdot 3^b 5^b}{3^{2b} \\cdot 2^c 5^c} = 2^{a-c} \\cdot 3^{a-b} \\cdot 5^{b-c}$.', 'Tam sayı için hiçbir üs negatif olamaz: $a \\ge c$, $a \\ge b$, $b \\ge c$.', 'Sayılar farklı: $c < b < a$.'] },
     { code: 'TYT-0713', stop: 'ebob', first: 'Toplam bilye sayısını iki gruplamadan bul; eşit grup sayısı onun bir bölenidir.' },
     { code: 'AYT_Sayisal-0021', stop: 'ebob', first: 'İki sayıda da $6!$ var: ortak kısmı ayır, kalanlara bak.' },
     { code: 'AYT_Sayisal-0018', stop: 'iliski', first: 'Sayıları $d \\cdot a$ ve $d \\cdot b$ yaz; EBOB + EKOK $= d(1 + ab)$.' },
     { code: 'AYT_Sayisal-0035', stop: 'iliski', first: 'Tabanları asallara ayır; her asal için küçük üs EBOB’a, büyük üs EKOK’a gider.' },
-    { code: 'AYT_Sayisal-0017', first: '$180$’i asallarına ayır; $p$ hangi asallar olabilir?' },
-    { code: 'AYT_Sayisal-0010', first: '$143 = 11 \\cdot 13$. Asal çarpanlardan harfleri tek tek belirle.' },
+    { code: 'AYT_Sayisal-0017', first: '$180$’i asallarına ayır; $p$ hangi asallar olabilir?', steps: ['$p$ asal ve $r$’den farklı: $p$, 180’i böler.', '$180 = 2^2 \\cdot 3^2 \\cdot 5$: $p$ 2, 3 ya da 5.', '12 ve 18’de 5, 20’de 3, 45’te 2 yok. $30 = 2 \\cdot 3 \\cdot 5$ üçünü de taşır: $30 \\cdot r$.'] },
+    { code: 'AYT_Sayisal-0010', first: '$143 = 11 \\cdot 13$. Asal çarpanlardan harfleri tek tek belirle.', steps: ['$143 = 11 \\cdot 13$, ikisi de asal.', '$a < a + b$: $a = 11$, $a + b = 13$, $b = 2$.', '$c > c - b$: $c = 13$, $c - b = 11$; $b = 2$ yine tutuyor.', '$11 + 2 + 13 = 26$.'] },
   ],
 };

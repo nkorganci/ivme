@@ -1,4 +1,4 @@
-import { coef, gcd, int, pick, poly, quiz, range, say, shuffle, signed, tex, until } from '../make.js';
+import { coef, curveNames, gcd, int, pick, poly, quiz, range, say, shuffle, signed, tex, until } from '../make.js';
 import { FLIP, fac, ints, setTex, solve } from './ikinci-derece-esitsizlikler.js';
 
 /** İki çözüm kümesinin ortak parçaları. */
@@ -267,12 +267,12 @@ export default {
       move: 'Her fonksiyon için eksenin üstünde/altında olduğu aralığı yaz, sonra kesiştir.',
       trap: '$f(x) < g(x)$ sorusuyla karıştırmak. Burada her grafik **eksene** göre okunur.',
       make: (rng) => {
-        const [p, q, r, t, a, b] = until(rng, () => [int(rng, -5, 2), int(rng, -1, 6), int(rng, -5, 2), int(rng, -1, 6), pick(rng, [1, -1]), pick(rng, [1, -1])], (l) => l[1] - l[0] >= 2 && l[3] - l[2] >= 2 && new Set(l.slice(0, 4)).size === 4 && l[4] !== l[5]); const [e1, e2] = [pick(rng, ['<', '>']), pick(rng, ['<', '>'])]; const F = solve({ roots: [[p, 1], [q, 1]], a, rel: e1 }).runs; const G = solve({ roots: [[r, 1], [t, 1]], a: b, rel: e2 }).runs; const right = setTex(common(F, G)); const curve = (u, v, s, h) => (x) => (s * h * (x - u) * (x - v)) / (((v - u) / 2) ** 2); const [f, g] = [curve(p, q, a, 3.4), curve(r, t, b, 2.6)]; const L = [Math.min(p, r) - 1.5, Math.max(q, t) + 1.5]; const clear = (v) => (v > -1.2 && v < 0.1 ? (v < -0.55 ? -1.3 : 0.45) : v);
+        const [p, q, r, t, a, b] = until(rng, () => [int(rng, -5, 2), int(rng, -1, 6), int(rng, -5, 2), int(rng, -1, 6), pick(rng, [1, -1]), pick(rng, [1, -1])], (l) => l[1] - l[0] >= 2 && l[3] - l[2] >= 2 && new Set(l.slice(0, 4)).size === 4 && l[4] !== l[5]); const [e1, e2] = [pick(rng, ['<', '>']), pick(rng, ['<', '>'])]; const F = solve({ roots: [[p, 1], [q, 1]], a, rel: e1 }).runs; const G = solve({ roots: [[r, 1], [t, 1]], a: b, rel: e2 }).runs; const right = setTex(common(F, G)); const curve = (u, v, s, h) => (x) => (s * h * (x - u) * (x - v)) / (((v - u) / 2) ** 2); const [f, g] = [curve(p, q, a, 3.4), curve(r, t, b, 2.6)]; const box = { x: [Math.min(p, r) - 1.5, Math.max(q, t) + 1.5], y: [-4.5, 4.5], height: 260 };
         const turn = (e) => (e === '<' ? '>' : '<'); const alt = (x, y) => setTex(common(solve({ roots: [[p, 1], [q, 1]], a, rel: x }).runs, solve({ roots: [[r, 1], [t, 1]], a: b, rel: y }).runs));
         return quiz(rng, {
           stem: `Şekilde $f$ ve $g$ parabolleri verilmiştir. Buna göre $f(x) ${e1} 0$ ve $g(x) ${e2} 0$ eşitsizlik sisteminin çözüm kümesi aşağıdakilerden hangisidir?`, right: wrap(right),
           wrong: [[setTex(F), 'Yalnız $f$’nin koşulu.'], [setTex(G), 'Yalnız $g$’nin koşulu.'], [alt(turn(e1), e2), '$f$ için yanlış yan alınmış.'], [alt(e1, turn(e2)), '$g$ için yanlış yan alınmış.'], [alt(turn(e1), turn(e2)), null], ['\\varnothing', null]].map(([v, note]) => [wrap(v), note]),
-          figure: { x: L, y: [-4.5, 4.5], xTickStep: 1, yTickStep: 2, xLabel: 'x', yLabel: 'y', height: 260, items: [{ type: 'fn', f, color: 'blue', width: 3 }, { type: 'fn', f: g, color: 'red', width: 3 }, { type: 'text', x: clear((p + q) / 2), y: f((p + q) / 2), text: 'f', color: 'blue', dy: a > 0 ? 18 : -9, anchor: 'middle' }, { type: 'text', x: clear((r + t) / 2), y: g((r + t) / 2), text: 'g', color: 'red', dy: b > 0 ? 18 : -9, anchor: 'middle' }], ariaLabel: `f: kökleri ${say(p)} ve ${say(q)}, kolları ${a > 0 ? 'yukarı' : 'aşağı'}; g: kökleri ${say(r)} ve ${say(t)}, kolları ${b > 0 ? 'yukarı' : 'aşağı'}` },
+          figure: { ...box, xTickStep: 1, yTickStep: 2, xLabel: 'x', yLabel: 'y', items: [{ type: 'fn', f, color: 'blue', width: 3 }, { type: 'fn', f: g, color: 'red', width: 3 }, ...curveNames([{ h: f, text: 'f', color: 'blue' }, { h: g, text: 'g', color: 'red' }], box)], ariaLabel: `f: kökleri ${say(p)} ve ${say(q)}, kolları ${a > 0 ? 'yukarı' : 'aşağı'}; g: kökleri ${say(r)} ve ${say(t)}, kolları ${b > 0 ? 'yukarı' : 'aşağı'}` },
           first: 'Her grafiği ayrı ayrı eksene göre oku.', solution: [`$f(x) ${e1} 0$: $${setTex(F)}$.`, `$g(x) ${e2} 0$: $${setTex(G)}$.`, `Ortak: $${right}$.`], data: { f: [a, p, q], g: [b, r, t], e1, e2 },
         });
       },

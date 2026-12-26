@@ -264,11 +264,11 @@ export default {
     },
   ],
   real: [
-    { code: 'TYT-0793', stop: 'ortak', first: 'İfadeyi aç, sonra $x^2$ parantezine al.' },
-    { code: 'AYT_Sayisal-0086', stop: 'kare-farki', first: 'Kökler $\\pm$ çiftler hâlinde: her çift bir kare farkı.' },
+    { code: 'TYT-0793', stop: 'ortak', first: 'İfadeyi aç, sonra $x^2$ parantezine al.', steps: ['$R(x) = (x^2 - 1)^2 - 1 = x^4 - 2x^2$.', 'Ortak çarpan $x^2$: $R(x) = x^2(x^2 - 2)$.', 'Kökler $0$, $\\sqrt{2}$, $-\\sqrt{2}$. $x = \\pm 1$ için $R = -1$. Yalnız II.'] },
+    { code: 'AYT_Sayisal-0086', stop: 'kare-farki', first: 'Kökler $\\pm$ çiftler hâlinde: her çift bir kare farkı.', steps: ['$P(x) = P(-x)$: 2 ile 3 kökse $-2$ ile $-3$ de kök.', 'Zıt kökler kare farkı verir, baş katsayı 1: $P(x) = (x^2 - 4)(x^2 - 9)$.', '$P(1) = (-3) \\cdot (-8) = 24$.'] },
     { code: 'TYT-0792', stop: 'tam-kare', first: 'Fazladan $b^2$’yi ayır; kalan üç terim tam kare.' },
     { code: 'TYT-0794', stop: 'uc-terimli', first: 'Yanlış yerleşimin verdiği ifadeyi çarpanlarına ayır, sabitleri doğru yerine koy.' },
     { code: 'AYT_Sayisal-0095', stop: 'uc-terimli', first: 'Kalan alanı yaz, 1400’e eşitle.' },
-    { code: 'AYT_Sayisal-0094', first: 'Kökü 1 olan çarpanı dışarı al; kalan üç terimlinin gerçek kökü olmasın.' },
+    { code: 'AYT_Sayisal-0094', first: 'Kökü 1 olan çarpanı dışarı al; kalan üç terimlinin gerçek kökü olmasın.', steps: ['$P(1) = 1 + a + b - 2 = 0$: $b = 1 - a$.', '$P(x) = (x - 1)(x^2 + (a + 1)x + 2)$.', 'İkinci çarpanın gerçek kökü olmamalı: $(a + 1)^2 < 8$.', '$a + 1$ en az $-2$: $a = -3$.'] },
   ],
 };

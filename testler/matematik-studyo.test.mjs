@@ -5,8 +5,9 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { GROUPS, READY, TOPICS } from '../frontend/src/interactive/math/catalog.js';
-import { dueCards, hookKey, interleave, isDue, parseKey, quizKey, rate, ratingOf } from '../frontend/src/interactive/math/deck.js';
+import { daysAfter, dealRound, dueCards, hookKey, interleave, isDue, parseKey, quizKey, rate, ratingOf } from '../frontend/src/interactive/math/deck.js';
 import { numeric, rngFrom } from '../frontend/src/interactive/math/make.js';
+import { WORKED_EXAMS } from '../frontend/src/learn/content/worked-exams.js';
 import { SOLVE } from './lib/matematik-cozucu.mjs';
 
 const dir = new URL('../frontend/src/interactive/math/', import.meta.url);
@@ -66,7 +67,8 @@ for (const topic of topics) {
     for (const r of topic.real) {
       assert.ok(csv.includes(`${r.code},`), `${r.code} soru bankasında yok`);
       assert.ok(!r.stop || topic.stops.some((s) => s.id === r.stop), `${r.code}: durak yok`);
-      if (r.first) clean(r.first, r.code);
+      clean(r.first, `${r.code}: ilk hamle`);
+      assert.ok(r.steps?.length || WORKED_EXAMS[r.code], `${r.code}: cevaptan sonra gösterilecek çözüm yok`);
       (r.steps ?? []).forEach((line) => clean(line, r.code));
     }
   });
@@ -120,4 +122,25 @@ test('karışık dizilim: aynı konu mümkün oldukça art arda gelmez', () => {
   const out = interleave(list, (x) => x[0]);
   assert.deepEqual([...out].sort(), list);
   assert.ok(out.every((x, i) => !i || x[0] !== out[i - 1][0]), out.join());
+});
+
+test('düğmede yazan gün, kart değerlendirilince gerçekten geleceği gündür', () => {
+  const at = new Date(2027, 0, 10, 12).getTime(); const day = 86400000;
+  const cards = rate(rate({}, 'k:a/x', ratingOf('first'), at), 'k:a/x', ratingOf('first'), at + 3 * day);
+  const then = at + 20 * day;
+  const gaps = ['miss', 'second', 'first'].map((r) => daysAfter(cards, 'k:a/x', ratingOf(r), then));
+  assert.ok(gaps[0] >= 1 && gaps[0] < gaps[1] && gaps[1] < gaps[2], `unuttum < zorlandım < hatırladım: ${gaps}`);
+  for (const [i, r] of ['miss', 'second', 'first'].entries()) {
+    const next = rate(cards, 'k:a/x', ratingOf(r), then);
+    assert.equal(isDue(next['k:a/x'], then + (gaps[i] - 1) * day), false, `${r}: bir gün önce gelmez`);
+    assert.equal(isDue(next['k:a/x'], then + gaps[i] * day), true, `${r}: yazan gün gelir`);
+  }
+});
+
+test('karışık tur: her konudan sırayla bir soru, konu azsa ikinci soruya geçilir', () => {
+  assert.deepEqual(dealRound([['a1', 'a2', 'a3'], ['b1', 'b2'], ['c1']], 5), ['a1', 'b1', 'c1', 'a2', 'b2']);
+  assert.deepEqual(dealRound([['a1', 'a2'], ['b1']], 6), ['a1', 'b1', 'a2'], 'soru yetmezse elde olan kadar');
+  const six = dealRound('abcdefg'.split('').map((x) => [`${x}1`, `${x}2`]), 6);
+  assert.equal(new Set(six.map((x) => x[0])).size, 6, 'yeterli konu varsa hepsi ayrı konudan');
+  assert.deepEqual(dealRound([], 6), []);
 });

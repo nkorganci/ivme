@@ -114,7 +114,7 @@ etkili temsil veya etkileşim seçilebilir; aynı ekran veya etkinlik bütün ko
 zorlanmaz. Ortak model birden çok satıra hizmet edebilir; her satırın hedef ve
 aktarım kabulü ayrı tamamlanır. Kurallar [lab sözleşmesindedir](ogretim-standardi.md).
 
-**Matematik Laboratuvarı stüdyoları:** İnteraktif Öğrenme'deki duraklı stüdyolar aşağıdaki tablodan ayrıdır ve onun kabul durumunu değiştirmez. Hangi konunun hazır olduğu `frontend/src/interactive/math/catalog.js` içindeki `stops` alanından okunur; konu haritası da aynı alanı gösterir.
+**Matematik Laboratuvarı stüdyoları:** İnteraktif Öğrenme'deki duraklı stüdyolar aşağıdaki tablodan ayrıdır ve onun kabul durumunu değiştirmez. 56 konunun hepsi teknik olarak hazırdır; durak sayısı `frontend/src/interactive/math/catalog.js` içindeki `stops` alanındadır. Kapsam sınırları: `trigonometri-acilar` ve `ters-trigonometrik-fonksiyonlar` için bankada uygun çıkmış soru bulunamadı, sayfa bunu söyler; dönel cisim hacmi OGM 12. sınıf integral belgelerinde ve bankada geçmediği için `integral-uygulamalari` içinde yoktur.
 
 ### TYT ve ortak konuların labları
 

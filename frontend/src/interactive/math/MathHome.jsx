@@ -27,20 +27,19 @@ function Tile({ topic, state }) {
 export default function MathHome() {
   const { state } = useMathLab();
   const [exam, setExam] = useState('Tümü');
-  const due = dueCards(state.cards, Date.now(), 99).length;
+  const due = dueCards(state.cards, Date.now(), Infinity).length;
   const last = topicOf(state.last?.topic);
   const nextTopic = READY.find((t) => doneStops(state, t.id) < t.stops);
   const target = last?.stops && doneStops(state, last.id) < last.stops ? last : nextTopic ?? READY[0];
   const total = READY.reduce((sum, t) => sum + t.stops, 0);
   const done = READY.reduce((sum, t) => sum + Math.min(t.stops, doneStops(state, t.id)), 0);
-  let order = 0;
   return <div className="mx mx-home">
     <section className="mx-hero">
       <div><h2>Matematik Laboratuvarı</h2>
         <p>Önce tahmin et, sonra dene, nedenini gör. Kuralı ezberleme: kendin bul, kancasını tak, gerçek TYT–AYT sorusunda kullan.</p>
         <div className="mx-hero-actions">
           <Link className="btn mx-hero-main" to={topicPath(target.id)}>{done ? 'Kaldığın yerden devam et' : 'İlk konudan başla'}: {target.title}</Link>
-          <Link className="btn mx-hero-side" to={topicPath('tekrar')}>{due ? `Bugünkü tekrar: ${due} kart` : 'Karışık tur'}</Link>
+          {(due > 0 || done > 0) && <Link className="btn mx-hero-side" to={topicPath('tekrar')}>{due ? `Bugünkü tekrar: ${due} kart` : 'Karışık tur'}</Link>}
         </div>
         <p className="mx-hero-count">{done}/{total} durak tamam</p></div>
       <Spinner />
@@ -48,7 +47,7 @@ export default function MathHome() {
     <div className="mx-map-head"><h2>Konu haritası</h2><Segmented label="Sınav" options={['Tümü', 'TYT', 'AYT'].map((v) => ({ value: v, label: v }))} value={exam} onChange={setExam} /></div>
     {GROUPS.filter((g) => exam === 'Tümü' || g.exam === exam).map((group) => <section key={group.id} className="mx-group" style={{ '--tone': tone(group.tone) }} aria-label={group.title}>
       <header><span className="mx-exam">{group.exam}</span><h3>{group.title}</h3><p>{group.say}</p></header>
-      <div className="mx-tiles">{TOPICS.filter((t) => t.group === group.id).map((topic) => { order += 1; return <Tile key={topic.id} topic={topic} state={state} order={order} />; })}</div>
+      <div className="mx-tiles">{TOPICS.filter((t) => t.group === group.id).map((topic) => <Tile key={topic.id} topic={topic} state={state} />)}</div>
     </section>)}
   </div>;
 }

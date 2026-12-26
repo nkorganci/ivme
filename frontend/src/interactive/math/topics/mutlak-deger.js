@@ -49,7 +49,7 @@ export default {
       story: [
         { say: '$|x - 3|$: $x$ ile 3 arasındaki uzaklık. Yolcu 3’te, uzaklık 0.', set: { a: 3, d: 4, x: 3, seen: {} } },
         { say: 'Sağa 4: $x = 7$.', set: { x: 7, seen: { 7: 1 } } },
-        { say: 'Sola 4: $x = -1$. $|-1 - 3| = |-4| = 4$. Uzaklık eksi olmaz.', set: { x: -1, seen: { 7: 1, '-1': 1 } } },
+        { say: 'Sola 4: $x = -1$. $|{-1} - 3| = |{-4}| = 4$. Uzaklık eksi olmaz.', set: { x: -1, seen: { 7: 1, '-1': 1 } } },
         { say: 'İki kök durağa göre simetrik. Toplamları durağın iki katı: $7 + (-1) = 2 \\cdot 3$.', set: {} },
         { say: '$|x + 2| = 5$ ise durak nerede? $x + 2 = x - (-2)$: durak **$-2$**. Kökler 3 ve $-7$.', set: { a: -2, d: 5, x: 3, seen: { 3: 1, '-7': 1 } } },
       ],
@@ -93,11 +93,12 @@ export default {
       check: (rng) => {
         const [zone, spot, list, signs, sum] = until(rng, () => { const [text, p, all] = pick(rng, ZONES); const t = shuffle(rng, all).slice(0, int(rng, 2, 3)); const s = t.map((_, i) => (i && rng() < 0.4 ? -1 : 1)); return [text, p, t, s, t.reduce((acc, u, i) => plus(acc, u, s[i] * Math.sign(at(u, p))), [0, 0, 0])]; }, ([, p, t]) => t.some((u) => at(u, p) < 0) && t.every((u, i) => t.every((v, j) => i === j || !plus(u, v).every((w) => !w))));
         const raw = list.reduce((acc, u, i) => plus(acc, u, signs[i]), [0, 0, 0]); const text = list.map((u, i) => `${i ? (signs[i] > 0 ? '+ ' : '- ') : ''}|${lin(u)}|`).join(' '); const twice = (u, i) => plus(sum, u, -2 * signs[i] * Math.sign(at(u, spot)));
+        const neat = (t) => t.replaceAll('|-', '|{-}'); // açan çubuktan sonraki eksi işarettir; çıkarma gibi boşluklu dizilmesin
         return quiz(rng, {
-          stem: `${zone} olduğuna göre $${text}$ ifadesinin eşiti hangisidir?`, right: `$${lin(sum)}$`,
+          stem: `${zone} olduğuna göre $${neat(text)}$ ifadesinin eşiti hangisidir?`, right: `$${lin(sum)}$`,
           wrong: [[`$${lin(raw)}$`, 'Çubukları işarete bakmadan kaldırdın.'], ...list.map((u, i) => [`$${lin(twice(u, i))}$`, `$${lin(u)}$ bu aralıkta ${at(u, spot) < 0 ? 'eksi: işaretini çevirmelisin' : 'artı: olduğu gibi çıkar'}.`]), [`$${lin(sum.map((v) => -v))}$`, 'Bütün işaretler ters.'], [`$${lin(plus(sum, list[0]))}$`, null], [`$${lin(plus(sum, list[1], -1))}$`, null], [`$${lin(plus(sum, [1, 0, 1]))}$`, null]],
           first: 'Aralıktan bir sayı seç, her çubuğun içinin işaretini yaz.',
-          solution: [...list.map((u) => `$${lin(u)}$ ${at(u, spot) < 0 ? 'eksi' : 'artı'}: $|${lin(u)}| = ${lin(at(u, spot) < 0 ? u.map((v) => -v) : u)}$.`), `Topla: $${lin(sum)}$.`], data: { zone, text },
+          solution: [...list.map((u) => `$${lin(u)}$ ${at(u, spot) < 0 ? 'eksi' : 'artı'}: $${neat(`|${lin(u)}|`)} = ${lin(at(u, spot) < 0 ? u.map((v) => -v) : u)}$.`), `Topla: $${lin(sum)}$.`], data: { zone, text },
         });
       },
     },
@@ -257,15 +258,15 @@ export default {
   ],
   real: [
     { code: 'TYT-0608', stop: 'uzaklik', first: 'Noktaların 0’a uzaklığı $\\dfrac{A}{2}$: iki tarafı da düşün.' },
-    { code: 'TYT-0619', stop: 'uzaklik', first: 'Saat farkı yön söylemez; her fark için iki saat yaz.' },
-    { code: 'TYT-0628', stop: 'katlama', first: 'Çubuğu olası her yere koy; içi eksi olunca ne değiştiğine bak.' },
-    { code: 'AYT_Sayisal-0040', stop: 'katlama', first: 'Her eşitlikten yalnız işaret bilgisini çıkar.' },
+    { code: 'TYT-0619', stop: 'uzaklik', first: 'Saat farkı yön söylemez; her fark için iki saat yaz.', steps: ['$|A - B| = 4$: $B$ 10.00 ya da 18.00.', '$|B - C| = 3$: 10.00’dan 07.00 ya da 13.00; 18.00’den 15.00 ya da 21.00.', '17.00 çıkmaz.'] },
+    { code: 'TYT-0628', stop: 'katlama', first: 'Çubuğu olası her yere koy; içi eksi olunca ne değiştiğine bak.', steps: ['Çizgiyi her sayının sağına koyup dene.', '5’in sağında: $|{-3} + 4 - 5| + 6 - 7 = 4 - 1 = 3$. Tutar.', '3’ün sağında 1, 4 ve 6’nın sağında $-5$, 7’nin sağında 5 çıkar.'] },
+    { code: 'AYT_Sayisal-0040', stop: 'katlama', first: 'Her eşitlikten yalnız işaret bilgisini çıkar.', steps: ['$|abc| = ab$: $ab > 0$ ve $|c| = 1$.', '$|c - b| = -b$: $b < 0$, öyleyse $a < 0$.', '$|a - c| = |c|$, $a \\neq 0$: $a = 2c$. $a$ negatif: $c = -1$, $a = -2$.', '$|{-1} - b| = -b$: $1 + b = -b$, $b = -\\dfrac{1}{2}$.', 'Toplam $-2 - \\dfrac{1}{2} - 1 = -\\dfrac{7}{2}$.'] },
     { code: 'TYT-0605', stop: 'bant', first: 'Artışı başlangıç sıcaklığına ekle, sonra ortayı ve yarıçapı bul.' },
-    { code: 'TYT-0615', stop: 'bant', first: 'Paraşütün açıldığı yüksekliğin iki ucunu yaz.' },
-    { code: 'AYT_Sayisal-0013', stop: 'toplam', first: '$t = 2x + y$ yaz: $|t| + |t - 1|$ en az kaç?' },
+    { code: 'TYT-0615', stop: 'bant', first: 'Paraşütün açıldığı yüksekliğin iki ucunu yaz.', steps: ['400 m sonra yükseklik $800 - 400 = 400$ m, 500 m sonra 300 m.', '$300 \\le x \\le 400$: ortası 350, uçlara uzaklığı 50.', '$|x - 350| \\le 50$.'] },
+    { code: 'AYT_Sayisal-0013', stop: 'toplam', first: '$t = 2x + y$ yaz: $|t| + |t - 1|$ en az kaç?', steps: ['$t = 2x + y$ tam sayı: $|t| + |t - 1|$ en az 1. 1 olması için $t = 0$ ya da $t = 1$.', 'Toplam 1 olduğundan $|x - 3| = 0$, $x = 3$.', '$6 + y$ 0 ya da 1: $y = -6$ ya da $-5$. Toplam $-11$.'] },
     { code: 'TYT-0621', first: 'Tahminlerin orta noktalarını bul; yakınlık orada el değiştirir.' },
     { code: 'TYT-0618', first: 'İki eşitsizliği ayrı aralığa çevir, seçenekleri yerleştir.' },
-    { code: 'TYT-0622', first: 'Kâr ve zarar koşulundan aralığı bul; sonra merkez ve yarıçap.' },
-    { code: 'AYT_Sayisal-0034', first: '$|1 - y| = 3$ için $y$’nin iki yerini yaz.' },
+    { code: 'TYT-0622', first: 'Kâr ve zarar koşulundan aralığı bul; sonra merkez ve yarıçap.', steps: ['Bin TL ile yaz: takımın maliyeti $18 + 22 + b = 40 + b$.', 'Kâr: $2b + 30 > 40 + b$, yani $b > 10$.', 'Zarar: $3b - 20 < 40 + b$, yani $b < 30$.', '$10 < b < 30$: ortası 20, uçlara uzaklığı 10. $|b - 20\\,000| < 10\\,000$.'] },
+    { code: 'AYT_Sayisal-0034', first: '$|1 - y| = 3$ için $y$’nin iki yerini yaz.', steps: ['$|1 - y| = 3$: $y = 4$ ya da $y = -2$.', '$y = -2$ ise $x = 0$, ama $x$ solda olmalı. $y = 4$: $|x| = 6$, solda olduğu için $x = -6$.', 'Aralık $(4 - (-6)) : 2 = 5$: $A = -1$, $B = 9$.', '$A + B = 8$.'] },
   ],
 };

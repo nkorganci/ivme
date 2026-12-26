@@ -261,10 +261,10 @@ export default {
   ],
   real: [
     { code: 'TYT-0741', stop: 'yas-farki', first: 'Bugünkü yaşlara $A$ ve $C$ de; iki resmin yılına göre ikisinden de aynı yılı çıkar.' },
-    { code: 'TYT-0714', stop: 'yas-farki', first: 'Restoranın kuruluş yılını ve 40. yılını yaz; yaşları o yıllara yerleştir.' },
+    { code: 'TYT-0714', stop: 'yas-farki', first: 'Restoranın kuruluş yılını ve 40. yılını yaz; yaşları o yıllara yerleştir.', steps: ['Ali dede 1949’da 11 yaşında: doğum yılı 1938.', 'Restoranın 40. yılı $1949 + 40 = 1989$: torunun doğum yılı.', '2022’de $84 + 33 = 117$.'] },
     { code: 'TYT-0650', stop: 'toplam', first: 'Ortalamayı toplama çevir; ebeveynlerle çocukları iki ayrı toplam yap.' },
     { code: 'TYT-0681', stop: 'toplam', first: 'İkinci gruba $n$, birinciye $n + 10$ de; ağaç iki ziyaret arasında 5 yaş büyür.' },
-    { code: 'TYT-0699', first: 'Evin yaşı her yıl 1 artar; verilen yıllardaki yaşları kişilerle eşleştir.' },
+    { code: 'TYT-0699', first: 'Evin yaşı her yıl 1 artar; verilen yıllardaki yaşları kişilerle eşleştir.', steps: ['Ev $y$ yılında yapılmış olsun. Ayşe $1990 - y$, eşi $2000 - y$ yaşında.', 'Toplamları 2020’deki ev yaşı: $3990 - 2y = 2020 - y$.', '$y = 1970$. Kontrol: $20 + 30 = 50$.'] },
     { code: 'TYT-0683', first: 'Yaşa $x$ de; doğum yılı, bulunma yılı ve yapım yılını $x$ ile yaz.' },
   ],
 };

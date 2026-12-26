@@ -36,7 +36,7 @@ export default {
         { say: 'On çubuğu birleştir: bir levha. 2 levha $2 \\cdot 100 = 200$ eder.', set: { h: 2, t: 4, o: 7 } },
         { say: 'Toplam: $247 = 2 \\cdot 100 + 4 \\cdot 10 + 7$. Harflerle $ABC = 100A + 10B + C$. Bu yazış **çözümlemedir**.', set: {} },
       ],
-      rule: '$$AB = 10A + B \\qquad ABC = 100A + 10B + C$$\n$AB$ yan yana yazılmış bir **sayıdır**, $A \\cdot B$ çarpımı değildir. Baştaki rakam 0 olamaz.',
+      rule: '$$AB = 10A + B$$\n$$ABC = 100A + 10B + C$$\n$AB$ yan yana yazılmış bir **sayıdır**, $A \\cdot B$ çarpımı değildir. Baştaki rakam 0 olamaz.',
       hook: { icon: '💺', cue: 'Bir rakamın basamak değeri neye bağlıdır?', line: 'Yolcu aynı, koltuk farklı: fiyatı koltuk belirler.', means: 'Rakam yolcu, basamak koltuktur. Bir koltuk sola geçen aynı yolcunun değeri 10 katına çıkar.' },
       check: (rng) => {
         const [p, q] = until(rng, () => [int(rng, 0, 2), int(rng, 0, 2)], ([x, y]) => x < y);
@@ -74,7 +74,7 @@ export default {
         { say: 'Kayıp $5 \\cdot 9 = 45$. Harfle: $(10A + B) - (10B + A) = 9(A - B)$.', set: {} },
         { say: 'Toplarsan her rakam bir kez çubuk, bir kez küp olur: $AB + BA = 11(A + B)$.', set: { view: 'toplam', swap: 0 } },
       ],
-      rule: '$$AB - BA = 9(A - B) \\qquad AB + BA = 11(A + B)$$\nÜç basamaklıda: $ABC - CBA = 99(A - C)$. Ortadaki rakam sadeleşir.',
+      rule: '$$AB - BA = 9(A - B)$$\n$$AB + BA = 11(A + B)$$\nÜç basamaklıda: $ABC - CBA = 99(A - C)$. Ortadaki rakam sadeleşir.',
       hook: { icon: '🔄', cue: '$AB - BA$ neden 9’un katıdır?', line: 'Çubuk küpe dönerse 9 kaybolur.', means: 'Onlar basamağından birler basamağına inen rakam 10 iken 1 olur. Kaç rakam farkı varsa o kadar 9 kaybolur.' },
       check: (rng) => {
         const [A, B] = until(rng, () => [int(rng, 2, 9), int(rng, 1, 8)], ([x, y]) => x > y);
@@ -251,17 +251,17 @@ export default {
     },
   ],
   real: [
-    { code: 'TYT-0581', stop: 'deger', first: 'Kesri ondalık yaz; onda birler ve yüzde birler basamağındaki rakamların yerini değiştir.' },
-    { code: 'TYT-0555', stop: 'deger', first: 'Farkları çözümle: ortak basamaklar sadeleşir, geriye rakam farkları kalır.' },
+    { code: 'TYT-0581', stop: 'deger', first: 'Kesri ondalık yaz; onda birler ve yüzde birler basamağındaki rakamların yerini değiştir.', steps: ['$\\dfrac{13}{20} = \\dfrac{65}{100} = 0{,}65$.', 'Onda birler ile yüzde birler yer değişince $0{,}56$.', '$\\dfrac{56}{100} = \\dfrac{14}{25}$.'] },
+    { code: 'TYT-0555', stop: 'deger', first: 'Farkları çözümle: ortak basamaklar sadeleşir, geriye rakam farkları kalır.', steps: ['$1BA - 1AB = 9(B - A) = 36$: $B = A + 4$.', '$1CA - 1BA = 10(C - B) = 40$: $C = B + 4 = A + 8$.', '$C$ rakam, $A \\neq 0$: $A = 1$, $B = 5$, $C = 9$.', 'Toplam 15.'] },
     { code: 'TYT-0573', stop: 'takas', first: '$AB + BC = CA - 1$ eşitliğini çözümle; onlar ve birleri ayrı ayrı topla.' },
-    { code: 'TYT-0590', stop: 'takas', first: '$11 \\cdot AB = 100A + 10(A + B) + B$. $A + B$ 10’u geçerse elde oluşur.' },
+    { code: 'TYT-0590', stop: 'takas', first: '$11 \\cdot AB = 100A + 10(A + B) + B$. $A + B$ 10’u geçerse elde oluşur.', steps: ['$A + B < 10$ ise sonucun rakamları $A$, $A + B$, $B$. Toplamları $2(A + B)$ çift; 15 olamaz.', '$A + B \\ge 10$ ise elde 1 var: rakamlar $A + 1$, $A + B - 10$, $B$.', '$2(A + B) - 9 = 15$, $A + B = 12$.', 'Deneme: $11 \\cdot 57 = 627$, $6 + 2 + 7 = 15$.'] },
     { code: 'AYT_Sayisal-0006', stop: 'ekle', first: 'Son rakamı başa almayı çözümle: hangi koltuk hangi koltuğa geçiyor?' },
     { code: 'TYT-0653', stop: 'ekle', first: 'Tuşa her basışın sayıya ne yaptığını yaz, sonra sondan başa geri git.' },
     { code: 'TYT-0551', stop: 'kur', first: 'Koşulu soldaki basamaktan başlayarak durumlara ayır.' },
-    { code: 'TYT-0567', stop: 'kur', first: '“Sıralı sayı” koşulunu iki sayıya birden uygula; ortak rakam adayları eler.' },
-    { code: 'AYT_Sayisal-0028', stop: 'kur', first: 'En küçüğü ve en büyüğü soldan kur; asal olmayanı ele.' },
+    { code: 'TYT-0567', stop: 'kur', first: '“Sıralı sayı” koşulunu iki sayıya birden uygula; ortak rakam adayları eler.', steps: ['$A7B$: rakamlar $\\{5,6,7\\}$, $\\{6,7,8\\}$ ya da $\\{7,8,9\\}$. $B$ 5, 6, 8 ya da 9.', '$3BC$: rakamlar $\\{1,2,3\\}$, $\\{2,3,4\\}$ ya da $\\{3,4,5\\}$. $B$ 1, 2, 4 ya da 5.', 'Ortak $B = 5$; o zaman $A = 6$, $C = 4$.', '$6 + 5 + 4 = 15$.'] },
+    { code: 'AYT_Sayisal-0028', stop: 'kur', first: 'En küçüğü ve en büyüğü soldan kur; asal olmayanı ele.', steps: ['En küçük: $A = 1$, $AB = 13$. $BC$ 31 olsa 1 tekrar eder; 37 olur. Sayı 137.', 'En büyük: $A = 9$, $AB = 97$. $BC$ 79 olsa 9 tekrar eder; 73 olur. Sayı 973.', '$137 + 973 = 1110$.'] },
     { code: 'TYT-0578', first: 'İki satırın toplamını çözümle ve eşitle.' },
-    { code: 'TYT-0579', first: '$B^2$ değerlerini sırayla dene; birler ve yüzler rakamının iki yazım sırasını da düşün.' },
-    { code: 'AYT_Sayisal-0038', first: 'Birler basamağından elde gelip gelmediğini ayrı ayrı incele.' },
+    { code: 'TYT-0579', first: '$B^2$ değerlerini sırayla dene; birler ve yüzler rakamının iki yazım sırasını da düşün.', steps: ['$AB1$: $B^2$ sayısının rakamları $A$ ile 1. $B = 9$ ($81$, $A = 8$) ya da $B = 4$ ($16$, $A = 6$).', '$BC4$: $C^2$ sayısının rakamları $B$ ile 4. $C = 7$ ($49$, $B = 9$) ya da $C = 8$ ($64$, $B = 6$).', 'Ortak $B = 9$: $A = 8$, $C = 7$.', '$8 + 9 + 7 = 24$.'] },
+    { code: 'AYT_Sayisal-0038', first: 'Birler basamağından elde gelip gelmediğini ayrı ayrı incele.', steps: ['Onlar: $2 + 4 = 6$ çift. Tek olması için birlerden elde 1 gelmeli: 7.', '$A + 3 \\ge 10$ ve birler $A - 7$ tek: $A = 8$, birler 1.', 'Yüzler $5 + B$ tek, 7’den farklı ve tek basamaklı: $B = 4$.', '$528 + 443 = 971$; $A + B = 12$.'] },
   ],
 };

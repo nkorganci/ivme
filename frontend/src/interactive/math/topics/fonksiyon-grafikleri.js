@@ -1,4 +1,4 @@
-import { coef, ek, int, pick, quiz, range, say, shuffle, signed, tex, until } from '../make.js';
+import { coef, curveNames, ek, int, pick, quiz, range, say, shuffle, signed, tex, until } from '../make.js';
 
 // ---------- Kırık çizgi grafiği: P = köşeler, soldan sağa ----------
 export const valueAt = (P, x) => { const i = range(1, P.length - 1).find((k) => x <= P[k][0] + 1e-9) ?? P.length - 1; const [[a, b], [c, d]] = [P[i - 1], P[i]]; return b + ((d - b) * (x - a)) / (c - a); };
@@ -41,8 +41,9 @@ const points = (P) => P.map(([x, y]) => `(${say(x)}, ${say(y)})`).join(', ');
 function zigzag(rng, n = 3) {
   return until(rng, () => { let [x, y] = [int(rng, -5, -2), int(rng, -3, 3)]; let dir = pick(rng, [1, -1]); const P = [[x, y]]; for (let i = 0; i < n; i += 1) { const w = int(rng, 1, 3); x += w; y += dir * w * pick(rng, [1, 1, 2]); dir = -dir; P.push([x, y]); } return P; }, (P) => P.every(([, y]) => Math.abs(y) <= 5) && P.at(-1)[0] >= 2);
 }
-const sketch = (P) => ({
-  x: span(P.map(([x]) => x)), y: span(P.map(([, y]) => y)), xTickStep: 1, yTickStep: 1, xLabel: 'x', yLabel: 'y',
+/** Yükseklik, dar telefonda da her birime yaklaşık 22 px düşecek kadar; yoksa iki eksenin -1 yazıları birbirine değer. */
+const sketch = (P, y = span(P.map((p) => p[1]))) => ({
+  x: span(P.map(([x]) => x)), y, height: Math.max(320, Math.round((22 * (y[1] - y[0]) + 40) / 0.62)), xTickStep: 1, yTickStep: 1, xLabel: 'x', yLabel: 'y',
   items: [{ type: 'poly', points: P, color: 'blue', width: 3.4 }, ...P.map(([x, y], i) => ({ type: 'point', x, y, color: 'blue', r: i && i < P.length - 1 ? 3.5 : 5.5 }))],
   ariaLabel: `f grafiği ${points(P)} noktalarını soldan sağa doğru parçalarıyla birleştirir`,
 });
@@ -187,10 +188,10 @@ export default {
       check: (rng) => {
         const [r, m, u, v, c, want, strict] = until(rng, () => [int(rng, -4, 4), pick(rng, [1, -1]), int(rng, -4, 1), int(rng, -1, 4), pick(rng, [0.5, -0.5]), pick(rng, [-1, 1]), rng() < 0.6], ([r0, , u0, v0]) => v0 - u0 >= 3 && r0 !== u0 && r0 !== v0);
         const f = (x) => m * (x - r); const g = (x) => c * (x - u) * (x - v); const xs = range(-5, 5); const count = (ok) => xs.filter(ok).length; const ok = (x) => f(x) * g(x) * want > 0; const zero = (x) => f(x) * g(x) === 0; const right = count((x) => ok(x) || (!strict && zero(x)));
-        const spot = (h, from) => range(from, from - 40).map((i) => i / 4).find((x) => Math.abs(h(x)) < 4.6 && Math.abs(h(x)) > 1.2) ?? 0; const [xf, xg] = [spot(f, 21), spot(g, 15)]; const sign = `${want < 0 ? '<' : '>'}`; const rel = strict ? sign : want < 0 ? '\\le' : '\\ge';
+        const box = { x: [-5.6, 5.6], y: [-6, 6] }; const sign = `${want < 0 ? '<' : '>'}`; const rel = strict ? sign : want < 0 ? '\\le' : '\\ge';
         return quiz(rng, {
           stem: `$f$ ve $g$ grafikleri verilmiştir. $[-5, 5]$ aralığında $f(x) \\cdot g(x) ${rel} 0$ koşulunu sağlayan kaç $x$ tam sayısı vardır?`, right, valid: (n) => n >= 0,
-          figure: { x: [-5.6, 5.6], y: [-6, 6], xTickStep: 1, yTickStep: 2, xLabel: 'x', items: [{ type: 'fn', f, color: 'blue', width: 3 }, { type: 'fn', f: g, color: 'red', width: 3 }, ...[r, u, v].map((x, i) => ({ type: 'point', x, y: 0, color: i ? 'red' : 'blue', r: 4.5 })), { type: 'text', x: xf, y: f(xf), text: 'f', color: 'blue', dx: 9, dy: -6 }, { type: 'text', x: xg, y: g(xg), text: 'g', color: 'red', dx: 9, dy: -6 }], ariaLabel: `f doğrusu x eksenini ${say(r)} noktasında kesip ${m > 0 ? 'yükseliyor' : 'alçalıyor'}; g eğrisi ekseni ${say(u)} ve ${say(v)} noktalarında kesiyor, arada eksenin ${c < 0 ? 'üstünde' : 'altında'}` },
+          figure: { ...box, xTickStep: 1, yTickStep: 2, xLabel: 'x', yLabel: 'y', items: [{ type: 'fn', f, color: 'blue', width: 3 }, { type: 'fn', f: g, color: 'red', width: 3 }, ...[r, u, v].map((x, i) => ({ type: 'point', x, y: 0, color: i ? 'red' : 'blue', r: 4.5 })), ...curveNames([{ h: f, text: 'f', color: 'blue' }, { h: g, text: 'g', color: 'red' }], box)], ariaLabel: `f doğrusu x eksenini ${say(r)} noktasında kesip ${m > 0 ? 'yükseliyor' : 'alçalıyor'}; g eğrisi ekseni ${say(u)} ve ${say(v)} noktalarında kesiyor, arada eksenin ${c < 0 ? 'üstünde' : 'altında'}` },
           wrong: [[count((x) => ok(x) || (strict && zero(x))), strict ? 'Köklerde çarpım 0; onlar alınmaz.' : 'Köklerde çarpım 0; onlar da alınır.'], [count((x) => f(x) * g(x) * want < 0), 'İşaretin yönüne bak.'], [count((x) => f(x) * want > 0), 'Yalnız $f$’nin işaretine baktın.'], [right + 1, null], [right - 1, null]],
           first: 'Kökleri işaretle, her aralıkta iki grafiğin işaretini yaz.', solution: [`Kökler: ${[...new Set([r, u, v])].sort((x, y) => x - y).map((x) => say(x)).join(', ')}.`, `Koşulu sağlayan tam sayılar: ${xs.filter((x) => ok(x) || (!strict && zero(x))).map((x) => say(x)).join(', ')}.`], data: { r, m, u, v, c, rel },
         });
@@ -350,10 +351,10 @@ export default {
       move: 'Her doğru için başlangıcı ve saatlik değişimi oku, iki ifadeyi eşitle.',
       trap: 'Eğimi eksendeki iki uçtan bul: ilk boy ÷ bitiş süresi.',
       make: (rng) => {
-        const [L1, T1, L2, T2] = until(rng, () => { const [m1, t1, m2, t2] = [int(rng, 2, 6), int(rng, 3, 12), int(rng, 1, 4), int(rng, 5, 16)]; return [m1 * t1, t1, m2 * t2, t2]; }, ([a, t, b, u]) => { const x = (a - b) / (a / t - b / u); return a > b && t < u && Number.isInteger(x) && x >= 2 && a <= 40; }); const [m1, m2] = [L1 / T1, L2 / T2]; const right = (L1 - L2) / (m1 - m2); const H = L1 - m1 * right;
+        const [L1, T1, L2, T2] = until(rng, () => { const [m1, t1, m2, t2] = [int(rng, 2, 6), int(rng, 3, 12), int(rng, 1, 4), int(rng, 5, 16)]; return [m1 * t1, t1, m2 * t2, t2]; }, ([a, t, b, u]) => { const x = (a - b) / (a / t - b / u); return a - b >= 0.12 * a && u - t >= 0.08 * u && Number.isInteger(x) && x >= 2 && a <= 40; }); const [m1, m2] = [L1 / T1, L2 / T2]; const right = (L1 - L2) / (m1 - m2); const H = L1 - m1 * right; const near = (right + T2) / 2;
         return quiz(rng, {
           stem: 'Aynı anda yakılan $A$ ve $B$ mumlarının boylarının (cm) zamana (saat) göre değişimi verilmiştir. Yakıldıktan kaç saat sonra boyları eşit olur?', right, valid: (v) => v > 0,
-          figure: { x: [0, Math.ceil(T2 * 1.3) + 1], y: [0, Math.ceil(L1 * 1.25) + 2], xTickStep: T2 > 11 ? 2 : 1, yTickStep: L1 > 24 ? 5 : 2, xLabel: 'saat', yLabel: 'cm', items: [{ type: 'segment', from: [0, L1], to: [T1, 0], color: 'blue', width: 3.2 }, { type: 'segment', from: [0, L2], to: [T2, 0], color: 'red', width: 3.2 }, { type: 'point', x: 0, y: L1, color: 'blue', label: `A: ${L1}`, dx: 10, dy: -5 }, { type: 'point', x: 0, y: L2, color: 'red', label: `B: ${L2}`, dx: 8, dy: 24 }, { type: 'point', x: T1, y: 0, color: 'blue', label: String(T1), dx: 4, dy: -10 }, { type: 'point', x: T2, y: 0, color: 'red', label: String(T2), dx: 4, dy: -10 }], ariaLabel: `A mumu ${L1} santimetreden başlayıp ${T1} saatte, B mumu ${L2} santimetreden başlayıp ${T2} saatte bitiyor` },
+          figure: { x: [0, T2 * 1.25], y: [0, L1 * 1.35], xTickStep: 1000, yTickStep: 1000, grid: false, xLabel: 'saat', yLabel: 'cm', items: [{ type: 'segment', from: [0, L1], to: [T1, 0], color: 'blue', width: 3.2 }, { type: 'segment', from: [0, L2], to: [T2, 0], color: 'red', width: 3.2 }, { type: 'point', x: 0, y: L1, color: 'blue', label: String(L1), dx: -9, dy: 5, anchor: 'end' }, { type: 'point', x: 0, y: L2, color: 'red', label: String(L2), dx: -9, dy: 5, anchor: 'end' }, { type: 'point', x: T1, y: 0, color: 'blue', label: String(T1), dx: 0, dy: 20, anchor: 'middle' }, { type: 'point', x: T2, y: 0, color: 'red', label: String(T2), dx: 0, dy: 20, anchor: 'middle' }, { type: 'text', x: 0, y: L1, text: 'A', color: 'blue', dx: 13, dy: -4 }, { type: 'text', x: near, y: L2 - m2 * near, text: 'B', color: 'red', dx: 7, dy: -8 }], ariaLabel: `A mumu ${L1} santimetreden başlayıp ${T1} saatte, B mumu ${L2} santimetreden başlayıp ${T2} saatte bitiyor` },
           wrong: [[H, 'Bu, eşit olduklarındaki boy.'], [T2 - T1, 'Bu, bitiş saatleri arasındaki fark.'], [L1 - L2, 'Bu, başlangıçtaki boy farkı.'], [right + 1, null], [right - 1, null]],
           solution: [`Saatte kısalma: $A$ $${L1} \\div ${T1} = ${m1}$, $B$ $${L2} \\div ${T2} = ${m2}$ cm.`, `$${L1} - ${m1}t = ${L2} - ${coef(m2, 't')}$, ${m1 - m2 > 1 ? `$${m1 - m2}t = ${L1 - L2}$, ` : ''}$t = ${right}$.`], data: { L1, T1, L2, T2 },
         });

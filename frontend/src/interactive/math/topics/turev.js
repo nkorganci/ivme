@@ -453,7 +453,7 @@ export default {
         return quiz(rng, {
           stem: `Şekilde $f$ fonksiyonunun grafiği ve $x = ${a}$ noktasındaki teğeti $d$ verilmiştir. $g(x) = ${g}$ olduğuna göre, $g'(${a})$ kaçtır?`, right, wrong: traps(a, p, m),
           first: `Grafikten $f(${a})$ ve $f'(${a})$ değerlerini ayrı ayrı oku.`, solution: [`Değme noktası $(${a}, ${p})$: $f(${a}) = ${p}$.`, `$d$, $(0, ${n})$ noktasından da geçiyor: $f'(${a}) = \\dfrac{${p} ${signed(-n)}}{${a}} = ${m}$.`, `$g'(x) = ${rule}$.`, `$g'(${a}) = ${put} = ${tex(right)}$.`],
-          figure: { x: [-1.6, a + 3], y: [lo, hi], xTickStep: 1, yTickStep: 1, xLabel: 'x', yLabel: 'y', height: 340, items: [{ type: 'fn', f, domain: [a - 2.6, a + 2.6], color: 'blue', width: 3.4 }, { type: 'line', a: m, b: -1, c: -n, color: 'red', width: 2.6 }, { type: 'point', x: 0, y: n, color: 'red', r: 6 }, { type: 'point', x: a, y: p, color: 'blue', r: 7 }], ariaLabel: `Mavi eğri f. Kırmızı teğet d, eğriye (${a}, ${say(p)}) noktasında değiyor ve y eksenini ${say(n)} noktasında kesiyor.` },
+          figure: { x: [-1.6, a + 3], y: [lo, hi], xTickStep: 1, yTickStep: 1, xLabel: 'x', yLabel: 'y', height: 340, items: [{ type: 'fn', f, domain: [a - 2.6, a + 2.6], color: 'blue', width: 3.4 }, { type: 'line', a: m, b: -1, c: -n, color: 'red', width: 2.6 }, { type: 'point', x: 0, y: n, color: 'red', r: 4 }, { type: 'point', x: a, y: p, color: 'blue', r: 7 }], ariaLabel: `Mavi eğri f. Kırmızı teğet d, eğriye (${a}, ${say(p)}) noktasında değiyor ve y eksenini ${say(n)} noktasında kesiyor.` },
           data: { kind, a },
         });
       },

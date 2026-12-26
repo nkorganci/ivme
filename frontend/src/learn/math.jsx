@@ -67,12 +67,14 @@ export function MathText({ text, className = '' }) {
 const BASE = '<span class="katex-base">';
 /** Satır sonunda ekinden ayrılmayacak formül: kısa ya da KaTeX'in zaten bölmediği tek parça. */
 const compact = (tex) => tex.length <= 14 || (renderTex(tex, false) ?? '').split(BASE).length < 3;
-/** Uzun formülün [başı, son parçası]: bitişik ek ya da noktalama yalnız son parçaya yapışır, formül yine satır sonunda bölünebilir. */
-function lastPart(tex) {
+/** Uzun formülün [ilk parçası, ortası, son parçası]: bitişik ayraç, ek ya da noktalama yalnız uçtaki parçaya yapışır, formül yine satır sonunda bölünebilir. */
+function pieces(tex) {
   const html = renderTex(tex, false);
-  const at = html.lastIndexOf(BASE);
-  return [`${html.slice(0, at)}</span></span>`, `<span class="katex"><span class="katex-html" aria-hidden="true">${html.slice(at)}`]
-    .map((part) => <span key={part.length} className="lr-math" dangerouslySetInnerHTML={{ __html: part }} />);
+  const second = html.indexOf(BASE, html.indexOf(BASE) + 1);
+  const last = html.lastIndexOf(BASE);
+  const open = '<span class="katex"><span class="katex-html" aria-hidden="true">';
+  return [`${html.slice(0, second)}</span></span>`, last > second ? `${open}${html.slice(second, last)}</span></span>` : null, open + html.slice(last)]
+    .map((part, i) => part && <span key={i} className="lr-math" dangerouslySetInnerHTML={{ __html: part }} />);
 }
 
 function mathRun(value, keyBase) {
@@ -80,14 +82,20 @@ function mathRun(value, keyBase) {
   let last = 0;
   let i = 0;
   for (const match of value.matchAll(MATH)) {
-    if (match.index > last) out.push(...withBreaks(value.slice(last, match.index), `${keyBase}t${i}`));
+    const before = value.slice(last, match.index);
     const formula = <Tex key={`${keyBase}m${i}`} tex={match[1] ?? match[2]} display={!!match[1]} />;
     last = match.index + match[0].length;
-    // Formüle bitişik ek ya da noktalama ($A$’nın, $x$,) alt satıra tek başına düşmez.
+    // Formüle bitişik ek ya da noktalama ($A$’nın, $x$,) alt satıra tek başına düşmez; önündeki ayraç ve tırnak da satır sonunda kalmaz.
+    const lead = match[2] ? before.match(/[([“‘"'«]+$/)?.[0] ?? '' : '';
     const tail = match[2] ? value.slice(last).match(/^[^\s$*`]+/)?.[0] ?? '' : '';
-    const [head, end] = tail && !compact(match[2]) ? lastPart(match[2]) : [null, formula];
-    if (head) out.push(<Fragment key={`${keyBase}h${i}`}>{head}</Fragment>);
-    out.push(tail ? <span key={`${keyBase}g${i}`} style={{ whiteSpace: 'nowrap' }}>{end}{tail}</span> : formula);
+    if (before.length > lead.length) out.push(...withBreaks(before.slice(0, before.length - lead.length), `${keyBase}t${i}`));
+    const stay = (key, ...content) => <span key={`${keyBase}${key}${i}`} style={{ whiteSpace: 'nowrap' }}>{content}</span>;
+    if (!lead && !tail) out.push(formula);
+    else if (compact(match[2])) out.push(stay('g', lead, formula, tail));
+    else {
+      const [first, middle, end] = pieces(match[2]);
+      out.push(stay('f', lead, first), <Fragment key={`${keyBase}h${i}`}>{middle}</Fragment>, stay('g', end, tail));
+    }
     last += tail.length;
     i += 1;
   }

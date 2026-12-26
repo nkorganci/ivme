@@ -234,11 +234,11 @@ export default {
   real: [
     { code: 'TYT-0614', stop: 'yon', first: 'Sözleri işarete çevir; “tam” olan eşitliği öbür ikisinde yerine koy.' },
     { code: 'TYT-0620', stop: 'yon', first: 'Zincirin içinden $a > 2a$’yı al: $a$’nın işareti çıkar.' },
-    { code: 'AYT_Sayisal-0007', stop: 'sinir', first: '0 sağlıyor, 4 sağlamıyor: ikisini yerine koy, $a$’nın hangi ucu dahil?' },
-    { code: 'TYT-0622', stop: 'sinir', first: 'Kâr ve zarar cümlelerini iki eşitsizliğe çevir.' },
+    { code: 'AYT_Sayisal-0007', stop: 'sinir', first: '0 sağlıyor, 4 sağlamıyor: ikisini yerine koy, $a$’nın hangi ucu dahil?', steps: ['$x = 0$ sağlar: $1 \\le a$.', '$x = 4$ sağlamaz: $5 \\le a$ yanlış, $a < 5$.', '$1 \\le a < 5$, yani $[1, 5)$.'] },
+    { code: 'TYT-0622', stop: 'sinir', first: 'Kâr ve zarar cümlelerini iki eşitsizliğe çevir.', steps: ['Bin TL ile yaz: takımın maliyeti $18 + 22 + b = 40 + b$.', 'Kâr: $2b + 30 > 40 + b$, yani $b > 10$.', 'Zarar: $3b - 20 < 40 + b$, yani $b < 30$.', '$10 < b < 30$: ortası 20, uçlara uzaklığı 10. $|b - 20\\,000| < 10\\,000$.'] },
     { code: 'TYT-0613', stop: 'sifir-bir', first: '$K = 1 + t$ ve $L = 2 - t$ yaz; çarpımın 2’yi geçip geçmediğine bak.' },
     { code: 'TYT-0616', first: 'Her doğrunun eğimini ve ekseni kestiği yeri oku; harflerin işareti çıkar.' },
-    { code: 'AYT_Sayisal-0033', first: 'Rakamlarla çarpım zinciri: sınırlara yakın çarpımları dene.' },
-    { code: 'AYT_Sayisal-0042', first: 'Küçük asalları sırayla dene; aralık çoğunu eler.' },
+    { code: 'AYT_Sayisal-0033', first: 'Rakamlarla çarpım zinciri: sınırlara yakın çarpımları dene.', steps: ['45 ile 50 arasında iki farklı rakamın çarpımı yalnız $48 = 6 \\cdot 8$. ($49 = 7 \\cdot 7$, rakamlar aynı.)', '$b = 6$, $c = 8$: $8a > 50$ ve $6a < 45$. Yalnız $a = 7$ uyar.', '$b = 8$, $c = 6$: $6a > 50$ için $a = 9$ gerekir; ama $9 \\cdot 8 = 72$, 45’ten küçük değil.', '$7 + 6 + 8 = 21$.'] },
+    { code: 'AYT_Sayisal-0042', first: 'Küçük asalları sırayla dene; aralık çoğunu eler.', steps: ['$p = 2$: $4 + 4q$ 20 ile 25 arasında, $q = 5$. $p = 3$: $9 + 6q$, $q = 2$. $p \\ge 5$ çok büyük.', '$p = 3$, $q = 2$: $45 < 5r < 50$, uygun asal yok.', '$p = 2$, $q = 5$: $45 < 7r < 50$, $r = 7$.', '$2 \\cdot 5 \\cdot 7 = 70$.'] },
   ],
 };

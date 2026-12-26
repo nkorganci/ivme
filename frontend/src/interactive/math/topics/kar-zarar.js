@@ -238,7 +238,7 @@ export default {
   ],
   real: [
     { code: 'TYT-0672', stop: 'etiket', first: 'Etiket $f$: iki kalem için iki kampanyada ödeneni $f$ ile yaz.' },
-    { code: 'TYT-0710', stop: 'etiket', first: 'İki sepetin tutarını iki kampanyada ayrı ayrı hesapla.' },
+    { code: 'TYT-0710', stop: 'etiket', first: 'İki sepetin tutarını iki kampanyada ayrı ayrı hesapla.', steps: ['A’da bir kişi $300 + 60 = 360$ TL, iki kişi 720 TL öder.', 'B’de iki çanta $300 + 180 = 480$ TL, iki kalem kutusu $120 + 72 = 192$ TL. Toplam 672 TL.', '$720 - 672 = 48$ TL.'] },
     { code: 'TYT-0649', stop: 'gruplu', first: 'Evin satışından gelen para, arsanın alış parasıdır.' },
     { code: 'TYT-0658', stop: 'gruplu', first: 'Son ürüne $p$ de; indirim ürün başına sabit 2 lira.' },
   ],

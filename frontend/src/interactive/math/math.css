@@ -223,12 +223,14 @@ a.mx-tile:hover, a.mx-tile:focus-visible { transform: translateY(-3px); border-c
 
 /* ---------- Tekrar ---------- */
 .mx-review { max-width: 760px; }
+.mx-review:focus { outline: none; }
 .mx-modes { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 14px; }
 .mx-modes button { display: grid; gap: 6px; padding: 20px; text-align: left; border-radius: 18px; border: 1.5px solid var(--line); background: var(--surface); color: var(--ink); line-height: 1.5; cursor: pointer; }
 .mx-modes button:hover:not(:disabled) { border-color: var(--navy); }
 .mx-modes button:disabled { opacity: .65; cursor: default; }
 .mx-modes strong { font-size: 1.15rem; }
 .mx-flash { padding: 22px; border-radius: 20px; background: var(--surface); border: 1.5px solid var(--line); }
+.mx-flash > * { min-width: 0; }
 .mx-flash-icon { font-size: 2.3rem; line-height: 1; }
 .mx-rate { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
 .mx-rate button { display: grid; gap: 2px; padding: 10px; border-radius: 12px; border: 1.5px solid var(--line); background: var(--surface); color: var(--ink); cursor: pointer; }

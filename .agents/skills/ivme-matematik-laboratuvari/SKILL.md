@@ -5,7 +5,7 @@ description: İvme Matematik Laboratuvarı'nda (İnteraktif Öğrenme › Matema
 
 # İvme matematik laboratuvarı
 
-Çalışma birimi bir konudur. Sıra `frontend/src/interactive/math/catalog.js` içindeki `TOPICS` sırasıdır; ilk `stops` alanı olmayan konu sıradakidir.
+Çalışma birimi bir konudur. Konular `frontend/src/interactive/math/catalog.js` içindeki `TOPICS` sırasındadır; `stops` alanı olmayan konu yazılmamış demektir.
 
 ## Öğretim modeli: her durak bir fikir, beş adım
 
@@ -32,7 +32,7 @@ Bunlar tasarım gerekçesidir; İvme öğrencisinde ölçülmüş etki değildir
 - `topics/<id>.js`: React'siz veri. `scenes` (başlık, `initial`, canlanan sayı alanları `smooth`), `stops`, `patterns`, `real`. Node testleri aynı dosyayı okur.
 - `scenes/<id>.jsx`: `export default { sahneKimliği: Bileşen }`; bileşen `({ s, set, go })` alır ve yalnız `s`'yi çizer. Deneme izi gerekiyorsa `s.seen` içinde tut.
 - `kit.jsx`: `Stage`, `T`, `Dot`, `Tile`, `Move`, `Axis`, `Hop`, `Span`, `Arrow`, `Handle`, `Stepper`, `Range`, `Pills`, `Switch`, `Act`, `Live`. Grafik için `interactive/kit/Plot.jsx`.
-- `make.js`: `quiz`, `statements`, `rat`, `until`, `show`, `tex`, `signed`, `coef`, `poly`; değişen sayıya Türkçe ek `ek(9, 'e')` → 9’a. Sorunun içinde grafik gerekiyorsa `figure` ver: `Plot` özellikleri, düz metin `ariaLabel` zorunlu. `deck.js`: tekrar planı.
+- `make.js`: `quiz`, `statements`, `rat`, `until`, `show`, `tex`, `signed`, `coef`, `poly`; değişen sayıya Türkçe ek `ek(9, 'e')` → 9’a. Sorunun içinde grafik gerekiyorsa `figure` ver: `Plot` özellikleri, düz metin `ariaLabel` zorunlu; birden çok eğrinin adını `curveNames` eksenlerden ve öteki eğrilerden uzağa koyar. `deck.js`: tekrar planı.
 - `testler/lib/cozucu/<id>.mjs`: bağımsız çözücüler, `export default { '<durak ya da kalıp kimliği>': (data, q) => değer }`. Ortak araçlar ve ilk üç konunun çözücüleri `testler/lib/matematik-cozucu.mjs`.
 
 ## Yazma kuralları
@@ -43,13 +43,14 @@ Bunlar tasarım gerekçesidir; İvme öğrencisinde ölçülmüş etki değildir
 - Sahne yazısı her ekranda aynı pikseldedir; 390 px genişlikte bir birim yazı 1,7 sahne birimi kaplar. Alt alta yazılara en az 2,1 × boyut aralık bırak, yan yana etiket yerine tek satırda renkli `tspan` kullan.
 - Türkçe kısa ve konuşma dilinde: ölçü ve sayı birlikte, eş anlamlı süs yok. “Kesinlikle” ve “her zaman” yalnız ispatı olan yerde.
 - Formüller `$…$`; ondalık `{,}`; düz metinde gerçek eksi `−`. Renkler yalnız `TONE` adlarıyla.
+- `$$…$$` telefonda kaydırmadan sığmalı: iki eşitliği yan yana değil, iki ayrı `$$` satırına yaz.
 - Üreticinin çözücüsü üreticinin formülünü kopyalamaz: sayarak, deneyerek ya da `data` içindeki ifadeyi hesaplayarak bulur.
-- Özgün soru ÖSYM sorusu diye sunulmaz. `real` yalnız görseli okunmuş, anahtarıyla karşılaştırılmış kodlardır; `WORKED_EXAMS` ve `learn/lab/konular/*.js` içindeki doğrulanmış kodlar önce kullanılır. `steps` yalnız `WORKED_EXAMS` kaydı yoksa yazılır.
+- Özgün soru ÖSYM sorusu diye sunulmaz. `real` yalnız görseli okunmuş, anahtarıyla karşılaştırılmış kodlardır; `WORKED_EXAMS` ve `learn/lab/konular/*.js` içindeki doğrulanmış kodlar önce kullanılır. CSV'de olan her kod uygulamada etkin değildir; `--cikmis` ile açıldığını gör. `steps` yalnız `WORKED_EXAMS` kaydı yoksa yazılır; ipucuyla (`first`) aynı harfleri ve aynı yolu kullanır. Yazdıktan sonra çözümü `--cikmis --ekran=klasör` görüntüsünde soruyla yan yana oku.
 
 ## Bitirme
 
-1. `KONU=<id> node --test testler/matematik-studyo.test.mjs`
-2. `node testler/matematik-studyo-ui.mjs <id>` ve aynısı `--mobil` (birlikte koşabilir). `--ekran=klasör` ile her durağın görüntüsüne bak: sahne fikri tek bakışta anlatıyor mu?
+1. `KONU=<id> node --test testler/matematik-studyo.test.mjs`; konuda `figure` varsa `node testler/matematik-studyo-sekil.mjs <id>` (uygulama gerekmez): her üreticinin şeklini çok sayıda sayıyla telefon ve masaüstü genişliğinde çizer, çakışan ya da taşan yazıyı bulur.
+2. `node testler/matematik-studyo-ui.mjs <id>` ve aynısı `--mobil` (birlikte koşabilir). `--ekran=klasör` ile her durağın görüntüsüne bak: sahne fikri tek bakışta anlatıyor mu? Ardından `<id> --cikmis` (bağlı ÖSYM soruları açılıyor mu) ve `<id> --tekrar --mobil` (kancalar tekrar kartına sığıyor mu). Bütün konular için `--parca=1/4` … `4/4` aynı anda koşabilir.
 3. `catalog.js` içinde `stops` sayısını yaz; `docs/urun/matematik-konu-listesi.md` laboratuvar bölümünü güncelle.
 4. `python scripts/ivme.py kontrol`, sonra yerel `test` dalına yalnız bu işin dosyalarıyla commit.
 
