@@ -24,16 +24,16 @@ export function draw({ k, m, mod, olay }) {
 }
 const ratio = (s) => { const d = draw(s); return d.hit.length / d.all.length; };
 
-const mul = (...l) => rat(l.reduce((p, x) => p * x.n, 1), l.reduce((p, x) => p * x.d, 1));
-const add = (a, b) => rat(a.n * b.d + b.n * a.d, a.d * b.d);
-const not = (p) => rat(p.d - p.n, p.d);
+export const mul = (...l) => rat(l.reduce((p, x) => p * x.n, 1), l.reduce((p, x) => p * x.d, 1));
+export const add = (a, b) => rat(a.n * b.d + b.n * a.d, a.d * b.d);
+export const not = (p) => rat(p.d - p.n, p.d);
 const F = (list) => list.map(([n, d]) => rat(n, d));
 const CHANCE = F([[1, 2], [2, 3], [3, 4], [1, 3], [2, 5], [3, 5], [1, 4], [4, 5]]);
-const inside = (v) => v > 0 && v < 1;
+export const inside = (v) => v > 0 && v < 1;
 /** Doldurma şıkları: payı bir oynat, tümleyenini yaz. */
-const near = (n, d) => [[rat(n + 1, d), null], [n > 1 ? rat(n - 1, d) : null, null], [rat(d - n, d), null], [rat(n + 2, d), null]];
+export const near = (n, d) => [[rat(n + 1, d), null], [n > 1 ? rat(n - 1, d) : null, null], [rat(d - n, d), null], [rat(n + 2, d), null]];
 const cut = (n, d) => { const r = rat(n, d); return r.d === d ? '' : ` = ${tex(r)}`; };
-const over = (n, d) => `\\dfrac{${n}}{${d}}${cut(n, d)}`;
+export const over = (n, d) => `\\dfrac{${n}}{${d}}${cut(n, d)}`;
 
 const FACES = [['çift', [2, 4, 6]], ['tek', [1, 3, 5]], ['asal', [2, 3, 5]], ['4’ten büyük', [5, 6]], ['3’ten küçük', [1, 2]], ['3’ün katı', [3, 6]]];
 

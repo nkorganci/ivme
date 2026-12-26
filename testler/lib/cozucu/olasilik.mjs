@@ -2,15 +2,15 @@ import { seq } from '../matematik-cozucu.mjs';
 import { combos } from './kombinasyon.mjs';
 import { orders } from './sayma-permutasyon.mjs';
 
-const sole = (list) => { const l = [...new Set(list)]; return l.length === 1 ? l[0] : `belirsiz (${l.length})`; };
+export const sole = (list) => { const l = [...new Set(list)]; return l.length === 1 ? l[0] : `belirsiz (${l.length})`; };
 /** Eş olası sonuçların listesinde koşulu sağlayanların oranı. */
-const share = (list, ok) => list.filter(ok).length / list.length;
+export const share = (list, ok) => list.filter(ok).length / list.length;
 /** n ayrı deneyin (her biri options listesinden) bütün sonuçları. */
-const product = (...lists) => lists.reduce((all, l) => all.flatMap((row) => l.map((x) => [...row, x])), [[]]);
-const DIE = seq(1, 6); const COIN = [0, 1]; const v = (p) => p.n / p.d;
+export const product = (...lists) => lists.reduce((all, l) => all.flatMap((row) => l.map((x) => [...row, x])), [[]]);
+export const DIE = seq(1, 6); const COIN = [0, 1]; const v = (p) => p.n / p.d;
 /** p olasılıklı bir adımı eş olası d kartla kurar: ilk n kart başarı. */
-const cards = (p) => seq(1, p.d).map((i) => i <= p.n);
-const TWO = product(DIE, DIE);
+export const cards = (p) => seq(1, p.d).map((i) => i <= p.n);
+export const TWO = product(DIE, DIE);
 
 export default {
   uzay: (d) => {
