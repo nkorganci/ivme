@@ -37,7 +37,7 @@ Bunlar tasarım gerekçesidir; İvme öğrencisinde ölçülmüş etki değildir
 
 ## Yazma kuralları
 
-- Durak sayısı 3–5, kalıp sayısı 3–5. Kalıp: soruda görülen işaret (`see`) → ilk hamle (`move`) → tuzak (`trap`).
+- Durak sayısı 3–5 (çok soru çıkan geniş konuda en çok 6), kalıp sayısı 3–5. Kalıp: soruda görülen işaret (`see`) → ilk hamle (`move`) → tuzak (`trap`).
 - Sahnede her renk, uzunluk ve hareket bir matematik bilgisi taşır. `Live` cümlesi görülen durumu sayılarla söyler. Ölçekli çizim yapılamıyorsa bunu yaz.
 - Görev başlangıç durumunda tamamlanmış olmamalı; `mission.sample` son görevi sağlamalı.
 - Sahne yazısı her ekranda aynı pikseldedir; 390 px genişlikte bir birim yazı 1,7 sahne birimi kaplar. Alt alta yazılara en az 2,1 × boyut aralık bırak, yan yana etiket yerine tek satırda renkli `tspan` kullan.

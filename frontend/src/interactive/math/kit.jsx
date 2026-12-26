@@ -122,6 +122,13 @@ export function Hop({ from, to, y, up = 34, color = 'blue', label, size = 14, wi
   </g>;
 }
 
+/** Merkezden r uzakta, x ekseninden saatin tersine deg derece dönülmüş nokta. */
+export const polar = (r, deg, [cx, cy]) => [cx + r * Math.cos((deg * Math.PI) / 180), cy - r * Math.sin((deg * Math.PI) / 180)];
+/** Noktalardan geçen çizginin yolu. */
+export const trace = (points) => `M${points.map((p) => p.map((v) => v.toFixed(1)).join(',')).join('L')}`;
+/** a derecesinden b derecesine açı dilimi. */
+export const wedge = (r, a, b, c) => { const n = Math.max(2, Math.ceil(Math.abs(b - a) / 4)); return `${trace([c, ...Array.from({ length: n + 1 }, (_, i) => polar(r, a + ((b - a) * i) / n, c))])}Z`; };
+
 /** Süslü ayraç: yatay uzunluk etiketi. */
 export function Span({ from, to, y, label, color = 'ink', size = 14, below = false }) {
   const d = below ? 7 : -7;

@@ -64,14 +64,21 @@ export function MathText({ text, className = '' }) {
   return <span className={className}>{out}</span>;
 }
 
+/** Satır sonunda ekinden ayrılmayacak formül: kısa ya da KaTeX'in zaten bölmediği tek parça. */
+const compact = (tex) => tex.length <= 14 || (renderTex(tex, false) ?? '').split('class="katex-base"').length < 3;
+
 function mathRun(value, keyBase) {
   const out = [];
   let last = 0;
   let i = 0;
   for (const match of value.matchAll(MATH)) {
     if (match.index > last) out.push(...withBreaks(value.slice(last, match.index), `${keyBase}t${i}`));
-    out.push(<Tex key={`${keyBase}m${i}`} tex={match[1] ?? match[2]} display={!!match[1]} />);
+    const formula = <Tex key={`${keyBase}m${i}`} tex={match[1] ?? match[2]} display={!!match[1]} />;
     last = match.index + match[0].length;
+    // Formüle bitişik ek ya da noktalama ($A$’nın, $x$,) alt satıra tek başına düşmez.
+    const tail = match[2] && compact(match[2]) ? value.slice(last).match(/^[^\s$*`]+/)?.[0] ?? '' : '';
+    out.push(tail ? <span key={`${keyBase}g${i}`} style={{ whiteSpace: 'nowrap' }}>{formula}{tail}</span> : formula);
+    last += tail.length;
     i += 1;
   }
   if (last < value.length) out.push(...withBreaks(value.slice(last), `${keyBase}t${i}`));

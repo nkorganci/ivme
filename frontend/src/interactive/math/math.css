@@ -3,6 +3,8 @@
 /* Türetilen tonlar --tone'un değiştiği öğede yeniden hesaplanır. */
 .mx, .mx-group, .mx-stepper, .mx-range { --tone-soft: color-mix(in srgb, var(--tone) 12%, var(--surface)); --tone-line: color-mix(in srgb, var(--tone) 34%, var(--surface)); }
 .mx h1, .mx h2, .mx h3, .mx p { margin: 0; }
+/* Alt alta satırlara düşen kesirler birbirine değmesin. */
+.mx .katex-base { margin-block: .16em; }
 .mx-eyebrow { font-size: var(--fs-xs); font-weight: 700; color: var(--tone); letter-spacing: .02em; }
 .mx-glyph { flex: none; display: grid; place-items: center; width: 74px; height: 60px; border-radius: 14px; background: var(--tone-soft); color: var(--tone); font: 700 1.25rem/1 Cambria, "Times New Roman", serif; white-space: nowrap; }
 .mx-glyph.long { font-size: .95rem; }

@@ -1,0 +1,113 @@
+import { Dot, Line, Live, Pills, Range, Stage, Switch, T, Tile, Tools, polar, say, scaleOf, soft, tone, trace, wedge } from '../kit.jsx';
+import { rat, tex } from '../make.js';
+import { SLOPE, mix } from '../topics/toplam-fark-iki-kat.js';
+
+const RAD = Math.PI / 180;
+const sin = (d) => Math.sin(d * RAD);
+const cos = (d) => Math.cos(d * RAD);
+const cut = (v) => Number(v.toFixed(2)) || 0;
+const Name = ({ p, children, color = 'ink', size = 15 }) => <T x={p[0]} y={p[1]} dy=".35em" size={size} bold halo color={color}>{children}</T>;
+/** Sağ sütunda ad ve değer. */
+const Value = ({ y, name, value, color, x = 452, w = 188, faint = false }) => <g opacity={faint ? 0.18 : 1}><T x={x} y={y} size={14} bold color={color}>{name}</T><Tile x={x - w / 2} y={y + 12} w={w} h={46} color={color} strong rx={12} size={18} label={value} /></g>;
+/** Dik açı işareti: P köşesinde, u ve v yönlerine doğru. */
+const Corner = ({ p, u, v, m = 12 }) => { const unit = (q) => { const l = Math.hypot(q[0] - p[0], q[1] - p[1]) || 1; return [((q[0] - p[0]) / l) * m, ((q[1] - p[1]) / l) * m]; }; const [a, b] = [unit(u), unit(v)]; return <path d={trace([[p[0] + a[0], p[1] + a[1]], [p[0] + a[0] + b[0], p[1] + a[1] + b[1]], [p[0] + b[0], p[1] + b[1]]])} fill="none" stroke={tone('slate')} strokeWidth="1.8" />; };
+
+/** 1 birimlik kolun ucunun yüksekliği: kırmızı sin a·cos b, mor cos a·sin b. */
+function Yigin({ s, set }) {
+  const { a, b, adim } = s; const [A, B] = [Math.round(a), Math.round(b)]; const U = 232; const O = [44, 268]; const P = polar(U, a + b, O); const M = polar(U * cos(b), a, O); const X = M[0]; const G = O[1];
+  const total = cut(sin(A + B)); const red = cut(sin(A) * cos(B)); const purple = cut(total - red); const plain = cut(sin(A) + sin(B));
+  return <>
+    <Stage h={296} label={`${A} ve ${B} derece üst üste: yükseklik ${say(total)}`}>
+      <Line from={[24, G]} to={[300, G]} color="slate" width={2} />
+      {adim > 1 && <><path d={`${trace([O, [X, G], M])}Z`} fill={soft('red', 12)} /><path d={`${trace([O, M, P])}Z`} fill={soft('purple', 14)} /><Line from={O} to={M} color="ink" width={2.4} /><Line from={M} to={P} color="purple" width={adim === 2 ? 5 : 2.4} /><Corner p={M} u={O} v={P} /></>}
+      {adim > 2 && <><Line from={[X, G]} to={M} color="red" width={9} /><Corner p={[X, G]} u={O} v={M} /></>}
+      {adim > 3 && <><Line from={P} to={[X, P[1]]} color="slate" width={1.8} dashed />{b > 0.5 && <Line from={M} to={[X, P[1]]} color="purple" width={9} />}</>}
+      <Line from={P} to={[P[0], G]} color="navy" width={2} dashed /><path d={wedge(44, 0, a, O)} fill={soft('warn', 55)} />{b > 0.5 && <path d={wedge(58, a, a + b, O)} fill={soft('purple', 45)} />}
+      <Line from={O} to={P} color="navy" width={7} /><Dot x={P[0]} y={P[1]} r={8} color="navy" />
+      <Name p={polar(68, a / 2, O)} color="warn">a</Name>{B > 9 && <Name p={polar(82, a + b / 2, O)} color="purple">b</Name>}<Name p={polar(U * 0.62, a + b + 7, O)} color="navy">1</Name>
+      {adim === 2 && <><Name p={polar(U * cos(b) * 0.72, a - 7, O)} size={14}>cos b</Name><Name p={[(M[0] + P[0]) / 2 + 26, (M[1] + P[1]) / 2 - 12]} color="purple" size={14}>sin b</Name></>}
+      <Value y={24} name="sin a · cos b" value={say(red)} color="red" faint={adim < 3} /><Value y={116} name="cos a · sin b" value={say(purple)} color="purple" faint={adim < 4} /><Value y={208} name="sin(a + b)" value={say(total)} color="navy" />
+    </Stage>
+    <Range label="alttaki açı $a$" value={A} min={10} max={80} step={5} onChange={(v) => set({ a: v, b: Math.min(B, 90 - v) })} format={(v) => `${v}°`} color="warn" />
+    <Range label="üstteki açı $b$" value={B} min={0} max={80} step={5} onChange={(v) => set({ b: v, a: Math.min(A, 90 - v) })} format={(v) => `${v}°`} color="purple" />
+    <Live color="navy">{`$\\sin ${A + B}^\\circ \\approx ${tex(red)} + ${tex(purple)} = ${tex(total)}$. Sinüsleri toplasaydın $\\sin ${A}^\\circ + \\sin ${B}^\\circ \\approx ${tex(plain)}$${plain > 1 ? ': 1’i geçti, olamaz.' : B ? ': aynı değil.' : '. Burada tuttu, çünkü $b = 0$.'}`}</Live>
+  </>;
+}
+
+const VX = scaleOf(-1, 1, 330, 540);
+/** İki nokta birlikte döner; x çarpımı + y çarpımı yalnız ara açıya bağlıdır. */
+function Cift({ s, set }) {
+  const { d, t } = s; const [D, N] = [Math.round(d), Math.round(t)]; const C = [150, 150]; const R = 112; const A = polar(R, t + d, C); const B = polar(R, t, C); const [u, v] = [cos(t + d) * cos(t), sin(t + d) * sin(t)]; const total = cut(cos(D)); const p = cut(cos(N + D) * cos(N)); const q = cut(total - p);
+  const bar = (from, to, y, color) => <rect x={VX(Math.min(from, to))} y={y} width={Math.max(0.5, Math.abs(VX(to) - VX(from)))} height="26" rx="4" fill={tone(color)} />;
+  return <>
+    <Stage h={300} label={`Açıları ${N + D} ve ${N} derece olan iki nokta; toplam ${say(total)}`}>
+      <circle cx={C[0]} cy={C[1]} r={R} fill="none" stroke={tone('line')} strokeWidth="3" /><Line from={[24, C[1]]} to={[276, C[1]]} color="slate" width={1.6} /><Line from={[C[0], 24]} to={[C[0], 276]} color="slate" width={1.6} />
+      <path d={wedge(34, t, t + d, C)} fill={soft('green', 45)} /><Line from={A} to={B} color="green" width={2.4} dashed />
+      {[A, B].map((P, i) => <g key={i}><Line from={P} to={[C[0], P[1]]} color="blue" width={5} /><Line from={P} to={[P[0], C[1]]} color="red" width={5} /><Line from={C} to={P} color="navy" width={2.4} /></g>)}
+      {[[A, 'A', t + d], [B, 'B', t]].map(([P, name, at]) => <g key={name}><circle cx={P[0]} cy={P[1]} r="9" fill={tone('navy')} /><Name p={polar(R + 24, at, C)} color="navy">{name}</Name></g>)}
+      <Line from={[VX(0), 34]} to={[VX(0), 244]} color="slate" width={1.6} /><Line from={[VX(cos(d)), 40]} to={[VX(cos(d)), 244]} color="green" width={2.4} dashed />
+      {bar(0, u, 44, 'blue')}{bar(u, u + v, 124, 'red')}{bar(0, cos(d), 204, 'green')}
+      {[['x’lerin çarpımı', 'blue', 32], ['y’lerin çarpımı', 'red', 112], ['toplam', 'green', 192]].map(([name, color, y]) => <T key={name} x={435} y={y} size={14} bold halo color={color}>{name}</T>)}
+      {[-1, 0, 1].map((x) => <T key={x} x={VX(x)} y={266} size={12} color="slate">{say(x)}</T>)}
+    </Stage>
+    <Range label="birlikte döndür: B’nin açısı $b$" value={N} min={-90} max={180} step={15} onChange={(x) => set({ t: x })} format={(x) => `${say(x)}°`} color="navy" />
+    <Range label="aradaki açı $a - b$" value={D} min={15} max={150} step={15} onChange={(x) => set({ d: x })} format={(x) => `${x}°`} color="green" />
+    <Live color="green">{`$a = ${N + D}^\\circ$, $b = ${N}^\\circ$: $\\cos a\\cos b + \\sin a\\sin b \\approx ${tex(p)} ${q < 0 ? '-' : '+'} ${tex(Math.abs(q))} = ${tex(total)}$. Bu, $\\cos ${D}^\\circ$.`}</Live>
+  </>;
+}
+
+/** İki eğim: toplamda üst üste, farkta aynı köşeden. */
+function Rampa({ s, set }) {
+  const { i, j, fark } = s; const [m, n] = [SLOPE[i], SLOPE[j]]; const [top, low] = mix(s); const [a, b] = [m, n].map((v) => Math.atan(v.n / v.d) / RAD); const O = [186, 268]; const L = 196; const angle = fark ? Math.abs(a - b) : a + b; const none = low.n === 0; const out = none ? null : rat(top.n * low.d, top.d * low.n); const res = none ? 'yok' : say(out);
+  const [from, to] = fark ? [Math.min(a, b), Math.max(a, b)] : [0, a + b];
+  return <>
+    <Stage h={296} label={`Eğimler ${say(m)} ve ${say(n)}; ${fark ? 'aradaki açı' : 'toplam açı'} ${say(cut(angle))} derece, tanjantı ${res}`}>
+      <Line from={[8, O[1]]} to={[366, O[1]]} color="slate" width={2} />
+      {!fark && <path d={wedge(52, 0, a, O)} fill={soft('blue', 40)} />}{!fark && <path d={wedge(72, a, a + b, O)} fill={soft('red', 34)} />}<path d={wedge(fark ? 74 : 32, from, to, O)} fill={soft('green', 60)} />
+      <Line from={O} to={polar(L, a, O)} color="blue" width={6} /><Line from={O} to={polar(L, fark ? b : a + b, O)} color={fark ? 'red' : 'green'} width={fark ? 6 : 8} /><Dot x={O[0]} y={O[1]} r={6} color="ink" />
+      <Name p={[186, 24]} color="green" size={16}>{`${fark ? 'ara açı' : 'toplam açı'}: ${none ? '90' : Number.isInteger(cut(angle)) ? cut(angle) : `≈ ${say(Number(angle.toFixed(1)))}`}°`}</Name>
+      <Value x={466} w={160} y={24} name={fark ? 'pay: m − n' : 'pay: m + n'} value={say(top)} color="navy" /><Value x={466} w={160} y={116} name={fark ? 'payda: 1 + mn' : 'payda: 1 − mn'} value={say(low)} color={none ? 'bad' : 'navy'} /><Value x={466} w={160} y={208} name="tanjant" value={res} color={none ? 'bad' : 'green'} />
+    </Stage>
+    <Range label="mavi eğim $m$" value={i} min={0} max={6} onChange={(x) => set({ i: x })} format={(x) => `$${tex(SLOPE[x])}$`} color="blue" />
+    <Range label="kırmızı eğim $n$" value={j} min={0} max={6} onChange={(x) => set({ j: x })} format={(x) => `$${tex(SLOPE[x])}$`} color="red" />
+    <Tools><Switch label="aynı köşeden çıkan iki doğru (fark)" checked={fark} onChange={(x) => set({ fark: x })} /></Tools>
+    <Live color={none ? 'bad' : 'green'}>{none ? `$1 - ${tex(m)} \\cdot ${tex(n)} = 0$: yol dimdik, tanjant tanımsız.` : fark && i === j ? 'Eğimler eşit: doğrular çakışık, ara açı 0°.' : `Pay bölü payda: $${tex(top)} \\div ${low.n < 0 ? `\\left(${tex(low)}\\right)` : tex(low)} = ${tex(out)}$. Eğimleri düz ${fark ? 'çıkarsaydın' : 'toplasaydın'} $${tex(top)}$ bulurdun.`}</Live>
+  </>;
+}
+
+/** Kolları 1, tepe açısı 2a: taban 2 sin a, yükseklik cos a. */
+function Ikizkenar({ s, set }) {
+  const { a } = s; const A = Math.round(a); const K = 146; const P = [176, 40]; const y = P[1] + K * cos(a); const [L, R] = [[P[0] - K * sin(a), y], [P[0] + K * sin(a), y]]; const half = cut(sin(A) * cos(A)); const double = cut(sin(2 * A));
+  return <>
+    <Stage h={284} label={`Tepe açısı ${2 * A} derece: taban ${say(cut(2 * sin(A)))}, yükseklik ${say(cut(cos(A)))}, sin 2a ${say(double)}`}>
+      <path d={`${trace([P, L, R])}Z`} fill={soft('green', 20)} /><path d={wedge(34, -90 - a, -90 + a, P)} fill={soft('warn', 55)} />
+      <Line from={L} to={R} color="red" width={8} /><Line from={P} to={[P[0], y]} color="blue" width={6} /><Line from={P} to={L} color="navy" width={6} /><Line from={P} to={R} color="navy" width={6} /><Dot x={P[0]} y={P[1]} r={7} color="ink" />
+      <Name p={[P[0], 16]} color="warn">{`2a = ${2 * A}°`}</Name>{[L, R].map((Q, i) => <Name key={i} p={[(P[0] + Q[0]) / 2 + (i ? 16 : -16), (P[1] + Q[1]) / 2 - 8]} color="navy">1</Name>)}
+      <Name p={[P[0], y + 26]} color="red">{`taban 2·sin a = ${say(cut(2 * sin(A)))}`}</Name><Name p={[P[0], y + 58]} color="blue">{`yükseklik cos a = ${say(cut(cos(A)))}`}</Name>
+      <Value x={462} w={168} y={56} name="alan: sin a · cos a" value={say(half)} color="green" /><Value x={462} w={168} y={166} name="sin 2a = 2 · alan" value={say(double)} color="navy" />
+    </Stage>
+    <Range label="yarım açı $a$" value={A} min={5} max={85} step={5} onChange={(v) => set({ a: v })} format={(v) => `${v}°`} color="warn" />
+    <Live color="navy">{`$\\sin ${2 * A}^\\circ = 2\\sin ${A}^\\circ\\cos ${A}^\\circ \\approx ${tex(double)}$. Kosinüssüz $2\\sin ${A}^\\circ \\approx ${tex(cut(2 * sin(A)))}$${2 * sin(A) > 1.0001 ? ', 1’den büyük: sinüs olamaz.' : ' olurdu: fazla.'}`}</Live>
+  </>;
+}
+
+const WX = scaleOf(-1, 2, 24, 536);
+const WAY = [['fark', 'cos² a − sin² a', '$\\cos^2 a - \\sin^2 a$'], ['cos', '2·cos² a − 1', '$2\\cos^2 a - 1$'], ['sin', '1 − 2·sin² a', '$1 - 2\\sin^2 a$']];
+/** Sıfırdan çıkan üç gidiş–dönüş yolu aynı durakta biter: cos 2a. */
+function UcYol({ s, set }) {
+  const { a, k } = s; const A = Math.round(a); const c = cos(a) ** 2; const end = 2 * c - 1; const c2 = cut(cos(A) ** 2); const s2 = cut(1 - c2); const e2 = cut(2 * c2 - 1);
+  const run = (from, to, y, color, cutAt) => <g><rect x={WX(Math.min(from, to))} y={y} width={Math.max(0.5, Math.abs(WX(to) - WX(from)))} height="13" rx="4" fill={tone(color)} />{cutAt !== undefined && <Line from={[WX(cutAt), y]} to={[WX(cutAt), y + 13]} color="surface" width={3} />}</g>;
+  const go = { fark: [[0, c, 'blue'], [c, end, 'red']], cos: [[0, 2 * c, 'blue', c], [2 * c, end, 'slate']], sin: [[0, 1, 'slate'], [1, end, 'red', c]] };
+  return <>
+    <Stage h={288} label={`a ${A} derece: üç yol da ${say(e2)} noktasında duruyor`}>
+      {WAY.map(([id, name], i) => { const y = 8 + i * 78; return <g key={id} className="mx-tap" onClick={() => set({ k: id })}><rect x="8" y={y} width="544" height="72" rx="12" fill={k === id ? soft('warn', 20) : tone('surface')} stroke={tone(k === id ? 'warn' : 'line')} strokeWidth={k === id ? 2.6 : 1.6} /><T x={end < 0 ? 538 : 22} y={y + 14} dy=".35em" size={14} bold anchor={end < 0 ? 'end' : 'start'} color={k === id ? 'ink' : 'slate'}>{name}</T>{go[id].map(([from, to, color, at], j) => <g key={j}>{run(from, to, y + 32 + j * 18, color, at)}</g>)}</g>; })}
+      <Line from={[WX(0), 34]} to={[WX(0), 250]} color="slate" width={1.6} /><Line from={[WX(end), 34]} to={[WX(end), 250]} color="green" width={3} dashed />
+      {[-1, 0, 1, 2].map((v) => <T key={v} x={WX(v)} y={276} size={12} color="slate">{say(v)}</T>)}
+    </Stage>
+    <Range label="açı $a$" value={A} min={5} max={85} step={5} onChange={(v) => set({ a: v })} format={(v) => `${v}°`} color="green" />
+    <Pills label="kılık" value={k} onChange={(v) => set({ k: v })} options={WAY.map(([id, , t]) => [id, t])} />
+    <Live color="green">{{ fark: `$\\cos ${2 * A}^\\circ \\approx ${tex(c2)} - ${tex(s2)} = ${tex(e2)}$.`, cos: `$\\cos ${2 * A}^\\circ \\approx 2 \\cdot ${tex(c2)} - 1 = ${tex(e2)}$. $1 + \\cos 2a$ yazınca $-1$ gider: $2\\cos^2 a \\approx ${tex(cut(2 * c2))}$.`, sin: `$\\cos ${2 * A}^\\circ \\approx 1 - 2 \\cdot ${tex(s2)} = ${tex(e2)}$. $1 - \\cos 2a$ yazınca 1 gider: $2\\sin^2 a \\approx ${tex(cut(2 * s2))}$.` }[k]}</Live>
+  </>;
+}
+
+export default { yigin: Yigin, cift: Cift, rampa: Rampa, ikizkenar: Ikizkenar, ucyol: UcYol };
