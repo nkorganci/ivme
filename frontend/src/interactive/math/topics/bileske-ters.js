@@ -9,13 +9,13 @@ export const CF = (x) => x / 2 + 1;
 export const CG = (x) => 6 - x;
 export const walk = ({ a, once }) => { const [p, q] = once === 'g' ? [CG, CF] : [CF, CG]; const u = p(a); const v = q(u); return [[a, 0], [a, u], [u, u], [u, v], [0, v]]; };
 /** Kutu sahnesi: f(□) = 2□ + 3, hedef bileşke kuralları. */
-export const GOALS = [[6, -1], [4, 3]];
+export const GOALS = [[6, -1], [4, 3], [4, 9]];
 export const boxed = ({ m, n, hedef }) => 2 * m === GOALS[hedef][0] && 2 * n + 3 === GOALS[hedef][1];
 /** Geri sarma: f(x) = 3x − 6. */
 export const OPS = { '+6': (v) => v + 6, '−6': (v) => v - 6, '×3': (v) => 3 * v, '÷3': (v) => v / 3 };
 export const undone = ({ x, a, b }) => (a && b ? OPS[b](OPS[a](3 * x - 6)) : null);
 const rewound = (s) => s.a === '+6' && s.b === '÷3';
-export const SHAPES = { dogru: { f: (x) => 2 * x - 2, one: true }, kup: { f: (x) => x ** 3 / 4, one: true }, parabol: { f: (x) => (x * x) / 2 - 2, one: false } };
+export const SHAPES = { dogru: { f: (x) => 2 * x - 2, one: true }, kup: { f: (x) => x ** 3 / 4, one: true }, parabol: { f: (x) => (x * x) / 2 - 2, one: false }, aksi: { f: (x) => 2 - x, one: true } };
 
 const lin = (a, b, v = 'x') => (a ? `${coef(a, v)}${b ? ` ${signed(b)}` : ''}` : tex(b));
 const par = (v) => (v < 0 ? `(${v})` : `${v}`);

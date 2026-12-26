@@ -70,16 +70,17 @@ function Isaret({ s, set }) {
   </>;
 }
 
-const AIM = { nokta: [[1, 5], [3, 9]], mum: [[0, 8], [1, 6]] };
+const AIM = { nokta: [[1, 5], [3, 9]], mum: [[0, 8], [1, 6]], taksi: [[1, 5], [3, 9]], su: [], yok: [] };
+const AXIS = { mum: ['saat', 'cm'], taksi: ['km', 'TL'], su: ['saat', 'litre'] };
 /** y = mx + n doğrusu ve basamakları. */
 function Merdiven({ s, set, go }) {
-  const { m, n, hedef } = s; const f = (x) => m * x + n; const whole = Number.isInteger(m) && Number.isInteger(n); const steps = [0, 1, 2, 3, 4].filter((i) => f(i + 1) >= -1.5 && f(i + 1) <= 12); const pass = AIM[hedef].every(([x, y]) => Math.abs(f(x) - y) < 1e-6);
+  const { m, n, hedef } = s; const f = (x) => m * x + n; const whole = Number.isInteger(m) && Number.isInteger(n); const steps = [0, 1, 2, 3, 4].filter((i) => f(i + 1) >= -1.5 && f(i + 1) <= 12); const [across, up] = AXIS[hedef] ?? ['x', 'y']; const pass = AIM[hedef].length > 0 && AIM[hedef].every(([x, y]) => Math.abs(f(x) - y) < 1e-6);
   const eq = `${m === 0 ? '' : `${m === 1 ? '' : m === -1 ? '-' : num(m)}x`}${n || !m ? `${m && n > 0 ? ' + ' : m && n < 0 ? ' - ' : n < 0 ? '-' : ''}${num(Math.abs(n))}` : ''}`;
   return <>
-    <Plot x={[-0.8, 6]} y={[-2, 12]} height={350} xTickStep={1} yTickStep={2} xLabel={hedef === 'mum' ? 'saat' : 'x'} yLabel={hedef === 'mum' ? 'cm' : 'y'} ariaLabel={`y = ${say(one(m))}x + ${say(one(n))} doğrusu ve basamakları`} items={[
+    <Plot x={[-0.8, 6]} y={[-2, 12]} height={350} xTickStep={1} yTickStep={2} xLabel={across} yLabel={up} ariaLabel={`y = ${say(one(m))}x + ${say(one(n))} doğrusu ve basamakları`} items={[
       ...steps.flatMap((i) => [{ type: 'segment', from: [i, f(i)], to: [i + 1, f(i)], color: 'line', width: 5 }, ...(Math.abs(m) > 0.2 ? [{ type: 'arrow', from: [i + 1, f(i)], to: [i + 1, f(i + 1)], color: m > 0 ? 'green' : 'bad', width: 3.4, head: 8 }] : [])]),
       { type: 'fn', f, color: 'blue', width: 3.4 }, ...AIM[hedef].map(([x, y]) => ({ type: 'point', x, y, color: pass ? 'ok' : 'warn', hollow: !pass, r: 8 })),
-      { type: 'point', x: 0, y: n, color: tone('purple'), r: 6.5, label: whole ? `n = ${say(n)}` : undefined, dx: 14, dy: m > 0 ? (n > 1.5 ? 20 : 7) : -10 },
+      { type: 'point', x: 0, y: n, color: tone('purple'), r: 6.5, label: whole && n ? `n = ${say(n)}` : undefined, dx: 14, dy: m > 0 ? (n > 1.5 ? 20 : 7) : -10 },
       ...(whole && m && steps.includes(2) ? [{ type: 'text', x: 3, y: (f(2) + f(3)) / 2, text: `${m > 0 ? '+' : '−'}${Math.abs(m)}`, color: m > 0 ? 'green' : 'bad', dx: 8, dy: 5 }] : []),
     ]} />
     <Pills label="Hedef" value={hedef} onChange={(v) => set({ hedef: v })} options={[['nokta', 'noktalar'], ['mum', 'mum']]} />

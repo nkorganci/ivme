@@ -94,7 +94,7 @@ function Ayna({ s, set, go }) {
       { type: 'segment', from: [a, b], to: [b, a], color: 'green', dashed: true, width: 1.8 }, { type: 'point', x: a, y: b, color: 'blue', r: 7, label: `(${say(one(a))}; ${say(one(b))})`, ...beside(a, b) },
       { type: 'point', x: mx, y: my, color: 'red', r: 7, label: full && Math.abs(a - b) > 0.4 ? `(${say(one(b))}; ${say(one(a))})` : undefined, ...beside(b, a) }, { type: 'text', x: -4.6, y: -4.6, text: 'y = x', color: tone('slate'), dx: 16, dy: 4 },
     ]} />
-    <Pills label="Eğri" value={egri} onChange={(v) => set({ egri: v, don: 0 })} options={[['dogru', '$2x - 2$'], ['kup', '$\\frac{x^3}{4}$'], ['parabol', '$\\frac{x^2}{2} - 2$']]} />
+    <Pills label="Eğri" value={egri} onChange={(v) => set({ egri: v, don: 0 })} options={[['dogru', '$2x - 2$'], ['kup', '$\\frac{x^3}{4}$'], ['parabol', '$\\frac{x^2}{2} - 2$'], ['aksi', '$2 - x$']]} />
     <Range label="$x$" value={a} min={-1} max={3} step={0.5} onChange={(v) => set({ a: v })} format={(v) => say(one(v))} color="blue" />
     <Tools><Act main onClick={() => go({ ...s, don: full ? 0 : 1 }, 1200)}>{full ? 'Geri al' : 'Aynada çevir'}</Act></Tools>
     <Live color={full && !bir ? 'bad' : 'blue'}>{!full ? `$f(${num(a)}) = ${num(b)}$. Çevirince nokta nereye gidecek?` : bir ? `$f(${num(a)}) = ${num(b)}$, $f^{-1}(${num(b)}) = ${num(a)}$.` : 'Kopyada bir $x$’e iki $y$ düşüyor: tersi fonksiyon değil.'}</Live>
