@@ -8,6 +8,7 @@
   "hareket-problemleri": [15, 99],
   "kar-zarar": [13, 79],
   "koklu-ifadeler": [17, 160],
+  "merkezi-egilim": [18, 120],
   "mutlak-deger": [17, 168],
   "oran-oranti": [17, 173],
   "polinom-islemleri": [27, 252],
@@ -16,6 +17,7 @@
   "sayi-kesir-problemleri": [21, 211],
   "temel-kavramlar": [18, 231],
   "uslu-ifadeler": [20, 168],
+  "veri-grafikleri": [16, 109],
   "yas-isci-problemleri": [18, 125],
   "yuzde-karisim": [14, 113]
 }
