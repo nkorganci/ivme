@@ -4,11 +4,15 @@ import { usePageTitle } from '../../hooks.js';
 import { MathText, Markdown } from '../../learn/math.jsx';
 import { RATING } from '../../learn/engine/cards.js';
 import { READY, topicOf, topicPath } from './catalog.js';
-import { daysAfter, dealRound, dueCards, parseKey, quizKey, ratingOf } from './deck.js';
-import { loadTopic } from './load.js';
+import { daysAfter, dealRound, dueCards, parseKey, quizKey, ratingOf, typeKey } from './deck.js';
+import { loadTopic, loadTypes } from './load.js';
 import { rngFrom, shuffle } from './make.js';
+import MoveFirst from './MoveFirst.jsx';
 import QuizCard, { Stem } from './QuizCard.jsx';
-import { doneStops, useMathLab } from './store.js';
+import RealQuestion, { QuestionPicture } from './RealQuestion.jsx';
+import { makerOf } from './Types.jsx';
+import { doneStops, typeRecord, useMathLab } from './store.js';
+import { moveChoices, nextQuestion, solvedCount } from './types.js';
 import './math.css';
 
 const ROUND = 12;
@@ -30,15 +34,26 @@ function HookCard({ topic, stop, own, days, onRate }) {
   </section>;
 }
 
-/** Karışık turda önce yöntem seçilir: soruyu tanımak, çözmekten ayrı bir beceridir. */
-function MoveFirst({ options, onDone }) {
-  const [picked, setPicked] = useState(null);
-  const chosen = options[picked];
-  return <section className="mx-move-first"><p className="mx-ask">Çözmeden önce: ilk hamlen ne olur?</p>
-    <div className="mx-guess">{options.map((o, i) => <button key={i} type="button" disabled={picked !== null} className={picked === null ? '' : o.ok ? 'right' : i === picked ? 'wrong' : ''} onClick={() => setPicked(i)}><MathText text={o.text} /></button>)}</div>
-    {chosen && <div className={`mx-feedback ${chosen.ok ? 'ok' : 'bad'}`}><strong>{chosen.ok ? 'Doğru yerden başlıyorsun.' : 'Bu hamle başka bir kalıbın.'}</strong>{!chosen.ok && <MathText text={`Burada ipucu: ${options.find((o) => o.ok).see}`} />}</div>}
-    {chosen && <button type="button" className="btn btn-primary" onClick={onDone}>Şimdi çöz →</button>}
+/** Bankada çözülmemiş sorusu kalmayan tipin kartı: işareti gör, ilk hamleyi hatırla. */
+function TypeFlash({ meta, type, days, onRate }) {
+  const [open, setOpen] = useState(false);
+  return <section className="mx-flash"><p className="mx-eyebrow">{meta.title} · soru tipi</p>
+    <p className="mx-stem"><MathText text={type.see} /></p>
+    {!open && <><p className="muted small">İlk hamleni içinden söyle, sonra kartı çevir.</p><button type="button" className="btn btn-primary" onClick={() => setOpen(true)}>Kartı çevir</button></>}
+    {open && <><p className="mx-hookline"><MathText text={type.move} /></p><p><MathText text={type.why} /></p><p className="mx-ownline"><MathText text={type.hook} /></p>
+      <div className="mx-rate">{RATES.map(([rating, name]) => <button key={rating} type="button" onClick={() => onRate(rating)}><strong>{name}</strong><small>{inDays(days(rating))}</small></button>)}</div>
+      <Link className="small" to={`${topicPath(meta.id)}?bolum=kalip&tip=${type.id}`}>Tipi yeniden aç</Link></>}
   </section>;
+}
+
+/** Karışık turda banka sorusu: önce ilk hamleyi seç, sonra çöz. */
+function MixedReal({ entry, onLogged, onNext, last }) {
+  const [solving, setSolving] = useState(false);
+  const { meta, type, data, question, steps } = entry;
+  const options = useMemo(() => moveChoices(type, data.types, (list) => shuffle(Math.random, list)), [type, data]);
+  if (!solving) return <><section className="mx-real"><p className="mx-eyebrow">{meta.exam} · karışık tur</p><QuestionPicture code={question.code} alt="Karışık tur sorusu" /></section>
+    <MoveFirst options={options} onDone={() => setSolving(true)} /></>;
+  return <RealQuestion item={{ code: question.code, first: type.move, trap: type.trap, steps }} eyebrow={meta.title} onResult={(result) => onLogged(result)} onNext={onNext} nextLabel={last ? 'Turu bitir' : 'Sonraki soru →'} />;
 }
 
 function MixedItem({ entry, onLogged, onNext, last }) {
@@ -73,10 +88,21 @@ export default function Review() {
     try {
       if (kind === 'kart') {
         const topics = new Map();
-        for (const key of due) { const { topic } = parseKey(key); if (topicOf(topic)?.stops && !topics.has(topic)) topics.set(topic, await loadTopic(topic)); }
+        const types = new Map();
+        for (const key of due) {
+          const { kind: k, topic } = parseKey(key);
+          if (!topicOf(topic)?.stops) continue;
+          if (!topics.has(topic)) topics.set(topic, await loadTopic(topic));
+          if (k === 't' && !types.has(topic)) types.set(topic, await loadTypes(topic));
+        }
         setItems(due.map((key) => {
           const { kind: k, topic: id, id: part } = parseKey(key);
           const topic = topics.get(id);
+          const type = k === 't' ? types.get(id)?.types.find((t) => t.id === part) : null;
+          if (type) {
+            const question = nextQuestion(type, typeRecord(lab.state, id, part), 2);
+            return { key, kind: k, topic, type, question, steps: question && topic.real.find((x) => x.code === question.code)?.steps, make: question ? null : makerOf(topic, type), meta: topicOf(id) };
+          }
           const stop = topic?.stops.find((s) => s.id === part);
           const pattern = topic?.patterns.find((p) => p.id === part);
           return stop || pattern ? { key, kind: k, topic, stop, pattern, meta: topicOf(id) } : null;
@@ -86,10 +112,17 @@ export default function Review() {
         // Bitmiş konu ikiden çoksa yalnız onlar: henüz görülmemiş durağın kalıbı sorulmasın.
         const finished = started.filter((t) => doneStops(lab.state, t.id) >= t.stops);
         const pool = shuffle(rng, finished.length >= 2 ? finished : started).slice(0, MIXED);
-        const loaded = await Promise.all(pool.map((t) => loadTopic(t.id)));
-        const decks = loaded.map((topic) => shuffle(rng, topic.patterns).map((pattern) => ({ topic, pattern, meta: topicOf(topic.id) })));
-        const all = decks.flat();
+        const loaded = await Promise.all(pool.map(async (t) => [await loadTopic(t.id), await loadTypes(t.id)]));
+        // Soru tipi hazır konuda gerçek banka sorusu, öbürlerinde yeni sayılarla kalıp gelir.
+        const decks = loaded.map(([topic, data]) => {
+          const meta = topicOf(topic.id);
+          if (!data) return shuffle(rng, topic.patterns).map((pattern) => ({ topic, pattern, meta }));
+          return shuffle(rng, data.types).map((type) => ({ topic, data, type, meta, question: nextQuestion(type, typeRecord(lab.state, topic.id, type.id), 1 + Math.min(2, solvedCount(typeRecord(lab.state, topic.id, type.id)))) })).filter((x) => x.question)
+            .map((x) => ({ ...x, steps: topic.real.find((q) => q.code === x.question.code)?.steps }));
+        });
+        const all = decks.flat().filter((x) => x.pattern);
         setItems(dealRound(decks, MIXED).map((x) => {
+          if (x.type) return { ...x, key: typeKey(x.topic.id, x.type.id) };
           const outside = all.filter((y) => y.topic !== x.topic && y.pattern.move !== x.pattern.move);
           const source = outside.length >= 2 ? outside : all.filter((y) => y.pattern.move !== x.pattern.move);
           return { ...x, key: quizKey(x.topic.id, x.pattern.id), others: shuffle(rng, source).slice(0, 2).map((y) => y.pattern) };
@@ -114,12 +147,17 @@ export default function Review() {
       {mode && mode !== 'bitti' && <div className="mx-count"><strong>{at + 1}/{items.length}</strong><span>{unit}</span></div>}</header>
     {error && <p className="field-error" role="alert">Kartlar yüklenemedi. Sayfayı yenile.</p>}
     {!mode && <div className="mx-modes">
-      <button type="button" disabled={!due.length} onClick={() => begin('kart')}><strong>Bugünün kartları</strong><span>{!due.length ? 'Bugün için kart yok. Durak bitirdikçe kartların burada birikir.' : `${waiting > due.length ? `${waiting} kart bekliyor, bu turda ${due.length} tanesi` : `${due.length} kart hazır`}. Sorular her seferinde yeni sayılarla gelir.`}</span></button>
+      <button type="button" disabled={!due.length} onClick={() => begin('kart')}><strong>Bugünün kartları</strong><span>{!due.length ? 'Bugün için kart yok. Durak bitirdikçe kartların burada birikir.' : `${waiting > due.length ? `${waiting} kart bekliyor, bu turda ${due.length} tanesi` : `${due.length} kart hazır`}. Sorular yeni sayılarla ya da bankadan yeni bir soruyla gelir.`}</span></button>
       <button type="button" disabled={!started.length} onClick={() => begin('karisik')}><strong>Karışık tur</strong><span>{started.length ? 'Çalıştığın konulardan sırayla sorular. Önce hangi yöntemi kullanacağını seç, sonra çöz.' : 'Önce bir konuda bir durak bitir; sorular çalıştığın konulardan gelir.'}</span></button></div>}
-    {mode === 'kart' && item && (item.kind === 'k'
+    {mode === 'kart' && item?.kind === 't' && (item.question
+      ? <RealQuestion key={item.key} item={{ code: item.question.code, first: item.type.move, trap: item.type.trap, steps: item.steps }} eyebrow={`${item.meta.title} · ${item.type.title.replaceAll('$', '')}`} onResult={(r) => { lab.typeResult(item.topic.id, item.type.id, item.question.code, r, false); if (fresh) lab.review(item.key, ratingOf(r)); log(r); }} onNext={next} nextLabel={at + 1 < items.length ? 'Sonraki kart →' : 'Turu bitir'} />
+      : item.make ? <QuizCard key={item.key} make={item.make} hint={item.type.move} eyebrow={item.meta.title} onResult={(r) => { if (fresh) lab.review(item.key, ratingOf(r)); log(r); }} onNext={next} nextLabel={at + 1 < items.length ? 'Sonraki kart →' : 'Turu bitir'} />
+        : <TypeFlash key={item.key} meta={item.meta} type={item.type} days={(rating) => daysAfter(lab.state.cards, item.key, rating)} onRate={(rating) => { lab.review(item.key, rating); log(rating === RATING.again ? 'miss' : 'first'); next(); }} />)}
+    {mode === 'kart' && item && item.kind !== 't' && (item.kind === 'k'
       ? <HookCard key={item.key} topic={item.meta} stop={item.stop} own={lab.state.hooks[`${item.topic.id}/${item.stop.id}`]} days={(rating) => daysAfter(lab.state.cards, item.key, rating)} onRate={(rating) => { lab.review(item.key, rating); log(rating === RATING.again ? 'miss' : 'first'); next(); }} />
       : <QuizCard key={item.key} make={item.stop?.check ?? item.pattern.make} hint={item.pattern?.move} eyebrow={item.meta.title} onResult={(r) => { if (fresh) lab.review(item.key, ratingOf(r)); log(r); }} onNext={next} nextLabel={at + 1 < items.length ? 'Sonraki kart →' : 'Turu bitir'} />)}
-    {mode === 'karisik' && item && <MixedItem key={`${at}-${item.key}`} entry={item} last={at + 1 === items.length} onNext={next} onLogged={(r) => { if (fresh) lab.pattern(item.topic.id, item.pattern.id, r); log(r); }} />}
+    {mode === 'karisik' && item?.type && <MixedReal key={`${at}-${item.key}`} entry={item} last={at + 1 === items.length} onNext={next} onLogged={(r) => { lab.typeResult(item.topic.id, item.type.id, item.question.code, r); log(r); }} />}
+    {mode === 'karisik' && item?.pattern && <MixedItem key={`${at}-${item.key}`} entry={item} last={at + 1 === items.length} onNext={next} onLogged={(r) => { if (fresh) lab.pattern(item.topic.id, item.pattern.id, r); log(r); }} />}
     {mode === 'bitti' && <section className="mx-end"><h2>Tur bitti</h2><p><strong>{right}/{score.length}</strong> ilk denemede tamam. Zorlandıkların daha erken geri gelecek.</p>
       <div className="mx-actions"><button type="button" className="btn btn-secondary" onClick={() => setMode(null)}>Yeni tur</button><Link className="btn btn-primary" to="/interaktif-ogrenme?ders=matematik">Konu haritasına dön</Link></div></section>}
   </div>;

@@ -1,6 +1,6 @@
 // Ortak headless Chrome + DevTools (CDP) yardımcısı. UI betikleri aynı kurulum kodunu
 // tekrar yazmak yerine bunu kullanır. Yalnız yerel 1010 uygulaması için tasarlandı.
-import { spawn } from 'node:child_process';
+import { spawn, spawnSync } from 'node:child_process';
 import fs from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
@@ -126,8 +126,11 @@ export async function tarayiciAc({ mobile = false } = {}) {
   };
   const close = () => {
     try { socket.close(); } catch {}
-    chrome.kill();
-    try { fs.rmSync(profile, { recursive: true, force: true }); } catch {}
+    // Alt süreçler profil dosyalarını tutar: önce bütün ağaç kapanır, sonra klasör silinir; yoksa Temp'te birikir.
+    if (process.platform === 'win32') spawnSync('taskkill', ['/PID', String(chrome.pid), '/T', '/F'], { stdio: 'ignore', windowsHide: true }); else chrome.kill();
+    for (let i = 0; i < 40 && fs.existsSync(profile); i++) {
+      try { fs.rmSync(profile, { recursive: true, force: true }); } catch { Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, 100); }
+    }
   };
   return { cdp, evalJs, wait, goto, login, clippedGridCells, screenshot, close, errors, failedRequests };
 }

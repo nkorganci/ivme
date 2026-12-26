@@ -7,12 +7,13 @@ import { FreeBench } from './Bench.jsx';
 import Flow from './Flow.jsx';
 import QuizCard from './QuizCard.jsx';
 import RealQuestion from './RealQuestion.jsx';
-import { loadScenes, loadTopic } from './load.js';
+import { loadScenes, loadTopic, loadTypes } from './load.js';
 import { stopState, useMathLab } from './store.js';
+import Types from './Types.jsx';
 import { tone } from './kit.jsx';
 import './math.css';
 
-const TABS = [['adim', 'Adım adım', 'Tahmin, deney, neden'], ['kalip', 'Soru kalıpları', 'Gör, ilk hamleyi yap'], ['cikmis', 'Çıkmış sorular', 'Gerçek TYT–AYT'], ['kanca', 'Hafıza kancaları', 'Kısa hatırlama'], ['serbest', 'Serbest deney', 'Kendi sayılarınla']];
+const TABS = [['adim', 'Adım adım', 'Tahmin, deney, neden'], ['kalip', 'Soru tipleri', 'Gör, tanı, çöz'], ['cikmis', 'Çıkmış sorular', 'Gerçek TYT–AYT'], ['kanca', 'Hafıza kancaları', 'Kısa hatırlama'], ['serbest', 'Serbest deney', 'Kendi sayılarınla']];
 
 function Patterns({ topic, lab, onLab }) {
   const [id, setId] = useState(topic.patterns[0].id);
@@ -73,13 +74,14 @@ export default function TopicStudio({ id }) {
   const [params, setParams] = useSearchParams();
   const [topic, setTopic] = useState(null);
   const [views, setViews] = useState(null);
+  const [types, setTypes] = useState(null);
   const [error, setError] = useState(false);
   const [request, setRequest] = useState(null);
   usePageTitle(`${meta.title} · Matematik Laboratuvarı`);
   useEffect(() => {
     let live = true;
-    setTopic(null); setViews(null); setError(false); setRequest(null);
-    Promise.all([loadTopic(id), loadScenes(id)]).then(([t, v]) => { if (live) { setTopic(t); setViews(v); } }, () => { if (live) setError(true); });
+    setTopic(null); setViews(null); setTypes(null); setError(false); setRequest(null);
+    Promise.all([loadTopic(id), loadScenes(id), loadTypes(id)]).then(([t, v, k]) => { if (live) { setTopic(t); setViews(v); setTypes(k); } }, () => { if (live) setError(true); });
     return () => { live = false; };
   }, [id]);
 
@@ -99,7 +101,7 @@ export default function TopicStudio({ id }) {
   useEffect(() => { if (topic && stop) visit(topic.id, stop.id); }, [topic, stop, visit]);
 
   const go = (patch) => setParams((old) => { const next = new URLSearchParams(old); for (const [k, v] of Object.entries(patch)) if (v) next.set(k, v); else next.delete(k); return next; }, { replace: true });
-  const toLab = (labState) => { setRequest(labState); go({ bolum: 'serbest', durak: null }); };
+  const toLab = (labState) => { setRequest(labState); go({ bolum: 'serbest', durak: null, tip: null }); };
   const done = topic ? topic.stops.filter((s) => stopState(lab.state, topic.id, s.id).done).length : 0;
   const previous = neighbour(id, -1);
   const following = neighbour(id, 1);
@@ -112,12 +114,12 @@ export default function TopicStudio({ id }) {
     {error && <p className="field-error" role="alert">Konu yüklenemedi. Sayfayı yenile.</p>}
     {!error && (!topic || !views) && <p className="muted">Laboratuvar hazırlanıyor…</p>}
     {topic && views && <>
-      <nav className="mx-tabs" aria-label="Bölümler">{TABS.map(([key, name, text]) => <button key={key} type="button" aria-current={key === tab ? 'page' : undefined} onClick={() => go({ bolum: key === 'adim' ? null : key })}><strong>{name}</strong><small>{text}</small></button>)}</nav>
+      <nav className="mx-tabs" aria-label="Bölümler">{TABS.map(([key, name, text]) => <button key={key} type="button" aria-current={key === tab ? 'page' : undefined} onClick={() => go({ bolum: key === 'adim' ? null : key, tip: null })}><strong>{name}</strong><small>{text}</small></button>)}</nav>
       {tab === 'adim' && <>
         <ol className="mx-rail">{topic.stops.map((s, i) => { const st = stopState(lab.state, topic.id, s.id); return <li key={s.id}><button type="button" className={st.done ? 'done' : ''} aria-current={i === index ? 'step' : undefined} onClick={() => go({ durak: s.id })}><i>{st.done ? '✓' : i + 1}</i><MathText text={s.short ?? s.title} /></button></li>; })}</ol>
-        <Flow key={`${topic.id}/${stop.id}`} topic={topic} stop={stop} views={views} lab={lab} next={topic.stops[index + 1]} onNext={() => go({ durak: topic.stops[index + 1].id })} onLab={toLab} />
+        <Flow key={`${topic.id}/${stop.id}`} topic={topic} stop={stop} views={views} lab={lab} next={topic.stops[index + 1]} onNext={() => go({ durak: topic.stops[index + 1].id })} onLab={toLab} types={types} onType={(tip) => go({ bolum: 'kalip', tip })} />
       </>}
-      {tab === 'kalip' && <Patterns topic={topic} lab={lab} onLab={toLab} />}
+      {tab === 'kalip' && (types ? <Types topic={topic} data={types} views={views} lab={lab} typeId={params.get('tip')} onOpen={(tip) => go({ tip })} onLab={toLab} /> : <Patterns topic={topic} lab={lab} onLab={toLab} />)}
       {tab === 'cikmis' && <Reals topic={topic} exam={meta.exam} />}
       {tab === 'kanca' && <Hooks topic={topic} lab={lab} onStop={(s) => go({ bolum: null, durak: s })} />}
       {tab === 'serbest' && <Free topic={topic} views={views} request={request} />}

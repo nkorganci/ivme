@@ -37,7 +37,8 @@ function Mission({ stop, hit, guess, onShow, onNext }) {
   </>;
 }
 
-function Story({ stop, beat, setBeat, onNext }) {
+/** Kare kare anlatım: sahne kendiliğinden ilerler, istenirse durur. */
+export function Story({ stop, beat, setBeat, onNext, nextLabel = 'Kancala →' }) {
   const [playing, setPlaying] = useState(true);
   const last = stop.story.length - 1;
   const box = useRef(null);
@@ -55,7 +56,7 @@ function Story({ stop, beat, setBeat, onNext }) {
         : <button type="button" className="btn btn-secondary btn-sm" onClick={() => { setBeat(0); setPlaying(true); }}>↻ Baştan izle</button>}
       <button type="button" className="btn btn-secondary btn-sm" onClick={() => step(1)} disabled={beat === last} aria-label="Sonraki kare">▶▶</button>
       <span className="muted small">{beat + 1}/{last + 1}</span>
-      <button type="button" className={beat === last ? 'btn btn-primary' : 'mx-skip'} onClick={onNext}>Kancala →</button>
+      <button type="button" className={beat === last ? 'btn btn-primary' : 'mx-skip'} onClick={onNext}>{nextLabel}</button>
     </div>
   </>;
 }
@@ -72,7 +73,7 @@ function Hook({ stop, own, onOwn, onNext }) {
 }
 
 /** Bir durağın akışı: tahmin → dene → nedenini gör → kancala → çöz; ardından aynı fikrin gerçek sınav sorusu. */
-export default function Flow({ topic, stop, views, lab, next, onNext, onLab }) {
+export default function Flow({ topic, stop, views, lab, next, onNext, onLab, types, onType }) {
   const saved = stopState(lab.state, topic.id, stop.id);
   const [phase, setPhase] = useState(0);
   const [reached, setReached] = useState(saved.done ? 4 : 0);
@@ -84,6 +85,7 @@ export default function Flow({ topic, stop, views, lab, next, onNext, onLab }) {
   const { s, go, start } = scene;
   const coach = useRef(null);
   const real = useMemo(() => (topic.real ?? []).filter((r) => r.stop === stop.id).slice(0, 2), [topic, stop]);
+  const kin = (types?.types ?? []).filter((t) => t.stop === stop.id);
 
   useEffect(() => {
     if (phase !== 1) return;
@@ -118,5 +120,7 @@ export default function Flow({ topic, stop, views, lab, next, onNext, onLab }) {
     </div>
     {phase === 4 && (solved || saved.done) && real.length > 0 && <section className="mx-reals"><h3>Bu fikir sınavda böyle soruldu</h3>
       <div className="mx-real-list">{real.map((item) => <RealQuestion key={item.code} item={item} />)}</div></section>}
+    {phase === 4 && (solved || saved.done) && kin.length > 0 && <section className="mx-reals"><h3>Bu fikirle çözülen soru tipleri</h3>
+      <div className="mx-chips">{kin.map((t) => <button key={t.id} type="button" onClick={() => onType(t.id)}><MathText text={t.title} /> <small>{t.questions.length} soru</small></button>)}</div></section>}
   </div>;
 }

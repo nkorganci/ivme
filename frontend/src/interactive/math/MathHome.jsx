@@ -3,7 +3,8 @@ import { Link } from 'react-router-dom';
 import Segmented from '../../components/Segmented.jsx';
 import { GROUPS, READY, TOPICS, topicOf, topicPath } from './catalog.js';
 import { dueCards } from './deck.js';
-import { doneStops, useMathLab } from './store.js';
+import { doneStops, firmTypes, useMathLab } from './store.js';
+import SUMMARY from './types/kodlar/ozet.json';
 import { tone } from './kit.jsx';
 import './math.css';
 
@@ -18,8 +19,11 @@ function Spinner() {
 
 function Tile({ topic, state }) {
   const done = doneStops(state, topic.id);
+  const [types] = SUMMARY[topic.id] ?? [0];
+  const firm = firmTypes(state, topic.id);
   const body = <><span className={`mx-glyph${topic.glyph.length > 6 ? ' long' : ''}`} aria-hidden="true">{topic.glyph}</span><strong>{topic.title}</strong><span className="mx-tile-ask">{topic.ask}</span>
-    {topic.stops ? <span className="mx-dots" aria-label={`${topic.stops} duraktan ${done} tamam`}>{Array.from({ length: topic.stops }, (_, i) => <i key={i} className={i < done ? 'on' : ''} />)}</span> : <span className="muted small">Sırada</span>}</>;
+    {topic.stops ? <span className="mx-dots" aria-label={`${topic.stops} duraktan ${done} tamam`}>{Array.from({ length: topic.stops }, (_, i) => <i key={i} className={i < done ? 'on' : ''} />)}</span> : <span className="muted small">Sırada</span>}
+    {types > 0 && <small className="mx-tile-types">{types} soru tipi{firm > 0 && ` · ${firm} pekişti`}</small>}</>;
   return topic.stops ? <Link className={`mx-tile${done >= topic.stops ? ' done' : ''}`} to={topicPath(topic.id)}>{body}</Link> : <div className="mx-tile soon" aria-disabled="true">{body}</div>;
 }
 
@@ -32,11 +36,12 @@ export default function MathHome() {
   const nextTopic = READY.find((t) => doneStops(state, t.id) < t.stops);
   const target = last?.stops && doneStops(state, last.id) < last.stops ? last : nextTopic ?? READY[0];
   const total = READY.reduce((sum, t) => sum + t.stops, 0);
+  const [types, questions] = Object.values(SUMMARY).reduce((sum, [t, q]) => [sum[0] + t, sum[1] + q], [0, 0]);
   const done = READY.reduce((sum, t) => sum + Math.min(t.stops, doneStops(state, t.id)), 0);
   return <div className="mx mx-home">
     <section className="mx-hero">
       <div><h2>Matematik Laboratuvarı</h2>
-        <p>Önce tahmin et, sonra dene, nedenini gör. Kuralı ezberleme: kendin bul, kancasını tak, gerçek TYT–AYT sorusunda kullan.</p>
+        <p>Önce tahmin et, sonra dene, nedenini gör. Kuralı kendin bul, kancasını tak. Sonra konunun bütün soru tiplerini tanı ve çöz: <strong>{types} tip, {questions.toLocaleString('tr-TR')} soru</strong>.</p>
         <div className="mx-hero-actions">
           <Link className="btn mx-hero-main" to={topicPath(target.id)}>{done ? 'Kaldığın yerden devam et' : 'İlk konudan başla'}: {target.title}</Link>
           {(due > 0 || done > 0) && <Link className="btn mx-hero-side" to={topicPath('tekrar')}>{due ? `Bugünkü tekrar: ${due} kart` : 'Karışık tur'}</Link>}

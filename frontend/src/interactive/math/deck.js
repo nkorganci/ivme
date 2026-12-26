@@ -1,11 +1,12 @@
-// Tekrar destesi: kanca kartları (k:) ve soru kartları (s:) FSRS ile planlanır. Soru kartı her seferinde yeni sayılarla gelir.
+// Tekrar destesi: kanca (k:), soru (s:) ve soru tipi (t:) kartları FSRS ile planlanır. Soru kartı yeni sayılarla, tip kartı yeni bir banka sorusuyla gelir.
 import { cardDueDay, newCard, RATING, reviewCard } from '../../learn/engine/cards.js';
 import { dayKey, daysBetween } from '../../learn/engine/dates.js';
 
 export const hookKey = (topic, stop) => `k:${topic}/${stop}`;
 export const quizKey = (topic, id) => `s:${topic}/${id}`;
+export const typeKey = (topic, id) => `t:${topic}/${id}`;
 export function parseKey(key) {
-  const [, kind, topic, id] = /^([ks]):([^/]+)\/(.+)$/.exec(key) ?? [];
+  const [, kind, topic, id] = /^([kst]):([^/]+)\/(.+)$/.exec(key) ?? [];
   return { kind, topic, id };
 }
 
@@ -15,6 +16,13 @@ export const ratingOf = (result) => (result === 'first' ? RATING.good : result =
 /** Kartı değerlendirir; destede yoksa önce ekler. */
 export function rate(cards, key, rating, at = Date.now()) {
   return { ...cards, [key]: reviewCard(cards[key] ?? newCard(at), at, rating) };
+}
+
+/** Aynı gün çözülen ek sorular aralığı şişirmez: günün ilk sonucu planlar, yalnız kaçırılan soru kartı geri çağırır. */
+export function rateDaily(cards, key, result, at = Date.now()) {
+  const last = cards[key]?.last_review;
+  if (last && result !== 'miss' && dayKey(new Date(last)) === dayKey(new Date(at))) return cards;
+  return rate(cards, key, ratingOf(result), at);
 }
 
 /** Bu değerlendirme verilirse kart kaç gün sonra gelir? Düğmede gerçek aralık yazsın diye. */

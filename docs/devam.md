@@ -5,7 +5,7 @@
 | Alan | Değer |
 |---|---|
 | İnteraktif fizik | 38 katalog atölyesi (Hareket ayrı ünite) rehberli stüdyo: Konu anlatımı → Laboratuvar → Sınav soruları → Kalıplar; tahmin/ölçüm kaydı `?bolum=defter`. Kontrol `node testler/fizik-studyolari.mjs`. Sırada öğretmen rubriği ve gecikmeli aktarım. |
-| Matematik Laboratuvarı | MAT-LAB-03: `/interaktif-ogrenme?ders=matematik`. 56 konunun hepsi teknik olarak hazır (272 durak, 417 bağlı ÖSYM sorusu). Açık: öğretmen incelemesi ve öğrenci ölçümü; ilerleme yalnız tarayıcıda durur. Düzeltme kuralları ve denetim [becerisinde](../.agents/skills/ivme-matematik-laboratuvari/SKILL.md). |
+| Matematik Laboratuvarı | MAT-LAB-03: `/interaktif-ogrenme?ders=matematik`. 56 konunun hepsi teknik olarak hazır (272 durak, 417 bağlı ÖSYM sorusu). MAT-LAB-04 (etkin): "Soru tipleri" atlası MEB pratik sorularıyla konu konu yazılıyor; hazır konular `frontend/src/interactive/math/types/` altında, yazım kuralını `testler/matematik-soru-tipleri.test.mjs` denetler. Açık: öğretmen incelemesi ve öğrenci ölçümü; ilerleme yalnız tarayıcıda durur. Düzeltme kuralları ve denetim [becerisinde](../.agents/skills/ivme-matematik-laboratuvari/SKILL.md). |
 | Sıradaki görev | 16.05 TYT ve AYT Fizik ders taslaklarının öğretmen incelemesi. Hareket 16.04 A8 banka eşlemesi ve gecikmeli öğrenci ölçümü açık. |
 | Son kapanan | `16.04` bağımsız yeniden denetim (`testler/kanit/konu/16-04-opus-yeniden-denetim.json`); `16.03` silme kısmı (video/ses, tekrar dosya, kapanmış YKS/Pratik 2 betikleri; taşımalar ertelendi); model konu arayüzü (`/konuyu-ogrenelim/ogren/fizik-hareket`) |
 | Sıradaki komut | `node --test testler/konu-paketi.test.mjs`; sayfa `python scripts/ivme.py sayfa "/konuyu-ogrenelim/ogren/fizik-hareket" --bekle Hareket --ekran` |

@@ -1,13 +1,16 @@
 // Matematik laboratuvarı arayüz turu (gerçek uygulama, yalnız okuma; öğrenci cevabı göndermez).
-// Kullanım: node testler/matematik-studyo-ui.mjs [konu …] [--tekrar | --cikmis] [--mobil] [--ekran=klasör] [--parca=1/4]
+// Kullanım: node testler/matematik-studyo-ui.mjs [konu …] [--tekrar | --cikmis | --tipler | --kodlar] [--mobil] [--ekran=klasör] [--parca=1/4]
 // --tekrar: konu durakları yerine laboratuvar girişi ve tekrar sayfası gezilir (kartlar seçilen konulardan kurulur).
 // --cikmis: konulara bağlı bütün ÖSYM sorularının kaydı ve görseli yalnız okunarak, cevaplama ve çözüm akışı sahte cevap ucuyla sınanır.
+// --tipler: her soru tipi dört adımıyla gezilir (tanı, mantığı, birlikte çöz, sen çöz); cevaplar sahte uca gider.
+// --kodlar: tip dosyalarındaki her banka sorusu uygulamadaki soru listesinde var mı, yalnız okunarak denetlenir.
 // Her durakta tahmin → görev → bütün anlatım kareleri → kanca → soru gezilir; konsol hatası, yatay taşma,
 // sahneden taşan çizim, üst üste binen yazı ve ekranda ham kalan $ ya da ** aranır.
 import fs from 'node:fs';
 import { join } from 'node:path';
 import { READY, topicPath } from '../frontend/src/interactive/math/catalog.js';
-import { hookKey, quizKey, rate } from '../frontend/src/interactive/math/deck.js';
+import { hookKey, quizKey, rate, typeKey } from '../frontend/src/interactive/math/deck.js';
+import { buildTypes, parseCode } from '../frontend/src/interactive/math/types.js';
 import { RATING } from '../frontend/src/learn/engine/cards.js';
 import { practiceFixture } from './lib/practice-fixture.mjs';
 import { pause, tarayiciAc } from './lib/tarayici.mjs';
@@ -70,7 +73,7 @@ async function inspect(where) {
 }
 async function capture(name) {
   if (!shots) return;
-  const box = await b.evalJs(`(() => { const r = document.querySelector('.mx-grid, .mx-free, .mx-patterns, .mx-hooks, .mx-home, .mx-review, .mx-realtab')?.getBoundingClientRect(); return r && { x: r.left - 8, y: r.top + scrollY - 8, width: r.width + 16, height: Math.min(r.height + 16, 2600) }; })()`);
+  const box = await b.evalJs(`(() => { const r = document.querySelector('.mx-grid, .mx-free, .mx-patterns, .mx-hooks, .mx-home, .mx-review, .mx-realtab, .mx-typepage, .mx-atlas, .mx-spot')?.getBoundingClientRect(); return r && { x: r.left - 8, y: r.top + scrollY - 8, width: r.width + 16, height: Math.min(r.height + 16, 2600) }; })()`);
   // Ekrana sığan alan pencere büyütülmeden çekilir; büyütme, soru görselini görüntüde geçici olarak daraltıyor.
   const beyond = !(await b.evalJs(`scrollY === 0 && innerHeight >= ${box.y + box.height}`));
   const { data } = await b.cdp('Page.captureScreenshot', { format: 'png', captureBeyondViewport: beyond, clip: { ...box, scale: 1 } });
@@ -78,6 +81,10 @@ async function capture(name) {
 }
 function expect(ok, text) { if (!ok) problems.push(text); }
 const read = (sel) => b.evalJs(`document.querySelector(${JSON.stringify(sel)})?.textContent ?? ''`);
+const typeFiles = new URL('../frontend/src/interactive/math/types/', import.meta.url);
+const codesOf = (id) => JSON.parse(fs.readFileSync(new URL(`kodlar/${id}.json`, typeFiles), 'utf8'));
+/** Konunun soru tipleri; yazılmamışsa null. */
+const typeData = async (id) => (fs.existsSync(new URL(`${id}.js`, typeFiles)) ? buildTypes((await import(`../frontend/src/interactive/math/types/${id}.js`)).default, codesOf(id)) : null);
 const topicData = async (id) => (await import(`../frontend/src/interactive/math/topics/${id}.js`)).default;
 const clearProgress = () => b.evalJs(`(() => { for (const k of Object.keys(localStorage)) if (k.startsWith('ivme:matlab:')) localStorage.removeItem(k); })()`);
 /** Soru ve şıkların işaretsiz hali; aynı soru yeniden geldi mi diye karşılaştırılır. */
@@ -122,7 +129,6 @@ async function examQuestions() {
   // Buradan sonra cevaplar sahte uca gider (doğru şık hep C); öğrenci kaydı oluşmaz.
   await practiceFixture(b);
   if (shots) await b.cdp('Emulation.setDeviceMetricsOverride', { width, height: 2800, deviceScaleFactor: 1, mobile });
-  const choose = (letter) => b.evalJs(`(() => { const e = [...document.querySelectorAll('.mx-real .choice')].find((x) => x.textContent.trim().startsWith('${letter}')); if (!e || e.disabled) return false; e.click(); return true; })()`);
   let solved = 0;
   for (const t of topics) {
     const { real } = await topicData(t.id); if (!real.length) continue;
@@ -144,10 +150,90 @@ async function examQuestions() {
   console.log(`${used.size} çıkmış sorudan ${used.size - lost.size} tanesi açıldı, ${solved} kez cevaplanıp çözümü görüldü`);
 }
 
+const choose = (letter) => b.evalJs(`(() => { const e = [...document.querySelectorAll('.mx-real .choice')].find((x) => x.textContent.trim().startsWith('${letter}')); if (!e || e.disabled) return false; e.click(); return true; })()`);
+const picture = (code, box) => b.wait(`document.querySelector('${box}')?.dataset.code === ${JSON.stringify(code)} && document.querySelector('${box} img')?.naturalWidth > 50`, 8000);
+/** Sayfadaki banka sorusunu sahte uçta çözer (doğru şık hep C). */
+async function solveReal(where, wrongFirst = false) {
+  await b.wait("document.querySelector('.mx-real .choice:not(:disabled)')", 8000);
+  if (wrongFirst) { await choose('A'); await clickText('Cevabımı kontrol et', '.mx-real'); await b.wait("document.querySelector('.mx-real .mx-feedback.bad')", 4000); await inspect(`${where} yanlış`); }
+  await choose('C'); await clickText('Cevabımı kontrol et', '.mx-real'); await b.wait("document.querySelector('.mx-real .mx-feedback.ok')", 4000);
+}
+
+/** Soru tipleri: atlas, hamle tablosu, bakışta tanı turu ve her tipin dört adımı. */
+async function typeTour() {
+  await practiceFixture(b);
+  let toured = 0;
+  for (const t of topics) {
+    const data = await typeData(t.id); if (!data) continue;
+    const tag = `${t.id}${mobile ? ' (mobil)' : ''}`;
+    await clearProgress();
+    await b.goto(`${topicPath(t.id)}?bolum=kalip`); await b.wait("document.querySelector('.mx-type')");
+    expect(await count('.mx-type') === data.types.length, `${tag}: atlas ${await count('.mx-type')} tip gösteriyor, dosyada ${data.types.length}`);
+    await inspect(`${tag} atlas`); await capture(`tip-${t.id}-atlas`);
+    await clickText('hamle tablosu'); await inspect(`${tag} tablo`); await capture(`tip-${t.id}-tablo`);
+    await clickText('Bakışta tanı'); await b.wait("document.querySelector('.mx-spot .mx-guess button')");
+    const round = Number((await read('.mx-spot .mx-tag')).split('/')[1]);
+    for (let k = 0; k < round; k += 1) {
+      try { await b.wait("document.querySelector('.mx-picture img')?.naturalWidth > 50", 8000); } catch { problems.push(`${tag} tanı ${k + 1}: görsel açılmadı`); }
+      expect(await count('.mx-guess button') === 3, `${tag} tanı ${k + 1}: üç hamle yok`);
+      await click(`.mx-guess button:nth-child(${(k % 3) + 1})`); await pause(30); expect(await count('.mx-guess button.right') === 1, `${tag} tanı ${k + 1}: doğru hamle tek değil`);
+      await inspect(`${tag} tanı ${k + 1}`); await clickText(k + 1 < round ? 'Sıradaki →' : 'Sonucu gör'); await pause(40);
+    }
+    expect((await read('.mx-end h2')).includes(`/${round}`), `${tag}: tanı turu sonucu yok`); await inspect(`${tag} tanı sonu`);
+    for (const [i, type] of data.types.entries()) {
+      const at = `${t.id}/${type.id}${mobile ? ' (mobil)' : ''}`;
+      try {
+        await b.goto(`${topicPath(t.id)}?bolum=kalip&tip=${type.id}`); await b.wait("document.querySelector('.mx-typepage .mx-guess button')");
+        await picture(type.sample.code, '.mx-picture'); await inspect(`${at} tanı`);
+        await click('.mx-guess button'); await pause(30); await inspect(`${at} hamle`); if (i < 2) await capture(`tip-${t.id}-${type.id}-1`);
+        await clickText('Neden böyle?'); await b.wait("document.querySelector('.mx-spark')", 4000); await inspect(`${at} mantığı`); if (i < 2) await capture(`tip-${t.id}-${type.id}-2`);
+        await clickText('Birlikte çöz →'); await pause(40);
+        for (let k = 0; k < type.sample.steps.length; k += 1) expect(await clickText(`(${k + 1}/${type.sample.steps.length})`), `${at}: ${k + 1}. adım açılmadı`);
+        expect(await count('.mx-solution li') === type.sample.steps.length, `${at}: adım sayısı`); await inspect(`${at} birlikte`); if (i < 2) await capture(`tip-${t.id}-${type.id}-3`);
+        await clickText('Şimdi sen çöz'); await pause(40);
+        const first = type.questions[0];
+        if (first) {
+          await picture(first.code, '.mx-real'); await inspect(`${at} sen çöz`);
+          await solveReal(at, i % 2 === 1); await inspect(`${at} sen çöz sonuç`); if (i < 2) await capture(`tip-${t.id}-${type.id}-4`);
+          expect(await clickText('Sıradaki soru', '.mx-real'), `${at}: sıradaki soru düğmesi yok`); await pause(40);
+          if (type.questions[1]) await picture(type.questions[1].code, '.mx-real'); else expect(await count('.mx-end'), `${at}: tip bitti yazısı yok`);
+        }
+        if (type.pattern) { expect(await clickText('∞ Yeni sayılarla'), `${at}: yeni sayılar düğmesi yok`); await pause(40); await solve(`${at} üretici`); await inspect(`${at} üretici`); }
+        toured += 1;
+      } catch (e) { problems.push(`${at}: ${e.message.slice(0, 160)}`); }
+    }
+    await b.goto(`${topicPath(t.id)}?bolum=kalip`); await b.wait("document.querySelector('.mx-type')");
+    expect(await count('.mx-type.cozuldu') === data.types.filter((x) => x.questions.length).length, `${tag}: çözülen tipler atlasta işaretlenmedi`);
+    console.log(`${tag}: ${data.types.length} tip`);
+  }
+  console.log(`${toured} soru tipi dört adımıyla gezildi`);
+}
+
+/** Tip dosyalarındaki bütün kodlar uygulamadaki etkin matematik sorularında bulunmalı. */
+async function bankCodes() {
+  const wantedCodes = new Map();
+  for (const t of topics) if (await typeData(t.id)) for (const text of Object.values(codesOf(t.id))) for (const line of text.split(' ')) wantedCodes.set(parseCode(line).code, t.id);
+  const live = new Set(await b.evalJs(`(async () => {
+    const out = []; const get = async (exam, page) => {
+      for (let k = 0; k < 20; k += 1) { const r = await fetch('/api/questions?subject=Matematik&examType=' + exam + '&size=100&page=' + page); if (r.ok) return r.json(); await new Promise((go) => setTimeout(go, 500)); } // istek sınırına takılırsa bekler
+      throw Error('soru listesi okunamadı: ' + exam + ' sayfa ' + page);
+    };
+    for (const exam of ['TYT', 'AYT']) {
+      const first = await get(exam, 0); out.push(...first.content.map((q) => q.code)); const pages = Array.from({ length: first.totalPages - 1 }, (_, i) => i + 1);
+      while (pages.length) for (const p of await Promise.all(pages.splice(0, 8).map((n) => get(exam, n)))) out.push(...p.content.map((q) => q.code));
+    }
+    return out;
+  })()`));
+  const lost = [...wantedCodes].filter(([code]) => !live.has(code));
+  for (const [code, id] of lost.slice(0, 40)) problems.push(`${id}: ${code} uygulamada açık değil`);
+  console.log(`${wantedCodes.size} tip sorusundan ${wantedCodes.size - lost.length} tanesi uygulamada açık (bankada ${live.size} matematik sorusu)`);
+}
+
 /** Giriş haritası, günü gelen kartlar ve karışık tur. Kayıt yalnız bu betiğin geçici tarayıcı profilinde durur. */
 async function reviewTour() {
   const tag = mobile ? ' (mobil)' : '';
   const home = '/interaktif-ogrenme?ders=matematik';
+  await practiceFixture(b); // karışık tur ve tip kartları banka sorusu getirir; cevaplar kayda gitmesin
   await clearProgress();
   await b.goto(home); await b.wait("document.querySelector('.mx-home .mx-tile')");
   expect(await count('.mx-home a.mx-tile') === READY.length, `giriş${tag}: konu kutusu sayısı`);
@@ -161,7 +247,7 @@ async function reviewTour() {
   await inspect(`tekrar${tag} boş`);
   // Gerçek anahtar adı uygulamadan okunur; kartlar yaklaşık bir ay önce çalışılmış gibi kurulur.
   await b.goto(topicPath(topics[0].id)); await b.wait("Object.keys(localStorage).some((k) => k.startsWith('ivme:matlab:'))");
-  const state = { stops: {}, patterns: {}, hooks: {}, cards: {}, last: { topic: topics[0].id } };
+  const state = { stops: {}, patterns: {}, types: {}, hooks: {}, cards: {}, last: { topic: topics[0].id } };
   for (const [i, t] of topics.entries()) {
     const data = await topicData(t.id);
     const stop = data.stops[i % data.stops.length]; const pattern = data.patterns[i % data.patterns.length];
@@ -170,7 +256,8 @@ async function reviewTour() {
     if (i % 5 === 0) state.hooks[`${t.id}/${stop.id}`] = 'Kendi cümlem: önce bak, sonra yaz.';
     // Dar ekranda bütün kancalar, geniş ekranda konu başına bir kanca; ayrıca birer durak ve kalıp sorusu.
     const hooks = (mobile ? data.stops : [stop]).map((x) => hookKey(t.id, x.id));
-    for (const key of [...hooks, quizKey(t.id, stop.id), quizKey(t.id, pattern.id)]) state.cards = rate(state.cards, key, RATING.good, then);
+    const kinds = await typeData(t.id); const kind = kinds?.types[i % kinds.types.length];
+    for (const key of [...hooks, quizKey(t.id, stop.id), quizKey(t.id, pattern.id), ...(kind ? [typeKey(t.id, kind.id)] : [])]) state.cards = rate(state.cards, key, RATING.good, then);
   }
   const total = Object.keys(state.cards).length;
   await b.evalJs(`localStorage.setItem(Object.keys(localStorage).find((k) => k.startsWith('ivme:matlab:')), ${JSON.stringify(JSON.stringify(state))})`);
@@ -181,7 +268,7 @@ async function reviewTour() {
   let seen = 0;
   for (let round = 1; round < 40 && !(await b.evalJs("document.querySelector('.mx-modes button').disabled")); round += 1) {
     await inspect(`tekrar${tag} seçim`); if (round === 1) await capture('tekrar-secim');
-    await click('.mx-modes button'); await b.wait("document.querySelector('.mx-flash, .mx-quiz')");
+    await click('.mx-modes button'); await b.wait("document.querySelector('.mx-flash, .mx-quiz, .mx-real')");
     const size = Number((await read('.mx-count strong')).split('/')[1]); let clean = size;
     for (let k = 0; k < size; k += 1) {
       const where = `tekrar${tag} tur ${round} kart ${k + 1}`;
@@ -191,6 +278,10 @@ async function reviewTour() {
         await inspect(where); await clickText('Kartı çevir'); await inspect(`${where} arka (${(await read('.mx-hookline')).slice(0, 40)})`);
         if (round === 1 && k < 4) await capture(`tekrar-kanca-${k + 1}`);
         await clickText('Hatırladım', '.mx-rate');
+      } else if (await count('.mx-real')) {
+        const wrong = k % 5 === 2; if (wrong) clean -= 1;
+        await solveReal(where, wrong); await inspect(where); if (round === 1 && k < 6) await capture(`tekrar-tip-${k + 1}`);
+        await b.evalJs('scrollTo(0, 400)'); expect(await clickText(k + 1 < size ? 'Sonraki kart' : 'Turu bitir'), `${where}: ilerleme düğmesi yok`);
       } else {
         const wrong = k % 5 === 2; if (wrong) clean -= 1;
         await solve(where, wrong); await inspect(where);
@@ -210,14 +301,14 @@ async function reviewTour() {
   for (let k = 0; k < size; k += 1) {
     const where = `karışık${tag} soru ${k + 1}`;
     await b.wait("document.querySelector('.mx-move-first')", 4000); await inspect(where);
-    const stem = await read('.mx-quiz .mx-stem');
+    const real = await count('.mx-picture'); const stem = real ? await b.evalJs("document.querySelector('.mx-picture').dataset.code") : await read('.mx-quiz .mx-stem');
     if (k < 2) await capture(`karisik-${k + 1}a`);
     await click('.mx-guess button'); await pause(40);
     expect(await count('.mx-guess button.right') === 1, `${where}: doğru ilk hamle tek değil`);
     await inspect(`${where} hamle`); if (k < 2) await capture(`karisik-${k + 1}b`);
     await clickText('Şimdi çöz'); await pause(40);
-    expect((await read('.mx-quiz .mx-stem')) === stem, `${where}: çözerken soru değişti`);
-    await solve(where); if (k < 3) await freshNumbers(where);
+    if (real) { await b.wait("document.querySelector('.mx-real[data-code]')", 4000); expect((await b.evalJs("document.querySelector('.mx-real').dataset.code")) === stem, `${where}: çözerken soru değişti`); await solveReal(where); }
+    else { expect((await read('.mx-quiz .mx-stem')) === stem, `${where}: çözerken soru değişti`); await solve(where); if (k < 3) await freshNumbers(where); }
     await inspect(`${where} çözüm`);
     expect(await clickText(k + 1 < size ? 'Sonraki soru' : 'Turu bitir'), `${where}: ilerleme düğmesi yok`); await pause(60);
   }
@@ -232,6 +323,8 @@ try {
   await b.cdp('Emulation.setEmulatedMedia', { features: [{ name: 'prefers-reduced-motion', value: 'reduce' }] });
   if (args.includes('--cikmis')) await examQuestions();
   else if (args.includes('--tekrar')) await reviewTour();
+  else if (args.includes('--tipler')) await typeTour();
+  else if (args.includes('--kodlar')) await bankCodes();
   else for (const topic of topics) {
     const data = await topicData(topic.id);
     await clearProgress();
@@ -268,8 +361,9 @@ try {
       if (await count('.mx-figure')) await capture(`${topic.id}-${i + 1}${stop.id}-3`);
     }
     expect(await b.evalJs(`document.querySelectorAll('.mx-rail button.done').length === ${data.stops.length}`), `${topic.id}: duraklar tamamlanmadı`);
-    await clickText('Soru kalıpları', '.mx-tabs');
-    for (const [k, p] of data.patterns.entries()) { await click(`.mx-patterns nav button:nth-child(${k + 1})`); await inspect(`${topic.id} kalıp ${p.id}`); if (await count('.mx-figure')) await capture(`${topic.id}-k${k + 1}${p.id}`); expect(await count('.mx-options button') >= 3, `${topic.id}/${p.id}: şık yok`); }
+    await clickText('Soru tipleri', '.mx-tabs');
+    if (await typeData(topic.id)) { await b.wait("document.querySelector('.mx-type')"); await inspect(`${topic.id} soru tipleri`); }
+    else for (const [k, p] of data.patterns.entries()) { await click(`.mx-patterns nav button:nth-child(${k + 1})`); await inspect(`${topic.id} kalıp ${p.id}`); if (await count('.mx-figure')) await capture(`${topic.id}-k${k + 1}${p.id}`); expect(await count('.mx-options button') >= 3, `${topic.id}/${p.id}: şık yok`); }
     await clickText('Hafıza kancaları', '.mx-tabs'); await pause(40);
     expect(await count('.mx-hooks article') === data.stops.length, `${topic.id}: kanca sayısı`);
     await clickText('Serbest deney', '.mx-tabs');

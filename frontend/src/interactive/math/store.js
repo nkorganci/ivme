@@ -1,8 +1,9 @@
 import { useCallback, useMemo, useState } from 'react';
 import { useAuth } from '../../auth.jsx';
-import { hookKey, quizKey, rate, ratingOf } from './deck.js';
+import { typeStatus } from './types.js';
+import { hookKey, quizKey, rate, rateDaily, ratingOf, typeKey } from './deck.js';
 
-const EMPTY = { stops: {}, patterns: {}, hooks: {}, cards: {}, last: null };
+const EMPTY = { stops: {}, patterns: {}, types: {}, hooks: {}, cards: {}, last: null };
 
 function read(key) {
   try { return { ...EMPTY, ...JSON.parse(localStorage.getItem(key) ?? 'null') }; } catch { return EMPTY; }
@@ -40,6 +41,18 @@ export function useMathLab() {
         patterns: { ...s.patterns, [`${topic}/${id}`]: { right: old.right + (result === 'first' ? 1 : 0), tries: old.tries + 1, at: Date.now() } },
       };
     }),
+    seeType: (topic, id) => update((s) => (s.types[`${topic}/${id}`] ? s : { ...s, types: { ...s.types, [`${topic}/${id}`]: { at: Date.now(), q: {} } } })),
+    /** Tipin banka sorusu sonuçlandı. Her sorunun ilk sonucu kartı planlar; yanlış kalan sonradan çözülürse yalnız kayıt düzelir. */
+    typeResult: (topic, id, code, result, plan = true) => update((s) => {
+      const key = `${topic}/${id}`;
+      const old = s.types[key]?.q?.[code];
+      if (old && old !== 'miss') return s;
+      return {
+        ...s,
+        cards: plan && !old ? rateDaily(s.cards, typeKey(topic, id), result) : s.cards,
+        types: { ...s.types, [key]: { ...s.types[key], at: Date.now(), q: { ...s.types[key]?.q, [code]: old && result !== 'miss' ? 'second' : result } } },
+      };
+    }),
     review: (card, rating) => update((s) => ({ ...s, cards: rate(s.cards, card, rating) })),
     ownHook: (topic, stop, text) => update((s) => ({ ...s, hooks: { ...s.hooks, [`${topic}/${stop}`]: text } })),
   }), [update]);
@@ -48,4 +61,7 @@ export function useMathLab() {
 }
 
 export const stopState = (state, topic, stop) => state.stops[`${topic}/${stop}`] ?? {};
+export const typeRecord = (state, topic, id) => state.types[`${topic}/${id}`];
+/** Konuda pekişen soru tipi sayısı. */
+export const firmTypes = (state, topic) => Object.entries(state.types).filter(([key, entry]) => key.startsWith(`${topic}/`) && typeStatus(entry) === 'pekisti').length;
 export const doneStops = (state, topic) => Object.entries(state.stops).filter(([key, value]) => value.done && key.startsWith(`${topic}/`)).length;
