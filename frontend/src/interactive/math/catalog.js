@@ -71,9 +71,9 @@ export const TOPICS = [
   T('sureklilik', 'analiz', 'Süreklilik', '⌒', 'Deliği hangi değer kapatır?', 5),
   T('turev', 'analiz', 'Türev', 'f ′', 'Tek bir andaki hız nasıl ölçülür?', 6),
   T('turev-uygulamalari', 'analiz', 'Türevin uygulamaları', 'max', 'En büyük kutuyu nasıl buluruz?', 5),
-  T('belirsiz-integral', 'analiz', 'Belirsiz integral', '∫', 'Türevi geri sarınca neden + c?'),
-  T('belirli-integral', 'analiz', 'Belirli integral', '∫ₐᵇ', 'Eğri altındaki alan nasıl toplanır?'),
-  T('integral-uygulamalari', 'analiz', 'İntegralin uygulamaları', '∬', 'İki eğrinin arası nasıl ölçülür?'),
+  T('belirsiz-integral', 'analiz', 'Belirsiz integral', '∫', 'Türevi geri sarınca neden + c?', 5),
+  T('belirli-integral', 'analiz', 'Belirli integral', '∫ₐᵇ', 'Eğri altındaki alan nasıl toplanır?', 5),
+  T('integral-uygulamalari', 'analiz', 'İntegralin uygulamaları', '∬', 'İki eğrinin arası nasıl ölçülür?', 5),
 ];
 
 export const groupOf = (topic) => GROUPS.find((g) => g.id === topic.group);
