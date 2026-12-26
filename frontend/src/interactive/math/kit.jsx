@@ -98,6 +98,13 @@ export function Tile({ x, y, w, h, color = 'blue', label, size = 14, strong = fa
   </g>;
 }
 
+/** Başlıklı sayı kutusu: üstte küçük ad, altında değer. */
+export function Card({ x, y, w, h = 60, title, value, color = 'blue', strong = false, size = 16, dashed = false }) {
+  const ink = strong ? 'surface' : color;
+  return <g><Tile x={x} y={y} w={w} h={h} rx={11} color={color} strong={strong} dashed={dashed} />
+    <T x={x + w / 2} y={y + 15} dy=".35em" size={12} color={ink}>{title}</T><T x={x + w / 2} y={y + 17 + (h - 15) / 2} dy=".35em" size={size} bold color={ink}>{value}</T></g>;
+}
+
 export function Line({ from, to, color = 'ink', width = 2, dashed = false, opacity }) {
   return <line x1={from[0]} y1={from[1]} x2={to[0]} y2={to[1]} stroke={tone(color)} strokeWidth={width} strokeDasharray={dashed ? '6 5' : undefined} strokeLinecap="round" opacity={opacity} />;
 }

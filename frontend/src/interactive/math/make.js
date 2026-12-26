@@ -80,6 +80,8 @@ export function poly(c, v = 'x') {
 }
 export const polyMul = (...list) => list.reduce((a, b) => { const out = Array(a.length + b.length - 1).fill(0); a.forEach((x, i) => b.forEach((y, j) => { out[i + j] += x * y; })); return out; });
 export const polyAt = (c, x) => c.reduceRight((sum, k) => sum * x + k, 0);
+/** Polinomda x yerine sayı koymanın açık yazımı: plug([5, -4, 6], -2) → 24 + 8 + 5 = 37 (KaTeX için). */
+export const plug = (c, x) => { const terms = c.map((k, i) => k * x ** i).reverse().filter(Boolean); return `${terms.length > 1 ? `${terms.map((v, i) => (i ? signed(v) : tex(v))).join(' ')} = ` : ''}${tex(polyAt(c, x))}`; };
 
 const keyOf = (v) => {
   const n = numeric(v);

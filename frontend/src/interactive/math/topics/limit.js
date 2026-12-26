@@ -19,7 +19,8 @@ export const top = ({ a, b }) => 4 + 2 * a + b;
 
 const val = (r) => (r.d === 1 ? r.n : r);
 const lin = (k, n) => poly([n, k]);
-const wrapCases = (L) => `\\begin{cases} ${L.map(([p, when]) => `${p}, & ${when}`).join(' \\\\ ')} \\end{cases}`;
+/** Parçalı fonksiyon: satırlar [ifade, koşul]. */
+export const cases = (L) => `\\begin{cases} ${L.map(([p, when]) => `${p}, & ${when}`).join(' \\\\ ')} \\end{cases}`;
 const par = (v) => (v < 0 ? `(${tex(v)})` : tex(v));
 /** (x − a) çarpanı. */
 const root = (a) => (a ? `(${lin(1, -a)})` : 'x');
@@ -76,7 +77,7 @@ export default {
         const [a, p, v] = until(rng, () => [int(rng, -3, 4), rng() < 0.5 ? [int(rng, -8, 8), pick(rng, [-3, -2, 2, 3, 4])] : [int(rng, -6, 6), int(rng, -4, 4), 1], int(rng, -9, 12)], ([x, c, y]) => { const w = polyAt(c, x); return w && y && y !== w && y !== -w; });
         const L = polyAt(p, a); const both = rng() < 0.45; const src = poly(p);
         return quiz(rng, {
-          stem: `Gerçel sayılar kümesinde $f(x) = ${wrapCases([[src, `x \\neq ${a}`], [String(v), `x = ${a}`]])}$ biçiminde tanımlanan $f$ fonksiyonu için $${LIM(a)} f(x)${both ? ` + f(${a})` : ''}$ kaçtır?`, right: both ? L + v : L,
+          stem: `Gerçel sayılar kümesinde $f(x) = ${cases([[src, `x \\neq ${a}`], [String(v), `x = ${a}`]])}$ biçiminde tanımlanan $f$ fonksiyonu için $${LIM(a)} f(x)${both ? ` + f(${a})` : ''}$ kaçtır?`, right: both ? L + v : L,
           wrong: both ? [[2 * L, `$f(${a})$ için alt satır kullanılır: ${say(v)}.`], [2 * v, 'Limitte noktanın kendisine değil, yanındakilere bakılır: üst satır.'], [L, `$f(${a})$ eklenmemiş.`], [v, 'Limit eklenmemiş.'], [L - v, null]]
             : [[v, `Bu, $f(${a})$. Limit yanındakilere bakar: üst satır.`], [L + v, 'Limit ile noktadaki değer toplanmış.'], [polyAt(p, a + 1), null], [polyAt(p, a - 1), null], [L + 3, null]],
           first: `$x$, ${ek(a, 'e')} yaklaşırken hangi satır geçerli?`,
@@ -114,7 +115,7 @@ export default {
         if (kind === 'k') {
           const [a, b, q] = until(rng, () => [pick(rng, [-3, -2, 2, 3, 4]), int(rng, -9, 9), any()], ([x, y, c]) => { const w = (polyAt(c, x) - y) / x; return y && Number.isInteger(w) && w && Math.abs(w) < 12 && polyAt(c, x); }); const Q = polyAt(q, a); const k = (Q - b) / a; const bad = (Q + b) / a;
           return quiz(rng, {
-            stem: `$f(x) = ${wrapCases([[`kx ${signed(b)}`, `x < ${a}`], [poly(q), `x > ${a}`]])}$ fonksiyonunun $x = ${a}$ noktasında limiti olduğuna göre, $k$ kaçtır?`, right: k,
+            stem: `$f(x) = ${cases([[`kx ${signed(b)}`, `x < ${a}`], [poly(q), `x > ${a}`]])}$ fonksiyonunun $x = ${a}$ noktasında limiti olduğuna göre, $k$ kaçtır?`, right: k,
             wrong: [[Number.isInteger(bad) ? bad : val(rat(Q + b, a)), 'Sabit terim karşıya işaret değiştirmeden geçmiş.'], [-k, 'İşaret hatası.'], [Q, 'Bu, limitin değeri; $k$ değil.'], [k + 1, null], [k - 1, null]],
             first: 'Soldan limiti sağdan limite eşitle.', solution: [`Soldan $${coef(a, 'k')} ${signed(b)}$, sağdan ${say(Q)}.`, `$${coef(a, 'k')} = ${Q - b}$, $k = ${k}$.`], data: { kind, a, P: [[`kx ${signed(b)}`, -1e9, a], [poly(q), a, 1e9]] },
           });
@@ -123,13 +124,13 @@ export default {
         const L = until(rng, () => [any(), any(), any()], ([p, q, r]) => { const v = [polyAt(p, a), polyAt(q, a), polyAt(q, b), polyAt(r, b)]; return v[0] !== v[1] && v[2] !== v[3] && v.every((x) => x && Math.abs(x) < 30) && (three ? new Set([v[0] + v[2], v[0] + v[3], v[1] + v[2], v[1] + v[3]]).size === 4 : v[0] !== -v[1]); });
         const [pa, qa, qb, rb] = [polyAt(L[0], a), polyAt(L[1], a), polyAt(L[1], b), polyAt(L[2], b)]; const src = L.map((c) => poly(c));
         if (!three) return quiz(rng, {
-          stem: `$f(x) = ${wrapCases([[src[0], `x < ${a}`], [src[1], `x \\ge ${a}`]])}$ olduğuna göre, $${LIM(a, '-')} f(x) + ${LIM(a, '+')} f(x)$ kaçtır?`, right: pa + qa,
+          stem: `$f(x) = ${cases([[src[0], `x < ${a}`], [src[1], `x \\ge ${a}`]])}$ olduğuna göre, $${LIM(a, '-')} f(x) + ${LIM(a, '+')} f(x)$ kaçtır?`, right: pa + qa,
           wrong: [[2 * qa, `Soldan gelirken $x < ${a}$ satırı kullanılır.`], [2 * pa, `Sağdan gelirken $x > ${a}$ satırı kullanılır.`], [pa - qa, 'Limitler toplanmamış, çıkarılmış.'], [qa, 'Yalnız sağdan limit.'], [pa, 'Yalnız soldan limit.']],
           first: 'Her yan için doğru satırı seç.', solution: [`Soldan: $${src[0]}$ satırı, ${say(pa)}. Sağdan: $${src[1]}$ satırı, ${say(qa)}.`, `Toplam $${pa} ${signed(qa)} = ${pa + qa}$.`], data: { kind, P: [[src[0], -1e9, a], [src[1], a, 1e9]], ask: [[a, '-'], [a, '+']] },
         });
         const [s, t] = [pick(rng, ['-', '+']), pick(rng, ['-', '+'])]; const [A, B] = [s === '-' ? pa : qa, t === '-' ? qb : rb]; const [A2, B2] = [s === '-' ? qa : pa, t === '-' ? rb : qb]; const name = (x) => (x === '-' ? 'soldan' : 'sağdan');
         return quiz(rng, {
-          stem: `$f(x) = ${wrapCases([[src[0], `x < ${a}`], [src[1], `${a} \\le x < ${b}`], [src[2], `x \\ge ${b}`]])}$ olduğuna göre, $${LIM(a, s)} f(x) + ${LIM(b, t)} f(x)$ kaçtır?`, right: A + B,
+          stem: `$f(x) = ${cases([[src[0], `x < ${a}`], [src[1], `${a} \\le x < ${b}`], [src[2], `x \\ge ${b}`]])}$ olduğuna göre, $${LIM(a, s)} f(x) + ${LIM(b, t)} f(x)$ kaçtır?`, right: A + B,
           wrong: [[A2 + B, `${ek(a, 'e')} yanlış yandan gelinmiş.`], [A + B2, `${ek(b, 'e')} yanlış yandan gelinmiş.`], [A2 + B2, 'İki noktaya da yanlış yandan gelinmiş.'], [A - B, null], [A + B + 1, null]],
           first: `${ek(a, 'e')} ${name(s)}, ${ek(b, 'e')} ${name(t)}: hangi satırlar?`, solution: [`${ek(a, 'e')} ${name(s)} gelirken $${s === '-' ? src[0] : src[1]}$: ${say(A)}.`, `${ek(b, 'e')} ${name(t)} gelirken $${t === '-' ? src[1] : src[2]}$: ${say(B)}.`, `Toplam ${say(A + B)}.`], data: { kind, P: [[src[0], -1e9, a], [src[1], a, b], [src[2], b, 1e9]], ask: [[a, s], [b, t]] },
         });
