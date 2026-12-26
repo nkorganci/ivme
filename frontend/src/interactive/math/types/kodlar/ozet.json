@@ -1,10 +1,14 @@
 {
   "birinci-derece-denklemler": [15, 187],
-  "esitsizlikler": [16, 140],
-  "koklu-ifadeler": [17, 155],
-  "mutlak-deger": [17, 166],
-  "rasyonel-sayilar": [14, 71],
-  "sayi-basamaklari": [15, 106],
-  "temel-kavramlar": [18, 218],
+  "bolme-bolunebilme": [21, 181],
+  "carpanlara-ayirma": [21, 190],
+  "ebob-ekok": [23, 125],
+  "esitsizlikler": [16, 141],
+  "koklu-ifadeler": [17, 157],
+  "mutlak-deger": [17, 167],
+  "polinom-islemleri": [27, 252],
+  "rasyonel-sayilar": [14, 72],
+  "sayi-basamaklari": [15, 108],
+  "temel-kavramlar": [18, 222],
   "uslu-ifadeler": [20, 167]
 }
