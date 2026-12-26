@@ -24,7 +24,7 @@ const LAYOUT = `(() => {
   const out = [];
   const doc = document.documentElement;
   if (doc.scrollWidth - doc.clientWidth > 1) out.push('yatay taşma ' + (doc.scrollWidth - doc.clientWidth));
-  for (const svg of [...document.querySelectorAll('.mx-bench svg')].filter((x) => !x.closest('.katex'))) {
+  for (const svg of [...document.querySelectorAll('.mx-bench svg, .mx-figure')].filter((x) => !x.closest('.katex'))) {
     const box = svg.getBoundingClientRect(); if (!box.width) continue;
     const seen = (e) => { for (let n = e; n && n !== svg; n = n.parentElement) { const c = getComputedStyle(n); if (Number(c.opacity) < 0.05 || c.display === 'none' || c.visibility === 'hidden') return false; } return true; };
     const clipped = (e) => !!e.closest('[clip-path]') || !!e.closest('.may-overflow');
@@ -98,10 +98,11 @@ try {
       await click(`.mx-options li:nth-child(${answer + 1}) button`); await pause(60);
       expect(await b.evalJs("!!document.querySelector('.mx-quiz .mx-feedback.ok')"), `${at}: doğru şık kabul edilmedi`);
       await inspect(`${at} soru`);
+      if (await count('.mx-figure')) await capture(`${topic.id}-${i + 1}${stop.id}-3`);
     }
     expect(await b.evalJs(`document.querySelectorAll('.mx-rail button.done').length === ${data.stops.length}`), `${topic.id}: duraklar tamamlanmadı`);
     await clickText('Soru kalıpları', '.mx-tabs');
-    for (const [k, p] of data.patterns.entries()) { await click(`.mx-patterns nav button:nth-child(${k + 1})`); await inspect(`${topic.id} kalıp ${p.id}`); expect(await count('.mx-options button') >= 3, `${topic.id}/${p.id}: şık yok`); }
+    for (const [k, p] of data.patterns.entries()) { await click(`.mx-patterns nav button:nth-child(${k + 1})`); await inspect(`${topic.id} kalıp ${p.id}`); if (await count('.mx-figure')) await capture(`${topic.id}-k${k + 1}${p.id}`); expect(await count('.mx-options button') >= 3, `${topic.id}/${p.id}: şık yok`); }
     await clickText('Hafıza kancaları', '.mx-tabs'); await pause(40);
     expect(await count('.mx-hooks article') === data.stops.length, `${topic.id}: kanca sayısı`);
     await clickText('Serbest deney', '.mx-tabs');

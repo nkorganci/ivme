@@ -1,9 +1,18 @@
 import { useMemo, useState } from 'react';
 import { MathText } from '../../learn/math.jsx';
+import Plot from '../kit/Plot.jsx';
 import { rngFrom } from './make.js';
 
 const LETTERS = 'ABCDE';
 const newSeed = () => Math.floor(Math.random() * 2 ** 31);
+
+/** Soru metni; varsa grafiği, öncülleri ve kökü. */
+export function Stem({ q }) {
+  return <><div className="mx-stem"><MathText text={q.stem} /></div>
+    {q.figure && <Plot height={320} {...q.figure} className="mx-figure" />}
+    {q.lines && <ul className="mx-lines">{q.lines.map((line, i) => <li key={i}><MathText text={line} /></li>)}</ul>}
+    {q.ask && <p className="mx-stem"><MathText text={q.ask} /></p>}</>;
+}
 
 /** Her açılışta yeni sayılarla kurulan soru. İki deneme vardır; yanlış şık kendi hatasını söyler. */
 export default function QuizCard({ make, hint, onResult, onLab, onNext, nextLabel, eyebrow = 'Kendin çöz' }) {
@@ -27,9 +36,7 @@ export default function QuizCard({ make, hint, onResult, onLab, onNext, nextLabe
 
   return <section className="mx-quiz" data-answer={q.answer}>
     <p className="mx-eyebrow">{eyebrow}</p>
-    <div className="mx-stem"><MathText text={q.stem} /></div>
-    {q.lines && <ul className="mx-lines">{q.lines.map((line, i) => <li key={i}><MathText text={line} /></li>)}</ul>}
-    {q.ask && <p className="mx-stem"><MathText text={q.ask} /></p>}
+    <Stem q={q} />
     <ol className="mx-options">{q.options.map((option, i) => {
       const state = closed && i === q.answer ? 'right' : picks.includes(i) ? 'wrong' : '';
       return <li key={`${seed}-${i}`}><button type="button" className={state} disabled={closed || picks.includes(i)} onClick={() => choose(i)}>

@@ -7,7 +7,7 @@ import { READY, topicOf, topicPath } from './catalog.js';
 import { dueCards, interleave, parseKey, quizKey, ratingOf } from './deck.js';
 import { loadTopic } from './load.js';
 import { pick, rngFrom, shuffle } from './make.js';
-import QuizCard from './QuizCard.jsx';
+import QuizCard, { Stem } from './QuizCard.jsx';
 import { doneStops, useMathLab } from './store.js';
 import './math.css';
 
@@ -46,8 +46,7 @@ function MixedItem({ entry, onLogged, onNext, last }) {
   const make = useMemo(() => () => pattern.make(rngFrom(seed)), [pattern, seed]);
   const q = useMemo(() => make(), [make]);
   const options = useMemo(() => shuffle(rngFrom(seed + 1), [{ text: pattern.move, see: pattern.see, ok: true }, ...others.map((p) => ({ text: p.move, ok: false }))]), [pattern, others, seed]);
-  if (!solving) return <><div className="mx-quiz"><p className="mx-eyebrow">{entry.meta.exam} · karışık tur</p><div className="mx-stem"><MathText text={q.stem} /></div>
-    {q.lines && <ul className="mx-lines">{q.lines.map((line, i) => <li key={i}><MathText text={line} /></li>)}</ul>}{q.ask && <p className="mx-stem"><MathText text={q.ask} /></p>}</div>
+  if (!solving) return <><div className="mx-quiz"><p className="mx-eyebrow">{entry.meta.exam} · karışık tur</p><Stem q={q} /></div>
     <MoveFirst options={options} onDone={() => setSolving(true)} /></>;
   return <><QuizCard make={make} eyebrow={entry.meta.title} onResult={(r) => { setEnded(true); onLogged(r); }} />
     {ended && <button type="button" className="btn btn-primary" onClick={onNext}>{last ? 'Turu bitir' : 'Sonraki soru →'}</button>}</>;

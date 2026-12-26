@@ -83,6 +83,7 @@ for (const topic of topics) {
         clean(q.stem, at);
         [...(q.lines ?? []), ...(q.solution ?? []), ...(q.ask ? [q.ask] : []), ...(q.first ? [q.first] : [])].forEach((line) => clean(line, at));
         assert.ok(q.solution?.length, `${at}: çözüm yok`);
+        if (q.figure) { clean(q.figure.ariaLabel, `${at}: grafiğin metin karşılığı`); assert.ok(q.figure.items?.length && [q.figure.x, q.figure.y].every((r) => r.length === 2 && r[0] < r[1]), `${at}: grafik eksik`); }
         assert.ok(q.options.length >= 3 && q.options.length <= 5, `${at}: ${q.options.length} şık`);
         assert.equal(new Set(q.options.map((o) => o.text)).size, q.options.length, `${at}: aynı şık → ${q.options.map((o) => o.text)}`);
         q.options.forEach((o) => { clean(o.text, at); if (o.note) clean(o.note, at); });

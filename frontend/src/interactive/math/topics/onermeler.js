@@ -1,24 +1,12 @@
-import { ek, int, pick, quiz, shuffle, until } from '../make.js';
-import { envs, flip, form, not, same, truth } from '../logic.js';
+import { int, pick, quiz, shuffle, until } from '../make.js';
+import { PQR, ROWS, cardQuiz, envs, flip, form, lit, not, oneOf, same, triple, truth } from '../logic.js';
 
-const PQR = ['p', 'q', 'r'];
-const ROWS = envs(PQR);
-const triple = (e) => PQR.map((n) => +e[n]).join(', ');
-const lit = (rng, x, share = 0.4) => (rng() < share ? not(x) : x);
 const is = (v) => (v ? '1’dir' : '0’dır');
 /** De Morgan sahnesindeki iki ifade. */
 export const leftOf = (s) => not([s.sol, 'p', 'q']);
 export const rightOf = (s) => [s.bag, s.np ? not('p') : 'p', s.nq ? not('q') : 'q'];
 /** Ağaç sahnesinin iki ifadesi. */
 export const TREES = { a: ['ve', not(['veya', 'p', not('q')]), 'r'], b: ['veya', ['ve', 'p', 'q'], not('r')] };
-
-/** Beş ifadeden yalnız biri istenen değerdedir; şıkları ve gerekçeleri kurar. */
-function oneOf(rng, env, want, make) {
-  const right = until(rng, make, (x) => truth(x, env) === want);
-  const wrong = [];
-  while (wrong.length < 4) { const x = until(rng, make, (y) => truth(y, env) !== want && ![right, ...wrong].some((z) => form(z) === form(y))); wrong.push(x); }
-  return { right: `$${form(right)}$`, wrong: wrong.map((x) => [`$${form(x)}$`, `$${form(x, env)} \\equiv ${+truth(x, env)}$.`]), work: `$${form(right)}$ için $${form(right, env)} \\equiv ${+want}$.` };
-}
 
 const PAIRS = [
   ['Kapı açık', 'Kapı açık değil', 'ışık yanıyor', 'ışık yanmıyor'],
@@ -29,7 +17,6 @@ const PAIRS = [
   ['Su ılık', 'Su ılık değil', 'bardak dolu', 'bardak dolu değil'],
 ];
 const WORD = { ve: 've', veya: 'veya' };
-const COLORS = { Kırmızı: 'kırmızıdır', Mavi: 'mavidir', Yeşil: 'yeşildir' };
 const SWAP = { ve: 'veya', veya: 've' };
 
 export default {
@@ -199,12 +186,8 @@ export default {
       move: 'Önce $p$, $q$, $r$ değerlerini bul, sonra her değeri cümleye çevir.',
       trap: "$p'$ doğruysa kart başka bir renktir; hangi renk olduğu belli değildir.",
       make: (rng) => {
-        const [a, b, c] = shuffle(rng, PQR).map((x) => lit(rng, x, 0.5)); const f = pick(rng, [['ve', ['ve', a, b], c], ['ve', not(['veya', a, b]), c], ['ve', a, ['veya', b, c]], ['ve', a, ['yada', b, c]]]); const cut = int(rng, 4, 6); const color = pick(rng, Object.keys(COLORS)); const cards = shuffle(rng, Object.keys(COLORS).flatMap((k) => [1, 2, 3, 4, 5, 6, 7, 8, 9].map((n) => ({ name: `${k} ${n}`, env: { p: k === color, q: n % 2 === 0, r: n > cut } })))); const good = cards.find((x) => truth(f, x.env)); const bad = cards.filter((x) => !truth(f, x.env)); const wrong = bad.filter((x, i) => bad.findIndex((y) => triple(y.env) === triple(x.env)) === i).concat(bad).slice(0, 4);
-        return quiz(rng, {
-          stem: `Bir kart için $p$: “Kart ${COLORS[color]}.”, $q$: “Üzerindeki sayı çifttir.”, $r$: “Üzerindeki sayı ${ek(cut, 'den')} büyüktür.” önermeleri veriliyor. $${form(f)} \\equiv 1$ olduğuna göre kart hangisi olabilir?`, right: good.name,
-          wrong: wrong.map((x) => [x.name, `Bu kartta $${form(f, x.env)} \\equiv 0$.`]),
-          solution: [`${good.name}: $p \\equiv ${+good.env.p}$, $q \\equiv ${+good.env.q}$, $r \\equiv ${+good.env.r}$.`, `$${form(f, good.env)} \\equiv 1$.`], data: { f: form(f), color, cut },
-        });
+        const [a, b, c] = shuffle(rng, PQR).map((x) => lit(rng, x, 0.5));
+        return cardQuiz(rng, pick(rng, [['ve', ['ve', a, b], c], ['ve', not(['veya', a, b]), c], ['ve', a, ['veya', b, c]], ['ve', a, ['yada', b, c]]]), true);
       },
     },
     {

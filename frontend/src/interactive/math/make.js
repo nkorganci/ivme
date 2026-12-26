@@ -73,6 +73,14 @@ export const signed = (v) => (numeric(v) < 0 ? `- ${tex(isRat(v) ? { n: -v.n, d:
 /** Katsayılı terim: coef(1,'x') → x, coef(-1,'x') → -x, coef(3,'x') → 3x (KaTeX için). */
 export const coef = (k, letter) => (k === 1 ? letter : k === -1 ? `-${letter}` : `${tex(k)}${letter}`);
 
+/** Polinom: katsayı dizisi sabit terimden başlar; [5, -3, 1] → x^2 - 3x + 5 (KaTeX için). */
+export function poly(c, v = 'x') {
+  const terms = c.map((k, i) => [k, i]).reverse().filter(([k]) => numeric(k));
+  return terms.map(([k, i], at) => { const u = i ? `${v}${i > 1 ? `^{${i}}` : ''}` : ''; const text = u ? coef(at ? (numeric(k) < 0 ? -k : k) : k, u) : tex(at ? Math.abs(k) : k); return at ? ` ${numeric(k) < 0 ? '-' : '+'} ${text}` : text; }).join('') || '0';
+}
+export const polyMul = (...list) => list.reduce((a, b) => { const out = Array(a.length + b.length - 1).fill(0); a.forEach((x, i) => b.forEach((y, j) => { out[i + j] += x * y; })); return out; });
+export const polyAt = (c, x) => c.reduceRight((sum, k) => sum * x + k, 0);
+
 const keyOf = (v) => {
   const n = numeric(v);
   return Number.isNaN(n) ? String(v) : `#${n.toFixed(9)}`;
@@ -81,9 +89,9 @@ const keyOf = (v) => {
 /**
  * Çoktan seçmeli soru kurar. wrong: [[değer, neden yanlış], …]; doğru cevapla ya da birbiriyle aynı olanlar düşer.
  * Sayısal şıklar ÖSYM'deki gibi küçükten büyüğe dizilir, metin şıkları karışır (keep: verilen sıra korunur).
- * data ve value bağımsız doğrulama testleri içindir.
+ * figure: soruyla birlikte çizilen grafik (Plot özellikleri; ariaLabel zorunlu). data ve value bağımsız doğrulama testleri içindir.
  */
-export function quiz(rng, { stem, lines, ask, right, wrong = [], count = 5, valid, step = 1, format = show, keep = false, first, solution, lab, data }) {
+export function quiz(rng, { stem, lines, ask, right, wrong = [], count = 5, valid, step = 1, format = show, keep = false, first, solution, figure, lab, data }) {
   const seen = new Set([keyOf(right)]);
   const options = [{ value: right, note: null, ok: true }];
   const add = (value, note) => {
@@ -101,7 +109,7 @@ export function quiz(rng, { stem, lines, ask, right, wrong = [], count = 5, vali
   const sortable = !keep && options.every((o) => !Number.isNaN(numeric(o.value)));
   const ordered = sortable ? options.sort((a, b) => numeric(a.value) - numeric(b.value)) : keep ? options : shuffle(rng, options);
   return {
-    stem, lines, ask, first, solution, lab, data, value: right,
+    stem, lines, ask, first, solution, figure, lab, data, value: right,
     options: ordered.map((o) => ({ text: format(o.value), note: o.note, value: o.value })),
     answer: ordered.findIndex((o) => o.ok),
   };
@@ -109,7 +117,7 @@ export function quiz(rng, { stem, lines, ask, right, wrong = [], count = 5, vali
 
 const SETS = { 1: 'Yalnız I', 2: 'Yalnız II', 3: 'Yalnız III', 12: 'I ve II', 13: 'I ve III', 23: 'II ve III', 123: 'I, II ve III' };
 /** Öncüllü soru: items [[metin, doğru mu, neden], …]. En az bir öncül doğru olmalıdır. */
-export function statements(rng, { stem, items, ask = 'ifadelerinden hangileri **her zaman** doğrudur?', solution = [], lab, data, first }) {
+export function statements(rng, { stem, items, ask = 'ifadelerinden hangileri **her zaman** doğrudur?', solution = [], figure, lab, data, first }) {
   const roman = ['I', 'II', 'III'];
   const key = items.map(([, ok], i) => (ok ? i + 1 : '')).join('');
   if (!SETS[key]) throw new Error('Öncüllü soruda en az bir doğru gerekir');
@@ -121,7 +129,7 @@ export function statements(rng, { stem, items, ask = 'ifadelerinden hangileri **
     return chosen === ok ? null : `${roman[i]} ${ok ? 'doğrudur' : 'her zaman doğru değildir'}: ${why}`;
   }).filter(Boolean).join(' ');
   return {
-    stem, ask, first, lab, data, value: SETS[key], truth: items.map(([, ok]) => ok),
+    stem, ask, first, figure, lab, data, value: SETS[key], truth: items.map(([, ok]) => ok),
     lines: items.map(([text], i) => `**${roman[i]}.** ${text}`),
     solution: [...solution, ...items.map(([, ok, why], i) => `**${roman[i]}** ${ok ? 'doğru' : 'yanlış'}: ${why}`)],
     options: order.map((k) => ({ text: SETS[k], note: k === key ? null : note(k), value: SETS[k] })),

@@ -146,6 +146,8 @@ a.mx-tile:hover, a.mx-tile:focus-visible { transform: translateY(-3px); border-c
 .mx-handle:focus-visible .mx-ring, .mx-handle:hover .mx-ring { fill: var(--focus); }
 .mx-tap { cursor: pointer; outline: none; }
 .mx-tap:focus-visible > :first-child, .mx-tap:hover > :first-child { stroke-width: 3.5; }
+.mx-rain line { animation: mx-rain .7s linear infinite; }
+@keyframes mx-rain { to { stroke-dashoffset: -22; } }
 .mx-tools { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; }
 .mx-stepper { --tone: var(--navy); display: inline-flex; align-items: center; gap: 6px; }
 .mx-stepper-label { font-weight: 700; color: var(--tone); margin-right: 2px; }
@@ -175,6 +177,7 @@ a.mx-tile:hover, a.mx-tile:focus-visible { transform: translateY(-3px); border-c
 /* ---------- Soru kartı ---------- */
 .mx-quiz, .mx-real, .mx-flash { display: grid; gap: 11px; min-width: 0; }
 .mx-stem { font-size: 1.06rem; line-height: 1.65; }
+.mx-figure { max-width: 560px; }
 .mx-lines { list-style: none; margin: 0; padding: 0 0 0 4px; display: grid; gap: 5px; font-size: 1.03rem; }
 .mx-options { list-style: none; margin: 0; padding: 0; display: grid; gap: 7px; }
 .mx-options button { width: 100%; display: grid; grid-template-columns: 30px 1fr auto; align-items: center; gap: 10px; text-align: left; min-height: 46px; padding: 7px 12px; border: 1.5px solid var(--line); border-radius: 12px; background: var(--surface); color: var(--ink); line-height: 1.4; cursor: pointer; }
@@ -258,4 +261,5 @@ a.mx-tile:hover, a.mx-tile:focus-visible { transform: translateY(-3px); border-c
 @media (prefers-reduced-motion: reduce) {
   .mx-spinner .wave, .mx-spinner .arm, .mx-body, .mx-beats li, .mx-goals li.done > span:first-child { animation: none; }
   .mx-move, .mx-tile { transition: none; }
+  .mx-rain line { animation: none; }
 }

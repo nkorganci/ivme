@@ -34,7 +34,7 @@ export default {
     const rows = table(PQR).filter((e) => +evalLogic(f, e) === v);
     return kind === 'uclu' ? single(rows.map(triple)) : single(values(q).filter((t) => rows.every((e) => evalLogic(t, e))));
   },
-  kart: ({ f, color, cut }, q) => single(values(q).filter((card) => { const [k, n] = card.split(' '); return evalLogic(f, { p: k === color, q: Number(n) % 2 === 0, r: Number(n) > cut }); })),
+  kart: ({ f, color, cut, want }, q) => single(values(q).filter((card) => { const [k, n] = card.split(' '); return +evalLogic(f, { p: k === color, q: Number(n) % 2 === 0, r: Number(n) > cut }) === want; })),
   sayisal: ({ facts }, q) => {
     const ok = ([type, a, b]) => ({ asal: () => seq(1, a).filter((d) => a % d === 0).length === 2, kare: () => a * a === b, kucuk: () => a < b, uce: () => [...String(a)].reduce((x, y) => x + Number(y), 0) % 3 === 0, kesir: () => 1 / a > 1 / b })[type]();
     const env = Object.fromEntries(PQR.map((n, i) => [n, ok(facts[i])])); return single(values(q).filter((t) => evalLogic(t, env)));

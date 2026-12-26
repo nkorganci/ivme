@@ -32,7 +32,7 @@ Bunlar tasarım gerekçesidir; İvme öğrencisinde ölçülmüş etki değildir
 - `topics/<id>.js`: React'siz veri. `scenes` (başlık, `initial`, canlanan sayı alanları `smooth`), `stops`, `patterns`, `real`. Node testleri aynı dosyayı okur.
 - `scenes/<id>.jsx`: `export default { sahneKimliği: Bileşen }`; bileşen `({ s, set, go })` alır ve yalnız `s`'yi çizer. Deneme izi gerekiyorsa `s.seen` içinde tut.
 - `kit.jsx`: `Stage`, `T`, `Dot`, `Tile`, `Move`, `Axis`, `Hop`, `Span`, `Arrow`, `Handle`, `Stepper`, `Range`, `Pills`, `Switch`, `Act`, `Live`. Grafik için `interactive/kit/Plot.jsx`.
-- `make.js`: `quiz`, `statements`, `rat`, `until`, `show`, `tex`, `signed`, `coef`; değişen sayıya Türkçe ek `ek(9, 'e')` → 9’a. `deck.js`: tekrar planı.
+- `make.js`: `quiz`, `statements`, `rat`, `until`, `show`, `tex`, `signed`, `coef`, `poly`; değişen sayıya Türkçe ek `ek(9, 'e')` → 9’a. Sorunun içinde grafik gerekiyorsa `figure` ver: `Plot` özellikleri, düz metin `ariaLabel` zorunlu. `deck.js`: tekrar planı.
 - `testler/lib/cozucu/<id>.mjs`: bağımsız çözücüler, `export default { '<durak ya da kalıp kimliği>': (data, q) => değer }`. Ortak araçlar ve ilk üç konunun çözücüleri `testler/lib/matematik-cozucu.mjs`.
 
 ## Yazma kuralları
