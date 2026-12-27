@@ -1,6 +1,6 @@
 import Plot from '../../kit/Plot.jsx';
 import { Arrow, Axis, Card, Dot, Line, Live, Pills, Range, Stage, Switch, T, Tile, Tools, say, scaleOf, soft, tone, trace, useAnim } from '../kit.jsx';
-import { equals, rat, signed, tex } from '../make.js';
+import { about, equals, mark, rat, roughly, signed, tex } from '../make.js';
 import { Kutular } from './limit.jsx';
 import { PAIR, ROOF, box, cover, covered, race, split, under } from '../topics/integral-uygulamalari.js';
 
@@ -67,7 +67,7 @@ function Kutu({ s, set }) {
     <Stage h={304} label={`y = ${NAMES[n]} eğrisi, ${width} genişliğinde ve ${say(h)} yüksekliğindeki kutuda; alt parça ${one(low)}, üst parça ${one(up)}, kutu ${one(all)}`}>
       <rect x={L} y={B - TALL} width={WIDE} height={TALL} rx="4" fill={soft('warn', 40)} /><path d={`${trace([...pts, [L + WIDE, B]])}L${L},${B}Z`} fill={soft('green', 62)} /><rect x={L} y={B - TALL} width={WIDE} height={TALL} rx="4" fill="none" stroke={tone('ink')} strokeWidth="2.4" />
       <path d={trace(pts)} fill="none" stroke={tone('navy')} strokeWidth="4.6" /><Dot x={L} y={B} r={6} color="navy" /><Dot x={L + WIDE} y={B - TALL} r={6} color="navy" />
-      <Card x={296} y={14} w={260} h={64} title="üst parça" value={one(up)} color="warn" size={18} /><Card x={296} y={86} w={260} h={64} title="alt parça" value={one(low)} color="green" size={18} /><Card x={296} y={158} w={260} h={64} title="kutu: genişlik × yükseklik" value={`${width} · ${say(h)} = ${one(all)}`} color="slate" size={18} />
+      <Card x={296} y={14} w={260} h={64} title="üst parça" value={one(up)} color="warn" size={18} /><Card x={296} y={86} w={260} h={64} title="alt parça" value={one(low)} color="green" size={18} /><Card x={296} y={158} w={260} h={64} title="kutu: genişlik × yükseklik" value={`${width} · ${say(h)} ${mark(all)}`} color="slate" size={18} />
       {Array.from({ length: p + q }, (_, i) => <Tile key={`${n}-${i}`} x={14 + i * w} y={246} w={w - 4} h={50} rx={8} strong color={i < p ? 'green' : 'warn'} size={p + q > 4 ? 13 : 15} label={i < p ? 'alt' : 'üst'} />)}
     </Stage>
     <Pills label="eğri" value={n} onChange={(v) => set({ n: v })} options={[['1/2', '$\\sqrt{x}$'], ['1', '$x$'], ['2', '$x^2$'], ['3', '$x^3$'], ['4', '$x^4$']]} /><Range label="kutunun genişliği $b$" value={b} min={1} max={4} onChange={(v) => set({ b: v })} format={(v) => one(v, 1)} color="slate" />
@@ -93,7 +93,7 @@ function Kosu({ s, set }) {
       <Card x={4} y={2} w={178} h={64} title="yeşil alan" value={`${one(plus)} m`} color="green" size={18} /><Card x={191} y={2} w={178} h={64} title="kırmızı alan" value={`${one(less2)} m`} color="red" size={18} /><Card x={378} y={2} w={178} h={64} title="aradaki mesafe" value={`${say(gap)} m`} color={color} strong size={18} />
     </Stage>
     <Range label="$t$: geçen süre" value={t} min={0} max={8} step={0.5} onChange={(v) => set({ t: v })} format={(v) => `${one(v, 1)} sn`} color="purple" />
-    <Live color={color}>{`${one(t, 1)} saniyede A ${one(r.A)} m, B ${one(r.B)} m gitti. ${met ? 'Yeşil ile kırmızı eşit: **yan yanalar**.' : even ? 'Hızlar eşit: ara **en açık**.' : open ? 'A daha hızlı: ara açılıyor.' : 'B daha hızlı: ara kapanıyor.'}`}</Live>
+    <Live color={color}>{`${one(t, 1)} saniyede A ${about(r.A)} m, B ${about(r.B)} m gitti. ${met ? 'Yeşil ile kırmızı eşit: **yan yanalar**.' : even ? 'Hızlar eşit: ara **en açık**.' : open ? 'A daha hızlı: ara açılıyor.' : 'B daha hızlı: ara kapanıyor.'}`}</Live>
   </>;
 }
 
@@ -128,7 +128,7 @@ function IkiYan({ s, set }) {
       <Axis map={at} min={0} max={9} y={76} size={12} color="slate" />{hops.map(([p, q], i) => <Arrow key={i} from={[at(p), 14 + i * 17]} to={[at(q), 14 + i * 17]} color={parts[i].v < 0 ? 'red' : 'green'} width={5.4} head={8} />)}{hops.length > 0 && <><Line from={[at(from), 6]} to={[at(from), 76]} color="navy" width={1.8} dashed /><Dot x={at(from)} y={76} r={8} color="navy" /></>}
     </Stage>
     <Range label="$b$: nereye kadar" value={b} min={0} max={4.5} step={0.5} onChange={(v) => set({ b: v })} format={(v) => one(v, 1)} color="purple" /><Tools><Switch label="kökte böl, alttakini artı yaz" checked={bol} onChange={(v) => set({ bol: v })} /></Tools>
-    <Live color={bol ? 'green' : 'navy'}>{!parts.length ? 'Henüz alan yok.' : `${bol ? 'Alanlar toplamı' : 'İntegral'}: $${list}${parts.length > 1 ? ` ${equals(result)}` : ''}$. ${parts.length < 2 ? 'Bu aralıkta eğri ekseni kesmiyor; bölmek gerekmez.' : bol ? 'Her kökte böldün, hiçbir parça silinmedi.' : 'Alttaki parça üsttekinden **düşüldü**.'}`}</Live>
+    <Live color={bol ? 'green' : 'navy'}>{!parts.length ? 'Henüz alan yok.' : `${bol ? 'Alanlar toplamı' : 'İntegral'}: ${parts.length > 1 ? '' : roughly([result])}$${list}${parts.length > 1 ? ` ${equals(result)}` : ''}$. ${parts.length < 2 ? 'Bu aralıkta eğri ekseni kesmiyor; bölmek gerekmez.' : bol ? 'Her kökte böldün, hiçbir parça silinmedi.' : 'Alttaki parça üsttekinden **düşüldü**.'}`}</Live>
   </>;
 }
 

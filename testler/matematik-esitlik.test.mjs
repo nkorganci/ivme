@@ -4,7 +4,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { READY } from '../frontend/src/interactive/math/catalog.js';
-import { rngFrom } from '../frontend/src/interactive/math/make.js';
+import { about, eq, equals, mark, rngFrom, roughly } from '../frontend/src/interactive/math/make.js';
 import { equalities, value } from './lib/esitlik.mjs';
 
 const dir = new URL('../frontend/src/interactive/math/', import.meta.url);
@@ -21,6 +21,13 @@ test('hesaplayıcı: sayısal ifadeyi bulur, harfli ifadeyi atlar', () => {
   for (const tex of ['2x', 'f(3)', '90^\\circ', '2 : 4 : 5', '\\sin 30', '']) assert.equal(value(tex), null, tex);
   assert.deepEqual(equalities('$2 + 3 = 5$, $x = 2$, $\\dfrac{2}{3} \\approx 0{,}67$ ve $3 \\cdot 1{,}88 = 5{,}63$').map((e) => e.ok), [true, true, false]);
   assert.deepEqual(equalities('$\\dfrac{2}{3} \\approx 0{,}8$').map((e) => e.ok), [false]);
+});
+
+test('yuvarlanan sayı formülde ≈, cümlede “yaklaşık” ile yazılır; tam değer yalın kalır', () => {
+  assert.deepEqual([2.5, 8 / 3, -8 / 3, 0, 8.125, 0.1 + 0.2].map((v) => equals(v)), ['= 2{,}5', '\\approx 2{,}67', '\\approx -2{,}67', '= 0', '\\approx 8{,}13', '= 0{,}3']);
+  assert.deepEqual([2.5, 8 / 3, -8 / 3].map((v) => about(v)), ['2,5', 'yaklaşık 2,67', 'yaklaşık −2,67']);
+  assert.deepEqual([mark(2.5), mark(8 / 3), mark(66.7, 1), mark(66.66, 1)], ['= 2,5', '≈ 2,67', '= 66,7', '≈ 66,7']);
+  assert.deepEqual([eq([0.25, 2]), eq([0.25, 1 / 3]), eq([0.25], 1), roughly([0.25, 2]), roughly([2, 1 / 3])], ['=', '\\approx', '\\approx', '', 'yaklaşık ']);
 });
 
 for (const { id } of READY.filter((t) => !process.env.KONU || t.id === process.env.KONU)) {

@@ -64,8 +64,8 @@ export default {
       sample: { code: '3a-ayt-matematik-13-08', steps: ['$x^2 + x - 6 = (x + 3)(x - 2)$; ifade $(x + 3)^2(x - 2)$ olur. $-3$ iki kat geldi.', '$(x + 3)^2$ hiç eksi olmaz: işareti yalnız $x - 2$ belirler, $x \\ge 2$.', '$x = -3$ ifadeyi 0 yapar; $\\ge$ olduğu için o da çözümdür.', '$[2, \\infty) \\cup \\{-3\\}$.'] },
       scene: 'katli', setup: { m: 2, n: 1, k: 1, rel: '\\le' },
       show: [
-        { say: '$(x^2 + x - 2)(x^2 - 2x - 8) \\le 0$. Kare görünmüyor; çarpanlara ayır: $(x + 2)(x - 1)(x + 2)(x - 4)$.', set: { m: 1, n: 1, k: 1, rel: '\\le' } },
-        { say: '$-2$ iki parantezden birden geldi: $(x + 2)^2$. Eğri orada sekiyor, işaret değişmiyor.', set: { m: 2 } },
+        { say: '$(x^2 + x - 2)(x^2 - 2x - 8) \\le 0$. Kare görünmüyor; çarpanlara ayır: $(x + 2)(x - 1)(x + 2)(x - 4)$.', set: { m: 2, n: 1, k: 1, rel: '\\le' } },
+        { say: '$-2$ iki parantezden birden geldi: $(x + 2)^2$. Eğri orada sekiyor, işaret değişmiyor.', set: {} },
         { say: '$\\le 0$: $[1, 4]$. Bir de tek başına $-2$: orada ifade 0, o da çözüm.', set: {} },
         { say: '$< 0$ istenseydi $-2$ giderdi; geriye $(1, 4)$ kalırdı.', set: { rel: '<' } },
       ],
@@ -169,9 +169,9 @@ export default {
       sample: { code: 'dd-ayt-matematik-50-08', steps: ['Uçlar kök: $-\\dfrac{1}{2}$ ve 3. Dışarıda negatif: kollar aşağı, $a < 0$.', 'Kökler çarpımı: $\\dfrac{3}{a} = -\\dfrac{3}{2}$, $a = -2$.', 'Kökler toplamı: $-\\dfrac{b}{a} = \\dfrac{5}{2}$, $b = 5$.', '$a + b = -2 + 5 = 3$.'] },
       scene: 'parabol', setup: { a: -1, p: -1, q: 5, rel: '\\ge' },
       show: [
-        { say: '“$ax^2 + bx + 10 \\ge 0$ eşitsizliğinin çözüm kümesi $[-1, 5]$’tir.” Uçlar kök: $a(x + 1)(x - 5)$.', set: { a: 1, p: -1, q: 5, rel: '\\ge' } },
+        { say: '“$ax^2 + bx + 5 \\ge 0$ eşitsizliğinin çözüm kümesi $[-1, 5]$’tir.” Uçlar kök: $a(x + 1)(x - 5)$.', set: { a: 1, p: -1, q: 5, rel: '\\ge' } },
         { say: 'Kollar yukarıyken $\\ge 0$ köklerin **dışını** verir. Bize arası verilmiş: kollar **aşağı**, $a < 0$.', set: { a: -1 } },
-        { say: 'Sabit terim: $a \\cdot 1 \\cdot (-5) = 10$, $a = -2$. İşaret de tuttu.', set: {} },
+        { say: 'Sabit terim: $a \\cdot 1 \\cdot (-5) = 5$, $a = -1$. İşaret de tuttu. Sabit 10 olsaydı $a = -2$ çıkardı.', set: {} },
         { say: 'Resmi tersten okudun: kümeden köklere, köklerden katsayılara.', set: {} },
       ],
     },

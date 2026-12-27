@@ -127,7 +127,7 @@ export default {
           wrong: open ? [[b - c, 'Sınırlar dahil değil; bu değere ulaşılamaz.'], [b - d - 1, '$y$’nin büyüğünü çıkardın; farkı büyütmek için küçüğünü çıkar.'], [b - d, '$y$’nin büyüğünü çıkardın; farkı büyütmek için küçüğünü çıkar.'], [a - c, '$x$’in küçüğünü aldın.']]
             : [[kind === 'carpMax' ? Math.min(...all) : Math.max(...all), 'Bu öbür uç.'], [kind === 'carpMax' ? b * d : a * c, 'Dört köşeyi de dene: işaretler sonucu değiştirir.'], [all.find((v) => v !== right), 'Bu da bir köşe ama uç değer değil.'], [kind === 'carpMax' ? a * c : b * c, 'Bu da bir köşe ama uç değer değil.'], [kind === 'carpMin' ? a * d : b * c, 'Bu da bir köşe ama uç değer değil.']],
           first: open ? '$x - y$ büyük olsun diye $x$’i büyük, $y$’yi küçük seç.' : 'Dört köşe çarpımını yaz.',
-          solution: open ? [`$x$ en çok $${b}$’e, $y$ en az $${c}$’e yaklaşır: $x - y < ${b - c}$.`, `Eşitlik yok; en büyük tam sayı $${right}$.`] : [`Köşeler: ${all.map((v) => `$${v}$`).join(', ')}.`, `En ${kind === 'carpMax' ? 'büyük' : 'küçük'} $${right}$.`],
+          solution: open ? [`$x < ${b}$ ve $y > ${c}$ olduğundan $x - y < ${b - c}$.`, `Eşitlik yok; en büyük tam sayı $${right}$.`] : [`Köşeler: ${all.map((v) => `$${v}$`).join(', ')}.`, `En ${kind === 'carpMax' ? 'büyük' : 'küçük'} $${right}$.`],
           lab: Math.max(b, d) < 7 && Math.min(a, c) > -7 && !open ? { scene: 'kose', state: { a, b, c, d, op: 'carp', px: b, py: d } } : undefined, data: { a, b, c, d, kind },
         });
       },

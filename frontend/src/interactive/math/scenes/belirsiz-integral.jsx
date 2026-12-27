@@ -1,6 +1,6 @@
 import Plot from '../../kit/Plot.jsx';
 import { Arrow, Axis, Card, Line, Live, Move, Pills, Range, Stage, Stepper, Switch, T, Tile, Tools, say, scaleOf, soft, tone, useAnim } from '../kit.jsx';
-import { rat, signed, tex } from '../make.js';
+import { about, rat, roughly, signed, tex } from '../make.js';
 import { Kutular } from './limit.jsx';
 import { GOALS, INNER, LINES, OUTER, PARTS, drop, fits, member, ratios, rise, steady, tank, times } from '../topics/belirsiz-integral.js';
 
@@ -86,7 +86,7 @@ function Borc({ s, set }) {
       {[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12].map((k) => <Line key={k} from={[O + k * U, 184]} to={[O + k * U, 192]} color="slate" width={1.6} />)}
     </Stage>
     <Pills label="integral" value={q} onChange={(i) => set({ q: i })} options={LINES.map((l, i) => [i, `$${l.tex}$`])} /><Pills label="kaça böl" value={m} onChange={(k) => set({ m: k })} options={[[1, '1'], [2, '2'], [3, '3'], [4, '4'], [8, '8'], [12, '12'], [-4, '$-4$']]} />
-    <Live color={color}>{ok ? `$\\int ${goal}\\,dx = ${m < 0 ? '-' : ''}\\dfrac{(${base})^${up}}{${Math.abs(m)}} + c$. Sağlama: türevi tam $${goal}$.` : `$(${base})^${up}$ türevinden $${up} \\cdot ${a < 0 ? `(${a})` : a} = ${up * a}$ çarpanı çıkıyor. ${m === 1 ? 'Bölünmediği için' : `$${m}$ sayısına bölününce`} $${tex(cut(v))}$ kat kalıyor.`}</Live>
+    <Live color={color}>{ok ? `$\\int ${goal}\\,dx = ${m < 0 ? '-' : ''}\\dfrac{(${base})^${up}}{${Math.abs(m)}} + c$. Sağlama: türevi tam $${goal}$.` : `$(${base})^${up}$ türevinden $${up} \\cdot ${a < 0 ? `(${a})` : a} = ${up * a}$ çarpanı çıkıyor. ${m === 1 ? 'Bölünmediği için' : `$${m}$ sayısına bölününce`} $${tex(rat(up * a, m))}$ kat kalıyor.`}</Live>
   </>;
 }
 
@@ -194,7 +194,7 @@ function Saglama({ s, set }) {
     <Plot x={X} y={y} height={290} xTickStep={1} yTickStep={2} xLabel="x" yLabel="y" ariaLabel={ok ? 'Şıkkın türevi hedef eğrinin üstünde' : 'Şıkkın türevi hedef eğriden ayrı'} items={[{ type: 'fn', f, color: 'warn', width: 12, opacity: 0.34 }, { type: 'fn', f: d, color, width: 4 }, { type: 'vline', x, color: 'line' }, ...(Math.abs(goal - got) > 0.05 ? [{ type: 'segment', from: [x, clip(goal)], to: [x, clip(got)], color: 'bad', width: 4 }] : []), { type: 'point', x, y: clip(goal), color: 'warn', r: 8 }, { type: 'point', x, y: clip(got), color, r: 6 }]} />
     <Kutular label={`Hedef ${one(goal)}, şıkkın türevi ${one(got)}`} items={[['integralin içi', one(goal), 'warn', false], ['şıkkın türevi', one(got), color, true]]} />
     <Pills label="integral" value={q} onChange={(v) => set({ q: v, x: 1 })} options={PROOF.map((p, i) => [i, `$${p.src}$`])} /><Pills label="yol" value={a} onChange={(v) => set({ a: v })} options={[[0, 'kestirme'], [1, 'önce aç']]} /><Range label="$x$" value={x} min={Math.ceil(X[0] + 0.3)} max={Math.floor(X[1] - 0.3)} step={0.5} onChange={(v) => set({ x: v })} format={(v) => one(v, 1)} color="warn" />
-    <Live color={color}>{ok ? `$${safe[0]}$: ${safe[1]}. Türevi her yerde $${src}$ ile **aynı**.` : `$${quick[0]}$: ${quick[2]}. $x = ${tex(cut(x, 1))}$ için türevi ${one(got)}, ama integralin içi ${one(goal)}.${Math.abs(goal - got) < 0.01 ? ' Burada tuttu; başka $x$’lerde tutmuyor.' : ''}`}</Live>
+    <Live color={color}>{ok ? `$${safe[0]}$: ${safe[1]}. Türevi her yerde $${src}$ ile **aynı**.` : `$${quick[0]}$: ${quick[2]}. $x = ${tex(cut(x, 1))}$ için türevi ${about(got)}, ama integralin içi ${about(goal)}.${Math.abs(goal - got) < 0.01 ? ' Burada tuttu; başka $x$’lerde tutmuyor.' : ''}`}</Live>
   </>;
 }
 
@@ -285,7 +285,7 @@ function Cerceve({ s, set }) {
     ]} />
     <Kutular label={`Alan artışı ${one(grow)}: sağdan ${one(under)}, üstten ${one(side)}`} items={[['sağ: ∫ f dx', one(under), 'warn', false], ['üst: ∫ x·f′ dx', one(side), 'blue', false], ['alan artışı', one(grow), 'navy', true]]} />
     <Range label="$x$" value={x} min={2} max={4.5} step={0.5} onChange={(v) => set({ x: v })} format={(v) => one(v, 1)} color="navy" />
-    <Live color="navy">{grow < 0.01 ? 'Baştaki dikdörtgenin kenarları $2$ ve $f(2) = 2$. $x$ büyüdükçe iki yönden büyüyecek.' : `$x \\cdot f(x)$ alanı 4’ten ${one(x * y)} oldu. Artış iki parça: ${one(under)} + ${one(side)} = ${one(grow)}. Yani $\\int (f(x) + x \\cdot f'(x))\\,dx = x \\cdot f(x) + c$.`}</Live>
+    <Live color="navy">{grow < 0.01 ? 'Baştaki dikdörtgenin kenarları $2$ ve $f(2) = 2$. $x$ büyüdükçe iki yönden büyüyecek.' : `$x \\cdot f(x)$ alanı 4 idi, ${about(x * y)} oldu. Artış iki parça: ${roughly([under, side])}${one(under)} + ${one(side)} = ${one(grow)}. Yani $\\int (f(x) + x \\cdot f'(x))\\,dx = x \\cdot f(x) + c$.`}</Live>
   </>;
 }
 

@@ -348,7 +348,7 @@ export default {
       trap: 'Süre yerine yolu küçültmek. “En kısa **sürede**” diyorsa her parçayı kendi hızına bölmeden toplama.',
       sample: { code: '3a-ayt-matematik-63-11', steps: ['$|BC| = x$: yüzülen yol $\\sqrt{900 + x^2}$, yürünen yol $80 - x$ metre.', '$T(x) = \\dfrac{\\sqrt{900 + x^2}}{30} + \\dfrac{80 - x}{50}$.', "$T'(x) = \\dfrac{x}{30\\sqrt{900 + x^2}} - \\dfrac{1}{50} = 0$, yani $5x = 3\\sqrt{900 + x^2}$.", '$25x^2 = 9(900 + x^2)$, $16x^2 = 8100$, $x = \\dfrac{90}{4} = 22{,}5$ metre.'] },
       scene: 'plaj', setup: { x: 0 },
-      show: [{ say: 'Kürekle saatte 4, yürüyerek 5 km. Dosdoğru kıyıya çık, sonra 9 km yürü: 2,55 saat.', set: { x: 0 } }, { say: 'Dümdüz çadıra kürek çek: en kısa **yol** bu, ama 2,37 saat. Yolun tamamı yavaş gidildi.', set: { x: 9 } }, { say: '4 km ileriden çık: 5 km kürek, 5 km yürüyüş; 2,25 saat. 3-4-5 üçgeni, hızların oranından geldi.', set: { x: 4 } }],
+      show: [{ say: 'Kürekle saatte 4, yürüyerek 5 km. Dosdoğru kıyıya çık, sonra 9 km yürü: 2,55 saat.', set: { x: 0 } }, { say: 'Dümdüz çadıra kürek çek: en kısa **yol** bu, ama yaklaşık 2,37 saat. Yolun tamamı yavaş gidildi.', set: { x: 9 } }, { say: '4 km ileriden çık: 5 km kürek, 5 km yürüyüş; 2,25 saat. 3-4-5 üçgeni, hızların oranından geldi.', set: { x: 4 } }],
     },
   ],
 };

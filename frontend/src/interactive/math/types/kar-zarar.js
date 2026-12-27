@@ -83,8 +83,8 @@ export default {
       tip: 'Paketler farklıysa EKOK kadar ürün al: “5 al 3 öde” ile “6 al 2 öde” için 30 ya da 60 ürün.',
       trap: '“İkincisi %50 indirimli” iki ürün için %25 indirimdir, %50 değil.',
       sample: { code: 'md-tyt-2-deneme-23-22', steps: ['Doğrusu 5 al 3 öde: 60 bilet $12 \\cdot 3 = 36$ bilet parası.', 'Sandığı 6 al 2 öde: $10 \\cdot 2 = 20$ bilet parası.', 'Fark 16 bilet = 480 lira: bilet 30 lira.', '$36 \\cdot 30 = 1080$ lira.'] },
-      scene: 'etiket', setup: { e: 0, i: 0 },
-      show: [{ say: 'Tek ürün 100 lira olsun.', set: { e: 0, i: 0 } }, { say: '“İkincisi yarı fiyat”: iki ürüne $100 + 50 = 150$ ödersin.', set: {} }, { say: 'Tanesi 75 lira: gerçek indirim %25.', set: { i: 25 } }],
+      scene: 'etiket', setup: { e: 100, i: 0 },
+      show: [{ say: 'Etikette 200 lira yazıyor.', set: { e: 100, i: 0 } }, { say: '“İkincisi yarı fiyat”: iki ürüne $200 + 100 = 300$ ödersin.', set: {} }, { say: 'Tanesi 150 lira: gerçek indirim %25. Satıcı 100’e almıştı, hâlâ kazanıyor.', set: { i: 25 } }],
     },
     {
       id: 'fire', title: 'Bir kısmı çürüdü, kırıldı, fire verdi', stop: 'alis-yuz', pattern: 'fire',

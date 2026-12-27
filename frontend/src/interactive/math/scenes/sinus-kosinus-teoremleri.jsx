@@ -1,6 +1,6 @@
 import { clamp } from '../../kit/num.js';
 import { Act, Dot, Handle, Line, Live, Range, Stage, Stepper, Switch, T, Tile, Tools, polar, say, soft, tone, trace, wedge } from '../kit.jsx';
-import { rat, tex } from '../make.js';
+import { mark, rat, tex } from '../make.js';
 import { closes, swing, third } from '../topics/sinus-kosinus-teoremleri.js';
 
 const RAD = Math.PI / 180;
@@ -16,7 +16,7 @@ function Side({ A, B, P, color, t = 0.5, children: text }) {
 /** Üstte a² + b², altta c²: aynı ölçekte iki çubuk. */
 function Kareler({ a, b, c2, y }) {
   const sum = a * a + b * b; const K = 536 / Math.max((a + b) ** 2, c2); const at = (v) => 12 + v * K;
-  const box = (x, v, name, color, top, mark = x + v / 2) => <><Tile x={at(x)} y={top} w={v * K} h={28} color={color} strong rx={6} /><T x={at(mark)} y={top + 14} size={13} bold color="surface" className="mid">{v * K > 92 ? `${name}² = ${say(cut(v, 1))}` : v * K > 30 ? say(Math.round(v)) : ''}</T></>;
+  const box = (x, v, name, color, top, mid = x + v / 2) => <><Tile x={at(x)} y={top} w={v * K} h={28} color={color} strong rx={6} /><T x={at(mid)} y={top + 14} size={13} bold color="surface" className="mid">{v * K > 92 ? `${name}² ${mark(v, 1)}` : v * K > 34 ? say(cut(v, 1)) : ''}</T></>;
   // c² yazısı kesikli çizginin üstüne gelmesin: çubuğun çizgiyle bölünen geniş parçasında durur.
   return <>{box(0, a * a, 'a', 'blue', y)}{box(a * a, b * b, 'b', 'red', y)}{box(0, c2, 'c', 'green', y + 36, c2 <= sum ? c2 / 2 : sum > c2 / 2 ? sum / 2 : (sum + c2) / 2)}<Line from={[at(sum), y - 6]} to={[at(sum), y + 70]} color="ink" width={2} dashed /></>;
 }
@@ -29,7 +29,7 @@ function Mentese({ s, set, go }) {
       <path d={`${trace([C, B, A])}Z`} fill={soft('navy', 10)} /><path d={wedge(30, 0, g, C)} fill={soft('warn', 45)} />
       <Line from={A} to={F} color="slate" width={2} dashed /><Line from={C} to={F} color="slate" width={2} dashed />
       <Line from={A} to={B} color="green" width={8} /><Line from={C} to={B} color="blue" width={8} /><Line from={C} to={A} color="red" width={8} /><Dot x={C[0]} y={C[1]} r={7} color="ink" />
-      <Name p={polar(50, g / 2, C)} color="warn" size={14}>{`${G}°`}</Name><Name p={[C[0] + (a * U) / 2, C[1] + 21]} color="blue">{`a = ${p}`}</Name><Side A={C} B={A} P={B} color="red">{`b = ${q}`}</Side><Side A={A} B={B} P={C} color="green" t={g > 140 ? 0.24 : 0.5}>{`c = ${say(cut(Math.sqrt(c2), 1))}`}</Side>
+      <Name p={polar(50, g / 2, C)} color="warn" size={14}>{`${G}°`}</Name><Name p={[C[0] + (a * U) / 2, C[1] + 21]} color="blue">{`a = ${p}`}</Name><Side A={C} B={A} P={B} color="red">{`b = ${q}`}</Side><Side A={A} B={B} P={C} color="green" t={g > 140 ? 0.24 : 0.5}>{`c ${mark(Math.sqrt(c2), 1)}`}</Side>
       <Kareler a={a} b={b} c2={c2} y={226} />
     </Stage>
     <Range label="menteşe açısı $C$" value={G} min={10} max={170} step={5} onChange={(v) => set({ g: v })} format={(v) => `${v}°`} color="warn" />
@@ -71,7 +71,7 @@ function Cevrel({ s, set, go }) {
     </Stage>
     <Range label="$A$’nın yeri" value={Math.round(p)} min={K - 70} max={250 - K} step={5} onChange={(x) => set({ p: x })} format={() => (dia ? 'çapın ucu' : 'yay üstünde')} color="warn" />
     <Range label="$A$ açısı" value={K} min={20} max={80} step={5} onChange={(x) => set({ a: x, p: clamp(p, x - 70, 250 - x) })} format={(x) => `${x}°`} color="navy" />
-    <Live color="navy">{dia ? `$[AB]$ çap, $C$ açısı 90°: $\\sin ${K}^\\circ = \\dfrac{|BC|}{10}$.` : `$\\dfrac{|BC|}{\\sin ${K}^\\circ} \\approx \\dfrac{${tex(cut(len))}}{${tex(cut(len / 10))}} \\approx 10$: çap.`}</Live>
+    <Live color="navy">{dia ? `$[AB]$ çap, $C$ açısı 90°: $\\sin ${K}^\\circ = \\dfrac{|BC|}{10}$.` : `$\\dfrac{|BC|}{\\sin ${K}^\\circ} ${K === 30 ? '= \\dfrac{5}{0{,}5} =' : `\\approx \\dfrac{${tex(cut(len))}}{${tex(cut(len / 10))}} \\approx`} 10$: çap.`}</Live>
   </>;
 }
 
@@ -83,7 +83,7 @@ function Cadir({ s, set, go }) {
       {iki && <><path d={`${trace([A, B, Q])}Z`} fill={soft('blue', 16)} stroke={tone('blue')} strokeWidth="2" strokeDasharray="6 5" /></>}
       <path d={`${trace([C, B, A])}Z`} fill={soft('green', 28)} stroke={tone('green')} strokeWidth="2.4" strokeLinejoin="round" /><path d={wedge(28, 0, g, C)} fill={soft('warn', 50)} />
       {F[0] < C[0] && <Line from={C} to={F} color="slate" width={2} dashed />}<Line from={A} to={F} color="purple" width={4} dashed /><Line from={C} to={B} color="blue" width={8} /><Line from={C} to={A} color="red" width={8} /><Dot x={C[0]} y={C[1]} r={6} color="ink" />
-      <Name p={polar(48, g / 2, C)} color="warn" size={14}>{`${G}°`}</Name><Name p={[C[0] + 3 * U, C[1] + 22]} color="blue">6</Name><Side A={C} B={A} P={B} color="red">4</Side><T x={A[0] + (g > 90 ? -10 : 10)} y={A[1] - 12} size={14} bold halo color="purple">{`h = ${say(cut(4 * Math.sin(G * RAD)))}`}</T>
+      <Name p={polar(48, g / 2, C)} color="warn" size={14}>{`${G}°`}</Name><Name p={[C[0] + 3 * U, C[1] + 22]} color="blue">6</Name><Side A={C} B={A} P={B} color="red">4</Side><T x={A[0] + (g > 90 ? -10 : 10)} y={A[1] - 12} size={14} bold halo color="purple">{`h ${mark(4 * Math.sin(G * RAD))}`}</T>
       <Tile x={16} y={216} w={528} h={24} color="line" rx={8} /><Tile x={16} y={216} w={(528 * S) / full} h={24} color="green" strong rx={8} /><T x={280} y={260} size={15} bold className="mid">{`alan ${say(cut(full * Math.sin(G * RAD)))}, en çok ${full}`}</T>
     </Stage>
     <Range label="aradaki açı $C$" value={G} min={10} max={170} step={5} onChange={(v) => set({ g: v })} format={(v) => `${v}°`} color="warn" />

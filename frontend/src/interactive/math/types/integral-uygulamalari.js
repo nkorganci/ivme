@@ -60,7 +60,7 @@ export default {
       trap: 'Sınıra $y$ değerini yazmak. $y = \\sqrt{x}$ ile $y = 5$ buluşunca $x = 25$’tir; integralin sınırına 5 değil **25** gelir.',
       sample: { code: '3d-ayt-esit-agirlik-26-28', steps: ['$x^2 = \\sqrt{x}$: $x = 0$ ve $x = 1$. İki eğri de 1’e 1’lik kutunun köşesinden köşesine gidiyor.', '$x^2$ altında $\\dfrac{1}{3}$ kalır; $\\sqrt{x}$ üstünde de $\\dfrac{1}{3}$.', 'Arası: $1 - \\dfrac{1}{3} - \\dfrac{1}{3} = \\dfrac{1}{3}$.'] },
       scene: 'yatir', setup: { c: 2, y: 0 },
-      show: [{ say: 'Kutu 4’e 2. Dikey şeritlerin boyu $\\sqrt{x}$: hesap kesirli üsle yapılır, 5,33 çıkar.', set: { c: 2, y: 0 } }, { say: 'Şeritleri yatır. Şimdi eğrinin **soluna** bakıyorsun; uzunluklar $y^2$ oldu, kök ortadan kalktı.', set: { y: 1 } }, { say: 'Kutuyu 9’a 3 yap. Bütünü 27, soldaki payı 9, alttaki 18. Köklü integral almadın: bir çarpma, bir bölme, bir çıkarma.', set: { c: 3 } }],
+      show: [{ say: 'Kutu 4’e 2. Dikey şeritlerin boyu $\\sqrt{x}$: hesap kesirli üsle yapılır, yaklaşık 5,33 çıkar.', set: { c: 2, y: 0 } }, { say: 'Şeritleri yatır. Şimdi eğrinin **soluna** bakıyorsun; uzunluklar $y^2$ oldu, kök ortadan kalktı.', set: { y: 1 } }, { say: 'Kutuyu 9’a 3 yap. Bütünü 27, soldaki payı 9, alttaki 18. Köklü integral almadın: bir çarpma, bir bölme, bir çıkarma.', set: { c: 3 } }],
     },
     {
       id: 'kutu-farki', title: 'Kutudan çıkar', stop: 'kutu', pattern: ['kutu-cikar', 'kutu'], near: ['esit-alan', 'koklu', 'integral-verilmis'],
@@ -168,7 +168,7 @@ export default {
       trap: 'Tavanın yarı yolda başka bir eğriye geçtiğini görmemek. O zaman tek integral yazısı, ne kadar düzgün görünürse görünsün **yanlıştır**.',
       sample: { code: 'yk-matematik-ayt-test-12-01-09', steps: ['$A$: tavan $-2$’ye kadar $g$, sonra $h$; taban $x$ ekseni. Tek bir $g(x) - h(x)$ integrali bunu anlatamaz. I yanlış.', '$B$: $-1$ ile 2 arasında üstte $g$, altta $f$. İçeride $g(x) - f(x)$ var, II doğru.', '$C$: 2 ile 4 arasında üstte $f$, altta $g$. İçeride $f(x) - g(x)$ var, III doğru.', 'Doğru olanlar: II ve III.'] },
       scene: 'gezgin', setup: { x: -2, y: 0 },
-      show: [{ say: 'Şeridi en sola götür: boyu 0. Bölge burada **başlıyor**, alt sınır bu.', set: { x: -2, y: 0 } }, { say: 'Ortaya gel. Üst uç parabolde, alt uç doğruda; içeriye bu sırayla yazılır.', set: { x: -0.5 } }, { say: 'Sırayı ters yazan, doğru bölgeyi gezdi ama her şeridin boyunu eksi saydı.', set: { y: 1 } }, { say: 'Alışkanlıkla 0’dan başlayan, bölgenin **büyük** parçasını dışarıda bıraktı: 4,5’in 3,33’ü yok.', set: { y: 2 } }, { say: 'Doğruyu unutan ise şeridi eksene kadar uzattı. Fazladan aldığı yer 3’e 3’lük bir dik üçgen: 4,5.', set: { y: 3 } }],
+      show: [{ say: 'Şeridi en sola götür: boyu 0. Bölge burada **başlıyor**, alt sınır bu.', set: { x: -2, y: 0 } }, { say: 'Ortaya gel. Üst uç parabolde, alt uç doğruda; içeriye bu sırayla yazılır.', set: { x: -0.5 } }, { say: 'Sırayı ters yazan, doğru bölgeyi gezdi ama her şeridin boyunu eksi saydı.', set: { y: 1 } }, { say: 'Alışkanlıkla 0’dan başlayan, bölgenin **büyük** parçasını dışarıda bıraktı: 4,5’in yaklaşık 3,33’ü yok.', set: { y: 2 } }, { say: 'Doğruyu unutan ise şeridi eksene kadar uzattı. Fazladan aldığı yer 3’e 3’lük bir dik üçgen: 4,5.', set: { y: 3 } }],
     },
     {
       id: 'hiz-yol', title: 'Hız verilmiş, yol ya da konum', stop: 'nicelik', pattern: 'hiz-yol', near: ['hikaye', 'iki-yanda'],

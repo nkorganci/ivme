@@ -108,7 +108,7 @@ export default {
       trap: 'Kenarı yanındaki açıyla eşlemek. Parmağını açıya koy, karşı kenara doğru çek.',
       sample: { code: 'dd-ayt-matematik-06-16', steps: ['$m(\\widehat{C}) = 180^\\circ - 40^\\circ - 75^\\circ = 65^\\circ$; $x$ bunun karşısında. 16 ise 40°’nin karşısında.', '$\\dfrac{x}{\\sin 65^\\circ} = \\dfrac{16}{\\sin 40^\\circ}$.', '$x = \\dfrac{16 \\cdot 0{,}9}{0{,}6} = 24$.'] },
       scene: 'cevrel', setup: { a: 50, p: 90 },
-      show: [{ say: '$A$ açısı 50°, karşısındaki kenar 7,66. Bölünce 10.', set: { a: 50, p: 90 } }, { say: 'Açı 30°’ye indi, kenar 5’e. Bölünce yine 10.', set: { a: 30 } }, { say: '75°’de kenar 9,66. Bölüm yine 10: değişmeyen sayı, çemberin çapı.', set: { a: 75 } }],
+      show: [{ say: '$A$ açısı 50°, karşısındaki kenar yaklaşık 7,66. Bölünce 10.', set: { a: 50, p: 90 } }, { say: 'Açı 30°’ye indi, kenar 5’e. Bölünce yine 10.', set: { a: 30 } }, { say: '75°’de kenar 9,66. Bölüm yine 10: değişmeyen sayı, çemberin çapı.', set: { a: 75 } }],
     },
     {
       id: 'sinus-aci', title: 'Sinüs teoremiyle açı ya da yarıçap', stop: 'sinus', near: ['sinus-kenar', 'sinus-oran'],
@@ -132,7 +132,7 @@ export default {
       trap: 'Oranı **açılara** taşımak. Sinüsü 2 kat olan açı, 2 kat büyük değildir.',
       sample: { code: 'dd-ayt-matematik-06-72', steps: ['$\\dfrac{a + b}{\\sin A + \\sin B} = 8 : \\dfrac{2}{3} = 12$. Bu, çevrel çemberin çapı.', '$|AB| = 5$, $C$’nin karşısında: $\\dfrac{5}{\\sin C} = 12$.', '$\\sin C = \\dfrac{5}{12}$.'] },
       scene: 'cevrel', setup: { a: 30, p: 90 },
-      show: [{ say: 'Çap 10. 30°’nin karşısındaki kenar 5.', set: { a: 30, p: 90 } }, { say: 'Açıyı 2 katına çıkar: kenar 10 değil, 8,66 oldu. Açıyla değil **sinüsüyle** büyüyor.', set: { a: 60 } }, { say: 'Her kenar 10 çarpı sinüs. İki kenarı toplarsan 10 çarpı sinüslerin toplamı olur; bölüm yine 10.', set: {} }],
+      show: [{ say: 'Çap 10. 30°’nin karşısındaki kenar 5.', set: { a: 30, p: 90 } }, { say: 'Açıyı 2 katına çıkar: kenar 10 değil, yaklaşık 8,66 oldu. Açıyla değil **sinüsüyle** büyüyor.', set: { a: 60 } }, { say: 'Her kenar 10 çarpı sinüs. İki kenarı toplarsan 10 çarpı sinüslerin toplamı olur; bölüm yine 10.', set: {} }],
     },
     {
       id: 'doksan-fark', title: 'Açılardan biri ötekinin 90° fazlası', stop: 'sinus', near: ['doksan-ekle', 'sinus-aci'],

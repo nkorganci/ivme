@@ -177,7 +177,7 @@ export default {
             : kind === 'kac' ? [[b - a, 'Uçlardan birini saymadın.'], [b - a - 1, 'Uçlar da en küçük değeri verir.'], [1, 'Yalnız orta nokta değil, aradaki her sayı verir.'], [2, null]]
               : [[a - e, 'Bu en küçük kök.'], [b, 'Burada toplam en küçük değerindedir.'], [b + 2 * e, `Dışarı her adım toplamı 2 artırır: ${2 * e} için ${e} adım.`], [b - a + 2 * e, null]],
           first: 'İki noktayı sayı doğrusunda işaretle.',
-          solution: kind === 'min' ? [`Noktalar $${a}$ ve $${b}$.`, `Aralarında toplam hep $${b} ${signed(-a)} = ${b - a}$.`] : kind === 'kac' ? [`En küçük değer $${a} \\le x \\le ${b}$ için alınır.`, `$${b} ${signed(-a)} + 1 = ${right}$ tam sayı.`] : [`Arada toplam ${b - a}. ${2 * e} fazlası gerekiyor.`, `Dışarı her adım 2 ekler: $${b}$’den ${e} adım sağa, $x = ${b + e}$.`],
+          solution: kind === 'min' ? [`Noktalar $${a}$ ve $${b}$.`, `Aralarında toplam hep $${b} ${signed(-a)} = ${b - a}$.`] : kind === 'kac' ? [`En küçük değer $${a} \\le x \\le ${b}$ için alınır.`, `$${b} ${signed(-a)} + 1 = ${right}$ tam sayı.`] : [`Arada toplam ${b - a}. ${2 * e} fazlası gerekiyor.`, `Dışarı her adım 2 ekler: $${b}$ noktasından ${e} adım sağa, $x = ${b + e}$.`],
           lab: a >= -4 && b <= 14 && kind !== 'esit' ? { scene: 'toplam', state: { a, b, x: Math.floor((a + b) / 2) } } : undefined, data: { a, b, kind, sum: b - a + 2 * e },
         });
       },

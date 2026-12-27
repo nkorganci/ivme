@@ -1,6 +1,6 @@
 import Plot from '../../kit/Plot.jsx';
 import { Act, Arrow, Card, Line, Live, Pills, Range, Span, Stage, Stepper, T, Tile, Tools, say, soft, tone, trace } from '../kit.jsx';
-import { coef, range, rat, signed, tex } from '../make.js';
+import { about, coef, equals, range, rat, signed, tex } from '../make.js';
 import { HILL, RECT, flow, growth, relay, seam, speed, trip } from '../topics/turev.js';
 import { Kutular } from './limit.jsx';
 
@@ -196,7 +196,7 @@ function Distan({ s, set }) {
     <Kutular label={`Değme noktaları ${one(t)} ve ${one(u)}, toplamları ${one(2 * p)}`} items={[['değme', one(t), 'green', true], ['değme', one(u), 'green', true], ['toplamı', `2·${p < 0 ? `(${one(p)})` : one(p)} = ${one(2 * p)}`, 'red', true]]} />
     <Range label="$A$’nın apsisi" value={p} min={-1} max={1} step={0.5} onChange={(v) => set({ p: v })} format={(v) => one(v, 1)} color="red" />
     <Range label="$A$’nın ordinatı" value={q} min={-4} max={0} onChange={(v) => set({ q: v })} color="red" />
-    <Live color={lone ? 'warn' : 'green'}>{lone ? '$A$ eğrinin tam üstünde: iki teğet üst üste bindi, tek teğet kaldı.' : `Teğetler $x = ${tex(cut(t))}$ ve $x = ${tex(cut(u))}$ noktalarında değiyor. $A$’nın apsisi ikisinin **tam ortası**; toplamları $${tex(2 * p)}$.`}</Live>
+    <Live color={lone ? 'warn' : 'green'}>{lone ? '$A$ eğrinin tam üstünde: iki teğet üst üste bindi, tek teğet kaldı.' : `Teğetler $x ${equals(t)}$ ve $x ${equals(u)}$ noktalarında değiyor. $A$’nın apsisi ikisinin **tam ortası**; toplamları $${tex(2 * p)}$.`}</Live>
   </>;
 }
 
@@ -270,7 +270,7 @@ function Bagli({ s, set }) {
       <Card x={332} y={8} w={222} h={62} title="alt uç: uzaklık x" value={`${one(x)} m · hızı 1`} color="blue" /><Card x={332} y={78} w={222} h={62} title="üst uç: yükseklik y" value={`${one(y)} m`} color="red" /><Card x={332} y={148} w={222} h={84} title="üst ucun hızı x ÷ y" value={`${one(v)} m/sn`} color="green" strong size={20} />
     </Stage>
     <Range label="alt uç $x$" value={x} min={1} max={4.6} step={0.1} onChange={(k) => set({ x: k })} format={(k) => one(k, 1)} color="blue" />
-    <Live color={v > 1 ? 'warn' : 'green'}>{`$x^2 + y^2 = 25$ hiç değişmez: $2x \\cdot 1 + 2y \\cdot y' = 0$. Üst uç saniyede ${one(v)} metre iniyor; alt uçtan ${Math.abs(v - 1) < 0.02 ? 'ne yavaş ne hızlı' : v > 1 ? '**hızlı**' : '**yavaş**'}.`}</Live>
+    <Live color={v > 1 ? 'warn' : 'green'}>{`$x^2 + y^2 = 25$ hiç değişmez: $2x \\cdot 1 + 2y \\cdot y' = 0$. Üst uç saniyede ${about(v)} metre iniyor; ${Math.abs(v - 1) < 0.02 ? 'hızı alt uçla **neredeyse aynı**' : `alt uçtan ${v > 1 ? '**hızlı**' : '**yavaş**'}`}.`}</Live>
   </>;
 }
 

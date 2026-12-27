@@ -1,5 +1,5 @@
 import { Act, Arrow, Dot, Line, Live, Pills, Range, Stage, Stepper, Switch, T, Tile, Tools, polar, say, scaleOf, soft, tone, trace, wedge as slice } from '../kit.jsx';
-import { equals, range, tex } from '../make.js';
+import { equals, mark, range, tex } from '../make.js';
 import { REGION, piSay, piTex, region, rest } from '../topics/trigonometri-acilar.js';
 
 const TAU = 2 * Math.PI;
@@ -20,7 +20,7 @@ function Ip({ s, set, go }) {
       <circle cx={C0[0]} cy={C0[1]} r={R} fill="none" stroke={tone('line')} strokeWidth="3" /><path d={wedge(R, 0, t, C0)} fill={soft('blue', 16)} />
       <Line from={C0} to={at(R, 0, C0)} color="blue" width={4} /><Line from={C0} to={at(R, t, C0)} color="blue" width={4} />
       {parts.map(([a, b]) => <path key={a} d={arc(R, a, b, C0)} fill="none" stroke={tone(col(a))} strokeWidth="8" />)}<Dot x={C0[0]} y={C0[1]} r={5} color="ink" />
-      <T x={410} y={42} size={16} bold color="blue">{`yarıçap = ${say(one(r))}`}</T><T x={410} y={84} size={16} bold color="red">{`yay = ${say(Number((r * t).toFixed(2)))}`}</T>
+      <T x={410} y={42} size={16} bold color="blue">{`yarıçap = ${say(one(r))}`}</T><T x={410} y={84} size={16} bold color="red">{`yay ${mark(r * t)}`}</T>
       <Tile x={272} y={112} w={276} h={52} color="navy" strong rx={12} size={16} label={`${name} radyan`} /><T x={410} y={198} size={14} color="slate">{`yaklaşık ${say(Math.round(deg))}°`}</T>
       <Line from={[24, 256]} to={[24 + TAU * R, 256]} color="line" width={3} />
       {parts.map(([a, b]) => <Line key={a} from={[24 + a * R, 256]} to={[24 + b * R, 256]} color={col(a)} width={8} />)}
@@ -101,7 +101,7 @@ function Dilim({ s, go }) {
       <path d={`${line(edge)}Z`} fill={soft('warn', 22)} stroke={tone('blue')} strokeWidth="3" strokeLinejoin="round" />
       {rhos.slice(0, -1).map((v) => <path key={v / r} d={line(rope(v, t, u, C))} fill="none" stroke={tone('warn')} strokeWidth="2.4" />)}
       <path d={line(rope(r, t, u, C))} fill="none" stroke={tone('red')} strokeWidth="7" strokeLinecap="round" />
-      <Line from={C} to={[C[0], C[1] + r * U]} color="blue" dashed width={2.4} /><T x={C[0]} y={C[1] + r * U + 34} size={15} bold color="red">{`yay = ${say(one(S))}`}</T>
+      <Line from={C} to={[C[0], C[1] + r * U]} color="blue" dashed width={2.4} /><T x={C[0]} y={C[1] + r * U + 34} size={15} bold color="red">{`yay ${mark(S, 1)}`}</T>
     </Stage>
     <Tools><Stepper label="yarıçap $r$" value={Math.round(r)} min={1} max={4} onChange={(v) => go({ ...s, r: v }, 500)} color="blue" /><Stepper label="açı $\theta$" value={Math.round(t * 2) / 2} min={0.5} max={3} step={0.5} onChange={(v) => go({ ...s, t: v }, 500)} color="green" /><Switch label="ipleri düzelt" checked={u > 0.5} onChange={(v) => go({ ...s, u: v ? 1 : 0 }, 1300)} /></Tools>
     <Live color="warn">{`Yay $${num(r)} \\cdot ${num(t)} = ${num(S)}$. Alan $\\dfrac{1}{2} \\cdot ${num(S)} \\cdot ${num(r)} = ${num(A, 2)}$.`}</Live>

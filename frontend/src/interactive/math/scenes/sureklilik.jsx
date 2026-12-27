@@ -1,6 +1,6 @@
 import Plot from '../../kit/Plot.jsx';
 import { Act, Live, Pills, Range, Stage, Stepper, Switch, T, Tools, say, soft, tone } from '../kit.jsx';
-import { tex } from '../make.js';
+import { equals, tex } from '../make.js';
 import { PLUGS, RAILS, bank, wades } from '../topics/sureklilik.js';
 import { Kutular, Pano } from './limit.jsx';
 
@@ -104,7 +104,7 @@ function Yasak({ s, set }) {
     ]} />
     <Pills label="$f(x)$" value={k} onChange={(v) => set({ k: v })} options={YASAK.map((v, i) => [i, `$${v.name}$`])} />
     <Range label="$x$" value={x} min={-4} max={4} onChange={(v) => set({ x: v })} color={stop ? 'bad' : 'green'} />
-    <Live color={stop ? 'bad' : 'green'}>{`${stop ? `$x = ${x}$: ${why}, $f$ **tanımsız**.` : `$x = ${x}$: $f(${x}) = ${tex(f(x), 2)}$, tanımlı ve sürekli.`} Sürekli olduğu en geniş küme: ${YASAK_ALAN[k]}.`}</Live>
+    <Live color={stop ? 'bad' : 'green'}>{`${stop ? `$x = ${x}$: ${why}, $f$ **tanımsız**.` : `$x = ${x}$: $f(${x}) ${equals(f(x))}$, tanımlı ve sürekli.`} Sürekli olduğu en geniş küme: ${YASAK_ALAN[k]}.`}</Live>
   </>;
 }
 

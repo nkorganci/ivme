@@ -1,6 +1,6 @@
 import Plot from '../../kit/Plot.jsx';
 import { Axis, Dot, Handle, Line, Live, Pills, Range, Stage, Stepper, Strip, Switch, T, Tile, Tools, onAxis, say, scaleOf, soft, tone } from '../kit.jsx';
-import { range, tex } from '../make.js';
+import { range, roughly, tex } from '../make.js';
 import { HALF, fac, inside, ints, lift, lifted, setTex, solve } from '../topics/ikinci-derece-esitsizlikler.js';
 
 const one = (v) => Number(v.toFixed(1));
@@ -51,7 +51,7 @@ function Kaldir({ s, set, go }) {
     <Plot x={xr} y={yr} height={310} xTickStep={1} yTickStep={3} xLabel="x" yLabel="y" ariaLabel={`Parabol; diskriminant ${say(D)}`} items={[...shade(xr, yr), { type: 'fn', f: lift(c, a), color: 'blue', width: 3.4 }, ...onAxis(runs, xr), { type: 'point', x: 2, y: a * (c - 4), color: 'blue', r: 5 }]} />
     <Pills label="Eşitsizlik" value={rel} onChange={(v) => set({ rel: v })} options={RELS} />
     <Tools><Stepper label="$c$" value={cc} min={0} max={9} onChange={(v) => (go ? go({ ...s, c: v }, 400) : set({ c: v }))} color="blue" /><Pills value={a} onChange={(v) => set({ a: v })} options={[[1, '$a = 1$'], [-1, '$a = -1$']]} /></Tools>
-    <Live color={D < 0 ? 'green' : 'warn'}>{`$\\Delta = 16 - 4 \\cdot ${tex(cc)} = ${tex(D)}$: ${D > 0 ? 'iki kök' : D === 0 ? 'tek kök, parabol eksene **değiyor**' : 'kök yok, işaret **hiç değişmiyor**'}. $${lhs} ${rel} 0$ çözümü: $${setTex(runs.map(([u, v, l, h]) => [Number(u.toFixed(2)), Number(v.toFixed(2)), l, h]))}$.`}</Live>
+    <Live color={D < 0 ? 'green' : 'warn'}>{`$\\Delta = 16 - 4 \\cdot ${tex(cc)} = ${tex(D)}$: ${D > 0 ? 'iki kök' : D === 0 ? 'tek kök, parabol eksene **değiyor**' : 'kök yok, işaret **hiç değişmiyor**'}. $${lhs} ${rel} 0$ çözümü${roughly(runs.flat().filter(Number.isFinite)) ? ' yaklaşık' : ':'} $${setTex(runs.map(([u, v, l, h]) => [Number(u.toFixed(2)), Number(v.toFixed(2)), l, h]))}$.`}</Live>
   </>;
 }
 

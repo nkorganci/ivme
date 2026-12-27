@@ -320,7 +320,7 @@ export default {
       trap: 'O anın sayısını türevden **önce** yazmak. Kenara 5 deyip $A = 25$ yazarsan alan sabitlenir, hızı 0 çıkar.',
       sample: { code: 'dd-ayt-matematik-120-28', steps: ['Kenar $x$, alan $A = x^2$.', "Zamana göre türet: $A' = 2x \\cdot x'$.", "$A' = 2$ ve $x' = \\dfrac{1}{4}$: $2 = 2x \\cdot \\dfrac{1}{4}$, $x = 4$.", 'Alan $4^2 = 16$.'] },
       scene: 'bagli', setup: { x: 1.4 },
-      show: [{ say: 'Merdivenin alt ucu her saniye 1 metre kayıyor. Başta üst uç neredeyse yerinde: saniyede 0,29 metre.', set: { x: 1.4 } }, { say: "Alt uç 3 metrede, üst uç 4 metrede. $2 \\cdot 3 \\cdot 1 + 2 \\cdot 4 \\cdot y' = 0$, $y' = -\\dfrac{3}{4}$. Altın hızı aynı kaldı, üstünki arttı.", set: { x: 3 } }, { say: "Alt uç 4 metrede: $y' = -\\dfrac{4}{3}$. Aynı denklem, başka an. Uzunlukları baştan yazsaydık bu değişimi göremezdik.", set: { x: 4 } }],
+      show: [{ say: 'Merdivenin alt ucu her saniye 1 metre kayıyor. Başta üst uç neredeyse yerinde: saniyede yaklaşık 0,29 metre.', set: { x: 1.4 } }, { say: "Alt uç 3 metrede, üst uç 4 metrede. $2 \\cdot 3 \\cdot 1 + 2 \\cdot 4 \\cdot y' = 0$, $y' = -\\dfrac{3}{4}$. Altın hızı aynı kaldı, üstünki arttı.", set: { x: 3 } }, { say: "Alt uç 4 metrede: $y' = -\\dfrac{4}{3}$. Aynı denklem, başka an. Uzunlukları baştan yazsaydık bu değişimi göremezdik.", set: { x: 4 } }],
     },
     {
       id: 'mutlak', title: 'Mutlak değerin türevi', stop: 'kose', pattern: 'mutlak-turev', near: ['turevsiz-kural', 'parcali-deger', 'her-yerde-turevli'],

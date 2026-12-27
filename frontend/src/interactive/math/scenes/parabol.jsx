@@ -1,7 +1,7 @@
 import Plot from '../../kit/Plot.jsx';
 import { clamp } from '../../kit/num.js';
 import { Line, Live, Pills, Range, Stage, Stepper, Switch, T, Tile, Tools, say, soft, tone, trace } from '../kit.jsx';
-import { range, signed, tex } from '../make.js';
+import { equals, range, signed, tex } from '../make.js';
 import { FAMILY, area, forms } from '../topics/parabol.js';
 
 const one = (v) => Number(v.toFixed(1)) || 0;
@@ -35,7 +35,7 @@ function Katsayi({ s, go }) {
     <Stage h={84} label="Üç katsayının işareti">{box.map(([t, u, col], i) => <g key={col}><rect x={4 + i * 186} y="6" width="180" height="72" rx="12" fill={soft(col, 14)} stroke={tone(col)} strokeWidth="2" /><T x={94 + i * 186} y={32} size={16} bold color={col}>{t}</T><T x={94 + i * 186} y={64} size={12.5} color={col}>{u}</T></g>)}</Stage>
     <Pills label="a" value={a} onChange={(v) => go({ ...s, a: v }, 600)} options={[-2, -1, 1, 2]} />
     <Tools><Stepper label="$b$" value={Math.round(b)} min={-4} max={4} onChange={(v) => go({ ...s, b: v }, 450)} color="green" /><Stepper label="$c$" value={Math.round(c)} min={-4} max={4} onChange={(v) => go({ ...s, c: v }, 450)} color="red" /></Tools>
-    <Live color="purple">{r === null ? 'Kollar yön değiştiriyor.' : B === 0 ? 'Tepe $y$ ekseninin **üstünde**: $b = 0$.' : `$r = -\\dfrac{b}{2a} = ${num(r)}$: tepe $y$ ekseninin **${r > 0 ? 'sağında' : 'solunda'}**. $a$ ile $b$ ${a * b > 0 ? 'aynı' : 'zıt'} işaretli.`}</Live>
+    <Live color="purple">{r === null ? 'Kollar yön değiştiriyor.' : B === 0 ? 'Tepe $y$ ekseninin **üstünde**: $b = 0$.' : `$r = -\\dfrac{b}{2a} ${equals(r)}$: tepe $y$ ekseninin **${r > 0 ? 'sağında' : 'solunda'}**. $a$ ile $b$ ${a * b > 0 ? 'aynı' : 'zıt'} işaretli.`}</Live>
   </>;
 }
 

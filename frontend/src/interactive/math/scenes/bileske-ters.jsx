@@ -1,5 +1,6 @@
 import Plot from '../../kit/Plot.jsx';
 import { Act, Arrow, Live, Move, Pills, Range, Stage, Stepper, T, Tile, Tools, say, soft, tone } from '../kit.jsx';
+import { eq, equals } from '../make.js';
 import { CF, CG, F, G, GOALS, OPS, SHAPES, boxed, undone, walk } from '../topics/bileske-ters.js';
 
 const one = (v) => Number(v.toFixed(2));
@@ -32,7 +33,7 @@ function Gezi({ s, set, go }) {
   const { a, once, adim } = s; const P = walk(s); const son = once === 'g' ? 'f' : 'g'; const [u, v] = [P[1][1], P[3][1]]; const path = [P[0]]; const k = Math.floor(adim + 1e-9);
   for (let i = 1; i <= k; i += 1) path.push(P[i]); if (k < 4 && adim > k) path.push([0, 1].map((j) => P[k][j] + (P[k + 1][j] - P[k][j]) * (adim - k)));
   const head = path.at(-1); const c = (id) => (id === 'f' ? 'blue' : 'red');
-  const word = k === 0 ? `$x = ${a}$’dan başla.` : k === 1 ? `$${once}(${a}) = ${num(u)}$: ilk yükseklik.` : k === 2 ? `Aktarma: yükseklik ${say(one(u))} artık $x = ${num(u)}$.` : k === 3 ? `$${son}(${num(u)}) = ${num(v)}$: ikinci yükseklik.` : `$(${son} \\circ ${once})(${a}) = ${son}(${num(u)}) = ${num(v)}$.`;
+  const word = k === 0 ? `Başlangıç: $x = ${a}$.` : k === 1 ? `$${once}(${a}) = ${num(u)}$: ilk yükseklik.` : k === 2 ? `Aktarma: yükseklik ${say(one(u))} artık $x = ${num(u)}$.` : k === 3 ? `$${son}(${num(u)}) = ${num(v)}$: ikinci yükseklik.` : `$(${son} \\circ ${once})(${a}) = ${son}(${num(u)}) = ${num(v)}$.`;
   return <>
     <Plot x={[0, 6.5]} y={[0, 6.5]} height={390} xTickStep={1} yTickStep={1} xLabel="x" yLabel="y" ariaLabel={`x = ${a} noktasından ${once} grafiğine, oradan y = x doğrusuyla ${son} grafiğine giden yol`} items={[
       { type: 'segment', from: [0, 0], to: [6.5, 6.5], color: tone('slate'), dashed: true, width: 2 }, { type: 'fn', f: CF, domain: [0, 6], color: 'blue', width: 3.6 }, { type: 'fn', f: CG, domain: [0, 6], color: 'red', width: 3.6 },
@@ -97,7 +98,7 @@ function Ayna({ s, set, go }) {
     <Pills label="Eğri" value={egri} onChange={(v) => set({ egri: v, don: 0 })} options={[['dogru', '$2x - 2$'], ['kup', '$\\frac{x^3}{4}$'], ['parabol', '$\\frac{x^2}{2} - 2$'], ['aksi', '$2 - x$']]} />
     <Range label="$x$" value={a} min={-1} max={3} step={0.5} onChange={(v) => set({ a: v })} format={(v) => say(one(v))} color="blue" />
     <Tools><Act main onClick={() => go({ ...s, don: full ? 0 : 1 }, 1200)}>{full ? 'Geri al' : 'Aynada çevir'}</Act></Tools>
-    <Live color={full && !bir ? 'bad' : 'blue'}>{!full ? `$f(${num(a)}) = ${num(b)}$. Çevirince nokta nereye gidecek?` : bir ? `$f(${num(a)}) = ${num(b)}$, $f^{-1}(${num(b)}) = ${num(a)}$.` : 'Kopyada bir $x$’e iki $y$ düşüyor: tersi fonksiyon değil.'}</Live>
+    <Live color={full && !bir ? 'bad' : 'blue'}>{!full ? `$f(${num(a)}) ${equals(b)}$. Çevirince nokta nereye gidecek?` : bir ? `$f(${num(a)}) ${equals(b)}$, $f^{-1}(${num(b)}) ${eq([b])} ${num(a)}$.` : 'Kopyada bir $x$’e iki $y$ düşüyor: tersi fonksiyon değil.'}</Live>
   </>;
 }
 

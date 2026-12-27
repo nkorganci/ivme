@@ -20,7 +20,7 @@ export const setTex = (runs) => {
   if (!runs.length) return '\\varnothing';
   const all = runs[0][0] === -Infinity && runs.at(-1)[1] === Infinity; const holes = runs.slice(1).map(([lo], i) => (lo === runs[i][1] ? lo : null));
   if (all && runs.length === 1) return '\\mathbb{R}'; if (all && holes.every((h) => h !== null)) return `\\mathbb{R} - \\{${holes.map((h) => tex(h)).join(', ')}\\}`;
-  return runs.map(([lo, hi, l, h]) => (lo === hi ? `\\{${tex(lo)}\\}` : `${l ? '[' : '('}${end(lo)}, ${end(hi)}${h ? ']' : ')'}`)).join(' \\cup ');
+  return runs.map(([lo, hi, l, h]) => (lo === hi ? `\\{${tex(lo)}\\}` : `${l ? '[' : '('}${end(lo)}${`${end(lo)}${end(hi)}`.includes('{,}') ? ';\\ ' : ', '}${end(hi)}${h ? ']' : ')'}`)).join(' \\cup ');
 };
 export const inside = (runs, x) => runs.some(([lo, hi, l, h]) => (x > lo || (l && x === lo)) && (x < hi || (h && x === hi)));
 export const ints = (runs) => range(-60, 60).filter((x) => inside(runs, x));

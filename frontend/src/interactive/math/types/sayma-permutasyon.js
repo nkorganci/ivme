@@ -67,9 +67,9 @@ export default {
       tip: 'Öbür yol: 0’ın başa geçmesine göz yum, hepsini say; sonra 0 ile başlayanları çıkar. İkisi aynı sonucu verirse eminsin.',
       trap: '0’ı öbür çiftlerle aynı anda sayma: ilk kutuya kaç seçenek kaldığı belli olmaz.',
       sample: { code: 'sb-20367', steps: ['Birler 0: kalan 6 rakamdan $6 \\cdot 5 \\cdot 4 = 120$ sayı.', 'Birler 2, 4 ya da 6: 3 seçenek. Binler: 0 ve kullanılan rakam çıkar, 5 seçenek. Sonra 5 ve 4.', '$3 \\cdot 5 \\cdot 5 \\cdot 4 = 300$.', '$120 + 300 = 420$.'] },
-      scene: 'kutu', setup: { kural: 'sifir', order: [] },
+      scene: 'kutu', setup: { kural: 'cift', order: [] },
       show: [
-        { say: '0, 1, 2, 3, 4 rakamları. Birlerden başladık: 5 seçenek. Ama yüzlere sıra gelince kaç seçenek kalır?', set: { kural: 'sifir', order: [2] } },
+        { say: 'Rakamlar 0’dan 4’e, sayı çift. Birlere 0, 2 ya da 4 gelir: 3 seçenek. Yüzlere sıra gelince kaç seçenek kalır?', set: { kural: 'cift', order: [2] } },
         { say: 'Onlar da doldu. Yüzler “2 ya da 3” diyor: 0 aşağıda kullanıldıysa 3, kullanılmadıysa 2. **Çarpım yazılamaz.**', set: { order: [2, 1, 0] } },
         { say: 'Çare: 0’ın yerini sen söyle. Birler **0 iken** öbür iki kutu $4 \\cdot 3 = 12$. Birler **2 ya da 4 iken** yüzler 3, onlar 3 seçenek: $2 \\cdot 3 \\cdot 3 = 18$.', set: {} },
         { say: 'Rakamları farklı üç basamaklı çift sayılar: $12 + 18 = 30$. İki temiz çarpım, bir toplama.', set: {} },

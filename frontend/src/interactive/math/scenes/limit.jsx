@@ -1,7 +1,7 @@
 import { useId } from 'react';
 import Plot from '../../kit/Plot.jsx';
 import { Act, Arrow, Line, Live, Pills, Range, Stage, Stepper, Switch, T, Tile, Tools, say, soft, tone, trace } from '../kit.jsx';
-import { ek, poly, range, tex } from '../make.js';
+import { about, ek, poly, range, tex } from '../make.js';
 import { HOLES, ZEROS, broken, top } from '../topics/limit.js';
 
 /** Dört basamağa yuvarlanan değer; yuvarlandıysa başına ≈ gelir. */
@@ -127,7 +127,7 @@ function Yuru({ s, set, go }) {
     <Pills label="nokta" value={x0} onChange={(k) => set({ x0: k, t: 0 })} options={[[-2, '−2'], [1, '1'], [3, '3']]} />
     <Pills label="yan" value={yan} onChange={(k) => set({ yan: k, t: 0 })} options={[['-', 'soldan'], ['+', 'sağdan']]} />
     <Tools><Act main onClick={() => go({ ...s, t: there ? 0 : 1 }, 1300)}>{there ? 'Başa dön' : 'Yürü'}</Act></Tools>
-    <Live color={there ? (l === r ? 'green' : 'bad') : color}>{there ? `${ek(x0, 'e')} ${left ? 'soldan' : 'sağdan'} varınca yükseklik **${end}**. ${l === r ? `Öteki yandan da ${end}: limit var.` : `Öteki yandan ${left ? r : l}: limit yok.`}` : `$x = ${tex(x, 2)}$ iken yükseklik ${say(y, 2)}.`}</Live>
+    <Live color={there ? (l === r ? 'green' : 'bad') : color}>{there ? `${ek(x0, 'e')} ${left ? 'soldan' : 'sağdan'} varınca yükseklik **${end}**. ${l === r ? `Öteki yandan da ${end}: limit var.` : `Öteki yandan ${left ? r : l}: limit yok.`}` : `$x = ${tex(x, 2)}$ iken yükseklik ${about(y)}.`}</Live>
   </>;
 }
 

@@ -1,5 +1,5 @@
 import { Arrow, Line, Live, Pills, Range, Stage, Stepper, Switch, T, Tile, Tools, say, scaleOf, soft, tone, trace } from '../kit.jsx';
-import { ek, poly, range, rat, signed, tex } from '../make.js';
+import { about, ek, poly, range, rat, signed, tex } from '../make.js';
 import { BASES, LAP, MOST, RACE, SHIFT, TIMES, grow, part, pow, power } from '../topics/ustel-fonksiyon.js';
 
 const Point = ({ p, color = 'green', r = 9, hollow = false }) => <circle cx={p[0]} cy={p[1]} r={r} fill={hollow ? tone('surface') : tone(color)} stroke={tone(color)} strokeWidth="3" />;
@@ -18,7 +18,7 @@ function Adim({ s, set }) {
     </Stage>
     <Pills label="bir saatte" value={b} onChange={(v) => set({ b: v })} options={[4, 8, 9, 16, 27].map((v) => [v, `${v} kat`])} />
     <Tools><Stepper label="saatin parça sayısı" value={n} min={1} max={4} onChange={(v) => set({ n: v })} color="purple" /></Tools>
-    <Live color="purple">{n === 1 ? `Bir saatte **${b} kat**. Saati parçalara böl: bir parçanın katı kaç?` : `${60 / n} dakikanın katı $k$: $k^{${n}} = ${b}$, $k ${exact ? '=' : '\\approx'} ${tex(k, 2)}$. Eşit eklenseydi ilk parçanın sonunda ${two(1 + (b - 1) / n)} olurdu.`}</Live>
+    <Live color="purple">{n === 1 ? `Bir saatte **${b} kat**. Saati parçalara böl: bir parçanın katı kaç?` : `${60 / n} dakikanın katı $k$: $k^{${n}} = ${b}$, $k ${exact ? '=' : '\\approx'} ${tex(k, 2)}$. Eşit eklenseydi ilk parçanın sonunda ${about(1 + (b - 1) / n)} olurdu.`}</Live>
   </>;
 }
 

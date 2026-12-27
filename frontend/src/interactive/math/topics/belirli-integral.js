@@ -120,7 +120,7 @@ export default {
         { say: '3 eş parça, sol uçlar: hızlar 0, 1, 4. Toplam $0 + 1 + 4 = 5$. Boşluk kaldı: gerçek yoldan **az**.', set: { n: 3, uc: 'sol' } },
         { say: 'Sağ uçlar: hızlar 1, 4, 9. Toplam 14. Dikdörtgenler taştı: gerçek yoldan **çok**.', set: { uc: 'sag' } },
         { say: '10 parça: sol uçlarla 7,7, sağ uçlarla 10,4. Gerçek yol hep ikisinin arasında; aralık daraldı.', set: { n: 10 } },
-        { say: '30 parça: 8,56 ile 9,46. Parçalar inceldikçe iki toplam da **9**’a yaklaşıyor.', set: { n: 30 } },
+        { say: '30 parça: yaklaşık 8,56 ile 9,46. Parçalar inceldikçe iki toplam da **9**’a yaklaşıyor.', set: { n: 30 } },
         { say: 'Yaklaşılan bu sayı **belirli integral**: $\\int_0^3 t^2\\,dt = 9$. $\\int$ uzun bir S (toplam), $t^2$ boy, $dt$ incecik taban.', set: {} },
       ],
       rule: '$\\int_a^b f(x)\\,dx$: $[a, b]$ aralığını ince şeritlere böl, boy × taban alanlarını topla, şeritleri incelt.\n\n- $f \\ge 0$ ise bu sayı eğrinin altındaki **alandır**.\n- $f$ artan ise sol uçlarla toplam alandan küçük, sağ uçlarla toplam alandan büyüktür. $f$ azalan ise tersi.\n- Hız–zaman grafiğinin altındaki alan, gidilen yoldur.',

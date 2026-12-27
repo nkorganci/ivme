@@ -180,7 +180,7 @@ export default {
       trap: '$\\sin x$ ile $\\cos x$’i ayrı ayrı bulmaya kalkmak. Soru hiçbir zaman onu istemiyor.',
       sample: { code: 'md-ayt-esit-agirlik-14-27', steps: ['Karesi: $1 + 2\\sin x\\cos x = \\dfrac{1}{9}$, buradan $\\sin x\\cos x = -\\dfrac{4}{9}$.', '$\\tan x + \\cot x = \\dfrac{\\sin^2 x + \\cos^2 x}{\\sin x\\cos x} = \\dfrac{1}{\\sin x\\cos x}$.', 'Sonuç $-\\dfrac{9}{4}$.'] },
       scene: 'ucgen', setup: { t: 35, bol: '1' },
-      show: [{ say: 'Kenarlar 0,82 ve 0,57. **Kareleri** toplamı 1, ama kendileri toplamı 1,39.', set: { t: 35, bol: '1' } }, { say: 'Aradaki fazlalık nereden? Toplamın karesinde iki kere çarpım var: $2 \\cdot 0{,}82 \\cdot 0{,}57$.', set: {} }, { say: 'Toplam 45°’de en büyük olur: iki kenar eşit, toplam $\\sqrt{2}$. Sana $\\sqrt{2}$’den büyük bir toplam verilmişse soru yanlıştır.', set: { t: 45 } }],
+      show: [{ say: 'Kenarlar yaklaşık 0,82 ve 0,57. **Kareleri** toplamı 1, ama kendileri toplamı 1,39.', set: { t: 35, bol: '1' } }, { say: 'Aradaki fazlalık nereden? Toplamın karesinde iki kere çarpım var: $2 \\cdot 0{,}82 \\cdot 0{,}57$.', set: {} }, { say: 'Toplam 45°’de en büyük olur: iki kenar eşit, toplam $\\sqrt{2}$. Sana $\\sqrt{2}$’den büyük bir toplam verilmişse soru yanlıştır.', set: { t: 45 } }],
     },
     {
       id: 'sadelestir', title: 'İfadeyi sadeleştir', stop: 'ozdeslik', pattern: 'sadelestir', near: ['koklu', 'homojen'],
@@ -298,7 +298,7 @@ export default {
       trap: 'Karşı ile komşuyu şeklin duruşuna göre seçmek. Açının içine gir ve oradan bak: karşında duran karşı kenardır.',
       sample: { code: 'dd-ayt-matematik-10-07', steps: ['$|DC| = 1$, $|BD| = 3$ seç; $|BC| = 4$. İkizkenar olduğundan $m(\\widehat{B}) = \\theta$.', '$ABD$ dik üçgeninde $\\cos\\theta = \\dfrac{|AB|}{3}$. Tepeden inen dikme tabanı 2 ile 2’ye böler: $\\cos\\theta = \\dfrac{2}{|AB|}$.', 'Çarp: $\\cos^2\\theta = \\dfrac{2}{3}$. $\\sin^2\\theta = \\dfrac{1}{3}$, $\\sin\\theta = \\dfrac{\\sqrt{3}}{3}$.'] },
       scene: 'ucgen', setup: { t: 35, bol: '1' },
-      show: [{ say: 'Dikey 0,57, hipotenüs 1: oran 0,57.', set: { t: 35, bol: '1' } }, { say: 'Aynı açı, daha büyük üçgen: dikey 0,7, hipotenüs 1,22. Bölersen yine 0,57.', set: { bol: 'cos' } }, { say: 'Bir boy daha: 1 bölü 1,74. Oran hiç oynamadı.', set: { bol: 'sin' } }, { say: 'Kenarlara istediğin kolay sayıyı vermenin dayanağı bu: açı aynıysa oran aynı.', set: {} }],
+      show: [{ say: 'Dikey yaklaşık 0,57, hipotenüs 1: oran da 0,57.', set: { t: 35, bol: '1' } }, { say: 'Aynı açı, daha büyük üçgen: dikey 0,7, hipotenüs 1,22. Bölersen yine 0,57.', set: { bol: 'cos' } }, { say: 'Bir boy daha: 1 bölü 1,74. Oran hiç oynamadı.', set: { bol: 'sin' } }, { say: 'Kenarlara istediğin kolay sayıyı vermenin dayanağı bu: açı aynıysa oran aynı.', set: {} }],
     },
     {
       id: 'aci-tasi', title: 'Açıyı dik üçgene taşı', stop: 'tanjant', near: ['dik-ucgen', 'genis-aci'],

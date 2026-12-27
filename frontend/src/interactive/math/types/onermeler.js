@@ -106,7 +106,7 @@ export default {
       trap: 'Bir değerde tutması denkliği kanıtlamaz; ayrılan tek değer ise çürütür.',
       sample: { code: 'dd-tyt-matematik-01-06', steps: ["A: $p \\vee 0 \\equiv p$ olmalı, $p'$ değil.", 'B: $p \\wedge 1$; $p$ ne ise sonuç o. Daima doğru.', "C: $p = 1$, $q = 0$ için bir yan 0, öbür yan 1. D: $p \\vee p' \\equiv 1$ olmalı.", 'Yanıt B.'] },
       scene: 'harita', setup: { sol: 've', np: 1, bag: 've', nq: 1 },
-      show: [{ say: "Soldaki $(p \\wedge q)'$ üç kutu, sağdaki $p' \\wedge q'$ tek kutu boyadı. Boyalar farklı: denk değiller.", set: { sol: 've', np: 1, bag: 've', nq: 1 } }, { say: "Bağlaç “veya” olunca iki harita aynı: $(p \\wedge q)' \\equiv p' \\vee q'$.", set: { bag: 'veya' } }, { say: 'Tek harf değişse bile bir kutu ayrılır ve denklik bozulur.', set: { np: 0 } }],
+      show: [{ say: "Soldaki $(p \\wedge q)'$ üç kutu, sağdaki $p' \\wedge q'$ tek kutu boyadı. Boyalar farklı: denk değiller.", set: { sol: 've', np: 1, bag: 've', nq: 1 } }, { say: "Bağlaç “veya” olunca iki harita aynı: $(p \\wedge q)' \\equiv p' \\vee q'$.", set: { bag: 'veya' } }, { say: 'Tek harfin değilini kaldır: yine üç kutu boyandı ama **başka** üç kutu. Sayının tutması yetmez, denklik bozuldu.', set: { np: 0 } }],
     },
     {
       id: 'cikarim', title: 'Sonuç belli: harfler kaç?', stop: 'cikarim',

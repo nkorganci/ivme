@@ -1,6 +1,6 @@
 import Plot from '../../kit/Plot.jsx';
 import { Act, Dot, Handle, Line, Live, Pills, Range, Stage, Stepper, T, Tile, Tools, polar as at, say, scaleOf, soft, tone, trace as path, useAnim, wedge } from '../kit.jsx';
-import { coef, range, signed, tex } from '../make.js';
+import { coef, mark, range, signed, tex } from '../make.js';
 import { piTex, rest } from '../topics/trigonometri-acilar.js';
 import { TWIN, exactSay, exactTex, ratio } from '../topics/trigonometrik-fonksiyonlar.js';
 
@@ -62,7 +62,7 @@ function Ayna({ s, set }) {
       {yer !== 'a' && <path d={`${path([C, [G[0], C[1]], G])}Z`} fill={soft('slate', 14)} stroke={tone('line')} strokeWidth="2.4" strokeDasharray="6 5" />}
       <path d={`${path([C, [P[0], C[1]], P])}Z`} fill={soft('navy', 16)} /><Line from={C} to={P} color="navy" width={4} /><Line from={C} to={[P[0], C[1]]} color="blue" width={9} /><Line from={[P[0], C[1]]} to={P} color="red" width={9} /><Dot x={P[0]} y={P[1]} r={9} color="navy" />
       <T x={452} y={26} size={15} bold color="navy">{yer === 'a' ? `θ = ${A}°` : `${name} = ${say(D)}°`}</T>
-      {['sin', 'cos', 'tan'].map((f, i) => { const v = ratio(f, D); return <Tile key={f} x={360} y={46 + i * 78} w={184} h={60} color={v > 0 ? 'ok' : 'bad'} strong rx={12} size={16} label={`${f} = ${say(Number(v.toFixed(2)))}`} />; })}
+      {['sin', 'cos', 'tan'].map((f, i) => { const v = ratio(f, D); return <Tile key={f} x={360} y={46 + i * 78} w={184} h={60} color={v > 0 ? 'ok' : 'bad'} strong rx={12} size={16} label={`${f} ${mark(v)}`} />; })}
     </Stage>
     <Pills label="açı" value={yer} onChange={(v) => set({ yer: v })} options={Object.entries(TWIN).map(([k, [text]]) => [k, text])} />
     <Range label="dar açı θ" value={A} min={5} max={85} step={5} onChange={(v) => set({ a: v })} format={(v) => `${v}°`} color="navy" />

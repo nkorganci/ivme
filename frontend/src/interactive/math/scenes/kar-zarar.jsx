@@ -35,7 +35,7 @@ function Etiket({ s, set }) {
     </Stage>
     <Range label="Etiket, alıştan ne kadar fazla? (%)" color="warn" value={e} min={0} max={100} step={5} onChange={(v) => set({ e: v })} />
     <Range label="Etikete indirim (%)" value={i} min={0} max={60} step={5} onChange={(v) => set({ i: v })} />
-    <Live color={net > 0.001 ? 'green' : net < -0.001 ? 'red' : 'navy'}>{`İndirim etiketten: $${tag} \\cdot ${tex(i / 100)} = ${tex(nice(off))}$ lira. Satış $${tex(nice(sale))}$, alış 100: ${Math.abs(net) < 1e-9 ? 'ne kâr ne zarar.' : `%${say(nice(Math.abs(net)))} ${net > 0 ? 'kâr' : 'zarar'}.`}`}</Live>
+    <Live color={net > 0.001 ? 'green' : net < -0.001 ? 'red' : 'navy'}>{`${i ? `İndirim etiketten: $${tag} \\cdot ${tex(i / 100)} = ${tex(nice(off))}$ lira.` : 'Henüz indirim yok.'} Satış $${tex(nice(sale))}$, alış 100: ${Math.abs(net) < 1e-9 ? 'ne kâr ne zarar.' : `%${say(nice(Math.abs(net)))} ${net > 0 ? 'kâr' : 'zarar'}.`}`}</Live>
   </>;
 }
 

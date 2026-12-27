@@ -65,7 +65,7 @@ const FOOT = [[1, '2'], [2, '4'], [3, '8'], [4, '16'], [-1, '\\dfrac{1}{2}']];
 function Adimlar({ s, set }) {
   const { e, m } = s; const back = m < 0; const full = back ? 0 : Math.floor(e / m); const over = back ? 0 : e % m; const R = rat(e, m); const name = back ? '1/2' : String(2 ** m); const Row = ({ y, text, color }) => <T x={12} y={y} size={14} bold anchor="start" color={color}>{text}</T>;
   return <>
-    <Stage h={300} label={`1’den ${2 ** e}’e: taban 2 ile ${e} adım, taban ${name} ile ${say(R)} adım`}>
+    <Stage h={300} label={`1 ile ${2 ** e} arası: taban 2 ile ${e} adım, taban ${name} ile ${say(R)} adım`}>
       {[106, 264].map((y) => <Line key={y} from={[20, y]} to={[540, y]} color="slate" width={2} />)}<Row y={24} text={`taban 2: ${e} adım`} color="blue" /><Row y={182} text={`taban ${name}: ${say(R)} adım`} color={back ? 'red' : 'purple'} />
       {range(0, e - 1).map((j) => <Hop key={j} from={JX(j)} to={JX(j + 1)} y={98} up={22} color="blue" label="×2" size={13} />)}
       {range(0, e).map((j) => <g key={j}><Dot x={JX(j)} y={106} r={j === 0 || j === e ? 7 : 4} color={j === e ? 'green' : 'navy'} /><T x={JX(j)} y={132} size={j === e ? 15 : 12} bold={j === e} color={j === e ? 'green' : 'slate'}>{2 ** j}</T></g>)}
@@ -235,7 +235,7 @@ const UX = (v) => 36 + 488 * Math.log10(v);
 function Ucuca({ s, set }) {
   const { n } = s; const jump = (j) => `\\log \\dfrac{${j + 1}}{${j}}`; const terms = n < 5 ? range(1, n - 1).map(jump) : [jump(1), jump(2), '\\dots', jump(n - 1)];
   return <>
-    <Stage h={190} label={`1’den ${n}’e ${n - 1} sıçrama; toplam yol log ${n}`}>
+    <Stage h={190} label={`1 ile ${n} arasında ${n - 1} sıçrama; toplam yol log ${n}`}>
       <Line from={[20, 100]} to={[544, 100]} color="slate" width={2} />{range(1, 10).map((v) => <g key={v}><Line from={[UX(v), 94]} to={[UX(v), 106]} color="slate" width={2} />{(v !== 9 || n !== 10) && <T x={UX(v)} y={128} size={v === 1 || v === n ? 16 : 12} bold={v === 1 || v === n} color={v === 1 || v === n ? 'green' : 'slate'}>{v}</T>}</g>)}
       {range(1, n - 1).map((j) => <Hop key={j} from={UX(j)} to={UX(j + 1)} y={92} up={Math.max(9, (UX(j + 1) - UX(j)) / 4)} color={j % 2 ? 'blue' : 'purple'} label={j < 5 ? `${j + 1}/${j}` : undefined} size={13} />)}
       <Span from={UX(1)} to={UX(n)} y={142} below color="green" label={`log ${n}`} />

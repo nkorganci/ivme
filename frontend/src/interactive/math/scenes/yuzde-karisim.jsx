@@ -1,5 +1,5 @@
 import { Line, Live, Range, Stage, Stepper, T, Tile, Tools, soft, tone } from '../kit.jsx';
-import { range, say, tex } from '../make.js';
+import { range, roughly, say, tex } from '../make.js';
 
 const nice = (v) => Number(v.toFixed(2));
 
@@ -73,7 +73,7 @@ function Kap({ s, set }) {
     </Stage>
     <Range label="Su (gram)" color="blue" value={su} min={5} max={60} step={5} onChange={(v) => set({ su: v })} />
     <Range label="Şeker (gram)" color="red" value={seker} min={5} max={30} step={5} onChange={(v) => set({ seker: v })} />
-    <Live color={sugarOnly && !waterOnly ? 'red' : 'blue'}>{`${sugarOnly && waterOnly ? 'Başlangıç' : sugarOnly ? 'Şeker sabit, su değişti' : waterOnly ? 'Su sabit, şeker değişti' : 'İkisi de değişti'}. Bütün $${seker} + ${su} = ${seker + su}$ gram; şeker $\\dfrac{${seker}}{${seker + su}}$, yani %${say(rate(seker, su))}.`}</Live>
+    <Live color={sugarOnly && !waterOnly ? 'red' : 'blue'}>{`${sugarOnly && waterOnly ? 'Başlangıç' : sugarOnly ? 'Şeker sabit, su değişti' : waterOnly ? 'Su sabit, şeker değişti' : 'İkisi de değişti'}. Bütün $${seker} + ${su} = ${seker + su}$ gram; şeker $\\dfrac{${seker}}{${seker + su}}$, yani ${roughly([(100 * seker) / (seker + su)])}%${say(rate(seker, su))}.`}</Live>
   </>;
 }
 

@@ -22,7 +22,7 @@ export default {
       trap: '“8 fazla” ağaç sayısıdır, derece değil; açıya 8 ekleme.',
       sample: { code: '3d-tyt-59-30', steps: ['Nar $n$ olsun. 30°, dairenin on ikide biri: toplam $12n$.', 'Mandalina $2n$, portakal $2n + 8$, limon $n + 22$.', '$n + 2n + 2n + 8 + n + 22 = 12n$, yani $6n = 30$, $n = 5$.', 'Portakal $2 \\cdot 5 + 8 = 18$.'] },
       scene: 'dilim', setup: { N: 60, d: 30 },
-      show: [{ say: '60 ağacın 30°’lik dilimi: on ikide biri, 5 ağaç.', set: { N: 60, d: 30 } }, { say: 'Dilim iki katına çıkınca ağaç da iki kat: 60°, 10 ağaç.', set: { d: 60 } }, { say: 'Dört katı 120°, 20 ağaç. Açıların oranı, sayıların oranıdır.', set: { d: 120 } }],
+      show: [{ say: '60 kişinin 30°’lik dilimi: on ikide biri, 5 kişi.', set: { N: 60, d: 30 } }, { say: 'Dilim iki katına çıkınca sayı da iki kat: 60°, 10 kişi.', set: { d: 60 } }, { say: 'Dört katı 120°, 20 kişi. Açıların oranı, sayıların oranıdır.', set: { d: 120 } }],
     },
     {
       id: 'ayni-veri', title: 'Aynı verinin iki grafiği', stop: 'daire', pattern: 'silinen', near: ['aci', 'iki-grafik'],

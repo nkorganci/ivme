@@ -120,7 +120,7 @@ export default {
       trap: "$x$ çarpanını unutup $f(b) - f(a)$ yazmak. O yalnız $f'$ integralidir; burada her uç **kendi $x$’iyle** çarpılır.",
       sample: { code: 'mt-ayt-matematik-23-08', steps: ["Sınırlar aynı, birleştir: $\\int_1^5 \\left(f(x) + x \\cdot f'(x)\\right)dx = \\left[x \\cdot f(x)\\right]_1^5$.", 'Grafikten $f(5) = 4$ ve $f(1) = 3$.', '$5 \\cdot 4 - 1 \\cdot 3 = 17$.'] },
       scene: 'cerceve', setup: { m: 0, b: 4 },
-      show: [{ say: 'Büyük dikdörtgen 4’e 4, soldaki küçük 1’e 2. Geriye 14 birimkarelik bir **köşe** kaldı.', set: { m: 0, b: 4 } }, { say: 'Eğri bu köşeyi ikiye bölüyor: altta 9,33, solda 4,67. İkisi de çirkin sayılar, toplamları ise yalnız iki noktadan çıktı.', set: {} }, { say: '$b$’yi 6’ya çek. İki parça da büyüdü, kural değişmedi. Soru birini verip öbürünü soruyorsa toplamdan **çıkarman** yeter.', set: { b: 6 } }],
+      show: [{ say: 'Büyük dikdörtgen 4’e 4, soldaki küçük 1’e 2. Geriye 14 birimkarelik bir **köşe** kaldı.', set: { m: 0, b: 4 } }, { say: 'Eğri bu köşeyi ikiye bölüyor: altta yaklaşık 9,33, solda yaklaşık 4,67. İkisi de çirkin sayılar, toplamları ise yalnız iki noktadan çıktı.', set: {} }, { say: '$b$’yi 6’ya çek. İki parça da büyüdü, kural değişmedi. Soru birini verip öbürünü soruyorsa toplamdan **çıkarman** yeter.', set: { b: 6 } }],
     },
     {
       id: 'belirli-sabit', title: 'Kuralın içinde belirli integral', stop: 'birikim', pattern: 'belirli-sabit', near: ['harfli', 'ust-sinir-x', 'deger-bul'],
@@ -336,7 +336,7 @@ export default {
       trap: '$dx$ yerine yalnız $du$ yazmak. $u = \\sqrt{x}$ ise $x = u^2$ ve $dx = 2u\\,du$; bu $2u$, doğru şıkta bir yerde görünmeli.',
       sample: { code: 'md-ayt-esit-agirlik-28-28', steps: ['Sınırlar: $x = 0$ için $u = 1$, $x = \\sqrt{3}$ için $u = 2$. Sınırları 1 ile 2 olan tek şık kalıyor.', 'Kontrol: $u^2 = x^2 + 1$, $x\\,dx = u\\,du$, $x^2 = u^2 - 1$.', '$\\dfrac{x^2 \\cdot x\\,dx}{\\sqrt{x^2 + 1}} = \\dfrac{(u^2 - 1) \\cdot u\\,du}{u}$: $\\int_1^2 (u^2 - 1)\\,du$.'] },
       scene: 'bilet', setup: { a: 0, b: 0, c: 0, d: 0 },
-      show: [{ say: 'Bu integralin değeri 1,42. Dönüşümden sonra da 1,42 çıkmalı; değer senin **sağlaman**.', set: { a: 0, b: 0, c: 0, d: 0 } }, { say: 'Yalnız içeriyi ve $dx$’i çevirdin: 8,61. Şıkların en çekici yanlışı budur, çünkü içerisi doğru görünür.', set: { a: 1, b: 1 } }, { say: 'İki sınırı da çevir: 4 yerine 2, 9 yerine 3. Değer 1,42’ye **geri döndü**. Dönüşüm ancak şimdi bitti.', set: { c: 1, d: 1 } }],
+      show: [{ say: 'Bu integralin değeri yaklaşık 1,42. Dönüşümden sonra da 1,42 çıkmalı; değer senin **sağlaman**.', set: { a: 0, b: 0, c: 0, d: 0 } }, { say: 'Yalnız içeriyi ve $dx$’i çevirdin: yaklaşık 8,61. Şıkların en çekici yanlışı budur, çünkü içerisi doğru görünür.', set: { a: 1, b: 1 } }, { say: 'İki sınırı da çevir: 4 yerine 2, 9 yerine 3. Değer 1,42’ye **geri döndü**. Dönüşüm ancak şimdi bitti.', set: { c: 1, d: 1 } }],
     },
   ],
 };

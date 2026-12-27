@@ -157,7 +157,7 @@ export default {
       sample: { code: '3d-ayt-esit-agirlik-14-11', steps: ['Çemberde hiçbir üç nokta aynı doğruda değil: en az 3 nokta seçmek yeter.', '$C(6, 3) + C(6, 4) + C(6, 5) + C(6, 6) = 20 + 15 + 6 + 1 = 42$.'] },
       scene: 'nokta', setup: { d: 4, y: 3, mod: 'ucgen', sec: [] },
       show: [
-        { say: 'Dördü aynı doğruda 7 nokta. Bir dörtgen için 4 köşe gerekiyor.', set: { d: 4, y: 3, mod: 'ucgen', sec: [] } },
+        { say: 'Dördü aynı doğruda 7 nokta. Üç köşe üçgen yaptı; dörtgen için bir köşe daha gerekiyor.', set: { d: 4, y: 3, mod: 'ucgen', sec: [1, 4, 6] } },
         { say: 'Doğrudan üç nokta alırsan bu üçlü ezilir: ortadaki nokta köşe olamaz.', set: { sec: [0, 1, 2] } },
         { say: 'Öyleyse doğrudan **en çok iki** köşe al. Doğrudan 2, dışarıdan 2: $C(4, 2) \\cdot C(3, 2) = 18$.', set: { sec: [1, 2, 5] } },
         { say: 'Doğrudan 1, dışarıdan 3: $4 \\cdot 1 = 4$. Toplam $18 + 4 = 22$ köşe dörtlüsü.', set: { sec: [2, 4, 6] } },

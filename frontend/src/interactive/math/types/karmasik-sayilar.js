@@ -11,8 +11,8 @@ export default {
       tip: 'Harfli karekökte içerinin işareti **kesin** mi, ona bak. İşareti iki türlü de olabilen ifade, “kesinlikle” sorusunda elenir.',
       trap: '$\\sqrt{-4}$ gerçek değildir ama $\\sqrt[3]{-8} = -2$ gerçektir. Tek dereceli kökte eksi sorun çıkarmaz.',
       sample: { code: 'sb-89866', steps: ['I doğru: her gerçek sayı $a + 0i$ biçiminde yazılır, $\\mathbb{R} \\subset \\mathbb{C}$.', 'II, III ve V yanlış: $i$ karmaşıktır ama gerçek değildir; iki küme eşit olamaz, farkları da boş değildir.', 'IV doğru: ortak elemanlar gerçek sayılardır. Doğru sayısı 2.'] },
-      scene: 'duzlem', setup: { a: 3, b: 0, c: 1, d: 3, is: '+' },
-      show: [{ say: '$z = 3$ de bu düzlemde: sanal kısmı 0. Her gerçek sayı bir karmaşık sayıdır.', set: { a: 3, b: 0, c: 1, d: 3, is: '+' } }, { say: '$z = 3 + 2i$: yatay eksenin dışına çıktı. Karmaşık, ama gerçek değil.', set: { b: 2 } }, { say: '$z = 2i$: gerçek kısmı 0. Yalnız sanal bir sayı.', set: { a: 0 } }],
+      scene: 'duzlem', setup: { a: 3, b: 0, c: 1, d: 0, is: '+' },
+      show: [{ say: '$z = 3$ ile $w = 1$ yatay eksende: sanal kısımları 0. Her gerçek sayı bir karmaşık sayıdır.', set: { a: 3, b: 0, c: 1, d: 0, is: '+' } }, { say: '$z = 3 + 2i$: yatay eksenin dışına çıktı. Karmaşık, ama gerçek değil.', set: { b: 2 } }, { say: '$z = 2i$: gerçek kısmı 0. Yalnız sanal bir sayı.', set: { a: 0 } }],
     },
     {
       id: 'kok-eksi', title: 'Eksi sayının karekökü', stop: 'i',

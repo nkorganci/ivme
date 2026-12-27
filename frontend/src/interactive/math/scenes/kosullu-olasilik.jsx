@@ -1,5 +1,5 @@
 import { Handle, Line, Live, Pills, Stage, Stepper, Switch, T, Tile, Tools, say, soft, tone } from '../kit.jsx';
-import { range, rat, tex } from '../make.js';
+import { about, range, rat, tex } from '../make.js';
 import { chain, group, leaves } from '../topics/kosullu-olasilik.js';
 
 const flat = (r) => (r.d === 1 ? `${r.n}` : `${r.n}/${r.d}`);
@@ -25,7 +25,7 @@ function Evren({ s, set }) {
     </Stage>
     <Pills label="Bilgi" value={bilgi} onChange={(v) => set({ bilgi: v })} options={[['yok', 'yok'], ['A', 'A şubesinde'], ['B', 'B şubesinde']]} />
     <Tools><Stepper label="A’da gözlüklü" value={gA} min={0} max={12} onChange={(v) => set({ gA: v })} color="blue" /><Stepper label="B’de gözlüklü" value={gB} min={0} max={8} onChange={(v) => set({ gB: v })} color="red" /></Tools>
-    <Live color="green">{bilgi === 'yok' ? `Bilgi yok: evren 20 kişi, olasılık $${tex(rat(top, 20))}$.` : `Evren ${all} kişiye indi. Bilgisiz ${say(old, 2)} olan oran ${say(now, 2)}: ${Math.abs(now - old) < 1e-9 ? 'değişmedi' : now > old ? '**arttı**' : '**azaldı**'}.`}</Live>
+    <Live color="green">{bilgi === 'yok' ? `Bilgi yok: evren 20 kişi, olasılık $${tex(rat(top, 20))}$.` : `Evren ${all} kişiye indi. Bilgisiz ${say(old, 2)} olan oran ${about(now)}: ${Math.abs(now - old) < 1e-9 ? 'değişmedi' : now > old ? '**arttı**' : '**azaldı**'}.`}</Live>
   </>;
 }
 

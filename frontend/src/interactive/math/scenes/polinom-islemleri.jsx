@@ -1,7 +1,7 @@
 import Plot from '../../kit/Plot.jsx';
 import { Line, Live, Pills, Range, Span, Stage, Stepper, T, Tile, Tools, say, scaleOf, soft, tone } from '../kit.jsx';
 import { LEFT, REST, RIGHT, TERMS, cell, cubic, picked, tiles } from '../topics/polinom-islemleri.js';
-import { polyAt } from '../make.js';
+import { equals, polyAt } from '../make.js';
 
 const one = (v) => Number(v.toFixed(2));
 const num = (v) => String(one(v)).replace('.', '{,}');
@@ -25,7 +25,7 @@ function Terim({ s, set }) {
         <T x={cx} y={354} size={17} bold color={b.color} className="serif">{b.name}</T></g>; })}
     </Stage>
     <Range label="$x$" value={x} min={-1} max={2} step={0.25} onChange={(v) => set({ x: v })} format={(v) => say(one(v))} />
-    <Live color="navy">{x === 1 ? 'Çubuklar katsayıların kendisi: $2 - 3 + 1 + 4 = 4$. $P(1)$ katsayılar toplamıdır.' : x === 0 ? '$x$’li terimlerin hepsi 0. $P(0) = 4$: sabit terim.' : x === -1 ? '$x^3$ ve $x$ işaret değiştirdi, $x^2$ ve sabit aynı: $P(-1) = -2$.' : `$P(${num(x)}) = ${num(total)}$. $x$’in kuvvetleri katsayıları büyütüp küçültüyor.`}</Live>
+    <Live color="navy">{x === 1 ? 'Çubuklar katsayıların kendisi: $2 - 3 + 1 + 4 = 4$. $P(1)$ katsayılar toplamıdır.' : x === 0 ? '$x$’li terimlerin hepsi 0. $P(0) = 4$: sabit terim.' : x === -1 ? '$x^3$ ve $x$ işaret değiştirdi, $x^2$ ve sabit aynı: $P(-1) = -2$.' : `$P(${num(x)}) ${equals(total)}$. $x$’in kuvvetleri katsayıları büyütüp küçültüyor.`}</Live>
   </>;
 }
 

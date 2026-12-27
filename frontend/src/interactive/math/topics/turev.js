@@ -1,4 +1,4 @@
-import { coef, gcd, int, numeric, pick, plug, poly, polyAt, quiz, range, rat, say, shuffle, signed, statements, tex, until } from '../make.js';
+import { coef, ek, gcd, int, numeric, pick, plug, poly, polyAt, quiz, range, rat, say, shuffle, signed, statements, tex, until } from '../make.js';
 import { LIM, cases } from './limit.js';
 
 /** Radar sahnesi: araba t saniyede t² metre gider; [a, a + h] aralığının ortalama hızı. */
@@ -688,7 +688,7 @@ export default {
           const n = int(rng, 8, 30); const R = (n * (n + 1)) / 2;
           return quiz(rng, {
             stem: `$f(x) = 1 + x + x^2 + x^3 + \\dots + x^{${n}}$ olduğuna göre, $${lim(1, x)}$ kaçtır?`, right: R,
-            wrong: [[n + 1, 'Bu, $f(1)$; türev alınmamış.'], [n, `Yalnız son terimin türevi alınmış.`], [(n * (n - 1)) / 2, `Son terimin katkısı ${n} unutulmuş.`], [((n + 1) * (n + 2)) / 2, `Toplam ${n} yerine ${n + 1}’e kadar gidiyor.`], [0, '$\\dfrac{0}{0}$, 0 demek değildir.']],
+            wrong: [[n + 1, 'Bu, $f(1)$; türev alınmamış.'], [n, `Yalnız son terimin türevi alınmış.`], [(n * (n - 1)) / 2, `Son terimin katkısı ${n} unutulmuş.`], [((n + 1) * (n + 2)) / 2, `Toplam ${n} yerine ${ek(n + 1, 'e')} kadar gidiyor.`], [0, '$\\dfrac{0}{0}$, 0 demek değildir.']],
             first: "Bu limit $f'(1)$. Her terimin türevinde $x = 1$ yaz: geriye üs kalır.", solution: [`$f'(x) = 1 + 2x + 3x^2 + \\dots + ${n}x^{${n - 1}}$.`, `$f'(1) = 1 + 2 + \\dots + ${n} = \\dfrac{${n} \\cdot ${n + 1}}{2} = ${R}$.`], data: { kind, n },
           });
         }

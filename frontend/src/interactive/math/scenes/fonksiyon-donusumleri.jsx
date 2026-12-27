@@ -88,7 +88,7 @@ function Otur({ s, set, go }) {
     <Pills label="Hedef" value={hedef} onChange={(v) => set({ hedef: v })} options={[[0, '1.'], [1, '2.']]} />
     <Tools><Stepper label="$a$" value={Math.round(a)} min={-4} max={4} onChange={(v) => go({ ...s, a: v }, 500)} color="green" /><Stepper label="$b$" value={Math.round(b)} min={-4} max={4} onChange={(v) => go({ ...s, b: v }, 500)} color="green" /></Tools>
     <Pills label="çarpan" value={k} onChange={(v) => go({ ...s, k: v }, 700)} options={[-2, -1, 1, 2]} />
-    <Live color={hit ? 'ok' : 'navy'}>{`$y = ${eq}$. Tepe $(-1, 2)$ iken ${spot(a - 1, 2 * k + b)}.${hit ? ' Hedefe oturdu.' : ''}`}</Live>
+    <Live color={hit ? 'ok' : 'navy'}>{`$y = ${eq}$. Tepe ${a || b || k !== 1 ? `$(-1, 2)$ idi, şimdi ${spot(a - 1, 2 * k + b)}` : '$(-1, 2)$'}.${hit ? ' Hedefe oturdu.' : ''}`}</Live>
   </>;
 }
 

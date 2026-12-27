@@ -21,7 +21,7 @@ function Bolenler({ s, set }) {
 function Fayans({ s, set }) {
   const { A, B, d } = s; const u = Math.min(420 / A, 226 / B); const x0 = 280 - (A * u) / 2; const y0 = 40; const nx = Math.floor(A / d); const ny = Math.floor(B / d); const rx = A % d; const ry = B % d; const ok = !rx && !ry; const small = d * u < 13;
   return <>
-    <Stage h={284} label={`${A}’ya ${B} tepside ${d} santimlik fayanslar`}>
+    <Stage h={284} label={`${A} × ${B} tepside ${d} santimlik fayanslar`}>
       <rect x={x0} y={y0} width={A * u} height={B * u} fill={ok ? 'var(--surface)' : soft('red', 34)} stroke={tone('ink')} strokeWidth="2" />
       {small ? <rect x={x0} y={y0} width={nx * d * u} height={ny * d * u} fill={soft('green', 34)} /> : null}
       {small ? <path d={Array.from({ length: nx }, (_, i) => `M${x0 + (i + 1) * d * u},${y0}v${ny * d * u}`).join('') + Array.from({ length: ny }, (_, j) => `M${x0},${y0 + (j + 1) * d * u}h${nx * d * u}`).join('')} stroke={tone('green')} strokeWidth=".7" />

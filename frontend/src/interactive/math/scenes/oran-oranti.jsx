@@ -1,6 +1,6 @@
 import { Act, Live, Pills, Range, Stage, Stepper, T, Tile, Tools, soft, tone } from '../kit.jsx';
 import Plot from '../../kit/Plot.jsx';
-import { gcd, lcm, range, say, tex } from '../make.js';
+import { about, equals, gcd, lcm, mark, range, say, tex } from '../make.js';
 
 const nice = (v) => Number(v.toFixed(2));
 
@@ -28,7 +28,7 @@ function Dogru({ s, set }) {
   return <>
     <Plot x={[0, 9]} y={[0, 42]} height={320} items={items} xTickStep={1} yTickStep={6} ariaLabel="Ücret grafiği" />
     <Tools><Stepper label="Açılış" color="red" value={n} min={0} max={6} onChange={(v) => set({ n: v })} /><Stepper label="1 km" value={m} min={1} max={4} onChange={(v) => set({ m: v })} /><Stepper label="$x$" color="blue" value={x} min={1} max={4} onChange={(v) => set({ x: v })} /></Tools>
-    <Live color={ok ? 'green' : 'navy'}>{`Yol $${x} \\to ${2 * x}$: ücret $${p} \\to ${q}$, ${ok ? 'tam 2 kat' : `${say(nice(q / p))} kat`}. $\\dfrac{y}{x}$: $${tex(nice(p / x))}$ ve $${tex(nice(q / (2 * x)))}$${ok ? '. Sabit: doğru orantı.' : '. Değişiyor: orantı değil.'}`}</Live>
+    <Live color={ok ? 'green' : 'navy'}>{`Yol $${x} \\to ${2 * x}$: ücret $${p} \\to ${q}$, ${ok ? 'tam 2 kat' : `${about(q / p)} kat`}. $\\dfrac{y}{x}$: $\\dfrac{${p}}{${x}} ${equals(p / x)}$ ve $\\dfrac{${q}}{${2 * x}} ${equals(q / (2 * x))}$${ok ? '. Sabit: doğru orantı.' : '. Değişiyor: orantı değil.'}`}</Live>
   </>;
 }
 
@@ -59,14 +59,14 @@ function Paylas({ s, set }) {
   const { p, q, r, ters } = s; const w = [p, q, r]; const L = w.reduce(lcm); const raw = w.map((v) => (ters ? L / v : v)); const g = raw.reduce(gcd); const parts = raw.map((v) => v / g); const sum = parts.reduce((a, b) => a + b, 0); const unit = 66 / sum; const size = Math.min(34, 330 / Math.max(...parts)); const colors = ['blue', 'red', 'green'];
   return <>
     <Stage h={262} label={`Paylar ${parts.map((v) => say(nice(v * unit))).join(', ')}`}>
-      <T x={280} y={30} size={16} bold>66 ÷ {sum} blok = {say(nice(unit))} lira</T>
+      <T x={280} y={30} size={16} bold>66 ÷ {sum} blok {mark(unit)} lira</T>
       {parts.map((n, i) => <g key={i}><T x={44} y={84 + i * 66} dy=".35em" size={18} bold color={colors[i]}>{w[i]}</T>
         {range(0, n - 1).map((j) => <Tile key={j} x={78 + j * size} y={62 + i * 66} w={Math.max(3, size - 3)} h={44} rx={size > 14 ? 5 : 1} color={colors[i]} />)}
         <T x={86 + n * size} y={84 + i * 66} dy=".35em" size={17} bold anchor="start" color={colors[i]}>{say(nice(n * unit))}</T></g>)}
     </Stage>
     <Pills label="Orantı" value={ters} onChange={(v) => set({ ters: v })} options={[[false, 'Doğru'], [true, 'Ters']]} />
     <Tools>{[['p', p], ['q', q], ['r', r]].map(([key, v], i) => <Stepper key={key} label={`${i + 1}. sayı`} color={colors[i]} value={v} min={1} max={6} onChange={(n) => set({ [key]: n })} />)}</Tools>
-    <Live color="navy">{ters ? `Tersleri $\\dfrac{1}{${p}}, \\dfrac{1}{${q}}, \\dfrac{1}{${r}}$; bloklar $${parts.join(' : ')}$. Sayı · pay hep $${tex(nice(w[0] * parts[0] * unit))}$.` : `Bloklar $${parts.join(' : ')}$. Pay ÷ sayı hep $${tex(nice((parts[0] * unit) / w[0]))}$.`}</Live>
+    <Live color="navy">{ters ? `Tersleri $\\dfrac{1}{${p}}, \\dfrac{1}{${q}}, \\dfrac{1}{${r}}$; bloklar $${parts.join(' : ')}$. Sayı · pay hep ${about(w[0] * parts[0] * unit)}.` : `Bloklar $${parts.join(' : ')}$. Pay ÷ sayı hep ${about((parts[0] * unit) / w[0])}.`}</Live>
   </>;
 }
 
@@ -82,7 +82,7 @@ function Is({ s, set }) {
         <T x={x + 42} y={200} size={13}>{g + 1}. gün</T></g>; })}
     </Stage>
     <Tools><Stepper label="İşçi" color="blue" value={w} min={1} max={8} onChange={(v) => set({ w: v })} /><Stepper label="Saat" value={h} min={1} max={10} onChange={(v) => set({ h: v })} /><Stepper label="Gün" color="green" value={d} min={1} max={6} onChange={(v) => set({ d: v })} /></Tools>
-    <Live color={color}>{`Günde $${w} \\cdot ${h} = ${w * h}$ kare; ${d} günde ${total}. ${rest === 0 ? 'Duvar tam bitti.' : rest > 0 ? `120 için ${say(nice(WALL / (w * h)))} gün gerekir.` : 'Duvar bitti, fazlası boşa.'}`}</Live>
+    <Live color={color}>{`Günde $${w} \\cdot ${h} = ${w * h}$ kare; ${d} günde ${total}. ${rest === 0 ? 'Duvar tam bitti.' : rest > 0 ? `120 için ${about(WALL / (w * h))} gün gerekir.` : 'Duvar bitti, fazlası boşa.'}`}</Live>
   </>;
 }
 

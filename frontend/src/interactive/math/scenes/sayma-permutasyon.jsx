@@ -33,7 +33,7 @@ function Kutu({ s, set }) {
   const product = [0, 1, 2].map((p) => counts[step(p)]?.[0]);
   return <>
     <Stage h={306} label={`Rakamlar ${R.digits.join(', ')}; ${R.say}. ${order.map((p, i) => `${PLACE[p]}: ${counts[i].join(' ya da ')}`).join(', ')}`}>
-      {R.digits.map((d, i) => <Tile key={d} x={103 + i * 72} y={6} w={62} h={46} color={kural === 'sifir' ? (d ? 'slate' : 'bad') : d % 2 ? 'green' : 'slate'} label={d} size={20} rx={10} />)}
+      {R.digits.map((d, i) => <Tile key={d} x={103 + i * 72} y={6} w={62} h={46} color={{ sifir: d ? 'slate' : 'bad', tek: d % 2 ? 'green' : 'slate', cift: d % 2 ? 'slate' : 'green' }[kural]} label={d} size={20} rx={10} />)}
       <T x={280} y={82} size={15} bold color="bad">{`koşul: ${R.say}`}</T>
       {PLACE.map((name, p) => { const i = step(p); const on = i >= 0; const c = on ? counts[i] : null; const color = !on ? 'slate' : c.length > 1 ? 'bad' : 'blue'; return <g key={name} className="mx-tap" onClick={() => { if (!on) set({ order: [...order, p] }); }}>
         <rect x={14 + p * 182} y="100" width="168" height="124" rx="16" fill={soft(color, on ? 16 : 5)} stroke={tone(color)} strokeWidth="3" strokeDasharray={on ? undefined : '8 6'} />
@@ -41,7 +41,7 @@ function Kutu({ s, set }) {
         {on && <T x={98 + p * 182} y={215} size={12} bold color="slate">{`${i + 1}. sırada`}</T>}</g>; })}
       <Tile x={14} y={240} w={532} h={56} color={full ? (clean ? 'ok' : 'bad') : 'slate'} strong={full && clean} label={full ? (clean ? `${product.join(' · ')} = ${product.reduce((x, y) => x * y, 1)}` : 'çarpım yazılamaz') : 'üç kutuyu sırayla doldur'} size={19} rx={12} />
     </Stage>
-    <Pills label="Kural" value={kural} onChange={(v) => set({ kural: v, order: [] })} options={[['sifir', '0–4, yüzler 0 değil'], ['tek', '1–5, sayı tek']]} />
+    <Pills label="Kural" value={kural} onChange={(v) => set({ kural: v, order: [] })} options={[['sifir', '0–4, yüzler 0 değil'], ['tek', '1–5, sayı tek'], ['cift', '0–4, sayı çift']]} />
     <Tools><Act onClick={() => set({ order: [] })} disabled={!order.length}>Kutuları boşalt</Act></Tools>
     <Live color={vague >= 0 ? 'bad' : full ? 'ok' : 'blue'}>{vague >= 0 ? `Kutu “${PLACE[order[vague]]}”: seçenek ${counts[vague].join(' ya da ')}. Hangisi olduğu, önceki kutulara ne yazıldığına bağlı.` : full ? 'Her kutu tek sayı verdi, çarpılabilir.' : order.length ? `Dolan kutular: ${order.map((p) => PLACE[p]).join(', ')}.` : 'Önce hangi kutuyu doldurursun?'}</Live>
   </>;

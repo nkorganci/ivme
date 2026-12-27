@@ -1,6 +1,6 @@
 import { useMemo } from 'react';
 import { Act, Line, Live, Pills, Stage, Stepper, Switch, T, Tile, Tools, say, soft, tone } from '../kit.jsx';
-import { range, rat, tex } from '../make.js';
+import { about, range, rat, tex } from '../make.js';
 import { afterFive, cells, draw, heads, kart, six, toss } from '../topics/olasilik.js';
 
 const cut = (n, d) => { const r = rat(n, d); return r.d === d ? '' : ` = ${r.n}/${r.d}`; };
@@ -43,7 +43,7 @@ function Para({ s, set, go }) {
     </Stage>
     <Pills label="Atış" value={s.n} onChange={(v) => (go ? go({ ...s, n: v }, 1400) : set({ n: v }))} options={[[10, '10'], [100, '100'], [1000, '1000']]} />
     <Tools><Act main onClick={() => set({ tohum: (tohum % 400) + 1 })}>Yeni deneme</Act><Switch label="5 turadan sonrası" checked={iz === 1} onChange={(v) => set({ iz: v ? 1 : 0 })} /></Tools>
-    <Live color="blue">{iz === 1 && next.length ? `5 tura üst üste ${next.length} kez geldi; hemen ardından ${up} tura, ${next.length - up} yazı. Sıra yazıya geçmiyor.` : `Oran 0,5’ten ${say(Math.abs(h / n - 0.5), 3)} uzak.${n < 50 ? ' Az atışta bu fark büyük olabilir.' : ''}`}</Live>
+    <Live color="blue">{iz === 1 && next.length ? `5 tura üst üste ${next.length} kez geldi; hemen ardından ${up} tura, ${next.length - up} yazı. Sıra yazıya geçmiyor.` : `Oran 0,5’ten ${about(Math.abs(h / n - 0.5), 3)} uzak.${n < 50 ? ' Az atışta bu fark büyük olabilir.' : ''}`}</Live>
   </>;
 }
 

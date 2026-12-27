@@ -1,6 +1,6 @@
 import Plot from '../../kit/Plot.jsx';
 import { Act, Card, Line, Live, Pills, Range, Stage, Stepper, T, Tile, Tools, say, scaleOf, soft, tone, trace, useAnim } from '../kit.jsx';
-import { coef, ek, equals, poly, range, signed, tex } from '../make.js';
+import { about, coef, ek, equals, poly, range, roughly, signed, tex } from '../make.js';
 import { MIX, STEPS, TRAIL, WAVE, box, bumps, climb, far, path, spots, sure, turn, wave, winner } from '../topics/turev-uygulamalari.js';
 import { Kutular } from './limit.jsx';
 
@@ -44,7 +44,7 @@ function Iz({ s, set }) {
       { type: 'segment', from: [x - w, y - w * k], to: [x + w, y + w * k], color, width: 4 }, { type: 'point', x, y, color, r: 8 },
     ]} />
     <Range label="$x$" value={x} min={-2.4} max={4.4} step={0.2} onChange={(v) => set({ x: cut(v, 1), hi: Math.max(hi, cut(v, 1)) })} format={(v) => one(v, 1)} color="navy" />
-    <Live color={color}>{at ? `$f'(${tex(cut(x))}) = 0$: ${at}.` : `$f'(${tex(cut(x))}) = ${tex(cut(k))}$, ${k > 0 ? 'pozitif: $f$ **çıkıyor**' : 'negatif: $f$ **iniyor**'}. Alttaki teğetin eğimi bu sayı.`}</Live>
+    <Live color={color}>{at ? `$f'(${tex(cut(x))}) = 0$: ${at}.` : `$f'(${tex(cut(x))}) ${equals(k)}$, ${k > 0 ? 'pozitif: $f$ **çıkıyor**' : 'negatif: $f$ **iniyor**'}. Alttaki teğetin eğimi bu sayı.`}</Live>
   </>;
 }
 
@@ -61,7 +61,7 @@ function Kubik({ s, set }) {
     ]} />
     <Tools><Stepper label="$a$" value={Math.round(a)} min={-6} max={3} onChange={(v) => set({ a: v })} color="blue" /></Tools>
     <Range label="$b$" value={b} min={-9} max={15} onChange={(v) => set({ b: v })} format={(v) => one(v, 0)} color="blue" />
-    <Live color={color}>{`$f'(x) = ${poly([cut(b), cut(2 * a), 3])}$, $\\Delta = ${tex(cut(D, 0))}$. ${two ? `Kökler ${one(R[0])} ve ${one(R[1])}: $f$ bu aralıkta azalıyor.` : R.length ? `Tek kök ${one(R[0])}: parabol eksene değiyor, $f$ **daima artan**.` : 'Kök yok: $f$ **daima artan**.'}`}</Live>
+    <Live color={color}>{`$f'(x) = ${poly([cut(b), cut(2 * a), 3])}$, $\\Delta = ${tex(cut(D, 0))}$. ${two ? `Kökler ${roughly(R)}${one(R[0])} ve ${one(R[1])}: $f$ bu aralıkta azalıyor.` : R.length ? `Tek kök ${about(R[0])}: parabol eksene değiyor, $f$ **daima artan**.` : 'Kök yok: $f$ **daima artan**.'}`}</Live>
   </>;
 }
 
@@ -79,7 +79,7 @@ function Aralik({ s, set }) {
       {P.map((p, i) => <Card key={p.id} x={2 + 140 * i} y={3} w={134} h={66} title={`${PLACE[p.id]}, x = ${one(p.x, 1)}`} value={p.in ? one(p.y) : 'dışarıda'} color={p.in ? shade(p.id) : 'slate'} strong={p.in && (p.id === top || p.id === low)} dashed={!p.in} size={p.in ? 17 : 14} />)}
     </Stage>
     <Range label="sol uç" value={lo} min={-2.5} max={0} step={0.5} onChange={(v) => set({ lo: v })} format={(v) => one(v, 1)} color="navy" /><Range label="sağ uç" value={hi} min={0.5} max={2.5} step={0.5} onChange={(v) => set({ hi: v })} format={(v) => one(v, 1)} color="navy" />
-    <Live color="navy">{`En büyük değer ${top ? `**${PLACE[top]}** adayında: $${tex(cut(P.find((p) => p.id === top).y))}$` : 'iki adayda birden'}. En küçük değer ${low ? `**${PLACE[low]}** adayında: $${tex(cut(P.find((p) => p.id === low).y))}$` : 'iki adayda birden'}.`}</Live>
+    <Live color="navy">{`En büyük değer ${top ? `**${PLACE[top]}** adayında: ${about(P.find((p) => p.id === top).y)}` : 'iki adayda birden'}. En küçük değer ${low ? `**${PLACE[low]}** adayında: ${about(P.find((p) => p.id === low).y)}` : 'iki adayda birden'}.`}</Live>
   </>;
 }
 
@@ -93,7 +93,7 @@ function Bin({ L, x }) {
 function Kutu({ s, set }) {
   const { x, lo, hi } = s; const U = 16.4; const [ox, oy, W] = [14, 10, 12 * U]; const c = x * U; const L = 12 - 2 * x; const V = box(x); const slope = L * (12 - 6 * x); const best = Math.abs(x - 2) < 1e-9; const color = best ? 'green' : 'warn'; const w = 0.7;
   return <>
-    <Stage h={244} label={`Kesilen kare ${one(x)}, taban ${one(L)}’e ${one(L)}, hacim ${one(V)}`}>
+    <Stage h={244} label={`Kesilen kare ${one(x)}, kare tabanın kenarı ${one(L)}, hacim ${one(V)}`}>
       {[[c, 0, L * U, c], [c, W - c, L * U, c], [0, c, c, L * U], [W - c, c, c, L * U]].map(([dx, dy, a, b], i) => <rect key={i} x={ox + dx} y={oy + dy} width={a} height={b} fill={soft('warn', 34)} stroke={tone('warn')} strokeWidth="1.6" />)}
       <Tile x={ox + c} y={oy + c} w={L * U} h={L * U} rx={0} color="slate" size={16} label={L >= 5 ? `${one(L)} × ${one(L)}` : ''} />
       {[[0, 0], [W - c, 0], [0, W - c], [W - c, W - c]].map(([dx, dy], i) => <g key={i}><rect x={ox + dx} y={oy + dy} width={c} height={c} fill="var(--surface)" stroke={tone('bad')} strokeWidth="1.8" strokeDasharray="6 5" /></g>)}
@@ -270,7 +270,7 @@ function Paylas({ s, set }) {
     ]} />
     <Range label="$x$" value={x} min={1} max={11} onChange={(v) => set({ x: v })} format={(v) => one(v, 1)} color="blue" />
     <Pills label="çarpım" value={k} onChange={(v) => set({ k: v })} options={SHARE.map(([, , t], i) => [i, `$${t}$`])} />
-    <Live color={color}>{`$${name} = ${pow(x, m)} \\cdot ${pow(y, n)} = ${tex(cut(G(x)))}$. ${best ? `Parçaların hepsi ${one(top / m)}: çarpım **en büyük**.` : `Bir $x$ parçası ${one(x / m)}, bir $y$ parçası ${one(y / n)}: eşit değil, çarpım büyüyebilir.`}`}</Live>
+    <Live color={color}>{`$${name} = ${pow(x, m)} \\cdot ${pow(y, n)} = ${tex(cut(G(x)))}$. ${best ? `Parçaların hepsi ${one(top / m)}: çarpım **en büyük**.` : `Bir $x$ parçası ${about(x / m)}, bir $y$ parçası ${about(y / n)}: eşit değil, çarpım büyüyebilir.`}`}</Live>
   </>;
 }
 
@@ -285,7 +285,7 @@ function Takas({ s, set }) {
     ]} />
     <Kutular label={`Artan parça ${one(x)}, azalan parça ${one(36 / x)}, toplam ${one(COST(x))}`} items={[['artan: x', one(x), 'blue', best], ['azalan: 36 ÷ x', one(36 / x), 'warn', best], ['toplam', one(COST(x)), color, true]]} />
     <Range label="$x$" value={x} min={2} max={14} onChange={(v) => set({ x: v })} format={(v) => one(v, 1)} color="navy" />
-    <Live color={color}>{best ? 'İki eğri kesişti: iki parça da 6. Toplam **en küçük**, 12.' : `$x$’i 1 ${left ? 'büyüt' : 'küçült'}: mavi parça 1 ${left ? 'artar' : 'azalır'}, turuncu parça ${one(drop)} ${left ? 'azalır' : 'artar'}. Toplam **küçülür**.`}</Live>
+    <Live color={color}>{best ? 'İki eğri kesişti: iki parça da 6. Toplam **en küçük**, 12.' : `$x$’i 1 ${left ? 'büyüt' : 'küçült'}: mavi parça 1 ${left ? 'artar' : 'azalır'}, turuncu parça ${about(drop)} ${left ? 'azalır' : 'artar'}. Toplam **küçülür**.`}</Live>
   </>;
 }
 
@@ -312,7 +312,7 @@ function Cit({ s, set }) {
 function Ucgen({ s, set, go }) {
   const { x, katla } = s; const U = 26; const at = (i, j) => [118 + U * i, 168 - U * j]; const y = 6 - 0.75 * x; const k = 1 - 2 * katla; const best = Math.abs(x - 4) < 1e-6; const A = x * y; const color = best ? 'green' : 'warn'; const shape = (list, c, p) => <path d={`${trace(list.map((q) => at(...q)))}Z`} fill={tone(c)} fillOpacity={p} stroke={tone(c)} strokeWidth="2.4" strokeLinejoin="round" />;
   return <>
-    <Stage h={260} label={`Dik kenarları 8 ve 6 olan üçgenin içinde ${one(x)}’e ${one(y)} dikdörtgen: alanı ${one(A)}, artan üçgenlerin alanı ${one(24 - A)}`}>
+    <Stage h={260} label={`Dik kenarları 8 ve 6 olan üçgenin içinde eni ${one(x)}, boyu ${one(y)} olan dikdörtgen: alanı ${one(A)}, artan üçgenlerin alanı ${one(24 - A)}`}>
       <Line from={at(0, 6)} to={at(8, 0)} color="navy" width={3} dashed={katla > 0.5} /><Line from={at(0, 0)} to={at(8.3, 0)} color="ink" width={2} /><Line from={at(0, 0)} to={at(0, 6.3)} color="ink" width={2} />
       {shape([[0, 0], [x, 0], [x, y], [0, y]], 'blue', 0.24)}{shape([[0, y], [x, y], [0, y + (6 - y) * k]], 'warn', 0.5)}{shape([[x, 0], [x, y], [x + (8 - x) * k, 0]], 'red', 0.42)}
       <T x={at(x / 2, 0)[0]} y={at(0, 0)[1] + 22} size={14} bold color="blue" halo>{one(x)}</T><T x={at(0, 0)[0] - 9} y={at(0, y / 2)[1]} dy=".35em" size={14} bold color="blue" anchor="end" halo>{one(y)}</T>
@@ -339,7 +339,7 @@ function Egri({ s, set }) {
     ]} />
     <Range label="köşenin apsisi $x$" value={x} min={lo} max={hi} step={0.5} onChange={(v) => set({ x: v })} format={(v) => one(v, 1)} color="navy" />
     <Pills label="eğri" value={k} onChange={(v) => set({ k: v, x: 1 })} options={[[0, 'parabol'], [1, 'yarım çember']]} />
-    <Live color={color}>{best ? `Alan $2 \\cdot ${at} \\cdot ${one(y)} = ${max}$, **en büyük**. ${k ? 'Yarım çemberde $x = y$ iken oluyor.' : 'Parabolde yükseklik, tepenin (27) üçte ikisi.'}` : `Taban ${one(2 * x)}, yükseklik ${one(y)}. ${x < at ? 'Köşeyi dışarı çek: genişleme, alçalmadan daha çok kazandırıyor.' : 'Köşe fazla dışarıda: yükseklik hızla düşüyor.'}`}</Live>
+    <Live color={color}>{best ? `Alan $2 \\cdot ${at} \\cdot ${one(y)} = ${max}$, **en büyük**. ${k ? 'Yarım çemberde $x = y$ iken oluyor.' : 'Parabolde yükseklik, tepenin (27) üçte ikisi.'}` : `Taban ${one(2 * x)}, yükseklik ${about(y)}. ${x < at ? 'Köşeyi dışarı çek: genişleme, alçalmadan daha çok kazandırıyor.' : 'Köşe fazla dışarıda: yükseklik hızla düşüyor.'}`}</Live>
   </>;
 }
 
@@ -432,7 +432,7 @@ function Plaj({ s, set }) {
     </Stage>
     <Stage h={62} label={`Kürek ${one(r)} saat, yürüyüş ${one(w)} saat`}><Tile x={8} y={8} w={r * K} h={44} rx={6} color="blue" size={15} label={`${one(r)} sa`} /><Tile x={8 + r * K} y={8} w={w * K} h={44} rx={6} color="warn" size={15} label={w > 0.35 ? `${one(w)} sa` : ''} /><Line from={[8 + 2.25 * K, 2]} to={[8 + 2.25 * K, 60]} color="green" width={3} dashed /></Stage>
     <Range label="çıkış noktası $x$ (km)" value={x} min={0} max={9} onChange={(v) => set({ x: v })} format={(v) => one(v, 1)} color="navy" />
-    <Live color={color}>{best ? `Toplam **${one(T0)} saat**, en kısa süre. Burada $\\dfrac{x}{\\text{kürek yolu}} = \\dfrac{4}{5}$: tam iki hızın oranı.` : `Kürek ${one(r)}, yürüyüş ${one(w)}: toplam **${one(T0)} saat**. ${x < 4 ? 'Biraz ileri çık: kürek az uzar, yürüyüş daha çok kısalır.' : 'Kürek gereksiz uzadı; daha erken karaya çık.'}`}</Live>
+    <Live color={color}>{best ? `Toplam **${one(T0)} saat**, en kısa süre. Burada $\\dfrac{x}{\\text{kürek yolu}} = \\dfrac{4}{5}$: tam iki hızın oranı.` : `Kürek ${about(r)}, yürüyüş ${about(w)}: toplam ${roughly([T0])}**${one(T0)} saat**. ${x < 4 ? 'Biraz ileri çık: kürek az uzar, yürüyüş daha çok kısalır.' : 'Kürek gereksiz uzadı; daha erken karaya çık.'}`}</Live>
   </>;
 }
 

@@ -46,7 +46,7 @@ function Ucu({ s, set }) {
     </Stage>
     <Pills label="Grafik" value={tip} onChange={(v) => set({ tip: v })} options={[['sutun', 'Sütun'], ['cizgi', 'Çizgi'], ['daire', 'Daire']]} />
     <Range label="4. ay satışı" color="magenta" value={Math.round(d)} min={0} max={60} step={5} onChange={(v) => set({ d: v })} />
-    <Live color="magenta">{tip === 'sutun' ? `Karşılaştırma: en uzun sütun ${list.indexOf(best) + 1}. ay, ${say(Math.round(best))} kitap.` : tip === 'cizgi' ? `Değişim: 2. ayda 10 arttı, 3. ayda 5 azaldı, 4. ayda ${d >= 15 ? `${Math.round(d - 15)} arttı` : `${Math.round(15 - d)} azaldı`}.` : `Pay: toplam ${Math.round(total)}, 4. ay $360 \\cdot \\dfrac{${Math.round(d)}}{${Math.round(total)}} ${Number.isInteger((360 * d) / total) ? '=' : '\\approx'} ${Math.round((360 * d) / total)}$ derece.`}</Live>
+    <Live color="magenta">{tip === 'sutun' ? `Karşılaştırma: en uzun sütun ${list.indexOf(best) + 1}. ay, ${say(Math.round(best))} kitap.` : tip === 'cizgi' ? `Değişim: 2. ayda 10 arttı, 3. ayda 5 azaldı, 4. ayda ${Math.round(d) === 15 ? 'değişmedi' : d > 15 ? `${Math.round(d - 15)} arttı` : `${Math.round(15 - d)} azaldı`}.` : `Pay: toplam ${Math.round(total)}, 4. ay $360 \\cdot \\dfrac{${Math.round(d)}}{${Math.round(total)}} ${Number.isInteger((360 * d) / total) ? '=' : '\\approx'} ${Math.round((360 * d) / total)}$ derece.`}</Live>
   </>;
 }
 

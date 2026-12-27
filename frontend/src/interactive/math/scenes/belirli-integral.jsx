@@ -1,6 +1,6 @@
 import Plot from '../../kit/Plot.jsx';
 import { Arrow, Axis, Card, Dot, Line, Live, Pills, Range, Stage, Stepper, Switch, T, Tile, Tools, say, scaleOf, soft, tone, trace, useAnim } from '../kit.jsx';
-import { equals, rat, signed, tex } from '../make.js';
+import { about, eq, equals, rat, roughly, signed, tex } from '../make.js';
 import { Kutular } from './limit.jsx';
 import { DIP, MARKS, PART, RAMP, SHAPE, STEPS, areas, matched, ride, sides, strips, total } from '../topics/belirli-integral.js';
 
@@ -23,7 +23,7 @@ function Serit({ s, set }) {
       <Card x={4} y={2} w={178} h={64} title="sol uçlarla" value={one(L)} color="blue" strong={left} size={18} /><Card x={191} y={2} w={178} h={64} title="sağ uçlarla" value={one(R)} color="warn" strong={!left} size={18} /><Card x={378} y={2} w={178} h={64} title="fark" value={one(R - L)} color="slate" size={18} />
     </Stage>
     <Range label="parça sayısı" value={n} min={1} max={30} onChange={(v) => set({ n: v })} color={color} /><Pills label="boyu al" value={uc} onChange={(v) => set({ uc: v })} options={[['sol', 'sol uçtan'], ['sag', 'sağ uçtan']]} />
-    <Live color={color}>{`${n} parça, her birinin tabanı $${tex(rat(3, n))}$ sn. Dikdörtgenlerin toplamı ${one(S)} m; ${left ? 'eğrinin altında boşluk kalıyor, yol bundan **çok**.' : 'eğrinin üstüne taşıyor, yol bundan **az**.'}`}</Live>
+    <Live color={color}>{`${n} parça, her birinin tabanı $${tex(rat(3, n))}$ sn. Dikdörtgenlerin toplamı ${about(S)} m; ${left ? 'eğrinin altında boşluk kalıyor, yol bundan **çok**.' : 'eğrinin üstüne taşıyor, yol bundan **az**.'}`}</Live>
   </>;
 }
 
@@ -97,7 +97,7 @@ function Esnet({ s, set }) {
     </Stage>
     <Tools><Stepper label="$x$ başı" value={near[0]} min={0} max={near[1] - 1} onChange={(v) => set({ lo: v })} color="blue" /><Stepper label="$x$ sonu" value={near[1]} min={near[0] + 1} max={4} onChange={(v) => set({ hi: v })} color="blue" /></Tools>
     <Tools><Stepper label="$u$ başı" value={near[2]} min={0} max={near[3] - 1} onChange={(v) => set({ p: v })} color="warn" /><Stepper label="$u$ sonu" value={near[3]} min={near[2] + 1} max={8} onChange={(v) => set({ q: v })} color="warn" /></Tools>
-    <Live color={ok ? 'green' : 'bad'}>{ok ? `Şeritlerin boyları bire bir aynı, tabanlar 2 kat. $\\int_{${near[0]}}^{${near[1]}} f(2x)\\,dx = \\dfrac{1}{2}\\int_{${near[2]}}^{${near[3]}} f(u)\\,du = ${tex(cut(top, 1))}$.` : `Boylar tutmuyor. Başta: mavi ${one(f(2 * lo), 1)}, turuncu ${one(f(p), 1)}. Sonda: mavi ${one(f(2 * hi), 1)}, turuncu ${one(f(q), 1)}.`}</Live>
+    <Live color={ok ? 'green' : 'bad'}>{ok ? `Şeritlerin boyları bire bir aynı, tabanlar 2 kat. $\\int_{${near[0]}}^{${near[1]}} f(2x)\\,dx = \\dfrac{1}{2}\\int_{${near[2]}}^{${near[3]}} f(u)\\,du = ${tex(cut(top, 1))}$.` : `Boylar tutmuyor${roughly([2 * lo, p, 2 * hi, q].map(f), 1) && ' (sayılar yaklaşık)'}. Başta: mavi ${one(f(2 * lo), 1)}, turuncu ${one(f(p), 1)}. Sonda: mavi ${one(f(2 * hi), 1)}, turuncu ${one(f(q), 1)}.`}</Live>
   </>;
 }
 
@@ -116,7 +116,7 @@ function AltUst({ s, set }) {
     ]} />
     <Kutular label={`Alt toplam ${one(sum('alt'))}, orta noktalarla ${one(sum('orta'))}, üst toplam ${one(sum('ust'))}`} items={[['alt toplam', one(sum('alt')), 'blue', m === 'alt'], ['orta noktalarla', one(sum('orta')), 'green', m === 'orta'], ['üst toplam', one(sum('ust')), 'warn', m === 'ust']]} />
     <Pills label="boy" value={m} onChange={(v) => set({ m: v })} options={[['alt', 'en alçak'], ['orta', 'orta nokta'], ['ust', 'en yüksek']]} /><Pills label="parça sayısı" value={n} onChange={(v) => set({ n: v })} options={[[2, '2'], [4, '4'], [8, '8']]} />
-    <Live color={color}>{`${n} parça, her taban ${one(w)}. ${{ alt: 'Her parçada eğrinin **en alçak** yeri boy oldu: dikdörtgenler eğrinin altında.', orta: 'Boylar parçaların tam ortasından: bir yanı taşıyor, öbür yanı boş kalıyor.', ust: 'Her parçada eğrinin **en yüksek** yeri boy oldu: dikdörtgenler eğriyi aşıyor.' }[m]} Gerçek alan 9,33.`}</Live>
+    <Live color={color}>{`${n} parça, her taban ${one(w)}. ${{ alt: 'Her parçada eğrinin **en alçak** yeri boy oldu: dikdörtgenler eğrinin altında.', orta: 'Boylar parçaların tam ortasından: bir yanı taşıyor, öbür yanı boş kalıyor.', ust: 'Her parçada eğrinin **en yüksek** yeri boy oldu: dikdörtgenler eğriyi aşıyor.' }[m]} Gerçek alan $\\dfrac{28}{3}$.`}</Live>
   </>;
 }
 
@@ -137,7 +137,7 @@ function Arada({ s, set }) {
       <Dot x={m(v)} y={57} r={11} color="navy" /><T x={m(v)} y={30} size={17} bold color="navy">{one(v, 1)}</T>
     </Stage>
     <Range label="eğriyi bük" value={b} min={-8} max={8} step={1} onChange={(x) => set({ b: x })} format={(x) => (Math.abs(x) < 0.5 ? 'düz' : x > 0 ? 'aşağı sarkık' : 'yukarı şişkin')} color="navy" />
-    <Live color="green">{`Bilinen noktalar aynı, eğri değişti: alan ${one(v, 1)}. Artan bir eğri mavi basamaktan alçağa, turuncu çatıdan yükseğe çıkamaz: alan hep **${FLOOR} ile ${ROOF} arasında**.`}</Live>
+    <Live color="green">{`Bilinen noktalar aynı, eğri değişti: alan ${about(v, 1)}. Artan bir eğri mavi basamaktan alçağa, turuncu çatıdan yükseğe çıkamaz: alan hep **${FLOOR} ile ${ROOF} arasında**.`}</Live>
   </>;
 }
 
@@ -172,7 +172,7 @@ function Yuruyus({ s, set }) {
     </Stage>
     <Kutular label={`Çıkış ${one(add(legs.map(({ d }) => Math.max(0, d))), 1)}, iniş ${one(add(legs.map(({ d }) => Math.max(0, -d))), 1)}, ${m ? 'toplam yol' : 'fark'} ${one(v, 1)}`} items={[['çıkış', one(add(legs.map(({ d }) => Math.max(0, d))), 1), 'green', false], ['iniş', one(add(legs.map(({ d }) => Math.max(0, -d))), 1), 'red', false], [m ? 'çıkış + iniş' : 'çıkış − iniş', one(v, 1), 'navy', true]]} />
     <Pills label="integral" value={m} onChange={(k) => set({ m: k })} options={[[0, "$\\int f'(x)\\,dx$"], [1, "$\\int |f'(x)|\\,dx$"]]} /><Range label="$x$" value={x} min={0} max={7} step={0.5} onChange={(k) => set({ x: k })} format={(k) => one(k, 1)} color="navy" />
-    <Live color={m ? 'warn' : 'navy'}>{m ? `$\\int_0^{${tex(cut(x, 1))}} |f'(x)|\\,dx = ${tex(cut(all, 1))}$: inişler de **artı** yazıldı, bütün yol toplandı.` : `$\\int_0^{${tex(cut(x, 1))}} f'(x)\\,dx = f(${tex(cut(x, 1))}) - f(0) = ${tex(cut(y, 1))} - 1 = ${tex(cut(net, 1))}$.`}</Live>
+    <Live color={m ? 'warn' : 'navy'}>{m ? `$\\int_0^{${tex(cut(x, 1))}} |f'(x)|\\,dx ${equals(all, 1)}$: inişler de **artı** yazıldı, bütün yol toplandı.` : `$\\int_0^{${tex(cut(x, 1))}} f'(x)\\,dx = f(${tex(cut(x, 1))}) - f(0) ${equals(y, 1)} - 1 = ${tex(cut(net, 1))}$.`}</Live>
   </>;
 }
 
@@ -191,7 +191,7 @@ function Selale({ s, set }) {
     ]} />
     <Kutular label={`Başlangıç ${say(B)}, değişim ${one(net, 1)}, varılan ${one(b + net, 1)}`} items={[['başta: f(0)', say(B), 'slate', false], ['değişim: ∫ f′ dx', one(net, 1), color, true], [`f(${one(x, 1)})`, one(b + net, 1), 'navy', true]]} />
     <Range label="$x$" value={x} min={0} max={9} step={0.5} onChange={(v) => set({ x: v })} format={(v) => one(v, 1)} color="navy" /><Range label="$f(0)$" value={b} min={-3} max={4} step={1} onChange={(v) => set({ b: v })} format={(v) => one(v, 1)} color="slate" />
-    <Live color="navy">{`$f(${tex(cut(x, 1))}) = f(0) + \\int_0^{${tex(cut(x, 1))}} f'(x)\\,dx = ${tex(B)} ${signed(cut(net, 1))} = ${tex(cut(b + net, 1))}$. Üstteki alan ekler, alttaki alan **eksiltir**.`}</Live>
+    <Live color="navy">{`$f(${tex(cut(x, 1))}) = f(0) + \\int_0^{${tex(cut(x, 1))}} f'(x)\\,dx ${eq([net], 1)} ${tex(B)} ${signed(cut(net, 1))} = ${tex(cut(b + net, 1))}$. Üstteki alan ekler, alttaki alan **eksiltir**.`}</Live>
   </>;
 }
 
@@ -232,7 +232,7 @@ function Cerceve({ s, set }) {
     ]} />
     <Kutular label={`Altta ${one(under)}, solda ${one(left)}, toplam ${one(b * y - 2)}`} items={[['altta: ∫ f dx', one(under), 'warn', false], [m ? 'solda: ∫ f⁻¹ dx' : 'solda: ∫ x·f′ dx', one(left), 'blue', true], ['büyük − küçük', one(b * y - 2), 'navy', true]]} />
     <Pills label="soldaki parça" value={m} onChange={(v) => set({ m: v })} options={[[0, "$\\int x \\cdot f'(x)\\,dx$"], [1, '$\\int f^{-1}(x)\\,dx$']]} /><Range label="$b$" value={b} min={1} max={6} step={0.5} onChange={(v) => set({ b: v })} format={(v) => one(v, 1)} color="navy" />
-    <Live color="navy">{b < 1.05 ? 'İki dikdörtgen aynı: arada alan yok. $b$’yi büyüt.' : `Büyük dikdörtgen $b \\cdot f(b) = ${tex(cut(b * y))}$, küçük $a \\cdot f(a) = 2$. Aradaki $${tex(cut(b * y - 2))}$: altta ${one(under)}, solda ${one(left)}. ${m ? '$\\int_a^b f(x)\\,dx + \\int_{f(a)}^{f(b)} f^{-1}(x)\\,dx = b \\cdot f(b) - a \\cdot f(a)$.' : "$\\int_a^b (f(x) + x \\cdot f'(x))\\,dx = b \\cdot f(b) - a \\cdot f(a)$."}`}</Live>
+    <Live color="navy">{b < 1.05 ? 'İki dikdörtgen aynı: arada alan yok. $b$’yi büyüt.' : `Büyük dikdörtgen $b \\cdot f(b) ${equals(b * y)}$, küçük $a \\cdot f(a) = 2$. Aradaki ${about(b * y - 2)}: altta ${about(under)}, solda ${about(left)}. ${m ? '$\\int_a^b f(x)\\,dx + \\int_{f(a)}^{f(b)} f^{-1}(x)\\,dx = b \\cdot f(b) - a \\cdot f(a)$.' : "$\\int_a^b (f(x) + x \\cdot f'(x))\\,dx = b \\cdot f(b) - a \\cdot f(a)$."}`}</Live>
   </>;
 }
 
@@ -343,7 +343,7 @@ function Seviye({ s, set }) {
     ]} />
     <Kutular label={`Dikdörtgen ${one(4 * c)}, üstte ${one(above)}, altta ${one(below)}, integral 12`} items={[['4 · c', one(4 * c), 'slate', false], ['üstte', one(above), 'green', false], ['altta', one(below), 'red', false], ['∫ f dx', '12', 'navy', true]]} />
     <Range label="$c$" value={c} min={0} max={7} step={0.5} onChange={(v) => set({ c: v })} format={(v) => one(v, 1)} color="warn" />
-    <Live color={Math.abs(c - 3) < 0.05 ? 'green' : 'navy'}>{`$${tex(cut(4 * c))} + ${tex(cut(above))} - ${tex(cut(below))} = 12$. ${Math.abs(c - 3) < 0.05 ? 'Üst ile alt **eşit**: dikdörtgen eğrinin altındaki alanın aynısı.' : 'Doğru nereye konursa konsun sonuç 12: üstteki eklenir, alttaki çıkar.'}`}</Live>
+    <Live color={Math.abs(c - 3) < 0.05 ? 'green' : 'navy'}>{`$${tex(cut(4 * c))} + ${tex(cut(above))} - ${tex(cut(below))} = 12$${roughly([above]) && ' (parçalar yuvarlandı)'}. ${Math.abs(c - 3) < 0.05 ? 'Üst ile alt **eşit**: dikdörtgen eğrinin altındaki alanın aynısı.' : 'Doğru nereye konursa konsun sonuç 12: üstteki eklenir, alttaki çıkar.'}`}</Live>
   </>;
 }
 
@@ -442,22 +442,23 @@ function Donustur({ s, set }) {
     <Plot x={[-0.25, 5.75]} y={[0, 3]} height={200} xTickStep={1} yTickStep={1} xLabel="u" yLabel="y" ariaLabel={`y = u bölü 2 doğrusu; 1 ile ${one(u)} arası alan ${one(v)}`} items={[{ type: 'area', f: (t) => t / 2, from: 1, to: u, color: tone('purple'), opacity: 0.4 }, { type: 'fn', f: (t) => t / 2, domain: [0, 5.6], color: tone('purple'), width: 4.4 }, { type: 'vline', x: 1, color: tone('slate'), width: 2 }, { type: 'vline', x: u, color: tone('purple'), width: 2.4 }]} />
     <Kutular label={`Üstteki alan ${one(v)}, u = ${one(u)}, alttaki alan ${one(v)}`} items={[['üstteki alan', one(v), 'blue', true], ['u = x² + 1', `1 → ${one(u)}`, 'slate', false], ['alttaki alan', one(v), 'purple', true]]} />
     <Range label="$x$" value={x} min={0} max={2} step={0.25} onChange={(t) => set({ x: t })} format={(t) => one(t)} color="blue" />
-    <Live color="purple">{`$\\int_0^{${tex(cut(x))}} x(x^2 + 1)\\,dx = \\int_1^{${tex(cut(u))}} \\dfrac{u}{2}\\,du = ${tex(cut(v))}$. Eğri başka, sınırlar başka, alan **aynı**. Alttaki bölge düz kenarlı bir yamuk.`}</Live>
+    <Live color="purple">{`$\\int_0^{${tex(cut(x))}} x(x^2 + 1)\\,dx = \\int_1^{${tex(cut(u, 4))}} \\dfrac{u}{2}\\,du ${equals(v)}$. Eğri başka, sınırlar başka, alan **aynı**. Alttaki bölge düz kenarlı bir yamuk.`}</Live>
   </>;
 }
 
 const COINS = [['içi', '1/(√x + 1)', '1/(u + 1)', 'içi'], ['taban', 'dx', '2u du', '$dx$'], ['alt sınır', '4', '2', 'alt sınırı'], ['üst sınır', '9', '3', 'üst sınırı']];
 const PLACE = [[4, 190], [200, 116], [322, 116], [444, 112]];
+const TRUE_AREA = '≈ 1,42';
 /** u = √x: dört kalem de çevrilmeden yeni integral bitmez; sınırı unutan bambaşka bir alan bulur. */
 function Bilet({ s, set }) {
-  const keys = ['a', 'b', 'c', 'd']; const on = keys.map((k) => !!s[k]); const n = on.filter(Boolean).length; const only = on[0] && on[1] && !on[2] && !on[3]; const color = n === 4 ? 'purple' : n ? 'bad' : 'blue'; const value = n === 4 || n === 0 ? '1,42' : only ? '8,61' : 'yok';
+  const keys = ['a', 'b', 'c', 'd']; const on = keys.map((k) => !!s[k]); const n = on.filter(Boolean).length; const only = on[0] && on[1] && !on[2] && !on[3]; const color = n === 4 ? 'purple' : n ? 'bad' : 'blue'; const value = n === 4 || n === 0 ? TRUE_AREA : only ? '≈ 8,61' : 'yok';
   return <>
     <Stage h={104} label={`Kalemler: ${COINS.map((r, i) => r[on[i] ? 2 : 1]).join(', ')}`}>
       {COINS.map((r, i) => <g key={r[0]}><Tile x={PLACE[i][0]} y={6} w={PLACE[i][1]} h={92} rx={14} color={on[i] ? 'purple' : 'blue'} strong={on[i]} /><T x={PLACE[i][0] + PLACE[i][1] / 2} y={28} dy=".35em" size={13} color={on[i] ? 'surface' : 'blue'}>{r[0]}</T><T x={PLACE[i][0] + PLACE[i][1] / 2} y={66} dy=".35em" size={17} bold color={on[i] ? 'surface' : 'blue'}>{r[on[i] ? 2 : 1]}</T></g>)}
     </Stage>
-    <Kutular label={`Çevrilen kalem ${n}, çıkan değer ${value}`} items={[['çevrilen kalem', `${n} / 4`, color, false], ['çıkan değer', value, value === '1,42' ? 'green' : 'bad', true], ['gerçek değer', '1,42', 'green', false]]} />
+    <Kutular label={`Çevrilen kalem ${n}, çıkan değer ${value}`} items={[['çevrilen kalem', `${n} / 4`, color, false], ['çıkan değer', value, value === TRUE_AREA ? 'green' : 'bad', true], ['gerçek değer', TRUE_AREA, 'green', false]]} />
     <Tools>{keys.map((k, i) => <Switch key={k} label={`${COINS[i][3]} çevir`} checked={on[i]} onChange={(v) => set({ [k]: v ? 1 : 0 })} />)}</Tools>
-    <Live color={color}>{n === 4 ? '$\\int_4^9 \\dfrac{1}{\\sqrt{x} + 1}\\,dx = \\int_2^3 \\dfrac{2u}{u + 1}\\,du$. Dört kalem de $u$ cinsinden; $x$’e dönmeye gerek yok.' : n === 0 ? '$\\int_4^9 \\dfrac{1}{\\sqrt{x} + 1}\\,dx$ için $u = \\sqrt{x}$ dedin. Çevrilecek **dört** kalem var.' : only ? 'İçerisi $u$ oldu, sınırlar $x$’in sayıları kaldı: değer 8,61 çıktı. **Başka bir alan** bu.' : `${4 - n} kalem daha $x$ cinsinden: yarısı eski, yarısı yeni birimle hesap yapılmaz.`}</Live>
+    <Live color={color}>{n === 4 ? '$\\int_4^9 \\dfrac{1}{\\sqrt{x} + 1}\\,dx = \\int_2^3 \\dfrac{2u}{u + 1}\\,du$. Dört kalem de $u$ cinsinden; $x$’e dönmeye gerek yok.' : n === 0 ? '$\\int_4^9 \\dfrac{1}{\\sqrt{x} + 1}\\,dx$ için $u = \\sqrt{x}$ dedin. Çevrilecek **dört** kalem var.' : only ? 'İçerisi $u$ oldu, sınırlar $x$’in sayıları kaldı: değer yaklaşık 8,61 çıktı. **Başka bir alan** bu.' : `${4 - n} kalem daha $x$ cinsinden: yarısı eski, yarısı yeni birimle hesap yapılmaz.`}</Live>
   </>;
 }
 

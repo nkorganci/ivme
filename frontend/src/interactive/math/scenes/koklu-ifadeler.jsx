@@ -1,5 +1,5 @@
 import { Act, Line, Live, Pills, Range, Span, Stage, Stepper, T, Tile, Tools, soft, tone } from '../kit.jsx';
-import { range, say, tex } from '../make.js';
+import { about, range, say, tex } from '../make.js';
 
 const nice = (v) => Number(v.toFixed(2));
 const whole = (n) => Number.isInteger(Math.sqrt(n));
@@ -59,7 +59,7 @@ function Yol({ s, set }) {
       <rect x={34} y={278} width={h * u} height="24" fill={tone('green')} /><T x={44 + h * u} y={290} dy=".35em" size={15} anchor="start" bold color="green">{say(nice(h))}</T>
     </Stage>
     <Tools><Stepper label="$a$" color="blue" value={a} min={0} max={25} onChange={(v) => set({ a: v })} /><Stepper label="$b$" color="red" value={b} min={0} max={25} onChange={(v) => set({ b: v })} /></Tools>
-    <Live color={same ? 'green' : 'navy'}>{same ? `Köşe kalmadı: iki yol da ${say(nice(h))}. Eşitlik yalnız biri 0 iken olur.` : `$\\sqrt{${a}} + \\sqrt{${b}} ${whole(a) && whole(b) ? '=' : '\\approx'} ${tex(nice(sum))}$ ama $\\sqrt{${a} + ${b}} ${whole(a + b) ? '=' : '\\approx'} ${tex(nice(h))}$.`}</Live>
+    <Live color={same ? 'green' : 'navy'}>{same ? `Köşe kalmadı: iki yol da ${about(h)}. Eşitlik yalnız biri 0 iken olur.` : `$\\sqrt{${a}} + \\sqrt{${b}} ${whole(a) && whole(b) ? '=' : '\\approx'} ${tex(nice(sum))}$ ama $\\sqrt{${a} + ${b}} ${whole(a + b) ? '=' : '\\approx'} ${tex(nice(h))}$.`}</Live>
   </>;
 }
 

@@ -5,10 +5,11 @@ export const perm = (n, r) => range(0, r - 1).reduce((p, i) => p * (n - i), 1);
 /** Bir listenin bütün sıralanışları (sözlük sırasıyla). */
 export const perms = (list) => (list.length < 2 ? [list] : list.flatMap((x, i) => perms([...list.slice(0, i), ...list.slice(i + 1)]).map((p) => [x, ...p])));
 
-/** Kutu sahnesinin iki kuralı: pos 0 yüzler, 1 onlar, 2 birler. */
+/** Kutu sahnesinin kuralları: pos 0 yüzler, 1 onlar, 2 birler. */
 export const RULES = {
   sifir: { digits: [0, 1, 2, 3, 4], ok: (pos, d) => pos !== 0 || d !== 0, say: 'yüzler 0 olamaz', busy: 0 },
   tek: { digits: [1, 2, 3, 4, 5], ok: (pos, d) => pos !== 2 || d % 2 === 1, say: 'sayı tek olacak', busy: 2 },
+  cift: { digits: [0, 1, 2, 3, 4], ok: (pos, d) => (pos !== 0 || d !== 0) && (pos !== 2 || d % 2 === 0), say: 'yüzler 0 olamaz, sayı çift olacak', busy: 2 },
 };
 /** Kutular verilen sırayla dolarken her adımda olabilen seçenek sayıları ve toplam sayı adedi (gerçekten sayarak). */
 export function fill({ kural, order }) {
@@ -110,7 +111,7 @@ export default {
         { say: 'Birlerden başlarsak yüzlere 2 seçenek mi, 3 seçenek mi kalır? 0’ın kullanılıp kullanılmadığına bağlı. Çarpım yazılamaz.', set: { order: [2, 1, 0] } },
         { say: 'Yüzlerden başla: 4. Onlarda 0 artık serbest: 4. Birlerde 3. $4 \\cdot 4 \\cdot 3 = 48$.', set: { order: [0, 1, 2] } },
         { say: 'Rakamlar 1’den 5’e, sayı tek olsun: önce birler (1, 3, 5), sonra 4 ve 3. $3 \\cdot 4 \\cdot 3 = 36$.', set: { kural: 'tek', order: [2, 0, 1] } },
-        { say: 'İki kutuda birden koşul varsa (0 var **ve** sayı çift) durumlara ayır: birler 0 iken, birler 0 değilken. Sonra topla.', set: {} },
+        { say: 'İki kutuda birden koşul varsa (0 var **ve** sayı çift) nereden başlarsan başla bir kutu belirsiz kalır. Durumlara ayır: birler 0 iken, birler 0 değilken. Sonra topla.', set: { kural: 'cift', order: [0, 2, 1] } },
       ],
       rule: '1. Kutuları çiz.\n2. Koşulu olan kutudan başla.\n3. Rakamlar farklıysa her kutuda bir seçenek azalır.\n4. Koşul iki kutuyu birden etkiliyorsa durumlara ayır, topla.',
       hook: { icon: '📦', cue: 'Basamak sorusunda hangi kutudan başlanır?', line: 'Nazlı kutu önce dolar.', means: 'Koşulu olan kutu sona kalırsa seçeneği öncekilere göre değişir, çarpım yazılamaz. Önce dolarsa sonrakilerde yalnız kalanlar sayılır.' },

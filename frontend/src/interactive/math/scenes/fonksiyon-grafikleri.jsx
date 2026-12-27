@@ -1,5 +1,6 @@
 import Plot from '../../kit/Plot.jsx';
 import { Live, Pills, Range, Stage, Stepper, T, Tools, say, soft, tone } from '../kit.jsx';
+import { equals } from '../make.js';
 import { CURVES, LINES, SF, SG, SIGNS, ZIG, cuts, height, place, touch, valueAt } from '../topics/fonksiyon-grafikleri.js';
 
 const one = (v) => Number(v.toFixed(2));
@@ -103,7 +104,7 @@ function Yaris({ s, set, go }) {
     ]} />
     <Pills label="Çizgi" value={mod} onChange={(m) => go({ ...s, mod: m })} options={[['dikey', 'dikey: aynı $x$'], ['yatay', 'yatay: aynı $y$']]} />
     {up ? <Range label="$x$" value={a} min={0.5} max={3.5} step={0.5} onChange={(n) => set({ a: n })} format={(n) => say(one(n))} /> : <Range label="$y$" value={k} min={2.5} max={4} step={0.5} onChange={(n) => set({ k: n })} format={(n) => say(one(n))} />}
-    <Live color="navy">{up ? `$x = ${num(a)}$’de aşağıdan yukarı: $${chain}$.` : `Yükseklik ${say(one(k))}: soldan sağa ${list.map((it) => `$${it.id}$ ($x = ${num(it.w)}$)`).join(', ')}.`}</Live>
+    <Live color="navy">{up ? `$x = ${num(a)}$ iken aşağıdan yukarı: $${chain}$.` : `Yükseklik ${say(one(k))}: soldan sağa ${list.map((it) => `$${it.id}$ ($x ${equals(it.w)}$)`).join(', ')}.`}</Live>
   </>;
 }
 

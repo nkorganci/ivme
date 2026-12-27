@@ -66,11 +66,18 @@ export function tex(v, digits = 4) {
   const text = Number.isInteger(v) ? String(v) : String(Number(v.toFixed(digits)));
   return text.replace('.', '{,}');
 }
+const near = (v, digits) => Number((v + Math.sign(v) * 1e-9).toFixed(digits)) || 0;
+const rounds = (values, digits) => values.some((v) => Math.abs(v - near(v, digits)) >= 1e-6);
+/** Sayılar bu kadar basamakla tam yazılıyorsa "=", biri bile yuvarlanıyorsa "\approx" (KaTeX için). */
+export const eq = (values, digits = 2) => (rounds(values, digits) ? '\\approx' : '=');
 /** Sonucun işaretiyle yazımı: tam değer "= 2{,}5", yuvarlanan değer "\approx 2{,}67" (KaTeX için). */
-export function equals(v, digits = 2) {
-  const shown = Number((v + Math.sign(v) * 1e-9).toFixed(digits)) || 0;
-  return `${Math.abs(v - shown) < 1e-6 ? '=' : '\\approx'} ${tex(shown, digits)}`;
-}
+export const equals = (v, digits = 2) => `${eq([v], digits)} ${tex(near(v, digits), digits)}`;
+/** Cümlede sayılardan önce: biri bile yuvarlanıyorsa "yaklaşık ", hepsi tamsa boş. */
+export const roughly = (values, digits = 2) => (rounds(values, digits) ? 'yaklaşık ' : '');
+/** Cümlede sonuç: tam değer "2,5", yuvarlanan değer "yaklaşık 2,67". */
+export const about = (v, digits = 2) => `${roughly([v], digits)}${say(near(v, digits), digits)}`;
+/** Şekil üstünde sonuç: tam değer "= 2,5", yuvarlanan değer "≈ 2,67". */
+export const mark = (v, digits = 2) => `${rounds([v], digits) ? '≈' : '='} ${say(near(v, digits), digits)}`;
 /** Şık metni: tam sayı düz yazılır, kesir KaTeX olur, metin olduğu gibi kalır. */
 export const show = (v) => (isRat(v) && v.d !== 1 ? `$${tex(v)}$` : say(v));
 /** İşaretli terim: signed(3) → "+ 3", signed(-3) → "- 3" (KaTeX için). */

@@ -1,12 +1,11 @@
 import { Act, Dot, Line, Live, Pills, Range, Stage, Stepper, Switch, T, Tile, Tools, polar, say, scaleOf, soft, tone, trace, wedge } from '../kit.jsx';
-import { rat, tex } from '../make.js';
+import { eq, equals, mark, rat, tex } from '../make.js';
 import { HALF, SLOPE, STICK, mix } from '../topics/toplam-fark-iki-kat.js';
 
 const RAD = Math.PI / 180;
 const sin = (d) => Math.sin(d * RAD);
 const cos = (d) => Math.cos(d * RAD);
 const cut = (v) => Number(v.toFixed(2)) || 0;
-const near = (v) => `${Math.abs(v - cut(v)) < 1e-9 ? '=' : '\\approx'} ${tex(cut(v))}`;
 const Name = ({ p, children, color = 'ink', size = 15 }) => <T x={p[0]} y={p[1]} dy=".35em" size={size} bold halo color={color}>{children}</T>;
 /** Sağ sütunda ad ve değer. */
 const Value = ({ y, name, value, color, x = 452, w = 188, faint = false }) => <g opacity={faint ? 0.18 : 1}><T x={x} y={y} size={14} bold color={color}>{name}</T><Tile x={x - w / 2} y={y + 12} w={w} h={46} color={color} strong rx={12} size={18} label={value} /></g>;
@@ -31,7 +30,7 @@ function Yigin({ s, set }) {
     </Stage>
     <Range label="alttaki açı $a$" value={A} min={10} max={80} step={5} onChange={(v) => set({ a: v, b: Math.min(B, 90 - v) })} format={(v) => `${v}°`} color="warn" />
     <Range label="üstteki açı $b$" value={B} min={0} max={80} step={5} onChange={(v) => set({ b: v, a: Math.min(A, 90 - v) })} format={(v) => `${v}°`} color="purple" />
-    <Live color="navy">{`$\\sin ${A + B}^\\circ \\approx ${tex(red)} + ${tex(purple)} = ${tex(total)}$. Sinüsleri toplasaydın $\\sin ${A}^\\circ + \\sin ${B}^\\circ \\approx ${tex(plain)}$${plain > 1 ? ': 1’i geçti, olamaz.' : B ? ': aynı değil.' : '. Burada tuttu, çünkü $b = 0$.'}`}</Live>
+    <Live color="navy">{`$\\sin ${A + B}^\\circ ${eq([sin(A) * cos(B), cos(A) * sin(B)])} ${tex(red)} + ${tex(purple)} = ${tex(total)}$. Sinüsleri toplasaydın $\\sin ${A}^\\circ + \\sin ${B}^\\circ ${equals(sin(A) + sin(B))}$${plain > 1 ? ': 1’i geçti, olamaz.' : B ? ': aynı değil.' : '. Burada tuttu, çünkü $b = 0$.'}`}</Live>
   </>;
 }
 
@@ -53,7 +52,7 @@ function Cift({ s, set }) {
     </Stage>
     <Range label="birlikte döndür: B’nin açısı $b$" value={N} min={-90} max={180} step={15} onChange={(x) => set({ t: x })} format={(x) => `${say(x)}°`} color="navy" />
     <Range label="aradaki açı $a - b$" value={D} min={15} max={150} step={15} onChange={(x) => set({ d: x })} format={(x) => `${x}°`} color="green" />
-    <Live color="green">{`$a = ${N + D}^\\circ$, $b = ${N}^\\circ$: $\\cos a\\cos b + \\sin a\\sin b \\approx ${tex(p)} ${q < 0 ? '-' : '+'} ${tex(Math.abs(q))} = ${tex(total)}$. Bu, $\\cos ${D}^\\circ$.`}</Live>
+    <Live color="green">{`$a = ${N + D}^\\circ$, $b = ${N}^\\circ$: $\\cos a\\cos b + \\sin a\\sin b ${eq([cos(N + D) * cos(N), sin(N + D) * sin(N)])} ${tex(p)} ${q < 0 ? '-' : '+'} ${tex(Math.abs(q))} = ${tex(total)}$. Bu, $\\cos ${D}^\\circ$.`}</Live>
   </>;
 }
 
@@ -84,11 +83,11 @@ function Ikizkenar({ s, set }) {
       <path d={`${trace([P, L, R])}Z`} fill={soft('green', 20)} /><path d={wedge(34, -90 - a, -90 + a, P)} fill={soft('warn', 55)} />
       <Line from={L} to={R} color="red" width={8} /><Line from={P} to={[P[0], y]} color="blue" width={6} /><Line from={P} to={L} color="navy" width={6} /><Line from={P} to={R} color="navy" width={6} /><Dot x={P[0]} y={P[1]} r={7} color="ink" />
       <Name p={[P[0], 16]} color="warn">{`2a = ${2 * A}°`}</Name>{[L, R].map((Q, i) => <Name key={i} p={[(P[0] + Q[0]) / 2 + (i ? 16 : -16), (P[1] + Q[1]) / 2 - 8]} color="navy">1</Name>)}
-      <Name p={[P[0], y + 26]} color="red">{`taban 2·sin a = ${say(cut(2 * sin(A)))}`}</Name><Name p={[P[0], y + 58]} color="blue">{`yükseklik cos a = ${say(cut(cos(A)))}`}</Name>
+      <Name p={[P[0], y + 26]} color="red">{`taban 2·sin a ${mark(2 * sin(A))}`}</Name><Name p={[P[0], y + 58]} color="blue">{`yükseklik cos a ${mark(cos(A))}`}</Name>
       <Value x={462} w={168} y={56} name="alan: sin a · cos a" value={say(half)} color="green" /><Value x={462} w={168} y={166} name="sin 2a = 2 · alan" value={say(double)} color="navy" />
     </Stage>
     <Range label="yarım açı $a$" value={A} min={5} max={85} step={5} onChange={(v) => set({ a: v })} format={(v) => `${v}°`} color="warn" />
-    <Live color="navy">{`$\\sin ${2 * A}^\\circ = 2\\sin ${A}^\\circ\\cos ${A}^\\circ ${near(sin(2 * A))}$. Kosinüssüz $2\\sin ${A}^\\circ ${near(2 * sin(A))}$${2 * sin(A) > 1.0001 ? ', 1’den büyük: sinüs olamaz.' : ' olurdu: fazla.'}`}</Live>
+    <Live color="navy">{`$\\sin ${2 * A}^\\circ = 2\\sin ${A}^\\circ\\cos ${A}^\\circ ${equals(sin(2 * A))}$. Kosinüssüz $2\\sin ${A}^\\circ ${equals(2 * sin(A))}$${2 * sin(A) > 1.0001 ? ', 1’den büyük: sinüs olamaz.' : ' olurdu: fazla.'}`}</Live>
   </>;
 }
 
@@ -163,7 +162,7 @@ function Kareler({ s, set, go }) {
     </Stage>
     <Range label="açı $a$" value={A} min={5} max={85} step={5} onChange={(v) => set({ a: v })} format={(v) => `${v}°`} color="red" />
     <Tools><Switch label="üçgenleri içeri katla" checked={on} onChange={(v) => go({ ...s, u: v ? 1 : 0 }, 1000)} /></Tools>
-    <Live color={on ? 'green' : 'navy'}>{on ? `Eğik kareden dört üçgen çıktı; ortada kenarı $|\\cos a - \\sin a|$ olan kare kaldı. $(\\cos a - \\sin a)^2 = 1 - \\sin ${2 * A}^\\circ ${near(1 - sin(2 * A))}$.` : `Büyük karenin kenarı $\\sin a + \\cos a$. İçinde 1’lik kare ve toplamı $2\\sin a\\cos a$ olan dört üçgen var: $(\\sin a + \\cos a)^2 = 1 + \\sin ${2 * A}^\\circ ${near(1 + sin(2 * A))}$.`}</Live>
+    <Live color={on ? 'green' : 'navy'}>{on ? `Eğik kareden dört üçgen çıktı; ortada kenarı $|\\cos a - \\sin a|$ olan kare kaldı. $(\\cos a - \\sin a)^2 = 1 - \\sin ${2 * A}^\\circ ${equals(1 - sin(2 * A))}$.` : `Büyük karenin kenarı $\\sin a + \\cos a$. İçinde 1’lik kare ve toplamı $2\\sin a\\cos a$ olan dört üçgen var: $(\\sin a + \\cos a)^2 = 1 + \\sin ${2 * A}^\\circ ${equals(1 + sin(2 * A))}$.`}</Live>
   </>;
 }
 
@@ -187,7 +186,7 @@ export function Golge({ s, set }) {
     <Range label="doğrunun açısı $x$" value={N} min={0} max={360} onChange={(v) => set({ x: v })} format={(v) => `${v}°`} color="green" />
     <Range label="istenen değer $c$" value={c} min={0} max={Math.ceil(r) + 2} onChange={(v) => set({ c: v })} format={(v) => (v ? say(v) : 'yok')} color="warn" />
     <Pills label="ifade" value={i} onChange={(v) => set({ i: v, c: Math.min(c, Math.ceil(STICK[v].r) + 2) })} options={STICK.map((k, j) => [j, `$${k.f('x')}$`])} />
-    <Live color={none ? 'bad' : 'green'}>{c ? (none ? `$${eq}$: gölge en çok $${rTex}$. Çizgi dalgaya hiç değmiyor, **çözüm yok**.` : touch ? `$${eq}$: çizgi dalganın tepesine değiyor. Bir turda **tek kök**: çubuğun kendi yönü.` : `$${eq}$: çizgi dalgayı kesiyor. Bir turda **iki kök**.`) : top ? `Doğru çubuğun üstüne geldi: gölge en uzun, $${rTex}$. Burada $\\tan x = ${b === a ? 1 : b === 1 ? '\\dfrac{1}{\\sqrt{3}}' : `\\dfrac{${b}}{${a}}`}$.` : `$${f(`${N}^\\circ`)} ${near(val(N))}$. Çubuğun boyu $\\sqrt{a^2 + b^2} = ${rTex}$; gölge bundan uzun olamaz.`}</Live>
+    <Live color={none ? 'bad' : 'green'}>{c ? (none ? `$${eq}$: gölge en çok $${rTex}$. Çizgi dalgaya hiç değmiyor, **çözüm yok**.` : touch ? `$${eq}$: çizgi dalganın tepesine değiyor. Bir turda **tek kök**: çubuğun kendi yönü.` : `$${eq}$: çizgi dalgayı kesiyor. Bir turda **iki kök**.`) : top ? `Doğru çubuğun üstüne geldi: gölge en uzun, $${rTex}$. Burada $\\tan x = ${b === a ? 1 : b === 1 ? '\\dfrac{1}{\\sqrt{3}}' : `\\dfrac{${b}}{${a}}`}$.` : `$${f(`${N}^\\circ`)} ${equals(val(N))}$. Çubuğun boyu $\\sqrt{a^2 + b^2} = ${rTex}$; gölge bundan uzun olamaz.`}</Live>
   </>;
 }
 

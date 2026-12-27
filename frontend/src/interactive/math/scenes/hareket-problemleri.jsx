@@ -1,6 +1,6 @@
 import { Act, Arrow, Line, Live, Pills, Range, Stage, Stepper, T, Tile, Tools, soft, tone } from '../kit.jsx';
 import Plot from '../../kit/Plot.jsx';
-import { range, say, tex } from '../make.js';
+import { about, equals, range, say, tex } from '../make.js';
 
 const nice = (v) => Number(v.toFixed(2));
 const EPS = 1e-6;
@@ -57,7 +57,7 @@ function Yetis({ s, set, go }) {
     <Tools><Stepper label="Mavi (km/sa)" color="blue" value={a} min={50} max={120} step={10} onChange={(v) => set({ a: v })} /><Stepper label="Kırmızı (km/sa)" color="red" value={b} min={30} max={90} step={10} onChange={(v) => set({ b: v })} /></Tools>
     <Range label="Geçen süre (saat)" value={nice(t)} min={0} max={8} step={0.25} onChange={(v) => set({ t: v })} />
     <Tools><Act main disabled={!inside || t >= T0 - EPS} onClick={() => go({ ...s, t: T0 }, 2200)}>Yetişene kadar yürüt</Act></Tools>
-    <Live color="green">{T0 === null ? `Mavi kırmızıdan hızlı değil: ara ${a === b ? 'hep 120 km kalır' : 'açılır'}, yetişemez.` : `Ara saatte $${a} - ${b} = ${a - b}$ km kapanır: $120 \\div ${a - b} ${Math.abs(nice(T0) - T0) < 1e-9 ? '=' : '\\approx'} ${tex(nice(T0))}$ saat. Şimdi mavi $${tex(nice(p))}$, kırmızı $${tex(nice(q))}$. km’de.`}</Live>
+    <Live color="green">{T0 === null ? `Mavi kırmızıdan hızlı değil: ara ${a === b ? 'hep 120 km kalır' : 'açılır'}, yetişemez.` : `Ara saatte $${a} - ${b} = ${a - b}$ km kapanır: $120 \\div ${a - b} ${equals(T0)}$ saat. Şimdi mavi ${about(p)}, kırmızı ${about(q)} km’de.`}</Live>
   </>;
 }
 

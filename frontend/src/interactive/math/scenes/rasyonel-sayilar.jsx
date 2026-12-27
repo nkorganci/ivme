@@ -1,5 +1,5 @@
 import { Act, Line, Live, Pills, Range, Stage, Stepper, T, Tile, Tools, tone, soft } from '../kit.jsx';
-import { gcd, lcm } from '../make.js';
+import { equals, gcd, lcm } from '../make.js';
 
 const split = (text) => text.split('/').map(Number);
 const texF = (n, d) => (n % d === 0 ? String(n / d) : `\\dfrac{${n}}{${d}}`);
@@ -72,7 +72,7 @@ function Sirala({ s, set }) {
       <T x={280} y={208} size={14} bold color="warn">bire kalan: {q - p}/{q}</T>
     </Stage>
     <Tools><Stepper label="Pay" color="green" value={p} min={1} max={q - 1} onChange={(n) => set({ p: n })} /><Stepper label="Payda" value={q} min={2} max={12} onChange={(n) => set({ q: n, p: Math.min(p, n - 1) })} /></Tools>
-    <Live color="green">{`$${texF(p, q)} \\approx ${v.toFixed(3).replace('.', '{,}')}$. ${MARKS.some(([m]) => Math.abs(m - v) < 1e-9) ? 'Tam bir eşiğin üstünde.' : `${less ? `${less[1]} sayısından büyük` : ''}${less && more ? ', ' : ''}${more ? `${more[1]} sayısından küçük` : ''}.`} Bire $${texF(q - p, q)}$ kaldı.`}</Live>
+    <Live color="green">{`$${texF(p, q)} ${equals(v, 3)}$. ${MARKS.some(([m]) => Math.abs(m - v) < 1e-9) ? 'Tam bir eşiğin üstünde.' : `${less ? `${less[1]} sayısından büyük` : ''}${less && more ? ', ' : ''}${more ? `${more[1]} sayısından küçük` : ''}.`} Bire $${texF(q - p, q)}$ kaldı.`}</Live>
   </>;
 }
 

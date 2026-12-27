@@ -1,5 +1,6 @@
 // Matematik laboratuvarı sahnelerini tarayıcısız çizer. Her sahne; başlangıç, durak, film karesi ve rastgele düğme
-// kullanımıyla oluşan durumlarda denenir: çöküyor mu, bozuk sayı yazıyor mu, canlı cümledeki eşitlik tutuyor mu?
+// kullanımıyla oluşan durumlarda denenir: çöküyor mu, bozuk sayı ya da formül yazıyor mu, canlı cümledeki eşitlik tutuyor mu,
+// yuvarlanan sayı tam değer gibi mi söyleniyor?
 // Kullanım: node testler/matematik-studyo-sahne.mjs [konu …] [--adim=60] [--parca=1/4]   (uygulama ve veri tabanı gerekmez)
 import { createRequire } from 'node:module';
 import { join } from 'node:path';
@@ -18,6 +19,7 @@ const [part, parts] = option('parca', '1/1').split('/').map(Number);
 const KIT = `export * from '/src/interactive/math/kit.jsx';
 import { createElement } from 'react';
 const text = (v) => { if (Array.isArray(v)) v.forEach(text); else if (v?.props) text(v.props.children); else if (v !== undefined && v !== null && typeof v !== 'boolean') globalThis.__iz.texts.push(String(v)); };
+const label = (v) => { const from = globalThis.__iz.texts.length; text(v); globalThis.__iz.labels.push(globalThis.__iz.texts.slice(from).join('')); };
 const place = (p, keys) => { for (const k of keys) if (!Number.isFinite(p[k])) text(k + ' = NaN'); };
 const control = (kind, words) => (p) => { words(p).forEach(text); globalThis.__iz.controls.push([kind, p]); return null; };
 const shown = (p) => [(p.format ?? String)(p.value), p.label];
@@ -28,9 +30,9 @@ export const Switch = control('switch', (p) => [p.label]);
 export const Act = control('act', (p) => [p.children]);
 export const Handle = control('handle', (p) => [p.label]);
 export const Live = ({ children }) => { text(children); if (typeof children === 'string') globalThis.__iz.live.push(children); return null; };
-export const T = (p) => { place(p, ['x', 'y']); text(p.children); return null; };
-export const Tile = (p) => { place(p, ['x', 'y', 'w', 'h']); text(p.label); return null; };
-export const Card = (p) => { place(p, ['x', 'y', 'w']); text(p.title); text(p.value); return null; };
+export const T = (p) => { place(p, ['x', 'y']); label(p.children); return null; };
+export const Tile = (p) => { place(p, ['x', 'y', 'w', 'h']); label(p.label); return null; };
+export const Card = (p) => { place(p, ['x', 'y', 'w']); label(p.title); label(p.value); return null; };
 export const Stage = ({ label, children }) => { text(label); return createElement('svg', null, children); };`;
 const PLOT = `export * from '/src/interactive/kit/Plot.jsx';
 export default function Plot(p) {
@@ -47,6 +49,16 @@ export default function Plot(p) {
 // React ve sunucu çizimi sahnelerle aynı yoldan yüklenir; ayrı yüklenirse iki React kopyası oluşur.
 const DRAW = "import { createElement } from 'react'; import { renderToStaticMarkup } from 'react-dom/server'; export default (View, props) => renderToStaticMarkup(createElement(View, props));";
 
+// İki ya da daha çok basamağa kesilen değerler çizim sırasında not edilir (bir basamak yalnız koordinatlarda kullanılıyor).
+const { toFixed } = Number.prototype;
+Number.prototype.toFixed = function cutting(digits) {
+  const text = toFixed.call(this, digits);
+  if (digits > 1 && Math.abs(this - text) >= 1e-6) globalThis.__iz?.cut.add(String(Math.abs(text)));
+  return text;
+};
+/** Kesilmiş ama "yaklaşık" ya da ≈ ile işaretlenmemiş ilk sayı. */
+const unmarked = (text, pattern, cut) => (/\\approx|≈|yaklaşık|yuvarlandı/.test(text) ? null : [...text.matchAll(pattern)].map(([, number]) => number).find((number) => cut.has(String(Number(number.replace('{,}', '.').replace(',', '.'))))));
+
 /** Bir düğmeyi rastgele ama kurallarına uygun kullanır. */
 function use(rng, [kind, p]) {
   const step = p.step ?? 1; const round = (v) => Number(v.toFixed(6));
@@ -60,15 +72,22 @@ function use(rng, [kind, p]) {
 }
 
 /** Öğrencinin gördüğü yazılardaki kusurlar. */
-function* faults({ texts, live }) {
+function* faults({ texts, labels, live, cut }) {
   for (const t of texts) {
     if (/undefined|NaN|\[object|Infinity|null/.test(t)) yield `bozuk yazı: ${t}`;
     if ((t.match(/\$/g) ?? []).length % 2) yield `tek $: ${t}`;
     if (/\d(\{,\}|,)\d{5,}(?!\d|…|\\dots)/.test(t)) yield `uzun ondalık: ${t}`;
-    for (const [, tex] of t.matchAll(/\$([^$]+)\$/g)) if (/[+-]\s*-\s*[\d\\a-z]/.test(tex.replace(/([{(])-/g, '$1'))) yield `iki işaret yan yana: ${tex}`;
+    for (const [, tex] of t.matchAll(/\$([^$]+)\$/g)) {
+      if (/[+-]\s*-\s*[\d\\a-z]/.test(tex.replace(/([{(])-/g, '$1'))) yield `iki işaret yan yana: ${tex}`;
+      if (parseError(tex)) yield `formül bozuk: ${tex} (${parseError(tex)})`;
+    }
     for (const e of equalities(t)) if (!e.ok) yield `eşitlik tutmuyor: ${e.text} (${Number(e.a.toFixed(5))} ↔ ${Number(e.b.toFixed(5))})`;
   }
-  for (const t of live) if (/[{}]/.test(t.replace(/\$[^$]*\$/g, ''))) yield `$ dışında süslü ayraç: ${t}`;
+  for (const t of live) {
+    if (/[{}]/.test(t.replace(/\$[^$]*\$/g, ''))) yield `$ dışında süslü ayraç: ${t}`;
+    if (unmarked(t, /(\d+(?:\{,\}|,)\d{2,})/g, cut)) yield `yuvarlanan sayı işaretsiz: ${t}`;
+  }
+  for (const t of labels) if (unmarked(t, /= ?[−-]?(\d+(?:\{,\}|,)\d+)/g, cut)) yield `yuvarlanan sayı “=” ile yazılmış: ${t}`;
 }
 
 /** Sahnenin sayfada karşılaşılan bütün hazır durumları: kendi başlangıcı, durak kurulumu, görev örneği, film kareleri. */
@@ -84,6 +103,13 @@ const need = createRequire(join(root, 'package.json'));
 const load = (name) => import(pathToFileURL(need.resolve(name)));
 const { createServer } = await load('vite');
 const react = (await load('@vitejs/plugin-react')).default;
+const katex = (await load('katex')).default;
+const parsed = new Map();
+/** Formül çizilemiyorsa KaTeX'in söylediği hata. */
+function parseError(tex) {
+  if (!parsed.has(tex)) { let error = null; try { katex.renderToString(tex, { throwOnError: true, strict: 'ignore' }); } catch (e) { error = e.message; } parsed.set(tex, error); }
+  return parsed.get(tex);
+}
 const server = await createServer({
   root, configFile: false, logLevel: 'error', publicDir: false, appType: 'custom', optimizeDeps: { noDiscovery: true, include: [] }, server: { middlewareMode: true, hmr: false, watch: null, ws: false },
   plugins: [react(), {
@@ -103,7 +129,7 @@ try {
       const set = (patch) => { state = { ...state, ...(typeof patch === 'function' ? patch(state) : patch) }; };
       for (let k = 0; k < fixed.length + steps; k += 1) {
         if (k < fixed.length) state = fixed[k];
-        const seen = { texts: [], live: [], controls: [] }; globalThis.__iz = seen; const before = state; let html;
+        const seen = { texts: [], labels: [], live: [], controls: [], cut: new Set() }; globalThis.__iz = seen; const before = state; let html;
         try { html = render(views[name], { s: state, set, go: set }); } catch (error) { note(where, `çöktü: ${error.message}`, state); state = scene.initial; continue; }
         drawn += 1; sums += seen.texts.reduce((n, t) => n + equalities(t).length, 0);
         if (/NaN|undefined|Infinity/.test(html)) note(where, `çizimde bozuk sayı: ${/.{0,60}(NaN|undefined|Infinity)/.exec(html)[0]}`, state);
@@ -114,5 +140,5 @@ try {
     }
   }
 } finally { await server.close(); }
-console.log(`${scenes} sahne, ${drawn} görünüm, ${sums} eşitlik denendi`);
+console.log(`${scenes} sahne, ${drawn} görünüm, ${sums} eşitlik, ${parsed.size} ayrı formül denendi`);
 if (problems.size) { console.error(`${problems.size} sahnede sorun:`); for (const [where, list] of problems) for (const [what, state] of list) console.error(`- ${where}: ${what} · durum ${state}`); process.exitCode = 1; } else console.log('Sorun yok.');

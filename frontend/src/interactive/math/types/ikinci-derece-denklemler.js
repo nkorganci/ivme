@@ -274,7 +274,7 @@ export default {
       trap: 'Aynı çifti iki kez sayma: 1 ile 9, 9 ile 1’dir. Eşit çift (5 ile 5) de geçerlidir.',
       sample: { code: 'sb-88304', steps: ['Kökler toplamı 10.', 'Pozitif çiftler: 1 ile 9, 2 ile 8, 3 ile 7, 4 ile 6, 5 ile 5.', 'Çarpımlar 9, 16, 21, 24, 25; toplamları 95.'] },
       scene: 'kokler', setup: { r: [1, 5], a: 1 },
-      show: [{ say: '$x^2 - 6x + c = 0$, kökler pozitif tam sayı. 1 ile 5: $c = 5$.', set: { r: [1, 5], a: 1 } }, { say: '2 ile 4: $c = 8$.', set: { r: [2, 4] } }, { say: 'Bir de 3 ile 3 var: $c = 9$. Toplam 6 olan başka çift yok; $c$ üç değer alır.', set: {} }],
+      show: [{ say: '$x^2 - 6x + c = 0$, kökler pozitif tam sayı. 1 ile 5: $c = 5$.', set: { r: [1, 5], a: 1 } }, { say: '2 ile 4: $c = 8$.', set: { r: [2, 4] } }, { say: 'Bir de 3 ile 3 var: $c = 9$. Toplam 6 olan başka çift yok; $c$ üç değer alır.', set: { r: [3, 3] } }],
     },
     {
       id: 'ipucu', title: 'Kökler hakkında bilmece', stop: 'vieta', near: ['tam-sayi'],

@@ -1,6 +1,6 @@
 import { Axis, Handle, Line, Live, Pills, Range, Stage, Stepper, T, Tools, scaleOf, soft, tone } from '../kit.jsx';
 import Plot from '../../kit/Plot.jsx';
-import { coef, say, signed, tex } from '../make.js';
+import { coef, mark, rat, say, signed, tex } from '../make.js';
 
 const nice = (v) => Number(v.toFixed(2));
 
@@ -32,12 +32,12 @@ function Cozum({ s, set }) {
       {show === 1 && to > from && <rect x={map(from)} y={y - 9} width={map(to) - map(from)} height="18" rx="9" fill={soft('green', 46)} />}
       <Axis map={map} min={-8} max={8} step={1} y={y} every={2} />
       {Object.entries(seen).map(([t, good]) => <circle key={t} cx={map(Number(t))} cy={y - 24} r="6" fill={tone(good ? 'green' : 'red')} />)}
-      {show === 1 && inside && <><circle cx={map(edge)} cy={y} r="9" fill="var(--surface)" stroke={tone('green')} strokeWidth="3.4" /><T x={map(edge)} y={224} size={14} bold color="green">sınır {say(nice(edge))}</T></>}
+      {show === 1 && inside && <><circle cx={map(edge)} cy={y} r="9" fill="var(--surface)" stroke={tone('green')} strokeWidth="3.4" /><T x={map(edge)} y={224} size={14} bold color="green">sınır {say(rat(r - n, m))}</T></>}
       <Handle x={map(x)} y={y} color="warn" label="x değeri" now={x} min={-8} max={8} onMove={([px]) => move(map.invert(px))} onStep={(d) => move(x + d)} />
     </Stage>
     <Tools><Stepper label="$x$ katsayısı" value={m} min={-4} max={4} onChange={(w) => change({ m: w || (m > 0 ? -1 : 1) })} /><Stepper label="Sabit" value={n} min={-9} max={9} onChange={(w) => change({ n: w })} /><Stepper label="Sağ taraf" value={r} min={-12} max={12} onChange={(w) => change({ r: w })} /></Tools>
     <Pills label="Çözüm" value={show} onChange={(w) => set({ show: w })} options={[[0, 'Gizle'], [1, 'Boya']]} />
-    <Live color={ok ? 'green' : 'red'}>{`$${coef(m, 'x')} ${n ? signed(n) : ''} < ${r}$ için $x = ${x}$ ${ok ? 'sağlıyor' : v === r ? 'sınırda: eşit, sağlamıyor' : 'sağlamıyor'}.${show ? ` Çözüm: $x ${right ? '>' : '<'} ${tex(nice(edge))}$${m < 0 ? ' (eksiye bölündü, yön döndü)' : ''}.` : ''}`}</Live>
+    <Live color={ok ? 'green' : 'red'}>{`$${coef(m, 'x')} ${n ? signed(n) : ''} < ${r}$ için $x = ${x}$ ${ok ? 'sağlıyor' : v === r ? 'sınırda: eşit, sağlamıyor' : 'sağlamıyor'}.${show ? ` Çözüm: $x ${right ? '>' : '<'} ${tex(rat(r - n, m))}$${m < 0 ? ' (eksiye bölündü, yön döndü)' : ''}.` : ''}`}</Live>
   </>;
 }
 
@@ -60,12 +60,12 @@ function Kose({ s, set }) {
 const ROWS = [['x', (x) => x, 'blue', 'x'], ['x²', (x) => x * x, 'red', 'x^2'], ['x³', (x) => x ** 3, 'green', 'x^3'], ['1/x', (x) => 1 / x, 'warn', '\\frac{1}{x}']];
 /** x, x², x³, 1/x: sıfırdan başlayan dört çubuk. */
 function Kuvvet({ s, set }) {
-  const { x } = s; const map = scaleOf(-4, 4, 60, 520); const list = ROWS.map(([name, f, color, t]) => ({ name, v: x === 0 && name === '1/x' ? null : nice(f(x)), color, t })); const known = list.filter((r) => r.v !== null); const order = [...known].sort((p, q) => p.v - q.v); const parts = order.map((r, i) => (i ? `${Math.abs(r.v - order[i - 1].v) < 1e-9 ? '=' : '<'} ` : '') + r.t).join(' ');
+  const { x } = s; const map = scaleOf(-4, 4, 60, 520); const list = ROWS.map(([name, f, color, t]) => ({ name, v: x === 0 && name === '1/x' ? null : f(x), color, t })); const known = list.filter((r) => r.v !== null); const order = [...known].sort((p, q) => p.v - q.v); const parts = order.map((r, i) => (i ? `${Math.abs(r.v - order[i - 1].v) < 1e-9 ? '=' : '<'} ` : '') + r.t).join(' ');
   return <>
     <Stage h={256} label={`x = ${say(nice(x))} için dört değer`}>
       {[-1, 0, 1].map((v) => <Line key={v} from={[map(v), 14]} to={[map(v), 206]} color={v ? 'slate' : 'ink'} dashed={!!v} width={v ? 1.4 : 2} />)}
       {list.map((r, i) => { const y = 34 + i * 46; if (r.v === null) return <T key={r.name} x={map(0) + 60} y={y + 5} size={14} color="warn">1/0 tanımsız</T>; const w = Math.max(-4, Math.min(4, r.v)); return <g key={r.name}><rect x={Math.min(map(0), map(w))} y={y - 13} width={Math.abs(map(w) - map(0))} height="26" rx="4" fill={soft(r.color, 46)} stroke={tone(r.color)} strokeWidth="2" />{Math.abs(r.v) > 4 && <T x={map(w) + (r.v > 0 ? 12 : -12)} y={y + 6} size={18} bold color={r.color}>{r.v > 0 ? '›' : '‹'}</T>}</g>; })}
-      {list.map((r, i) => <T key={`n${r.name}`} x={r.v !== null && r.v < 0 ? map(1) + 10 : map(-1) - 10} y={39 + i * 46} size={14} anchor={r.v !== null && r.v < 0 ? 'start' : 'end'} bold color={r.color} halo>{r.name}{r.v === null ? '' : ` = ${say(r.v)}`}</T>)}
+      {list.map((r, i) => <T key={`n${r.name}`} x={r.v !== null && r.v < 0 ? map(1) + 10 : map(-1) - 10} y={39 + i * 46} size={14} anchor={r.v !== null && r.v < 0 ? 'start' : 'end'} bold color={r.color} halo>{r.name}{r.v === null ? '' : ` ${mark(r.v)}`}</T>)}
       <Line from={[map(-4), 212]} to={[map(4), 212]} width={1.6} />{[-4, -3, -2, -1, 0, 1, 2, 3, 4].map((v) => <T key={v} x={map(v)} y={236} size={13}>{say(v)}</T>)}
     </Stage>
     <Range label="$x$" color="blue" value={nice(x)} min={-2.5} max={2.5} step={0.1} onChange={(v) => set({ x: nice(v) })} />
