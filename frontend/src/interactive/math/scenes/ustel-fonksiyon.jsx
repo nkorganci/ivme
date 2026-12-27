@@ -4,7 +4,7 @@ import { BASES, LAP, MOST, RACE, SHIFT, TIMES, grow, part, pow, power } from '..
 
 const Point = ({ p, color = 'green', r = 9, hollow = false }) => <circle cx={p[0]} cy={p[1]} r={r} fill={hollow ? tone('surface') : tone(color)} stroke={tone(color)} strokeWidth="3" />;
 /** Sağ sütunda ad ve değer. */
-const Value = ({ y, name, value, color, x = 478, w = 140 }) => <><T x={x} y={y} size={14} bold color={color}>{name}</T><Tile x={x - w / 2} y={y + 12} w={w} h={48} color={color} strong rx={12} size={18} label={value} /></>;
+export const Value = ({ y, name, value, color, x = 478, w = 140, size = 18 }) => <><T x={x} y={y} size={14} bold color={color}>{name}</T><Tile x={x - w / 2} y={y + 12} w={w} h={48} color={color} strong rx={12} size={size} label={value} /></>;
 
 /** Bir saat n eşit parça: çubuklar her parçada aynı katla büyür; kesikli doğru eşit ekleyeni gösterir. */
 function Adim({ s, set }) {

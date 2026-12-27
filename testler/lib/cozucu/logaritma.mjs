@@ -29,7 +29,7 @@ const root = ({ src, k }, q) => sole(q.options.map((o) => o.value).filter((x) =>
 /** Tam kısım: tabanla tekrar tekrar çarparak. */
 const floorLog = (a, n) => { let k = 0; for (let v = a; v <= n; v *= a) k += 1; return k; };
 
-export default {
+const solve = {
   'kac-kez': (d) => (d.src ? logs(d.src) : sole(seq(1, d.top).filter((x) => near(logs(d.eq, { x }), d.k)))),
   kosul: domain,
   cetvel: (d) => (d.x ? Math.round(d.b ** logs(d.src) * 1e6) / 1e6 : logs(d.src)),
@@ -42,3 +42,7 @@ export default {
   zincir: ({ src }) => logs(src),
   'log-esitsizlik': ({ src, rel, k, ask }) => { const X = seq(-60, 60).filter((x) => { const v = logs(src, { x }); if (!Number.isFinite(v)) return false; const eq = near(v, k); return { '<': !eq && v < k, '>': !eq && v > k, '\\le': eq || v < k, '\\ge': eq || v > k }[rel]; }); return ask === 'say' ? X.length : sum(X); },
 };
+/** t² − (toplam)t + çarpım = 0 denkleminin tam kökleri denenerek bulunur. */
+const twin = ({ a, sum: S, prod, big }) => { const X = seq(-12, 12).filter((t) => t * t - S * t + prod === 0).map((t) => a ** t); if (X.length !== 2) throw new Error('iki kök bekleniyordu'); return big ? Math.max(...X) : X[0] * X[1]; };
+/** Ayrı çağrılan üreteçler durak sorularıyla aynı yoldan çözülür. */
+export default { ...solve, 'tam-kisim': solve.arada, 'basamak-sayisi': solve.arada, 'ters-taban': solve['taban-degis'], 'tek-harf': solve['taban-degis'], siralama: solve.grafik, 'esitsizlik-artan': solve['log-esitsizlik'], 'gizli-log': twin, 'ters-deger': root, 'ustu-log': ({ src }) => logs(src) };
