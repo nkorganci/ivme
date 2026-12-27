@@ -70,7 +70,7 @@ export const TOPICS = [
   T('limit', 'analiz', 'Limit', 'lim', 'Hiç varmadan nereye gidiyoruz?', 5),
   T('sureklilik', 'analiz', 'Süreklilik', '⌒', 'Deliği hangi değer kapatır?', 5),
   T('turev', 'analiz', 'Türev', 'f ′', 'Tek bir andaki hız nasıl ölçülür?', 7),
-  T('turev-uygulamalari', 'analiz', 'Türevin uygulamaları', 'max', 'En büyük kutuyu nasıl buluruz?', 5),
+  T('turev-uygulamalari', 'analiz', 'Türevin uygulamaları', 'max', 'En büyük kutuyu nasıl buluruz?', 6),
   T('belirsiz-integral', 'analiz', 'Belirsiz integral', '∫', 'Türevi geri sarınca neden + c?', 5),
   T('belirli-integral', 'analiz', 'Belirli integral', '∫ₐᵇ', 'Eğri altındaki alan nasıl toplanır?', 5),
   T('integral-uygulamalari', 'analiz', 'İntegralin uygulamaları', '∬', 'İki eğrinin arası nasıl ölçülür?', 5),
