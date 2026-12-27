@@ -11,6 +11,8 @@ export default {
       tip: '$\\dfrac{EKOK}{EBOB}$ soruluyorsa sayıları hesaplama: her asalda üslerin **farkını** al.',
       trap: 'Yalnız bir sayıda olan asal EBOB’a girmez, EKOK’a girer.',
       sample: { code: '3a-tyt-matematik-16-02', steps: ['2’nin üsleri 5 ve 6: fark 1. 3’ün üsleri 3 ve 2: fark 1.', '5 ve 7 yalnız birinde: farkları 1.', '$2 \\cdot 3 \\cdot 5 \\cdot 7$.', '$= 210$.'] },
+      scene: 'kule', setup: { a2: 4, a3: 1, b2: 2, b3: 3, v: 'ebob' },
+      show: [{ say: 'Her asal için iki kule: mavi $A$’nın, kırmızı $B$’nin. EBOB ikisinde de bulunanı ister: **kısa** kule.', set: { a2: 4, a3: 1, b2: 2, b3: 3, v: 'ebob' } }, { say: 'EKOK ikisini de taşımalı: **uzun** kule. Yalnız birinde olan 5 ile 7 de girer.', set: { v: 'ekok' } }, { say: 'EKOK’u EBOB’a bölersen kısa kuleler sadeleşir; geriye kulelerin farkı kalır.', set: { v: 'oran' } }],
     },
     {
       id: 'asal-carpan', title: 'Asal çarpanlarını say, topla', stop: 'bolenler',
@@ -21,6 +23,8 @@ export default {
       tip: '$a(a + b) = 143$ gibi bir çarpımda sağ tarafı ayır: $143 = 11 \\cdot 13$. Harfler bu iki sayıya yerleşir.',
       trap: '$60 = 2^2 \\cdot 3 \\cdot 5$: farklı asal çarpan 3 tanedir, 4 değil.',
       sample: { code: 'yk-matematik-tyt-test-01-01-09', steps: ['$56 \\to 2 + 7 = 9$, $87 \\to 3 + 29 = 32$, $91 \\to 7 + 13 = 20$: olmaz.', '$105 = 3 \\cdot 5 \\cdot 7$, toplam 15.', '$105 : 15 = 7$: tam bölünür.', 'Asil sayı 105.'] },
+      scene: 'kimlik', setup: { N: 84, m: 'hepsi' },
+      show: [{ say: '84 dört çarpandan örülmüş; 2 iki kez geçiyor.', set: { N: 84, m: 'hepsi' } }, { say: '“Farklı asal” dendiğinde tekrarlar tek sayılır. Sorular çoğu zaman bu üç kutudan birini ister.', set: { m: 'farkli' } }, { say: 'Başka sayı, aynı üç kutu. Üs büyürse sayı büyür ama kutular değişmez.', set: { N: 90 } }],
     },
     {
       id: 'bolen-sayisi', title: 'Kaç böleni var?', stop: 'bolenler',
@@ -31,6 +35,8 @@ export default {
       tip: 'Şartın bölenini önce ayır: 6’nın katı olan bölenler için $360 : 6 = 60$’ın bölenlerini say.',
       trap: '“Tam sayı bölen” eksileri de sayar: sonucu 2 ile çarp.',
       sample: { code: 'mt-tyt-matematik-03-08', steps: ['$360 = 2^3 \\cdot 3^2 \\cdot 5$.', 'I: tek bölen $3 \\cdot 2 = 6$ pozitif, eksilerle 12: yanlış.', 'II: $360 : 5 = 72$, 12 pozitif, eksilerle 24: yanlış.', 'III: $360 : 6 = 60 = 2^2 \\cdot 3 \\cdot 5$: 12. Yalnız III.'] },
+      scene: 'secim', setup: { c: 'hepsi', e: false },
+      show: [{ say: 'Bölen kurmak, her satırdan bir kutu seçmektir. İlk satırda 5, ikincide 3, üçüncüde 2 yol var.', set: { c: 'hepsi', e: false } }, { say: '“Tek bölen” denince 2 alamazsın: ilk satırda yalnız 1 kaldı. Öbür satırlara dokunma.', set: { c: 'tek' } }, { say: '“12’nin katı” denince iki tane 2 ile bir tane 3 zorunlu. Onları başta ayır, kalanla seç.', set: { c: 'oniki' } }, { say: '“Tam sayı bölen” eksileri de sayar. Her bölenin bir eksi eşi var: sonuç iki katı.', set: { c: 'hepsi', e: true } }],
     },
     {
       id: 'bolen-sec', title: 'Eşit dağıt, sınırı var', stop: 'bolenler', near: ['bolen-sayisi'],
@@ -41,6 +47,8 @@ export default {
       tip: 'Sınır “sepetteki” sayı için verilmişse soru “sepet” sayısını sorsa da adet aynıdır: her bölene bir eş düşer.',
       trap: 'Hangi sayının sınırlandığını iyi oku. $x$’lerin toplamı isteniyorsa eşlerini topla.',
       sample: { code: 'mt-tyt-matematik-03-06', steps: ['Sepetteki yumurta, 180’in böleni olmalı.', '6 ile 30 arası: 6, 9, 10, 12, 15, 18, 20, 30.', 'Her birine bir sepet sayısı düşer.', '8 farklı $n$.'] },
+      scene: 'ciftler', setup: { lo: 1, hi: 96 },
+      show: [{ say: '96 top kutulara eşit dağıtılacak. Her dağıtım bir bölen çifti; alt alta duranların çarpımı 96.', set: { lo: 1, hi: 96 } }, { say: '“Bir kutuda en az 4, en çok 20 top.” Sınırı doğru satıra koy; dışarıda kalan çiftler sönsün.', set: { lo: 4, hi: 20 } }, { say: '“Kaç farklı kutu sayısı olabilir?” da aynı cevap: yanan her çiftin altında bir kutu sayısı var.', set: {} }],
     },
     {
       id: 'tam-kare', title: 'Tam kare, tam küp yap', stop: 'bolenler', pattern: 'tam-kare',
@@ -51,6 +59,8 @@ export default {
       tip: 'Zaten tamam olan asala dokunma: $2^3$ küpte hazırdır, ek istemez. En küçük değer hazır olanı bırakmaktan gelir.',
       trap: '$a - 1 = 15$ bulduğunda durma; soru $a$’yı istiyor.',
       sample: { code: 'mt-tyt-matematik-03-14', steps: ['$120(a - 1)^2 = (b + 1)^3$ ve $120 = 2^3 \\cdot 3 \\cdot 5$.', 'Kare çarpan 3 ile 5’e ikişer üs ekler: $a - 1 = 15$.', '$120 \\cdot 225 = 27000 = 30^3$: $b + 1 = 30$.', '$a + b = 16 + 29 = 45$.'] },
+      scene: 'tam', setup: { a: 4, b: 3, c: 1, m: 2 },
+      show: [{ say: '$2^4 \\cdot 3^3 \\cdot 5$ tam kare olsun. Blokları ikişerli diz: 2’ler tamam, 3 ile 5’in birer eşi eksik.', set: { a: 4, b: 3, c: 1, m: 2 } }, { say: 'En küçük çarpan yalnız eksikleri getirir. Hazır olan 2’lere dokunma.', set: {} }, { say: 'Tam küp istenirse üçerli diz. Şimdi 3’ler hazır, 2 ile 5’in ikişer eksiği var.', set: { m: 3 } }],
     },
     {
       id: 'faktoriyel', title: 'Faktöriyellerin EBOB’u, EKOK’u', stop: 'iliski', near: ['asal-yapi'],
@@ -61,6 +71,8 @@ export default {
       tip: 'EKOK ÷ EBOB istenirse ortak çarpan sadeleşir: yalnız küçük sayıların oranını bul.',
       trap: '$7! - 6! = 6!$ değildir. $7 \\cdot 6! - 6! = 6 \\cdot 6!$.',
       sample: { code: '3a-tyt-matematik-17-09', steps: ['$A = 6!(7 - 1) = 6 \\cdot 6!$.', '$B = 6!(1 + 7) = 8 \\cdot 6!$.', '$EKOK(6, 8) = 24$, $EBOB(6, 8) = 2$; $6!$’ler sadeleşir.', '$24 : 2 = 12$.'] },
+      scene: 'faktor', setup: { n: 7 },
+      show: [{ say: '$8!$ içinde sekiz tane $7!$ var. Birini çıkarırsan yedi, birini eklersen dokuz tane olur.', set: { n: 7 } }, { say: 'Ortak blok $7!$. Geri kalan bütün iş 7 ile 9’un EBOB’unu ve EKOK’unu bulmak.', set: {} }, { say: 'Blok değişse de iş aynı: $5!$ ile kurarsan 5 ile 7 kalır. Faktöriyeli hiç açmadın.', set: { n: 5 } }],
     },
     {
       id: 'carpim', title: 'EBOB · EKOK = A · B', stop: 'iliski',
@@ -71,6 +83,8 @@ export default {
       tip: '$x$ ile $y$ **aralarında asaldır**. $xy = 90$ ise toplamın en küçüğü, birbirine en yakın aralarında asal çiftten gelir: $9 \\cdot 10$.',
       trap: 'Bu eşitlik iki sayı içindir. Üç sayıda $EBOB \\cdot EKOK = ABC$ yazma.',
       sample: { code: 'mt-tyt-matematik-04-03', steps: ['$A \\cdot B = 168 \\cdot 6$.', '$42 \\cdot B = 1008$.', '$B = 24$.', 'Denetle: $EBOB(42, 24) = 6$.'] },
+      scene: 'takas', setup: { i: 0, t: 0 },
+      show: [{ say: '24 ile 36’nın asal blokları. Her asalda iki kule var, biri kısa biri uzun.', set: { i: 0, t: 0 } }, { say: 'Kısaları sola, uzunları sağa aldın: soldaki EBOB, sağdaki EKOK oldu.', set: { t: 1 } }, { say: 'Blok eklenmedi, blok atılmadı. Bu yüzden $A \\cdot B$ ile EBOB · EKOK aynı çarpım.', set: {} }],
     },
     {
       id: 'toplam-ebob-ekok', title: 'EBOB + EKOK verilmiş', stop: 'iliski', near: ['carpim'],
@@ -81,6 +95,8 @@ export default {
       tip: '“Aralarında asal” denmişse $d = 1$: EKOK çarpımın kendisidir, hemen 1 çıkar.',
       trap: '$x$ ile $y$ aralarında asal olmalı: $72 = 6 \\cdot 12$ çifti geçmez.',
       sample: { code: 'dd-tyt-matematik-21-14', steps: ['Aralarında asal: EBOB $= 1$, EKOK $= ab$.', '$ab = 72$.', 'Aralarında asal çiftler: (1, 72) ve (8, 9).', 'En küçük toplam $8 + 9 = 17$.'] },
+      scene: 'bolucu', setup: { Z: 65, i: 0 },
+      show: [{ say: 'EBOB ile EKOK’un toplamı 65. EBOB 1 olsa EKOK 64 kalır.', set: { Z: 65, i: 0 } }, { say: 'EBOB 5 de olabilir: şerit 5’lik parçalara tam bölünüyor. İlk parça EBOB, kalan on iki parça EKOK.', set: { i: 1 } }, { say: 'EBOB, toplamı da bölmek zorunda. Denenecek sayılar yalnız 65’in bölenleri.', set: { i: 2 } }],
     },
     {
       id: 'oranli', title: '$2a = 3b = 5c$ zinciri', stop: 'ekok',
@@ -91,6 +107,8 @@ export default {
       tip: '$15, 10, 6$ aralarında ortak bölensizdir; bu yüzden $EBOB = k$ ve $EKOK = 30k$ hemen okunur.',
       trap: '$2a = 3b$ iken $a = 2k$, $b = 3k$ yazma: ters döner, $a = 3k$, $b = 2k$.',
       sample: { code: 'dd-tyt-matematik-24-05', steps: ['$2a = 3b = 5c = 30k$: $a = 15k$, $b = 10k$, $c = 6k$.', '$EBOB = k$, $EKOK = 30k$.', '$31k = 62$, $k = 2$.', '$a + b + c = 31k = 62$.'] },
+      scene: 'zincir', setup: { i: 1, k: 1 },
+      show: [{ say: '$3a = 4b = 6c$: üç şerit aynı boyda. Boy üç katsayının da katı olmalı; en küçüğü EKOK’ları.', set: { i: 1, k: 1 } }, { say: 'Katsayı kaç parça olduğunu, harf bir parçanın boyunu söyler. Çok parça, kısa parça.', set: {} }, { say: 'Boy iki katına çıkınca harflerin hepsi iki katına çıkar; 4, 3, 2 oranı bozulmaz.', set: { k: 2 } }],
     },
     {
       id: 'ebob-kosul', title: 'EBOB’dan sayıları kur', stop: 'iliski',
@@ -101,6 +119,8 @@ export default {
       tip: '$a = 6x$, $b = 6y$ yazıp toplamı bölersen küçük bir “aralarında asal çift” sorusu kalır.',
       trap: 'Bulduğun sayıların EBOB’unu geri denetle: fazladan ortak çarpan girmiş olabilir.',
       sample: { code: '3a-tyt-matematik-18-03', steps: ['$x$: 3 ve 5’in katı, en az 15.', '$y$: 3 ve 8’in katı, en az 24. $z$: 5 ve 8’in katı, en az 40.', 'Denetle: EBOB’lar 3, 5, 8 çıkıyor.', '$15 + 24 + 40 = 79$.'] },
+      scene: 'ucgen', setup: { i: 0 },
+      show: [{ say: 'Kenarlarda EBOB’lar yazılı. $x$ iki kenara değiyor: ikisinin de yükünü taşımalı.', set: { i: 0 } }, { say: 'Her köşe yalnız zorunlu yükünü alırsa toplam en küçük olur. Fazladan çarpan ekleme.', set: {} }, { say: 'Yükleri koyduktan sonra geri denetle. Burada $x$ ile $y$ fazladan ortak çarpan kazandı.', set: { i: 2 } }],
     },
     {
       id: 'esit-grup', title: 'Artmadan eşit parçala', stop: 'ebob',
@@ -111,6 +131,8 @@ export default {
       tip: 'Kesim sayısı parça sayısından 1 eksiktir. Ücret kesim başınaysa her çubuk için bir çıkar.',
       trap: 'Artan varsa önce **çıkar**, sonra EBOB al.',
       sample: { code: 'mt-tyt-matematik-04-08', steps: ['Artan 4’leri çıkar: 156, 216, 288.', '$156 = 12 \\cdot 13$, $216 = 12 \\cdot 18$, $288 = 12 \\cdot 24$.', '13, 18, 24’ün ortak böleni yok.', 'En fazla 12 kg.'] },
+      scene: 'cubuk', setup: { d: 4 },
+      show: [{ say: '18, 30 ve 42 cm’lik çubuklar eşit parçalara kesilecek. 4 cm hepsinde uç bırakıyor.', set: { d: 4 } }, { say: '3 cm tam oturdu ama çok parça çıktı. Parça kısaldıkça sayı artar.', set: { d: 3 } }, { say: 'En uzun ortak parça 6 cm. “En az parça” diyen soru gizlice en uzun parçayı sorar.', set: { d: 6 } }],
     },
     {
       id: 'kalan-ebob', title: 'Hepsini bölen sayı, kalanlar belli', stop: 'ebob', near: ['esit-grup'],
@@ -121,6 +143,8 @@ export default {
       tip: 'Aranan sayı **en büyük kalandan** büyük olmalı. Bu şart listeyi yarıya indirir.',
       trap: '“En fazla” demiyorsa cevap yalnız EBOB değildir; EBOB’un uygun bütün bölenleridir.',
       sample: { code: '3a-tyt-matematik-16-05', steps: ['$127 - 7 = 120$, $158 - 8 = 150$, $189 - 9 = 180$.', 'EBOB $= 30$.', '$A > 9$ olmalı: 10, 15, 30.', 'Toplam 55.'] },
+      scene: 'artanli', setup: { d: 12, cut: false },
+      show: [{ say: '50, 75 ve 100 aynı sayıya bölünüyor; kalanlar 2, 3 ve 4. Bu hâliyle ortak bir şey görünmüyor.', set: { d: 12, cut: false } }, { say: 'Kalanları ayır: 48, 72, 96. Şimdi üçü de aynı sayıya tam bölünüyor.', set: { cut: true } }, { say: '4 de üçünü keser ama 100’de 4 artıyor. Bölen, en büyük kalandan **büyük** olmalı.', set: { d: 4 } }, { say: '“En büyük” denirse 24; “kaç farklı” denirse 24’ün uygun bölenlerini say.', set: { d: 24 } }],
     },
     {
       id: 'agac', title: 'Çevreye ağaç, direk dik', stop: 'ebob', pattern: 'agac',
@@ -131,6 +155,8 @@ export default {
       tip: 'Açık yolda (bir caddenin tek yanı) baştaki ağaç için 1 ekle. Karelerin **bütün** köşelerine dikiliyorsa (sütun + 1)·(satır + 1).',
       trap: 'Çevreyi unutup yalnız iki kenarı bölme. Dikdörtgende dört kenar var.',
       sample: { code: 'dd-tyt-matematik-23-09', steps: ['$EBOB(42, 72) = 6$ m aralık.', 'Çevre $2(42 + 72) = 228$ m.', '$228 : 6 = 38$.', 'Kapalı çevre: 38 ağaç.'] },
+      scene: 'bahce', setup: { m: 'cevre', d: 4 },
+      show: [{ say: 'Bahçenin çevresine, köşelere de gelecek biçimde ağaç dikiliyor. 4 m aralıkla iki köşe boş kaldı.', set: { m: 'cevre', d: 4 } }, { say: 'Aralık iki kenarı da bölmeli. En uzunu 6 m; en az ağaç onunla dikilir.', set: { d: 6 } }, { say: 'Yalnız bir kenara dikersen yol açık kalır: 4 aralık, 5 ağaç.', set: { m: 'yol' } }, { say: 'Karelerin **bütün** köşeleri denmişse iki yönü ayrı say, çarp.', set: { m: 'ici' } }],
     },
     {
       id: 'kareye-bol', title: 'Eş karelere, küplere ayır', stop: 'ebob', near: ['agac', 'esit-grup'],
@@ -141,6 +167,8 @@ export default {
       tip: 'Alanı kare alanına bölmek yerine boyutları tek tek böl: $4 \\cdot 7 \\cdot 9$. Sayılar küçük kalır.',
       trap: '“En büyük eş kare” ile “en az sayıda kare” aynı şey değildir: kareler eş olmak zorunda değilse daha az parça çıkabilir.',
       sample: { code: 'sb-23790', steps: ['$EBOB(24, 42, 54) = 6$ cm kenar.', '$24 : 6 = 4$, $42 : 6 = 7$, $54 : 6 = 9$.', '$4 \\cdot 7 \\cdot 9$.', '$= 252$ küp.'] },
+      scene: 'oklid', setup: { i: 0, m: 'es' },
+      show: [{ say: '42 × 30’luk arazi **eş** karelere ayrılacak. Kenar iki boyu da bölmeli, en büyüğü seçilmeli.', set: { i: 0, m: 'es' } }, { say: '“Eş” sözü yoksa iş değişir: hep sığan en büyük kareyi kes. 5 kare yetti.', set: { m: 'serbest' } }, { say: 'Son kesilen karenin kenarına bak: yine 6. Artanı artanla kesmek, EBOB bulmanın çok eski bir yolu.', set: {} }],
     },
     {
       id: 'kare-kup-kur', title: 'Küçük parçalardan kare, küp kur', stop: 'ekok', pattern: 'kutu-kup', near: ['kareye-bol'],
@@ -151,6 +179,8 @@ export default {
       tip: 'Şekil birkaç parçadan yapılmışsa önce **tek parçanın** en boy oranını şekilden çıkar.',
       trap: '“Kare” sözü seni EBOB’a götürmesin; parçalar bölünmüyor, birleşiyor.',
       sample: { code: 'sb-23788', steps: ['Kenar 10’un ve 15’in katı olmalı.', '$EKOK(10, 15) = 30$ cm.', 'Alan $30 \\cdot 30 = 900$.', 'En az 900 cm².'] },
+      scene: 'kur', setup: { c: 1, r: 1 },
+      show: [{ say: '8 × 6’lık karolarla kare yapılacak. Karo kesilmiyor, yalnız ekleniyor.', set: { c: 1, r: 1 } }, { say: '16 × 18: yaklaştı ama eşit değil. Kenar hem 8’in hem 6’nın katı olmalı.', set: { c: 2, r: 3 } }, { say: '24’te buluştular: 3 sütun, 4 satır. Parçalar birleşiyorsa ortak **kat** aranır.', set: { c: 3, r: 4 } }],
     },
     {
       id: 'ayni-kalan', title: 'Hepsinde aynı kalan', stop: 'ayni-kalan',
@@ -161,6 +191,8 @@ export default {
       tip: '“En küçük” denmişse $k = 1$; “dört basamaklı en küçük” denmişse $k$’yı sınıra göre seç.',
       trap: 'Kalanın kendisi de koşulu sağlar ($k = 0$). Soru “bölenden büyük” ya da “iki basamaklı” demiş mi, bak.',
       sample: { code: 'sb-4399', steps: ['$EKOK(3, 5, 8) = 120$.', '$120k + 1$.', '$k = 0$ için 1: seçeneklerde yok.', '$k = 1$: 121.'] },
+      scene: 'sira', setup: { m: 'artan', e: 3, k: 1 },
+      show: [{ say: 'Bir sayı 4’e, 5’e, 6’ya bölününce hep 3 artıyor. Şeritler 60’ta birlikte bitti, artanlar dışarıda.', set: { m: 'artan', e: 3, k: 1 } }, { say: 'Artanı kenara koyunca geriye ortak kat kalır. Cevap, ortak kat ile artanın toplamı.', set: {} }, { say: 'Bir sonraki sayı için artana dokunma, 60 ekle.', set: { k: 2 } }],
     },
     {
       id: 'eksik-kalan', title: 'Kalanlar farklı, eksikler aynı', stop: 'ayni-kalan', pattern: 'eksik-kalan', near: ['ayni-kalan'],
@@ -171,6 +203,8 @@ export default {
       tip: '“2 bilyesi daha olsaydı tam bölünürdü” cümlesi de aynı şeydir: $N + 2$ ortak kattır.',
       trap: 'Sonuçta eklediğini **geri çıkar**: $420 - 2$.',
       sample: { code: 'dd-tyt-matematik-23-06', steps: ['Eksikler: $3 - 1 = 5 - 3 = 7 - 5 = 2$.', '$N + 2$, $EKOK(3, 5, 7) = 105$’in katı.', '400 ile 500 arası: $N + 2 = 420$.', '$N = 418$.'] },
+      scene: 'sira', setup: { m: 'eksik', e: 1, k: 1 },
+      show: [{ say: 'Kalanlar 3, 4, 5: hepsi farklı. Ama son bloklara bak, üçünde de 1 eksik.', set: { m: 'eksik', e: 1, k: 1 } }, { say: '1 ekle, üç şerit birden tamamlanır. Aranan sayı, ortak kattan 1 küçük.', set: {} }, { say: 'Kalanlar 2, 3, 4 olsa eksik 2 olurdu. Kalana değil, **bölen eksi kalana** bak.', set: { e: 2 } }],
     },
     {
       id: 'ritim', title: 'Tekrar ne zaman buluşurlar?', stop: 'ekok',
@@ -181,6 +215,8 @@ export default {
       tip: 'Gün de soruluyorsa 7’yi de listeye ekle: “yine pazar günü birlikte” demek $EKOK(12, 15, 7)$ demektir.',
       trap: 'Başta birlikte başlamaları 1. buluşmadır. 9. buluşma için 8 aralık say.',
       sample: { code: 'dd-tyt-matematik-22-12', steps: ['$EKOK(12, 15) = 60$ günde bir buluşurlar.', 'Yine pazar olmalı: 7’nin de katı.', '$EKOK(60, 7) = 420$.', '420 gün.'] },
+      scene: 'zil', setup: { n: 2, week: false },
+      show: [{ say: 'Biri 3, öbürü 4 günde bir geliyor. Bugün birlikteydiler; ilk ortak gün 12 gün sonra.', set: { n: 2, week: false } }, { say: '5. buluşma için beş değil **dört** aralık geçer. 1. buluşma başlangıç günüydü.', set: { n: 5 } }, { say: '“Yine aynı gün” denince hafta da bir iştir: 7 günde bir döner. Üçü birden 84’te buluşur.', set: { week: true, n: 2 } }],
     },
     {
       id: 'ortak-kat', title: 'Eşit para, eşit miktar', stop: 'ekok', near: ['ritim'],
@@ -191,6 +227,8 @@ export default {
       tip: 'Sınır verilmişse (“dörtten fazla satıldı”) $k$’yı ona göre büyüt; çoğu zaman $k = 2$ yeter.',
       trap: 'Soru adetlerin toplamını mı, ortak değeri mi istiyor: son satırı yeniden oku.',
       sample: { code: '3a-tyt-matematik-17-06', steps: ['Birim kârlar 1200 ve 1500: $1200a = 1500b$.', '$4a = 5b$: $a = 5k$, $b = 4k$.', '$b > 4$: $k = 2$.', '$10 + 8 = 18$.'] },
+      scene: 'denge', setup: { a: 1, b: 1 },
+      show: [{ say: 'Birinin tanesi 9, öbürünün 6 lira kazandırıyor; toplamlar eşit olacak. Kısa kalana ekle.', set: { a: 1, b: 1 } }, { say: '2 tane 9, 3 tane 6. Tanesi çok kazandırandan **az** satılmış.', set: { a: 2, b: 3 } }, { say: 'Eşitlik 36’da bir daha kuruldu. “Beşten fazla satıldı” gibi bir söz, hangi katı alacağını söyler.', set: { a: 4, b: 6 } }],
     },
     {
       id: 'kesirli', title: 'Kesirlerle EBOB, EKOK', stop: 'ekok',
@@ -201,6 +239,8 @@ export default {
       tip: 'Paydalar birbirinin katıysa (17, 34, 68) en büyüğü ortak paydadır; tek kesre in, sayının hangi sayının katı olduğunu oku.',
       trap: 'Kesirler sadeleşmemişse önce sadeleştir. $\\frac{2}{4}$’ün payı 2 değil 1’dir.',
       sample: { code: 'sb-88477', steps: ['Ortak payda 68: $\\dfrac{4ABC + 2ABC + ABC}{68} = \\dfrac{7 \\cdot ABC}{68}$.', '$ABC$, 68’in katı olmalı.', 'Rakamları farklı en küçük: 136.', '$7 \\cdot 2 = 14$.'] },
+      scene: 'kesir', setup: { i: 0, x: 0 },
+      show: [{ say: 'Biri $\\frac{2}{3}$, öbürü $\\frac{4}{5}$ dakikada bir. Aynı paydaya getir: on beşte 10 ve on beşte 12.', set: { i: 0, x: 0 } }, { say: 'Kesir bitti, iki tam sayı kaldı: 10’ar ve 12’şer yürü. İlk buluşma 60 parçada, yani 4’te.', set: { x: 4 } }, { say: 'Paydaların ortak böleni varsa buluşma tam sayı çıkmayabilir. Kural yine aynı.', set: { i: 1, x: 8 } }],
     },
     {
       id: 'iki-grup', title: 'Aynı yığın iki türlü gruplanıyor', stop: 'ebob',
@@ -211,6 +251,8 @@ export default {
       tip: 'Oran $M = 2L$ gibi çıkınca bütün toplamlar ilk toplamın katıdır: 252, 504, 756, 1008.',
       trap: '$ML$ ile $LM$ iki basamaklı sayılardır: $10M + L$ ve $10L + M$.',
       sample: { code: 'md-tyt-2-deneme-19-24', steps: ['$12(10M + L) = 21(10L + M)$.', '$99M = 198L$, $M = 2L$.', '$ML$: 21, 42, 63, 84. Toplam: 252, 504, 756, 1008.', '900 olamaz.'] },
+      scene: 'yigin', setup: { k: 1 },
+      show: [{ say: 'Aynı yığın: 4’erli paketlenince 21, 7’li paketlenince 12 paket. Rakamlar yer değiştirmiş.', set: { k: 1 } }, { say: 'Yığın aynı olduğu için $4(10M + L) = 7(10L + M)$ yazılır. Buradan $M = 2L$ çıkar.', set: {} }, { say: '$L$ bir artınca toplam 84 artar. Toplam soruluyorsa 84’ün katı olmayan seçeneği ele.', set: { k: 2 } }],
     },
     {
       id: 'yargi', title: 'Her zaman doğru mu?', stop: 'iliski',
@@ -221,6 +263,8 @@ export default {
       tip: 'Yanlış olduğunu sandığın öncüle küçük bir örnek ver: $x = 4$, $y = 6$. Bir karşı örnek yeter.',
       trap: 'Bir örnekte doğru çıkması “her zaman doğru” demek değildir.',
       sample: { code: 'mt-tyt-matematik-04-04', steps: ['$x = Aa$, $y = Ab$.', 'I: $x + y = A(a + b)$. Bölünür.', 'II: $x^2 + y^3 = A^2(a^2 + Ab^3)$. Bölünür.', 'III: $xy^2 = A^3ab^2$. Bölünür. Üçü de doğru.'] },
+      scene: 'kat', setup: { a: 4, b: 2, m: 'toplam' },
+      show: [{ say: '$x$ ile $y$ aynı 5’lik bloklardan kurulmuş. Toplayınca yine tam bloklar.', set: { a: 4, b: 2, m: 'toplam' } }, { say: 'Çıkarınca da öyle. Blok bozulmadığı sürece sonuç 5’e bölünür.', set: { m: 'fark' } }, { say: '$x + 1$ bir bloğu bozar. “Her zaman” diyen öncülü tek bir örnek bile düşürür.', set: { m: 'bir' } }],
     },
     {
       id: 'tanimli-islem', title: 'EBOB ve EKOK için yeni işaret', stop: 'iliski',
@@ -231,6 +275,8 @@ export default {
       tip: '$\\dfrac{M \\cdot N}{EBOB} = EKOK$. Tanımda bu kesri görürsen bölme yapma, adını değiştir.',
       trap: '“Böler” ile “bölünür” zıt yönlerdir. Hangisinin yazdığını iki kez oku.',
       sample: { code: 'mt-tyt-matematik-04-02', steps: ['$A$: EKOK, $B$: EBOB.', '$A(9, 15) + B(12, 16) = 45 + 4 = 49$.', '$A(11, 12) - B(85, 34) = 132 - 17 = 115$.', '$49 = 7^2$, $115 = 5 \\cdot 23$: $C = 7 + 23 = 30$.'] },
+      scene: 'liste', setup: { i: 0, m: 'bol' },
+      show: [{ say: 'Yeni işaretin tanımı “ikisini de bölen en büyük sayı”. İki bölen listesinin ortaklarına bak.', set: { i: 0, m: 'bol' } }, { say: '“İkisine de bölünen en küçük sayı” öbür yöne gider: şimdi kat listeleri.', set: { m: 'kat' } }, { say: 'Tanımı bir kez çevir, yanına kısa adını yaz. Sonrası bildiğin iki işlem.', set: { i: 1 } }],
     },
   ],
 };
