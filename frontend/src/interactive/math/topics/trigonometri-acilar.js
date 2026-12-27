@@ -24,6 +24,9 @@ export default {
     tur: { title: 'Dönme dolap', initial: { a: 0 }, smooth: ['a'] },
     satir: { title: 'Tam turları at', initial: { n: 14, d: 6 } },
     dilim: { title: 'Dilimi iplere ayır', initial: { r: 3, t: 1, u: 0 }, smooth: ['r', 't', 'u'] },
+    bozdur: { title: 'Dakika ve saniye bozdur', initial: { is: 'topla', adim: 0 } },
+    saat: { title: 'Akrep ile yelkovan', initial: { h: 3, m: 0 }, smooth: ['m'] },
+    disli: { title: 'Birbirini döndüren çarklar', initial: { bag: 'dis', p: 6, q: 3, n: 0 }, smooth: ['p', 'q', 'n'] },
   },
   stops: [
     {

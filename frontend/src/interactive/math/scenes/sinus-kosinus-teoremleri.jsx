@@ -1,16 +1,15 @@
 import { clamp } from '../../kit/num.js';
-import { Dot, Line, Live, Range, Stage, Stepper, Switch, T, Tile, Tools, polar, say, soft, tone, trace, wedge } from '../kit.jsx';
-import { tex } from '../make.js';
+import { Act, Dot, Handle, Line, Live, Range, Stage, Stepper, Switch, T, Tile, Tools, polar, say, soft, tone, trace, wedge } from '../kit.jsx';
+import { rat, tex } from '../make.js';
 import { closes, swing, third } from '../topics/sinus-kosinus-teoremleri.js';
 
 const RAD = Math.PI / 180;
 const cut = (v, d = 2) => Number(v.toFixed(d)) || 0;
 const near = (v, d = 2) => `${Math.abs(v - cut(v, d)) < 1e-9 ? '=' : '\\approx'} ${tex(cut(v, d))}`;
-const mid = ([a, b], [c, d]) => [(a + c) / 2, (b + d) / 2];
 const Name = ({ p, children, color = 'ink', size = 15 }) => <T x={p[0]} y={p[1]} dy=".35em" size={size} bold halo color={color}>{children}</T>;
-/** Kenar etiketi: AB'nin P'den uzak yanında, telefonda da kenara değmeyecek kadar dışarıda. */
-function Side({ A, B, P, color, children: text }) {
-  const [mx, my] = mid(A, B); const len = Math.hypot(B[0] - A[0], B[1] - A[1]) || 1; const n = [-(B[1] - A[1]) / len, (B[0] - A[0]) / len]; const d = (Math.sign(n[0] * (mx - P[0]) + n[1] * (my - P[1])) || 1) * (text.length * 7 * Math.abs(n[0]) + 14 * Math.abs(n[1]) + 7);
+/** Kenar etiketi: AB'nin P'den uzak yanında, telefonda da kenara değmeyecek kadar dışarıda; t, A'dan B'ye yolun neresinde durduğu. */
+function Side({ A, B, P, color, t = 0.5, children: text }) {
+  const [mx, my] = [A[0] + (B[0] - A[0]) * t, A[1] + (B[1] - A[1]) * t]; const len = Math.hypot(B[0] - A[0], B[1] - A[1]) || 1; const n = [-(B[1] - A[1]) / len, (B[0] - A[0]) / len]; const d = (Math.sign(n[0] * (mx - P[0]) + n[1] * (my - P[1])) || 1) * (text.length * 7 * Math.abs(n[0]) + 14 * Math.abs(n[1]) + 7);
   return <Name p={[mx + n[0] * d, my + n[1] * d]} color={color}>{text}</Name>;
 }
 
@@ -30,7 +29,7 @@ function Mentese({ s, set, go }) {
       <path d={`${trace([C, B, A])}Z`} fill={soft('navy', 10)} /><path d={wedge(30, 0, g, C)} fill={soft('warn', 45)} />
       <Line from={A} to={F} color="slate" width={2} dashed /><Line from={C} to={F} color="slate" width={2} dashed />
       <Line from={A} to={B} color="green" width={8} /><Line from={C} to={B} color="blue" width={8} /><Line from={C} to={A} color="red" width={8} /><Dot x={C[0]} y={C[1]} r={7} color="ink" />
-      <Name p={polar(50, g / 2, C)} color="warn" size={14}>{`${G}°`}</Name><Name p={[C[0] + (a * U) / 2, C[1] + 21]} color="blue">{`a = ${p}`}</Name><Side A={C} B={A} P={B} color="red">{`b = ${q}`}</Side><Side A={A} B={B} P={C} color="green">{`c = ${say(cut(Math.sqrt(c2), 1))}`}</Side>
+      <Name p={polar(50, g / 2, C)} color="warn" size={14}>{`${G}°`}</Name><Name p={[C[0] + (a * U) / 2, C[1] + 21]} color="blue">{`a = ${p}`}</Name><Side A={C} B={A} P={B} color="red">{`b = ${q}`}</Side><Side A={A} B={B} P={C} color="green" t={g > 140 ? 0.24 : 0.5}>{`c = ${say(cut(Math.sqrt(c2), 1))}`}</Side>
       <Kareler a={a} b={b} c2={c2} y={226} />
     </Stage>
     <Range label="menteşe açısı $C$" value={G} min={10} max={170} step={5} onChange={(v) => set({ g: v })} format={(v) => `${v}°`} color="warn" />
@@ -39,13 +38,15 @@ function Mentese({ s, set, go }) {
   </>;
 }
 
+/** Pergelin üst yayı; sahnenin dışına düşen ucu çizilmez. */
+const arc = (r, c) => Array.from({ length: 61 }, (_, i) => polar(r, i * 3, c)).filter(([x]) => x > 5 && x < 555);
 /** Tabanın iki ucundan pergel yayları; kesişirse üçgen kapanır. */
 function Pergel({ s, go }) {
   const { a, b, c } = s; const U = 34; const y = 212; const A = [280 - (c * U) / 2, y]; const B = [280 + (c * U) / 2, y]; const ok = closes(a, b, c); const x = (b * b + c * c - a * a) / (2 * c); const C = [A[0] + x * U, y - Math.sqrt(Math.max(0, b * b - x * x)) * U]; const [p, q, r] = [a, b, c].map(Math.round); const top = p * p + q * q - r * r; const ang = Math.round(Math.acos(clamp(top / (2 * p * q), -1, 1)) / RAD); const dir = (P) => Math.atan2(C[1] - P[1], P[0] - C[0]) / RAD;
   const kind = top > 0 ? 'dar' : top < 0 ? 'geniş' : 'dik'; const gap = c - a - b;
   return <>
     <Stage h={300} label={ok ? `Kenarlar ${p}, ${q} ve ${r}: ${kind} açılı üçgen` : `${p}, ${q} ve ${r} ile üçgen kurulamaz`}>
-      <path d={trace(Array.from({ length: 61 }, (_, i) => polar(b * U, i * 3, A)))} fill="none" stroke={soft('red', 50)} strokeWidth="2.4" strokeDasharray="6 6" /><path d={trace(Array.from({ length: 61 }, (_, i) => polar(a * U, i * 3, B)))} fill="none" stroke={soft('blue', 50)} strokeWidth="2.4" strokeDasharray="6 6" />
+      <path d={trace(arc(b * U, A))} fill="none" stroke={soft('red', 50)} strokeWidth="2.4" strokeDasharray="6 6" /><path d={trace(arc(a * U, B))} fill="none" stroke={soft('blue', 50)} strokeWidth="2.4" strokeDasharray="6 6" />
       {ok ? <><path d={`${trace([A, B, C])}Z`} fill={soft('navy', 10)} /><path d={wedge(28, dir(A), dir(B), C)} fill={soft('warn', 50)} /><Line from={A} to={C} color="red" width={7} /><Line from={B} to={C} color="blue" width={7} /><Side A={A} B={C} P={B} color="red">{`b = ${q}`}</Side><Side A={B} B={C} P={A} color="blue">{`a = ${p}`}</Side><Name p={[C[0], C[1] + 42]} color="warn" size={14}>{`${ang}°`}</Name></>
         : <><Line from={[A[0], y - 13]} to={[A[0] + b * U, y - 13]} color="red" width={8} /><Line from={[B[0], y - 26]} to={[B[0] - a * U, y - 26]} color="blue" width={8} /><Name p={[280, 92]} color="bad" size={16}>{gap > 0.01 ? `arada ${say(cut(gap, 1))} boşluk` : gap > -0.01 ? 'çubuklar uç uca: ezik' : 'kısa çubuk yetişmiyor'}</Name></>}
       <Line from={A} to={B} color="green" width={8} />
@@ -109,4 +110,39 @@ function Salincak({ s, set }) {
   </>;
 }
 
-export default { mentese: Mentese, pergel: Pergel, cevrel: Cevrel, cadir: Cadir, salincak: Salincak };
+/** Aynı köşeden çıkan iki kol: alanların oranı kolların çarpımıdır, açı sadeleşir. */
+function Ortak({ s, set, go }) {
+  const { m, n, g } = s; const U = 40; const A = [36, 244]; const B = polar(6 * U, g, A); const C = [A[0] + 8 * U, A[1]]; const D = polar(m * U, g, A); const E = [A[0] + n * U, A[1]]; const [M, N, G] = [m, n, g].map(Math.round); const far = (x, y) => Math.hypot(x - A[0], y - A[1]) / U;
+  return <>
+    <Stage h={284} label={`Kolları 6 ve 8 olan üçgenin içinde, aynı köşeden kolları ${M} ve ${N} olan üçgen`}>
+      <path d={`${trace([A, B, C])}Z`} fill={soft('navy', 10)} stroke={tone('slate')} strokeWidth="2" strokeLinejoin="round" /><path d={`${trace([A, D, E])}Z`} fill={soft('green', 45)} /><path d={wedge(32, 0, g, A)} fill={soft('warn', 60)} />
+      <Line from={D} to={E} color="green" width={4} /><Line from={A} to={D} color="red" width={8} /><Line from={A} to={E} color="blue" width={8} />
+      <Side A={A} B={D} P={E} color="red">{String(M)}</Side><Name p={[(A[0] + E[0]) / 2, A[1] + 25]} color="blue">{N}</Name>
+      <Handle x={D[0]} y={D[1]} color="red" onMove={([x, y]) => set({ m: clamp(Math.round(far(x, y)), 1, 6) })} onStep={(d) => set({ m: clamp(M + d, 1, 6) })} label="kırmızı koldaki nokta" now={M} min={1} max={6} />
+      <Handle x={E[0]} y={E[1]} color="blue" onMove={([x]) => set({ n: clamp(Math.round((x - A[0]) / U), 1, 8) })} onStep={(d) => set({ n: clamp(N + d, 1, 8) })} label="mavi koldaki nokta" now={N} min={1} max={8} />
+      {[['büyüğün kolları', '6 · 8 = 48', 'navy'], ['küçüğün kolları', `${M} · ${N} = ${M * N}`, 'green']].map(([name, value, color], i) => <g key={name}><T x={468} y={30 + i * 92} size={13} bold color={color}>{name}</T><Tile x={386} y={42 + i * 92} w={164} h={46} color={color} strong rx={12} size={16} label={value} /></g>)}
+    </Stage>
+    <Range label="ortak açı" value={G} min={25} max={85} step={5} onChange={(v) => set({ g: v })} format={(v) => `${v}°`} color="warn" />
+    <Tools><Stepper label="kırmızı kol" value={M} min={1} max={6} onChange={(v) => go({ ...s, m: v }, 400)} color="red" /><Stepper label="mavi kol" value={N} min={1} max={8} onChange={(v) => go({ ...s, n: v }, 400)} color="blue" /></Tools>
+    <Live color="green">{`Küçük bölü büyük: $\\dfrac{\\frac{1}{2} \\cdot ${M} \\cdot ${N} \\cdot \\sin ${G}^\\circ}{\\frac{1}{2} \\cdot 6 \\cdot 8 \\cdot \\sin ${G}^\\circ} = ${tex(rat(M * N, 48))}$. Açı üstte de altta da aynı, **sadeleşir**.`}</Live>
+  </>;
+}
+
+/** Yamuğun yan kenarı paralel kayar; geriye tabanı fark kadar olan üçgen kalır. */
+function Kaydir({ s, set, go }) {
+  const { u } = s; const U = 44; const P = (x, y) => [38 + x * U, 222 - y * U]; const [dx, h] = [19 / 7, Math.sqrt(25 - (19 / 7) ** 2)]; const on = u > 0.98; const foot = P(4 * u, 0); const top = P(dx + 4 * u, h); const [B, C] = [P(11, 0), P(dx + 4, h)];
+  return <>
+    <Stage h={262} label={on ? 'Kenarları 5, 6 ve 7 olan üçgen kaldı' : 'Tabanları 11 ve 4, yan kenarları 5 ve 6 olan yamuk'}>
+      <path d={`${trace([P(0, 0), B, C, P(dx, h)])}Z`} fill={soft('slate', 12)} /><path d={`${trace([foot, B, C, top])}Z`} fill={soft('green', 34)} />
+      <Line from={P(0, 0)} to={P(dx, h)} color="red" width={3} dashed /><Line from={P(0, 0)} to={B} color="blue" width={8} /><Line from={P(dx, h)} to={C} color="purple" width={8} /><Line from={B} to={C} color="navy" width={8} />
+      <path d={wedge(36, 0, Math.atan2(h, dx) / RAD, foot)} fill={soft('warn', 70)} /><Line from={foot} to={top} color="red" width={8} />
+      <Name p={[(P(dx, h)[0] + C[0]) / 2, P(0, h)[1] - 18]} color="purple">4</Name><Name p={[(B[0] + C[0]) / 2 + 20, (B[1] + C[1]) / 2 - 4]} color="navy">6</Name><Name p={[(foot[0] + top[0]) / 2 - 16, (foot[1] + top[1]) / 2 - 8]} color="red">5</Name>
+      {on ? <><Name p={[(P(0, 0)[0] + foot[0]) / 2, 247]} color="slate">4</Name><Name p={[(foot[0] + B[0]) / 2, 247]} color="blue">11 − 4 = 7</Name></> : <Name p={[(P(0, 0)[0] + B[0]) / 2, 247]} color="blue">11</Name>}
+    </Stage>
+    <Range label="yan kenarı kaydır" value={Number(u.toFixed(2))} min={0} max={1} step={0.05} onChange={(v) => set({ u: v })} format={(v) => (v >= 0.98 ? 'öteki kenarda' : say(Number((4 * v).toFixed(1))))} color="red" />
+    <Tools><Act onClick={() => go({ ...s, u: on ? 0 : 1 }, 1300)}>{on ? 'Geri al' : 'Sonuna kadar kaydır'}</Act></Tools>
+    <Live color={on ? 'green' : 'red'}>{on ? 'Üç kenar belli: 5, 6, 7. Alt köşede $\\cos = \\dfrac{25 + 49 - 36}{2 \\cdot 5 \\cdot 7} = \\dfrac{19}{35}$; açı hiç değişmedi.' : 'Paralel kaydırınca kırmızı kenarın boyu da açısı da değişmez.'}</Live>
+  </>;
+}
+
+export default { mentese: Mentese, pergel: Pergel, cevrel: Cevrel, cadir: Cadir, salincak: Salincak, ortak: Ortak, kaydir: Kaydir };

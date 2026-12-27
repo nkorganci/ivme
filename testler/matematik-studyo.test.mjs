@@ -43,6 +43,9 @@ for (const topic of topics) {
     const scenes = readFileSync(new URL(`scenes/${topic.id}.jsx`, dir), 'utf8');
     const exported = scenes.slice(scenes.lastIndexOf('export default'));
     for (const id of Object.keys(topic.scenes)) assert.match(exported, new RegExp(`\\b${id}\\b`), `${id} sahnesi dışa aktarılmamış`);
+    // Tek ters eğik çizgi metinde kaybolur: "\cdot" ekrana "cdot" diye çıkar. JSX etiketleri (label="…") bunun dışındadır.
+    const lost = scenes.replace(/="[^"\n]*"/g, '').match(/.{0,20}(?<!\\)\\(?:cdot|times|div|[dt]?frac|sqrt|approx|pi|theta|alpha|beta|circ|sin|cos|tan|cot|log|ln|lim|int|sum|infty|left|right|text|quad|to|pm|le|ge|ne|mathbb|Rightarrow)(?![a-z]).{0,20}/);
+    assert.equal(lost?.[0], undefined, `${topic.id}: sahnede ters eğik çizgi eksik`);
     assert.ok(topic.stops.length >= 3 && topic.patterns.length >= 3, 'en az 3 durak ve 3 kalıp');
     assert.equal(new Set([...topic.stops, ...topic.patterns].map((x) => x.id)).size, topic.stops.length + topic.patterns.length, 'durak/kalıp kimlikleri tekil');
     for (const stop of topic.stops) {

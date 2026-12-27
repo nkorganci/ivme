@@ -1,4 +1,4 @@
-import { Act, Arrow, Dot, Line, Live, Pills, Range, Stage, Stepper, Switch, T, Tile, Tools, say, scaleOf, soft, tone } from '../kit.jsx';
+import { Act, Arrow, Dot, Line, Live, Pills, Range, Stage, Stepper, Switch, T, Tile, Tools, polar, say, scaleOf, soft, tone, trace, wedge as slice } from '../kit.jsx';
 import { range, tex } from '../make.js';
 import { REGION, piSay, piTex, region, rest } from '../topics/trigonometri-acilar.js';
 
@@ -108,4 +108,69 @@ function Dilim({ s, go }) {
   </>;
 }
 
-export default { ip: Ip, cevir: Cevir, tur: Tur, satir: Satir, dilim: Dilim };
+const CHANGE = {
+  topla: { head: '35° 48′ 50″ + 24° 25′ 30″', rows: [[59, 73, 80], [59, 74, 20], [60, 14, 20]], hop: [null, [2, 1, '60″ = 1′'], [1, 0, '60′ = 1°']], note: ['Her sütunu kendi içinde topla. Dakika da saniye de 60’ı **aştı**.', '80 saniyenin 60’ı 1 dakika etti: saniyede 20 kaldı, dakika 74 oldu.', '74 dakikanın 60’ı 1 derece etti. Sonuç **60° 14′ 20″**.'] },
+  cikar: { head: '90° − 23° 45′ 20″', minus: [23, 45, 20], rows: [[90, 0, 0], [89, 60, 0], [89, 59, 60], [66, 14, 40]], hop: [null, [0, 1, '1° = 60′'], [1, 2, '1′ = 60″'], null], note: ['0 dakikadan 45, 0 saniyeden 20 çıkmaz. Soldan **bozdurmak** gerek.', '1 derece bozduruldu: 90° = 89° 60′.', '1 dakika bozduruldu: 90° = 89° 59′ 60″. Artık her sütun yeter.', 'Sütun sütun çıkar: **66° 14′ 40″**.'] },
+  cevir: { head: '7384″ kaç derece, kaç dakika, kaç saniye?', rows: [[0, 0, 7384], [0, 123, 4], [2, 3, 4]], hop: [null, [2, 1, '60″ = 1′'], [1, 0, '60′ = 1°']], note: ['Elde yalnız saniye var. 60’ar 60’ar dakikaya çevir.', '$7384 = 60 \\cdot 123 + 4$: 123 dakika, artan 4 saniye.', '$123 = 60 \\cdot 2 + 3$: 2 derece, artan 3 dakika. Sonuç **2° 3′ 4″**.'] },
+};
+/** Derece, dakika, saniye: 60 dolunca sola geçer, yetmeyince soldan bozdurulur. */
+function Bozdur({ s, set }) {
+  const { is, adim } = s; const { head, rows, hop, minus, note } = CHANGE[is]; const k = Math.min(adim, rows.length - 1); const row = rows[k]; const end = k === rows.length - 1; const X = (i) => 14 + i * 191; const M = (i) => X(i) + 75; const go = hop[k];
+  return <>
+    <Stage h={268} label={`${head}; adım ${k + 1}: ${row[0]} derece ${row[1]} dakika ${row[2]} saniye`}>
+      <T x={280} y={26} size={15} bold color="navy">{head}</T>
+      {['derece', 'dakika', 'saniye'].map((name, i) => { const v = row[i]; const over = i > 0 && v >= 60 && !minus; const sign = '°′″'[i]; return <g key={name}>
+        <T x={M(i)} y={60} size={13} color="slate">{name}</T><Tile x={X(i)} y={72} w={150} h={58} color={end ? 'ok' : over ? 'bad' : 'navy'} strong rx={13} size={22} label={`${say(v)}${sign}`} />
+        {minus && <Tile x={X(i) + 18} y={198} w={114} h={44} color={end ? 'slate' : v >= minus[i] ? 'ok' : 'bad'} dashed={!end && v < minus[i]} opacity={end ? 0.45 : 1} rx={11} size={17} label={`− ${minus[i]}${sign}`} />}
+        {!minus && i > 0 && (v <= 120 ? <><Tile x={X(i)} y={196} w={150} h={16} color="line" rx={5} /><Tile x={X(i)} y={196} w={(150 * Math.min(v, 60)) / 60} h={16} color={over ? 'bad' : 'ok'} strong rx={5} />{v > 60 && <Tile x={X(i)} y={218} w={(150 * (v - 60)) / 60} h={16} color="bad" strong rx={5} />}<T x={M(i)} y={258} size={12} color="slate">sınır 60</T></>
+          : <><T x={M(i)} y={212} size={14} bold color="bad">{`${Math.floor(v / 60)} tane 60`}</T><T x={M(i)} y={244} size={14} bold color="slate">{`${v % 60} artar`}</T></>)}
+      </g>; })}
+      {go && <><Line from={[M(go[0]), 136]} to={[M(go[0]), 160]} color="warn" width={3} /><Line from={[M(go[0]), 160]} to={[M(go[1]), 160]} color="warn" width={3} /><Arrow from={[M(go[1]), 160]} to={[M(go[1]), 137]} color="warn" width={3} head={9} /><T x={(M(go[0]) + M(go[1])) / 2} y={184} size={14} bold halo color="warn">{go[2]}</T></>}
+    </Stage>
+    <Pills label="işlem" value={is} onChange={(v) => set({ is: v, adim: 0 })} options={[['topla', 'topla'], ['cikar', 'çıkar'], ['cevir', 'saniyeyi çevir']]} />
+    <Tools><Stepper label="adım" value={k + 1} min={1} max={rows.length} onChange={(v) => set({ adim: v - 1 })} color="warn" /></Tools>
+    <Live color={end ? 'ok' : 'warn'}>{note[k]}</Live>
+  </>;
+}
+
+/** İki kol farklı hızla döner; aradaki açı dakikada 5,5° değişir. */
+function Saat({ s, set, go }) {
+  const { h, m } = s; const C = [158, 150]; const R = 132; const H = h % 12; const hour = 30 * H + m / 2; const min = 6 * m; const raw = Math.abs(hour - min); const gap = raw > 180 ? 360 - raw : raw; const turn = ((hour - min + 540) % 360) - 180; const M = one(m); const meet = gap < 0.05; const arm = (len, deg) => polar(len, 90 - deg, C);
+  return <>
+    <Stage h={300} label={`Saat ${h}.${String(Math.floor(m + 1e-6)).padStart(2, '0')}; akrep ile yelkovan arasındaki açı ${say(one(gap))} derece`}>
+      <circle cx={C[0]} cy={C[1]} r={R} fill={soft('navy', 5)} stroke={tone('navy')} strokeWidth="3" />{!meet && <path d={slice(74, 90 - hour, 90 - hour + turn, C)} fill={soft('warn', 45)} />}
+      {range(0, 59).map((i) => <Line key={i} from={arm(R - (i % 5 ? 5 : 10), i * 6)} to={arm(R - 1, i * 6)} color={i % 5 ? 'line' : 'slate'} width={i % 5 ? 1.4 : 2.4} />)}
+      {range(1, 12).map((i) => { const [x, y] = arm(R - 25, i * 30); return <T key={i} x={x} y={y} dy=".35em" size={13} bold color="slate">{i}</T>; })}
+      <Line from={C} to={arm(R - 14, min)} color="red" width={5} /><Line from={C} to={arm(72, hour)} color="blue" width={9} /><Dot x={C[0]} y={C[1]} r={7} color="ink" />
+      {[['akrep', hour, 'blue'], ['yelkovan', min, 'red'], ['aradaki açı', gap, 'warn']].map(([name, v, color], i) => <g key={name}><T x={454} y={30 + i * 94} size={14} bold color={color}>{name}</T><Tile x={362} y={42 + i * 94} w={184} h={48} color={color} strong rx={12} size={18} label={`${say(one(v))}°`} /></g>)}
+    </Stage>
+    <Range label="dakika" value={M} min={0} max={60} onChange={(v) => set({ m: v })} format={(v) => say(v)} color="red" />
+    <Tools><Stepper label="saat" value={h} min={1} max={12} onChange={(v) => set({ h: v })} color="blue" /><Act onClick={() => go({ ...s, m: (60 * H) / 11 }, 1100)}>Üst üste gelsinler</Act></Tools>
+    <Live color="warn">{meet ? `Üst üste. Yelkovan ${30 * H}° geriden geldi, her dakika 5,5° kapattı: $\\dfrac{${30 * H}}{5{,}5} \\approx ${num((60 * H) / 11)}$ dakika.` : `Akrep dakikada 0,5°, yelkovan 6° döner. $|30 \\cdot ${H} - 5{,}5 \\cdot ${num(m)}| = ${num(raw)}$${raw > 180 ? `, küçük açı $360 - ${num(raw)} = ${num(gap)}$` : ''} derece.`}</Live>
+  </>;
+}
+
+/** Çark: kenarında dişler olan çember. */
+const gear = (c, r, teeth, turn) => { const step = 360 / teeth; const h = Math.min(7, r * 0.16); return `${trace(range(0, teeth - 1).flatMap((i) => [[0, r - h], [0.22, r + h * 0.5], [0.5, r + h * 0.5], [0.72, r - h]].map(([u, x]) => polar(x, turn + (i + u) * step, c))))}Z`; };
+const TIE = { dis: ['dişler değiyor', -1], kayis: ['kayışla bağlı', 1], mil: ['aynı mile takılı', 1] };
+/** İki çark: değen kenarlar aynı yolu alır; aynı mildekiler aynı açıyı döner. */
+function Disli({ s, set, go }) {
+  const { bag, p, q, n } = s; const [, sign] = TIE[bag]; const mil = bag === 'mil'; const U = 94 / Math.max(p, q); const [P, Q] = [Math.round(p), Math.round(q)]; const N = Math.round(n); const a = n * 60; const b = mil ? a : (sign * a * p) / q; const between = mil ? 0 : (p + q) * U + (bag === 'kayis' ? 70 : 0); const x0 = mil ? 280 : 280 - (between + (q - p) * U) / 2; const A = [x0, 104]; const B = [x0 + between, 104];
+  const wheel = (c, r, k, turn, color) => <g key={color}><path d={gear(c, r * U, Math.round(k * 5), turn)} fill={soft(color, 26)} stroke={tone(color)} strokeWidth="2.4" strokeLinejoin="round" /><Line from={c} to={polar(r * U - 12, turn, c)} color={color} width={4} /><circle cx={polar(r * U - 12, turn, c)[0]} cy={polar(r * U - 12, turn, c)[1]} r="7" fill={tone(color)} /><circle cx={c[0]} cy={c[1]} r="6" fill={tone('ink')} /></g>;
+  const two = [[A, p, P, a, 'blue'], [B, q, Q, mil ? b : b + 180, 'red']]; const phi = Math.acos(((p - q) * U) / Math.max(1, between)) / (Math.PI / 180); const full = Math.max(p, q); const way = mil ? [p / full, q / full] : [1, 1]; const lap = mil ? way.map((w) => 6 * w) : [6, (6 * q) / p];
+  const turnB = mil ? piTex(N, 3) : piTex(sign * N * P, 3 * Q);
+  return <>
+    <Stage h={296} label={`A çarkı ${piSay(N, 3)}, B çarkı ${mil ? piSay(N, 3) : piSay(sign * N * P, 3 * Q)} radyan döndü`}>
+      {bag === 'kayis' && [phi, -phi].map((w) => <Line key={w} from={polar(p * U + 4, w, A)} to={polar(q * U + 4, w, B)} color="ink" width={4} />)}
+      {(mil && q > p ? [...two].reverse() : two).map((v) => wheel(...v))}
+      {!mil && <><T x={A[0]} y={226} size={14} bold color="blue">{`A ${N ? '↺' : ''}`}</T><T x={B[0]} y={226} size={14} bold color="red">{`B ${N ? (sign < 0 ? '↻' : '↺') : ''}`}</T></>}
+      {['A', 'B'].map((name, i) => { const y = 252 + i * 28; const L = (440 * n * way[i]) / 12; const color = i ? 'red' : 'blue'; const gapX = (440 * lap[i]) / 12; return <g key={name}><T x={36} y={y} dy=".35em" size={14} bold color={color}>{name}</T><Line from={[64, y]} to={[504, y]} color="line" width={10} />{L > 1 && <Line from={[64, y]} to={[64 + L, y]} color={color} width={10} />}{range(1, 40).map((j) => j * gapX).filter((x) => x <= L + 0.5).map((x) => <Line key={x} from={[64 + x, y - 11]} to={[64 + x, y + 11]} color="ink" width={3} />)}</g>; })}
+    </Stage>
+    <Pills label="bağ" value={bag} onChange={(v) => set({ bag: v })} options={Object.entries(TIE).map(([k, [name]]) => [k, name])} />
+    <Range label="A’nın dönüşü" value={N} min={0} max={12} onChange={(v) => set({ n: v })} format={(v) => `$${piTex(v, 3)}$`} color="blue" />
+    <Tools><Stepper label="A’nın yarıçapı" value={P} min={2} max={6} onChange={(v) => go({ ...s, p: v }, 500)} color="blue" /><Stepper label="B’nin yarıçapı" value={Q} min={2} max={6} onChange={(v) => go({ ...s, q: v }, 500)} color="red" /></Tools>
+    <Live color="navy">{N === 0 ? 'Alttaki şeritler kenarların aldığı yol; her siyah çizgi bir tam tur.' : mil ? `Aynı mil, aynı **açı**: ikisi de $${turnB}$ döndü. Yarıçapı büyük olanın kenarı daha çok yol aldı.` : `Kenarlar aynı **yolu** aldı: $${P} \\cdot ${piTex(N, 3)} = ${Q} \\cdot ${piTex(N * P, 3 * Q)}$. B’nin dönüşü $${turnB}$${sign < 0 ? '; değen çarklar **ters** döner.' : '; kayışta yön **aynı**.'}`}</Live>
+  </>;
+}
+
+export default { ip: Ip, cevir: Cevir, tur: Tur, satir: Satir, dilim: Dilim, bozdur: Bozdur, saat: Saat, disli: Disli };

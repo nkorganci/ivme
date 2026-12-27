@@ -36,6 +36,8 @@ export default {
     cevrel: { title: 'Üçgenin çemberi', initial: { a: 50, p: 110 }, smooth: ['a', 'p'] },
     cadir: { title: 'Yatan çadır', initial: { g: 40, iki: false }, smooth: ['g'] },
     salincak: { title: 'Salınan kenar', initial: { a: 7 }, smooth: ['a'] },
+    ortak: { title: 'Aynı köşeden iki üçgen', initial: { m: 3, n: 4, g: 50 }, smooth: ['m', 'n', 'g'] },
+    kaydir: { title: 'Yamuktan üçgen çıkar', initial: { u: 0 }, smooth: ['u'] },
   },
   stops: [
     {

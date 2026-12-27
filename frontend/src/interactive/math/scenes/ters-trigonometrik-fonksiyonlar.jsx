@@ -91,7 +91,7 @@ function Kur({ s, set }) {
     const [o, a] = S.map(Math.sqrt); const K = Math.min(204 / a, 176 / o); const A = [84, base]; const B = [A[0] + a * K, base]; const Q = [B[0], base - o * K]; const ang = Math.atan2(o, a) / RAD; const m = Math.min(14, 0.4 * a * K, 0.4 * o * K); const w = (i) => (known.includes(i) ? 9 : 5); const mid = (base + Q[1]) / 2;
     return <><path d={`${trace([A, B, Q])}Z`} fill={soft('navy', 10)} /><path d={wedge(30, 0, ang, A)} fill={soft('warn', 55)} /><path d={`M${B[0] - m},${base}v${-m}h${m}`} fill="none" stroke={tone('slate')} strokeWidth="1.8" />
       <Line from={A} to={Q} color="navy" width={w(2)} dashed={third === 2} /><Line from={A} to={B} color="blue" width={w(1)} dashed={third === 1} /><Line from={B} to={Q} color="red" width={w(0)} dashed={third === 0} />
-      <T x={A[0] - 12} y={base} dy=".35em" size={17} bold anchor="end" color="warn">θ</T><T x={(A[0] + B[0]) / 2} y={base + 24} dy=".35em" size={16} bold color="blue">{`komşu ${flatRoot(S[1])}`}</T>
+      <T x={A[0] - 12} y={base} dy=".35em" size={17} bold anchor="end" color="warn">θ</T><T x={(A[0] + B[0]) / 2} y={base + 30} dy=".35em" size={16} bold color="blue">{`komşu ${flatRoot(S[1])}`}</T>
       <T x={B[0] + 14} y={mid - 10} size={13} anchor="start" color="red">karşı</T><T x={B[0] + 14} y={mid + 18} size={17} bold anchor="start" color="red">{flatRoot(S[0])}</T><T x={(A[0] + Q[0]) / 2 - 12} y={mid - 10} size={17} bold anchor="end" color="navy">{flatRoot(S[2])}</T></>;
   };
   return <>

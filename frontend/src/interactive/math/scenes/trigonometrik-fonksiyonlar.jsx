@@ -128,4 +128,70 @@ function Ayar({ s, set, go }) {
   </>;
 }
 
-export default { cember: Cember, dalga: Dalga, ayna: Ayna, duvar: Duvar, ucgen: Ucgen, ayar: Ayar };
+const BARS = [['sin', 'red'], ['cos', 'blue'], ['tan', 'green'], ['cot', 'purple']];
+/** Aynı dar açının dört oranı yan yana; 1 çizgisi ve 45° terazisi. */
+function Boylar({ s, set, go }) {
+  const { t } = s; const D = Math.round(t); const H = 68; const y = 250; const top = 3.25; const short = (v, n) => say(Number(v.toFixed(n)));
+  const order = [...BARS.map(([f]) => [f, ratio(f, D)]), ['1', 1]].sort((a, b) => a[1] - b[1]); const name = (f) => (f === '1' ? '1' : `\\${f} ${D}^\\circ`);
+  const word = order.map(([f, v], i) => (i ? `${v - order[i - 1][1] < 1e-9 ? ' = ' : ' < '}${name(f)}` : name(f))).join('');
+  return <>
+    <Stage h={284} label={`${D} derecede sin ${exactSay('sin', D)}, cos ${exactSay('cos', D)}, tan ${exactSay('tan', D)}, cot ${exactSay('cot', D)}`}>
+      <Line from={[16, y]} to={[548, y]} color="slate" width={2} />
+      {BARS.map(([f, color], i) => { const v = ratio(f, t); const h = Math.min(v, top) * H; const x = 52 + i * 130; const over = v > top; const inside = over || (v > 0.62 && v < 1.06); return <g key={f}>
+        <Tile x={x} y={y - h} w={86} h={h} color={color} strong rx={7} /><T x={x + 43} y={y - h + (inside ? 27 : -10)} size={15} bold color={inside ? 'surface' : color}>{over ? `↑ ${short(ratio(f, D), 1)}` : short(ratio(f, D), 2)}</T><T x={x + 43} y={y + 25} size={15} bold color={color}>{f}</T>
+      </g>; })}
+      <Line from={[16, y - H]} to={[548, y - H]} color="ink" width={2} dashed /><T x={22} y={y - H - 9} size={14} bold anchor="start">1</T>
+    </Stage>
+    <Range label="dar açı" value={D} min={5} max={85} step={5} onChange={(v) => set({ t: v })} format={(v) => `${v}°`} color="navy" />
+    <Tools>{[20, 45, 70].map((v) => <Act key={v} onClick={() => go({ ...s, t: v }, 800)}>{`${v}°`}</Act>)}</Tools>
+    <Live color="navy">{`$${word}$. ${D < 45 ? '45°’nin altında $\\sin < \\cos$ ve $\\tan < 1$.' : D > 45 ? '45°’nin üstünde $\\cos < \\sin$ ve $\\tan > 1$.' : 'Terazi tam dengede.'}`}</Live>
+  </>;
+}
+
+const PAIR = [['tumler', 'toplam 90°'], ['butunler', 'toplam 180°'], ['ters', 'paralel doğrular']];
+/** Tümler: aynı üçgene öteki köşeden bakmak. */
+function Tumler({ t }) {
+  const A = [52, 250]; const B = [A[0] + 240 * ratio('cos', t), 250]; const C = [B[0], 250 - 240 * ratio('sin', t)]; const D = Math.round(t);
+  return <>
+    <path d={`${path([A, B, C])}Z`} fill={soft('navy', 10)} /><path d={wedge(40, 0, t, A)} fill={soft('warn', 55)} /><path d={wedge(36, 180 + t, 270, C)} fill={soft('green', 50)} /><path d={`M${B[0] - 14},${B[1]}v-14h14`} fill="none" stroke={tone('slate')} strokeWidth="1.8" />
+    <Line from={A} to={C} color="navy" width={6} /><Line from={A} to={B} color="blue" width={8} /><Line from={B} to={C} color="red" width={8} />
+    <T x={A[0] - 8} y={A[1] - 10} size={14} bold halo anchor="end" color="warn">{`${D}°`}</T><T x={C[0] + 12} y={C[1] + 6} size={14} bold halo anchor="start" color="green">{`${90 - D}°`}</T>
+  </>;
+}
+/** Bütünler: yükseklik aynı, yatay uzaklık ters yönde. */
+function Butunler({ t }) {
+  const O = [180, 236]; const R = 158; const D = Math.round(t); const P = at(R, t, O); const Q = at(R, 180 - t, O);
+  return <>
+    <path d={path(range(0, 45).map((i) => at(R, i * 4, O)))} fill="none" stroke={tone('line')} strokeWidth="3" /><Line from={[10, O[1]]} to={[352, O[1]]} color="ink" width={3} /><path d={wedge(58, 0, 180 - t, O)} fill={soft('green', 40)} /><path d={wedge(36, 0, t, O)} fill={soft('warn', 65)} />
+    <Line from={O} to={P} color="warn" width={5} /><Line from={O} to={Q} color="green" width={5} />
+    {[P, Q].map((X) => <g key={X[0]}><Line from={[X[0], O[1]]} to={X} color="red" width={8} /><Line from={O} to={[X[0], O[1]]} color="blue" width={8} /></g>)}<Dot x={O[0]} y={O[1]} r={6} color="ink" />
+    <T x={P[0] + 4} y={P[1] - 14} size={14} bold halo color="warn">{`${D}°`}</T><T x={Q[0] - 4} y={Q[1] - 14} size={14} bold halo color="green">{`${180 - D}°`}</T>
+  </>;
+}
+/** İç ters açı: paralel doğrular açıyı dik üçgenin içine taşır. */
+function Ters({ k }) {
+  const U = 43; const [top, low] = [84, 84 + 3 * U]; const X0 = 62; const X1 = X0 + k * U; const up = Math.atan2(3, k) / RAD;
+  return <>
+    {range(0, 6).map((i) => <Line key={i} from={[X0 + i * U, top]} to={[X0 + i * U, low]} color="line" width={1.4} />)}{[1, 2].map((i) => <Line key={i} from={[X0, top + i * U]} to={[X0 + 6 * U, top + i * U]} color="line" width={1.4} />)}
+    <path d={`${path([[X0, low], [X1, low], [X1, top]])}Z`} fill={soft('green', 18)} />{[top, low].map((y) => <Line key={y} from={[24, y]} to={[348, y]} color="ink" width={3} />)}
+    <path d={wedge(44, 180, 180 + up, [X1, top])} fill={soft('warn', 60)} /><path d={wedge(44, 0, up, [X0, low])} fill={soft('green', 60)} />
+    <Line from={[X0, low]} to={[X1, top]} color="navy" width={6} /><Line from={[X1, top]} to={[X1, low]} color="red" width={6} /><Line from={[X0, low]} to={[X1, low]} color="blue" width={6} />
+    <T x={(X0 + X1) / 2} y={low + 28} size={15} bold color="blue">{Math.round(k)}</T><T x={X1 + 9} y={(top + low) / 2} dy=".35em" size={15} bold halo anchor="start" color="red">3</T>
+  </>;
+}
+/** Bir açının oranlarını başka yerdeki eşinden okumak. */
+function Es({ s, set }) {
+  const { tur, t, k } = s; const D = Math.round(t); const K = Math.round(k); const E = tur === 'tumler' ? 90 - D : 180 - D; const v = (f, d) => say(Number(ratio(f, d).toFixed(2))); const [f, g] = tur === 'tumler' ? ['cos', 'sin'] : ['sin', 'cos']; const deg = `≈ ${say(Number((Math.atan2(3, K) / RAD).toFixed(1)))}°`;
+  const rows = tur === 'ters' ? [['üstteki açı', deg, 'warn'], ['alttaki eşi', deg, 'green']] : [[`sin ${D}°`, v('sin', D), 'red'], [`${f} ${E}°`, v(f, E), 'red'], [`cos ${D}°`, v('cos', D), 'blue'], [`${g} ${E}°`, v(g, E), 'blue']];
+  return <>
+    <Stage h={276} label={tur === 'ters' ? `Paralel doğrular arasında eş açılar; dik üçgende karşı 3, komşu ${K}` : `${D} derece ile ${E} derecenin oranları`}>
+      {tur === 'tumler' ? <Tumler t={t} /> : tur === 'butunler' ? <Butunler t={t} /> : <Ters k={k} />}
+      {rows.map(([name, value, color], i) => <g key={i}><T x={466} y={(tur === 'ters' ? 70 : 20) + i * (tur === 'ters' ? 94 : 66)} size={14} bold color={color}>{name}</T><Tile x={382} y={(tur === 'ters' ? 80 : 28) + i * (tur === 'ters' ? 94 : 66)} w={168} h={36} color={color} strong={i % 2 === 0} rx={10} size={16} label={value} /></g>)}
+    </Stage>
+    <Pills label="eşlik" value={tur} onChange={(x) => set({ tur: x })} options={PAIR} />
+    {tur === 'ters' ? <Range label="sağa gidiş" value={K} min={1} max={6} onChange={(x) => set({ k: x })} color="blue" /> : <Range label="açı" value={D} min={20} max={70} step={5} onChange={(x) => set({ t: x })} format={(x) => `${x}°`} color="warn" />}
+    <Live color="navy">{tur === 'tumler' ? `$${D}^\\circ$’nin karşısı, $${E}^\\circ$’nin komşusu: $\\sin ${D}^\\circ = \\cos ${E}^\\circ$ ve $\\tan ${D}^\\circ = \\cot ${E}^\\circ$.` : tur === 'butunler' ? `Yükseklik aynı, yön ters: $\\sin ${E}^\\circ = \\sin ${D}^\\circ$ ve $\\cos ${E}^\\circ = -\\cos ${D}^\\circ$.` : `Alttaki eş, dik üçgenin içinde: $\\tan = \\dfrac{3}{${K}}${K === 6 ? ' = \\dfrac{1}{2}' : 3 % K === 0 ? ` = ${3 / K}` : ''}$. Üstteki açının tanjantı da bu.`}</Live>
+  </>;
+}
+
+export default { cember: Cember, dalga: Dalga, ayna: Ayna, duvar: Duvar, ucgen: Ucgen, ayar: Ayar, boylar: Boylar, es: Es };

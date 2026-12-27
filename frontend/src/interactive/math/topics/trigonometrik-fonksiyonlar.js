@@ -28,6 +28,8 @@ export default {
     duvar: { title: 'Duvara vuran ışık', initial: { t: 20 }, smooth: ['t'] },
     ucgen: { title: 'Bir kenarı 1 yap', initial: { t: 35, bol: '1' }, smooth: ['t'] },
     ayar: { title: 'Dalganın üç düğmesi', initial: { a: 1, b: 1, c: 0 }, smooth: ['a', 'c'] },
+    boylar: { title: 'Dört oran yan yana', initial: { t: 30 }, smooth: ['t'] },
+    es: { title: 'Açının eşi nerede?', initial: { tur: 'tumler', t: 35, k: 4 }, smooth: ['t', 'k'] },
   },
   stops: [
     {
