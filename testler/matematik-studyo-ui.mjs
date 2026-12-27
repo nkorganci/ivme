@@ -1,10 +1,12 @@
 // Matematik laboratuvarı arayüz turu (gerçek uygulama, yalnız okuma; öğrenci cevabı göndermez).
-// Kullanım: node testler/matematik-studyo-ui.mjs [konu …] [--tekrar | --cikmis | --tipler | --kodlar] [--mobil] [--ekran=klasör] [--parca=1/4]
+// Kullanım: node testler/matematik-studyo-ui.mjs [konu …] [--tekrar | --kayit | --cikmis | --tipler | --kodlar] [--mobil] [--ekran=klasör] [--parca=1/4]
 // --tekrar: konu durakları yerine laboratuvar girişi ve tekrar sayfası gezilir (kartlar seçilen konulardan kurulur).
+// --kayit: ilerleme hesaba yazılıyor mu? Yeni cihaz, iki cihazın birlikte yazması, bağlantı kopması ve yetkisiz rol denenir.
 // --cikmis: konulara bağlı bütün ÖSYM sorularının kaydı ve görseli yalnız okunarak, cevaplama ve çözüm akışı sahte cevap ucuyla sınanır.
 // --tipler: her soru tipi dört adımıyla gezilir (tanı, mantığı, birlikte çöz, sen çöz); cevaplar sahte uca gider.
 //   --metin eklenirse her film karesinin sözü sahnenin canlı cümlesiyle yan yana yazılır (çelişki okuması için).
 // --kodlar: tip dosyalarındaki her banka sorusu uygulamadaki soru listesinde var mı, yalnız okunarak denetlenir.
+// Laboratuvar kaydı her kipte sahte hesaba gider (lib/lab-fixture.mjs).
 // Her durakta tahmin → görev → bütün anlatım kareleri → kanca → soru gezilir; konsol hatası, yatay taşma,
 // sahneden taşan çizim, üst üste binen yazı ve ekranda ham kalan $ ya da ** aranır.
 import fs from 'node:fs';
@@ -13,6 +15,7 @@ import { READY, topicPath } from '../frontend/src/interactive/math/catalog.js';
 import { hookKey, quizKey, rate, typeKey } from '../frontend/src/interactive/math/deck.js';
 import { buildTypes, parseCode } from '../frontend/src/interactive/math/types.js';
 import { RATING } from '../frontend/src/learn/engine/cards.js';
+import { ACCOUNT, labFixture } from './lib/lab-fixture.mjs';
 import { practiceFixture } from './lib/practice-fixture.mjs';
 import { pause, tarayiciAc } from './lib/tarayici.mjs';
 
@@ -87,7 +90,8 @@ const codesOf = (id) => JSON.parse(fs.readFileSync(new URL(`kodlar/${id}.json`, 
 /** Konunun soru tipleri ve banka soruları. */
 const typeData = async (id) => buildTypes((await import(`../frontend/src/interactive/math/types/${id}.js`)).default, codesOf(id));
 const topicData = async (id) => (await import(`../frontend/src/interactive/math/topics/${id}.js`)).default;
-const clearProgress = () => b.evalJs(`(() => { for (const k of Object.keys(localStorage)) if (k.startsWith('ivme:matlab:')) localStorage.removeItem(k); })()`);
+/** Tarayıcıdaki ve sahte hesaptaki kaydı siler; açık sayfa bellektekini geri yazamaz. */
+const clearProgress = () => b.evalJs(`(() => { window.__labClosed = true; for (const k of Object.keys(localStorage)) if (k.startsWith('ivme:matlab:') || k === '${ACCOUNT}') localStorage.removeItem(k); })()`);
 /** Soru ve şıkların işaretsiz hali; aynı soru yeniden geldi mi diye karşılaştırılır. */
 const face = async () => ((await read('.mx-quiz .mx-stem')) + (await read('.mx-options'))).replace(/[✓✗]/g, '');
 async function solve(where, wrongFirst = false) {
@@ -237,6 +241,56 @@ async function bankCodes() {
   console.log(`${wantedCodes.size} tip sorusundan ${wantedCodes.size - lost.length} tanesi uygulamada açık (bankada ${live.size} matematik sorusu)`);
 }
 
+/** Kaydın hesaba gidişi. Hesap sahtedir; bekleme süresi ve hata kodu testten verilir. */
+async function accountTour() {
+  const tag = `kayıt${mobile ? ' (mobil)' : ''}`;
+  const { id } = topics[0]; const { stops } = await topicData(id); const kind = (await typeData(id)).types[0];
+  const account = () => b.evalJs(`JSON.parse(localStorage.getItem('${ACCOUNT}'))`);
+  const setAccount = (value) => b.evalJs(`localStorage.setItem('${ACCOUNT}', ${JSON.stringify(JSON.stringify(value))})`);
+  const saved = (test) => b.wait(`(() => { const row = JSON.parse(localStorage.getItem('${ACCOUNT}')).topics[${JSON.stringify(id)}]; return ${test}; })()`, 9000);
+  const step = async (name, run) => { try { await run(); await inspect(`${tag} ${name}`); } catch (e) { problems.push(`${tag} ${name}: ${e.message.slice(0, 200)}`); } };
+  const then = Date.now() - 3 * 86400000;
+  const row = { revision: 4, state: { stops: { [stops[0].id]: { done: true, at: then } }, types: { [kind.id]: { at: then, q: {} } }, hooks: { [stops[0].id]: { text: 'Öbür cihazda yazdığım kanca', at: then } }, cards: {}, last: { stop: stops[0].id, at: then } } };
+  const fresh = async (value) => { await clearProgress(); await setAccount(value); };
+
+  await step('yeni cihazda giriş', async () => {
+    await fresh({ delay: 1500, topics: { [id]: row } });
+    await b.goto('/interaktif-ogrenme?ders=matematik'); await b.wait("document.querySelector('.mx-hero-main')");
+    expect((await read('.mx-hero-main')).includes('Kaydın getiriliyor') && !(await count('.mx-hero-actions a')), `${tag}: kayıt gelmeden devam bağlantısı açık`);
+    await inspect(`${tag} beklerken`); await capture('kayit-bekliyor');
+    await b.wait("document.querySelector('a.mx-hero-main')?.textContent.startsWith('Kaldığın yerden devam et')", 8000);
+    await b.wait("document.querySelector('.mx-hero-count').textContent.includes('hesabında')", 8000);
+    expect((await read('.mx-hero-count')).startsWith('1/'), `${tag}: hesaptaki durak girişte sayılmadı`); await capture('kayit-giris');
+  });
+  await step('yeni cihazda konu', async () => {
+    await fresh({ delay: 1200, topics: { [id]: row } });
+    await b.goto(topicPath(id)); await b.wait("document.querySelector('.mx-rail button')", 9000);
+    expect(await b.evalJs("document.querySelector('.mx-rail li:nth-child(1) button').classList.contains('done') && document.querySelector('.mx-rail li:nth-child(2) button').getAttribute('aria-current') === 'step'"), `${tag}: konu ilk açık durakta açılmadı`);
+    await saved(`row.revision === 5 && row.state.last.stop === ${JSON.stringify(stops[1].id)}`);
+    const { state } = (await account()).topics[id];
+    expect(state.stops[stops[0].id].done && state.hooks[stops[0].id].text === row.state.hooks[stops[0].id].text && !!state.types[kind.id], `${tag}: hesaptaki eski kayıt yeni yazımda kayboldu`);
+  });
+  await step('iki cihaz birlikte', async () => {
+    const other = await account(); const last = stops.at(-1).id; delete other.delay;
+    other.topics[id].revision += 1; other.topics[id].state.stops[last] = { done: true, at: Date.now() };
+    await setAccount(other); await click('.mx-rail li:nth-child(3) button');
+    await saved(`row.revision === 7 && row.state.stops[${JSON.stringify(last)}].done && row.state.last.stop === ${JSON.stringify(stops[2].id)}`);
+    await b.wait("document.querySelector('.mx-rail li:last-child button').classList.contains('done')", 4000);
+  });
+  await step('bağlantı koptu', async () => {
+    await setAccount({ ...(await account()), status: 503 }); await click('.mx-rail li:nth-child(1) button');
+    await b.wait("document.querySelector('.mx-saved')?.textContent.includes('şimdilik bu cihazda')", 9000); await inspect(`${tag} kopuk`);
+    await setAccount({ ...(await account()), status: 0 }); await b.evalJs("dispatchEvent(new Event('online'))");
+    await saved(`row.revision === 8 && row.state.last.stop === ${JSON.stringify(stops[0].id)}`); await b.wait("!document.querySelector('.mx-saved')", 4000);
+  });
+  await step('kayda yetkisi olmayan rol', async () => {
+    await fresh({ topics: {}, status: 403 });
+    await b.goto(topicPath(id)); await b.wait("document.querySelector('.mx-saved')?.textContent.includes('yalnız bu tarayıcıda')", 9000);
+    expect(await count('.mx-rail button') === stops.length, `${tag}: yetkisiz rolde konu açılmadı`);
+  });
+  console.log(`${tag}: yeni cihaz, iki cihaz, kopuk bağlantı ve yetkisiz rol denendi`);
+}
+
 /** Giriş haritası, günü gelen kartlar ve karışık tur. Kayıt yalnız bu betiğin geçici tarayıcı profilinde durur. */
 async function reviewTour() {
   const tag = mobile ? ' (mobil)' : '';
@@ -325,11 +379,13 @@ async function reviewTour() {
 
 try {
   await b.cdp('Emulation.setDeviceMetricsOverride', { width, height: 900, deviceScaleFactor: 1, mobile });
+  await labFixture(b);
   await b.goto('/'); await b.login('student');
   // Geçişler anında tamamlanır: her karenin son hali denetlenir.
   await b.cdp('Emulation.setEmulatedMedia', { features: [{ name: 'prefers-reduced-motion', value: 'reduce' }] });
   if (args.includes('--cikmis')) await examQuestions();
   else if (args.includes('--tekrar')) await reviewTour();
+  else if (args.includes('--kayit')) await accountTour();
   else if (args.includes('--tipler')) await typeTour();
   else if (args.includes('--kodlar')) await bankCodes();
   else for (const topic of topics) {

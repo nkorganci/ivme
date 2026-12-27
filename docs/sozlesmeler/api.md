@@ -161,6 +161,13 @@ tablosundadır; soru karalaması, konu ilerlemesi, fayda oyu, deneme işareti ve
 olayları `tutor_events` tablosunda kendi olay kaydıdır. Hata yanıtı başarılı
 kayıt gibi gösterilmez.
 
+`GET /api/math-lab/progress` Matematik Laboratuvarı kaydını konu konu döner:
+`{"topics":{"turev":{"state":{…},"revision":3}}}`. `PUT /api/math-lab/progress/{konu}`
+gövdesi `state` ile okunan `revision` değerini (yeni konuda 0) taşır ve yeni sürümü
+döner; eski sürüm 409 alır. `state` yalnız `stops`, `types`, `hooks`, `cards`, `last`
+nesnelerini ve en çok 65.536 karakter taşır. Cevap, puan ve ustalık bu uçtan
+yazılmaz ([kayıt kuralları](../sistem/ilerleme.md#matematik-laboratuvarı-kaydı-mat-lab-04)).
+
 `GET /api/exam-tracks` sınav hedeflerini (`exam_tracks`: YKS, KPSS Ortaöğretim,
 Ön Lisans, Lisans, A Grubu, Öğretmenlik/ÖABT, DHBT) sırasıyla ve öğrencinin
 `currentId` seçimini döner; kayıt yoksa ilk `ACTIVE` sınav (YKS) kullanılır.

@@ -119,6 +119,8 @@ public class AccountDataService {
                 + "FROM learning_engine_profiles WHERE user_id = ? ORDER BY subject", userId));
         data.put("learningEngineEvents", jdbc.queryForList("SELECT id, subject, kind, concept_id, question_id, correct, "
                 + "occurred_at, payload::text AS payload FROM learning_engine_events WHERE user_id = ? ORDER BY id", userId));
+        data.put("mathLabProgress", jdbc.queryForList("SELECT topic_id, state::text AS state, revision, updated_at "
+                + "FROM math_lab_progress WHERE user_id = ? ORDER BY topic_id", userId));
         return data;
     }
 

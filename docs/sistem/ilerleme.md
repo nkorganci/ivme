@@ -59,6 +59,15 @@ Yalnız o öğrenciye ait iki işaret; oturumdaki kullanıcıya yazılır, başk
 
 Kanıt: `QuestionPreferenceTest`, `YurtDisiContentTest`, `node testler/kisisel-tercih-ui.mjs`.
 
+## Matematik Laboratuvarı kaydı (MAT-LAB-04)
+
+- `math_lab_progress` (V110) kullanıcı ve konu başına tek satırdır: durak ve soru tipi sonuçları, öğrencinin kendi kancaları, tekrar kartları ve son açılan durak. Öğrencinin kendi çalışma izidir; Konu takibi, ustalık ve soru sayıları buradan türetilmez. Banka sorusunun cevabı yine `question_attempts`'tedir.
+- Değişiklik önce tarayıcıya (`ivme:matlab:<userId>:v1`), kısa süre sonra yalnız o konu hesaba yazılır. Eski sürümle yazma 409 alır; istemci yeni hali okuyup birleştirir. Birleştirme sıradan bağımsızdır: biten durak bitmiş kalır, kanca ve kartta son yazılan geçerlidir, bir cihazda kaçırılıp öbüründe ilk denemede çözülen soru "ikinci denemede" sayılır.
+- Bağlantı yokken kayıt tarayıcıda bekler ve sayfa bunu söyler. Bu özellikten önce yalnız tarayıcıda duran ilerleme ilk açılışta hesaba taşınır. Yeni cihazda hesaptaki kayıt gelmeden "İlk konudan başla" gösterilmez.
+- Yalnız öğrenci oturumu yazar; öteki rollerde kayıt o tarayıcıda kalır. Hesap dışa aktarmada `mathLabProgress` bulunur, hesap silinince satırlar silinir, her yazım `user_record_audit` izi bırakır.
+
+Kanıt: `MathLabProgressTest`, `node --test testler/matematik-lab-kayit.test.mjs`, `node testler/matematik-studyo-ui.mjs turev --kayit`.
+
 ## Geçmiş ve istatistik ekranı
 
 - `/gecmis` "Çalışma İstatistiklerim": deneme/pratik filtreleri tüm geçmişe uygulanır; başarı toplam doğru / toplam soru (oturum yüzdelerinin ortalaması değil). Pratik sekmesinde üst filtre kartı ve Durum/Boş sütunu yok; Konu sütunu `study_sessions.catalog_filter.categoryIds`'i görünen adlara çevirir (eski `filter_topic` de gösterilir); yalnız Pratik/Tarih/Ders başlıkları filtrelenir ve sıralanır; tarih gün/ay görünür, filtre tam tarihle çalışır. Tamamlanan pratikte son tur sonucu kullanılır (ilk tur API'de korunur); açık pratikte sonuç gösterilmez; süre sınırı, aktif çözme süresi ve oturum süresi ayrı etiketlenir; "Bitirme süresi" yalnız `COMPLETED` oturumda `endedAt − startedAt`'tır.

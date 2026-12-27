@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom';
 import Segmented from '../../components/Segmented.jsx';
 import { GROUPS, READY, TOPICS, topicOf, topicPath } from './catalog.js';
 import { dueCards } from './deck.js';
-import { doneStops, firmTypes, useMathLab } from './store.js';
+import { SAVED, doneStops, firmTypes, useMathLab } from './store.js';
 import SUMMARY from './types/kodlar/ozet.json';
 import { tone } from './kit.jsx';
 import './math.css';
@@ -29,7 +29,7 @@ function Tile({ topic, state }) {
 
 /** Matematik Laboratuvarı girişi: kaldığın yer, bugünkü tekrar ve sırayla konu haritası. */
 export default function MathHome() {
-  const { state } = useMathLab();
+  const { state, ready, saved } = useMathLab();
   const [exam, setExam] = useState('Tümü');
   const due = dueCards(state.cards, Date.now(), Infinity).length;
   const last = topicOf(state.last?.topic);
@@ -42,11 +42,11 @@ export default function MathHome() {
     <section className="mx-hero">
       <div><h2>Matematik Laboratuvarı</h2>
         <p>Önce tahmin et, sonra dene, nedenini gör. Kuralı kendin bul, kancasını tak. Sonra konunun bütün soru tiplerini tanı ve çöz: <strong>{types} tip, {questions.toLocaleString('tr-TR')} soru</strong>.</p>
-        <div className="mx-hero-actions">
+        <div className="mx-hero-actions">{ready ? <>
           <Link className="btn mx-hero-main" to={topicPath(target.id)}>{done ? 'Kaldığın yerden devam et' : 'İlk konudan başla'}: {target.title}</Link>
           {(due > 0 || done > 0) && <Link className="btn mx-hero-side" to={topicPath('tekrar')}>{due ? `Bugünkü tekrar: ${due} kart` : 'Karışık tur'}</Link>}
-        </div>
-        <p className="mx-hero-count">{done}/{total} durak tamam</p></div>
+        </> : <button type="button" className="btn mx-hero-main" disabled>Kaydın getiriliyor…</button>}</div>
+        <p className="mx-hero-count" role="status">{ready ? `${done}/${total} durak tamam. ${SAVED[saved] ?? ''}` : 'Hesabındaki ilerlemen okunuyor.'}</p></div>
       <Spinner />
     </section>
     <div className="mx-map-head"><h2>Konu haritası</h2><Segmented label="Sınav" options={['Tümü', 'TYT', 'AYT'].map((v) => ({ value: v, label: v }))} value={exam} onChange={setExam} /></div>

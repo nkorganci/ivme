@@ -67,7 +67,7 @@ public class LearnController {
                 .body(Map.of("session", created.session(), "resumed", created.resumed()));
     }
 
-    private static void requireOwner(AppUserDetails me, Long expectedUserId) {
+    static void requireOwner(AppUserDetails me, Long expectedUserId) {
         // Optional for older clients; current clients bind every request to its queue owner.
         if (expectedUserId != null && expectedUserId.longValue() != me.id())
             throw com.hedefyks.common.ApiException.conflict("Hesap değişti. Bu kayıt özgün hesabında bekliyor; sayfayı yenile.");

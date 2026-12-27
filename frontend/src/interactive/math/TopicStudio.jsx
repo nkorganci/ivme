@@ -7,7 +7,7 @@ import { FreeBench } from './Bench.jsx';
 import Flow from './Flow.jsx';
 import RealQuestion from './RealQuestion.jsx';
 import { loadScenes, loadTopic, loadTypes } from './load.js';
-import { stopState, useMathLab } from './store.js';
+import { SAVED, stopState, useMathLab } from './store.js';
 import Types from './Types.jsx';
 import { tone } from './kit.jsx';
 import './math.css';
@@ -63,20 +63,21 @@ export default function TopicStudio({ id }) {
     return () => { live = false; };
   }, [id]);
 
+  const ready = !!topic && !!views && lab.ready; // yeni cihazda önce hesaptaki kayıt gelir
   const group = groupOf(meta);
   const tab = TABS.some(([key]) => key === params.get('bolum')) ? params.get('bolum') : 'adim';
   const stopId = params.get('durak');
   const index = useMemo(() => {
-    if (!topic) return 0;
+    if (!topic || !lab.ready) return 0;
     const asked = topic.stops.findIndex((s) => s.id === stopId);
     if (asked >= 0) return asked;
     const open = topic.stops.findIndex((s) => !stopState(lab.state, topic.id, s.id).done);
     return open < 0 ? 0 : open;
-    // Durak bitince sayfa kendiliğinden atlamasın: yalnız konu ya da adres değişince hesaplanır.
-  }, [topic, stopId]); // eslint-disable-line react-hooks/exhaustive-deps
+    // Durak bitince sayfa kendiliğinden atlamasın: yalnız konu, adres ya da kaydın gelişi değişince hesaplanır.
+  }, [topic, stopId, lab.ready]); // eslint-disable-line react-hooks/exhaustive-deps
   const stop = topic?.stops[index];
   const { visit } = lab;
-  useEffect(() => { if (topic && stop) visit(topic.id, stop.id); }, [topic, stop, visit]);
+  useEffect(() => { if (ready && stop) visit(topic.id, stop.id); }, [ready, topic, stop, visit]);
 
   const go = (patch) => setParams((old) => { const next = new URLSearchParams(old); for (const [k, v] of Object.entries(patch)) if (v) next.set(k, v); else next.delete(k); return next; }, { replace: true });
   const toLab = (labState) => { setRequest(labState); go({ bolum: 'serbest', durak: null, tip: null }); };
@@ -88,10 +89,10 @@ export default function TopicStudio({ id }) {
     <nav className="il-crumbs small" aria-label="Konum"><Link to="/interaktif-ogrenme">İnteraktif Öğrenme</Link> › <Link to="/interaktif-ogrenme?ders=matematik">Matematik Laboratuvarı</Link> › {group.title}</nav>
     <header className="mx-head"><span className={`mx-glyph${meta.glyph.length > 6 ? ' long' : ''}`} aria-hidden="true">{meta.glyph}</span>
       <div><h1>{meta.title}</h1><p>{meta.ask}</p></div>
-      {topic && <div className="mx-count" aria-label={`${topic.stops.length} duraktan ${done} tamam`}><strong>{done}/{topic.stops.length}</strong><span>durak</span></div>}</header>
+      {ready && <div className="mx-count" aria-label={`${topic.stops.length} duraktan ${done} tamam`}><strong>{done}/{topic.stops.length}</strong><span>durak</span></div>}</header>
     {error && <p className="field-error" role="alert">Konu yüklenemedi. Sayfayı yenile.</p>}
-    {!error && (!topic || !views) && <p className="muted">Laboratuvar hazırlanıyor…</p>}
-    {topic && views && <>
+    {!error && !ready && <p className="muted">Laboratuvar hazırlanıyor…</p>}
+    {ready && <>
       <nav className="mx-tabs" aria-label="Bölümler">{TABS.map(([key, name, text]) => <button key={key} type="button" aria-current={key === tab ? 'page' : undefined} onClick={() => go({ bolum: key === 'adim' ? null : key, tip: null })}><strong>{name}</strong><small>{text}</small></button>)}</nav>
       {tab === 'adim' && <>
         <ol className="mx-rail">{topic.stops.map((s, i) => { const st = stopState(lab.state, topic.id, s.id); return <li key={s.id}><button type="button" className={st.done ? 'done' : ''} aria-current={i === index ? 'step' : undefined} onClick={() => go({ durak: s.id })}><i>{st.done ? '✓' : i + 1}</i><MathText text={s.short ?? s.title} /></button></li>; })}</ol>
@@ -106,6 +107,7 @@ export default function TopicStudio({ id }) {
         <span><Link to={`/konuyu-ogrenelim/ders/${id}`}>Konu dersi</Link> · <Link to={topicPath('tekrar')}>Tekrar turu</Link></span>
         {following ? <Link to={topicPath(following.id)}>{following.title} →</Link> : <span />}
       </footer>
+      {(lab.saved === 'bekliyor' || lab.saved === 'yerel') && <p className="mx-saved muted small" role="status">{SAVED[lab.saved]}</p>}
     </>}
   </div>;
 }

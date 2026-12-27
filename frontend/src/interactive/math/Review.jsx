@@ -65,8 +65,9 @@ export default function Review() {
   const [at, setAt] = useState(0);
   const [score, setScore] = useState([]);
   const [error, setError] = useState(false);
-  const waiting = useMemo(() => dueCards(lab.state.cards, Date.now(), Infinity).length, [mode]); // eslint-disable-line react-hooks/exhaustive-deps
-  const due = useMemo(() => dueCards(lab.state.cards, Date.now(), ROUND), [mode]); // eslint-disable-line react-hooks/exhaustive-deps
+  // Yalnız seçim ekranında gerekir; tur başlayınca kartlar items içinde durur.
+  const waiting = mode ? 0 : dueCards(lab.state.cards, Date.now(), Infinity).length;
+  const due = mode ? [] : dueCards(lab.state.cards, Date.now(), ROUND);
   const started = READY.filter((t) => doneStops(lab.state, t.id) > 0);
   const page = useRef(null);
 
@@ -127,8 +128,8 @@ export default function Review() {
       {mode && mode !== 'bitti' && <div className="mx-count"><strong>{at + 1}/{items.length}</strong><span>{unit}</span></div>}</header>
     {error && <p className="field-error" role="alert">Kartlar yüklenemedi. Sayfayı yenile.</p>}
     {!mode && <div className="mx-modes">
-      <button type="button" disabled={!due.length} onClick={() => begin('kart')}><strong>Bugünün kartları</strong><span>{!due.length ? 'Bugün için kart yok. Durak bitirdikçe kartların burada birikir.' : `${waiting > due.length ? `${waiting} kart bekliyor, bu turda ${due.length} tanesi` : `${due.length} kart hazır`}. Sorular yeni sayılarla ya da bankadan yeni bir soruyla gelir.`}</span></button>
-      <button type="button" disabled={!started.length} onClick={() => begin('karisik')}><strong>Karışık tur</strong><span>{started.length ? 'Çalıştığın konulardan sırayla sorular. Önce hangi yöntemi kullanacağını seç, sonra çöz.' : 'Önce bir konuda bir durak bitir; sorular çalıştığın konulardan gelir.'}</span></button></div>}
+      <button type="button" disabled={!due.length} onClick={() => begin('kart')}><strong>Bugünün kartları</strong><span>{!lab.ready ? 'Kaydın getiriliyor…' : !due.length ? 'Bugün için kart yok. Durak bitirdikçe kartların burada birikir.' : `${waiting > due.length ? `${waiting} kart bekliyor, bu turda ${due.length} tanesi` : `${due.length} kart hazır`}. Sorular yeni sayılarla ya da bankadan yeni bir soruyla gelir.`}</span></button>
+      <button type="button" disabled={!started.length} onClick={() => begin('karisik')}><strong>Karışık tur</strong><span>{!lab.ready ? 'Kaydın getiriliyor…' : started.length ? 'Çalıştığın konulardan sırayla sorular. Önce hangi yöntemi kullanacağını seç, sonra çöz.' : 'Önce bir konuda bir durak bitir; sorular çalıştığın konulardan gelir.'}</span></button></div>}
     {mode === 'kart' && item?.kind === 't' && (item.question
       ? <RealQuestion key={item.key} item={{ code: item.question.code, first: item.type.move, trap: item.type.trap, steps: item.steps }} eyebrow={`${item.meta.title} · ${item.type.title.replaceAll('$', '')}`} onResult={(r) => { lab.typeResult(item.topic.id, item.type.id, item.question.code, r, false); if (fresh) lab.review(item.key, ratingOf(r)); log(r); }} onNext={next} nextLabel={at + 1 < items.length ? 'Sonraki kart →' : 'Turu bitir'} />
       : item.make ? <QuizCard key={item.key} make={item.make} hint={item.type.move} eyebrow={item.meta.title} onResult={(r) => { if (fresh) lab.review(item.key, ratingOf(r)); log(r); }} onNext={next} nextLabel={at + 1 < items.length ? 'Sonraki kart →' : 'Turu bitir'} />
