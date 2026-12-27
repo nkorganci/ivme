@@ -1,4 +1,4 @@
-import { coef, int, pick, poly, polyAt, quiz, range, rat, say, signed, tex, until } from '../make.js';
+import { coef, ek, int, pick, poly, polyAt, polyMul, quiz, range, rat, say, show, signed, tex, until } from '../make.js';
 import { I } from './belirli-integral.js';
 
 const sum = (l) => l.reduce((a, b) => a + b, 0);
@@ -34,6 +34,8 @@ const par = (t) => (/ [+-] /.test(t) || t.startsWith('-') ? `(${t})` : t);
 const step = (Q, P) => (P ? `${Q} ${signed(-P)} = ${Q - P}` : `${Q}`);
 const POW = { '1/2': '\\sqrt{x}', 1: 'x', 2: 'x^2', 3: 'x^3' };
 const curve = (k, n) => coef(k, POW[n]);
+/** Kesirli cevaplarda boş kalan şıklar için yakın değerler. */
+const spare = (A) => [[times(2, A), null], [add(A, 1), null], [minus(A, 1), null], [add(A, 2), null], [times(3, A), null]];
 
 export default {
   id: 'integral-uygulamalari',
@@ -43,6 +45,22 @@ export default {
     tavan: { title: 'Tavan nerede değişiyor?', initial: { q: 0, k: 4 }, smooth: ['k'] },
     kutu: { title: 'Eğri kutuyu kaça kaç böler?', initial: { n: '1', b: 3 }, smooth: ['b'] },
     kosu: { title: 'Aradaki alan, aradaki mesafe', initial: { t: 1 }, smooth: ['t'] },
+    kemer: { title: 'Kemer, kutunun üçte ikisi', initial: { g: 4, h: 3, alt: false }, smooth: ['g', 'h'] },
+    ikiyan: { title: 'Ekseni kesen eğride topla', initial: { b: 2, bol: false }, smooth: ['b'] },
+    indir: { title: 'Aradaki boyları eksene indir', initial: { p: 0, q: 2 }, smooth: ['p', 'q'] },
+    capraz: { title: 'Üst ile alt yer değiştirir', initial: { x: 0, don: false }, smooth: ['x'] },
+    yatir: { title: 'Köklü eğriyi yana yatır', initial: { c: 2, y: 0 }, smooth: ['c'] },
+    cikar: { title: 'Büyük kutudan çıkar', initial: { k: 0, e: 1 } },
+    ikiyol: { title: 'Aynı bölge, iki yol', initial: { yol: 0, k: 1 } },
+    teget: { title: 'Değme noktasında boy sıfır', initial: { t: 1 }, smooth: ['t'] },
+    kup: { title: 'Alan, genişliğin küpüyle büyür', initial: { m: 1, i: 0 }, smooth: ['m'] },
+    bolen: { title: 'Bölgeyi ikiye ayıran doğru', initial: { k: 2 }, smooth: ['k'] },
+    denk: { title: 'Ortak parçayı iki yana ekle', initial: { a: 1, ekle: false }, smooth: ['a'] },
+    dalgalar: { title: 'Sıraya göre artı ya da eksi', initial: { j: 1, m: 0 } },
+    eksilt: { title: 'Biçim değişir, alan değişmez', initial: { k: 0, e: 0 } },
+    gezgin: { title: 'Yazdığın integral nereyi ölçer?', initial: { x: -2, y: 0 }, smooth: ['x'] },
+    gidis: { title: 'Git, dur, geri dön', initial: { t: 2 }, smooth: ['t'] },
+    kanal: { title: 'Kesit çarpı hız', initial: { w: 2, v: 1 }, smooth: ['w', 'v'] },
   },
   stops: [
     {
@@ -351,7 +369,15 @@ export default {
       move: 'Kolay parçayı ve **bütünü** bul. Oran 7 ise bütün, küçük parçanın 8 katıdır.',
       trap: 'Zor parçayı doğrudan hesaplamaya kalkmak ya da “7 katı” yazıp bütünü 7 saymak.',
       make: (rng) => {
-        const kind = pick(rng, ['m', 'us', 'dogru']);
+        const kind = pick(rng, ['m', 'us', 'dogru', 'oran']);
+        if (kind === 'oran') {
+          const [m, n] = until(rng, () => [int(rng, 1, 3), int(rng, 2, 11)], ([x, y]) => y > x && (2 * (y - x)) % (x + 1) === 0); const r = val(rat(n - m, m + 1)); const one = val(rat(n + 1, m + 1));
+          return quiz(rng, {
+            stem: `$n > ${m}$ olmak üzere, birinci bölgede $y = ${POW[m]}$ ${m === 1 ? 'doğrusu' : 'eğrisi'} ile $y = x^n$ eğrisi arasında kalan bölgenin alanı $S_1$; $y = x^n$ eğrisi, $x$ ekseni ve $x = 1$ doğrusu arasında kalan bölgenin alanı $S_2$’dir. $S_1 = ${coef(r, 'S_2')}$ olduğuna göre, $n$ kaçtır?`, right: n, valid: (v) => v > m,
+            wrong: [[n + 1, 'Bu, paydadaki $n + 1$; 1 çıkarılmamış.'], [n - m, null], [n + 2, null], [2 * n, null], [n - 1, null], [n + 3, null]],
+            first: 'İki eğri $(1, 1)$ noktasında buluşur; kutunun alanı 1.', solution: [`$S_1$ ile $S_2$ birlikte $y = ${POW[m]}$ altındaki alan: $\\dfrac{1}{${m + 1}}$. Yalnız $S_2$: $\\dfrac{1}{n + 1}$.`, `$S_1 + S_2 = ${coef(one, 'S_2')}$, yani $\\dfrac{1}{${m + 1}} = ${tex(one)} \\cdot \\dfrac{1}{n + 1}$.`, `$n + 1 = ${n + 1}$, $n = ${n}$.`], data: { kind, m, r: num(r) },
+          });
+        }
         if (kind === 'us') {
           const a = int(rng, 2, 9); const r = rat(a + 3, 3 * a + 1);
           return quiz(rng, {
@@ -401,6 +427,265 @@ export default {
           stem: `$y = ${coef(a, '\\sqrt{x}')}$ ve $y = ${coef(b, '\\sqrt{x}')}$ eğrileri ile $x = ${c}$ doğrusu arasında kalan bölgenin alanı kaç birimkaredir?`, right: A, valid: (v) => v > 0,
           wrong: [[times(a + b, val(S)), 'İki eğri toplanmış; üst eksi alt olmalı.'], [times(a, val(S)), 'Alt eğri çıkarılmamış.'], [(a - b) * c * C, 'Kutunun tamamı alınmış; eğrinin altı kutunun $\\dfrac{2}{3}$’ü.'], [val(rat((a - b) * C ** 3, 3)), 'Kutunun üçte biri alınmış; bu $x^2$ içindir.'], [times(2, A), null]],
           first: `Boy her yerde $${coef(a - b, '\\sqrt{x}')}$.`, solution: [`Üst eksi alt: $${coef(a, '\\sqrt{x}')} - ${coef(b, '\\sqrt{x}')} = ${coef(a - b, '\\sqrt{x}')}$.`, `$${I(0, c, '\\sqrt{x}')} = \\dfrac{2}{3} \\cdot ${c} \\cdot ${C} = ${tex(val(S))}$.`, ...(a - b > 1 ? [`$${a - b} \\cdot ${tex(val(S))} = ${tex(A)}$.`] : [])], data: { kind, a, b, c },
+        });
+      },
+    },
+    {
+      id: 'eksen-alan', title: 'Eğri ile x ekseni arası', exam: 'AYT',
+      see: 'Bir eğri ve $x$ ekseni var. Sınır ya hiç yazmıyor ya da iki $x$ değeri veriliyor.',
+      move: 'Önce $f(x) = 0$ yaz: kökler nerede? Parabolün iki kökü arası kemerdir, kutunun $\\dfrac{2}{3}$’ü. Kök aralığın dışındaysa tek integral yeter.',
+      trap: 'Eksenin altındaki alanı eksi bırakmak ya da sınırı alışkanlıkla 0’dan başlatmak.',
+      make: (rng) => {
+        const kind = pick(rng, ['kemer', 'kemer', 'sinir', 'alt', 'grafik']);
+        if (kind === 'kemer') {
+          const [p, d, a] = until(rng, () => [int(rng, -4, 2), int(rng, 2, 6), pick(rng, [-1, -1, -2, -3, 1, 2, 3])], ([, y, z]) => Math.abs(z) * y ** 3 <= 432); const q = p + d; const k = Math.abs(a); const F = [a * p * q, -a * (p + q), a]; const [h, A] = [val(rat(k * d * d, 4)), val(rat(k * d ** 3, 6))];
+          return quiz(rng, {
+            stem: `$y = ${poly(F)}$ parabolü ile $x$ ekseni arasında kalan bölgenin alanı kaç birimkaredir?`, right: A, valid: (v) => v > 0,
+            wrong: [[times(d, h), 'Bu, kemeri içine alan kutunun tamamı; kemer kutunun $\\dfrac{2}{3}$’ü.'], ...(p * q ? [[flip(grow(F, 0, q)), `Alt sınır 0 alınmış; parabol ekseni $x = ${p}$ noktasında kesiyor.`]] : []), [val(rat(k * d ** 3, 12)), 'Kutunun üçte biri alınmış; o pay kemerin **dışındaki** boşluk.'], [h, 'Bu, tepenin yüksekliği.'], ...spare(A)],
+            first: 'Sınır yazmıyor: önce kökler.', solution: [`$${poly(F)} = 0$: $x = ${p}$ ve $x = ${q}$. Taban ${d}.`, `Tepe tam ortada; eksene uzaklığı $${tex(h)}$.`, `Kemer, kutunun $\\dfrac{2}{3}$’ü: $\\dfrac{2}{3} \\cdot ${d} \\cdot ${tex(h)} = ${tex(A)}$.`, ...(a > 0 ? ['Kollar yukarı: bölge eksenin altında. İntegral eksi çıkar, alan artı.'] : [])], data: { kind, F: poly(F) },
+          });
+        }
+        if (kind === 'grafik') {
+          const [r, a] = until(rng, () => [nz(rng, -5, 5), pick(rng, [1, 1, 2, 3, -1, -2])], ([x, y]) => Math.abs(x) > 1 && Math.abs(y) * x * x <= 50); const [c, w] = [a * r * r, Math.abs(r)]; const all = Math.abs(c) * w; const A = val(rat(all, 3)); const f = (x) => a * (x - r) ** 2; const far = 1.3 * w; const [x0, x1] = r > 0 ? [-0.3 * w, far + 0.3 * w] : [-far - 0.3 * w, 0.3 * w];
+          return quiz(rng, {
+            stem: `Şekildeki parabol $x$ eksenine $(${r}, 0)$ noktasında **teğet**; $y$ eksenini $(0, ${c})$ noktasında kesiyor. Boyalı bölgenin alanı kaç birimkaredir?`, right: A, valid: (v) => v > 0,
+            wrong: [[val(rat(2 * all, 3)), 'Kutunun $\\dfrac{2}{3}$’ü, iki kök arasındaki kemer içindir. Burada parabol eksene **değiyor**: pay üçte bir.'], [val(rat(all, 2)), 'Üçgen sayılmış; eğri köşegenin eksen tarafında kalıyor.'], [all, 'Bu, kutunun tamamı.'], [val(rat(all, 4)), 'Dörtte bir pay $x^3$ eğrisinindir; parabolde üçte bir.'], ...spare(A)],
+            first: 'Eksene değiyor: kural tam kare.', solution: [`Teğet olduğu için $y = a(x ${signed(-r)})^2$. $(0, ${c})$ noktasından $a = ${a}$.`, `Kutu: $${w} \\cdot ${Math.abs(c)} = ${all}$. Parabol kutuyu 1’e 2 böler, eksen tarafı 1 pay.`, `Alan $\\dfrac{${all}}{3}${A === all / 3 ? ` = ${A}` : ''}$.`],
+            figure: { x: [x0, x1], y: c > 0 ? [-0.16 * c, 1.36 * c] : [1.2 * c, -0.3 * c], xTickStep: w, yTickStep: Math.abs(c) * 9, xLabel: 'x', yLabel: 'y', height: 280, items: [{ type: 'area', f, from: Math.min(0, r), to: Math.max(0, r), color: 'green', opacity: 0.35 }, { type: 'fn', f, domain: r > 0 ? [-0.03 * w, 1.55 * w] : [-1.55 * w, 0.03 * w], color: 'navy', width: 3.6 }, { type: 'point', x: r, y: 0, color: 'navy', r: 5 }, { type: 'point', x: 0, y: c, color: 'navy', r: 5 }, { type: 'text', x: 0, y: c, text: say(c), anchor: r > 0 ? 'end' : 'start', dx: r > 0 ? -10 : 10, dy: 5 }], ariaLabel: `x eksenine ${say(r)} noktasında değen, y eksenini ${say(c)} noktasında kesen parabol; eğri ile iki eksen arasındaki bölge boyalı` }, data: { kind, r, c },
+          });
+        }
+        const low = kind === 'alt'; const [F, p, q] = until(rng, () => { const [a, r, s, x] = [pick(rng, [1, 1, -1, 2, -2, 3, -3]), int(rng, -5, 4), int(rng, -5, 7), int(rng, -3, 3)]; return [[a * r * s, -a * (r + s), a], x, x + int(rng, 1, 4), r, s]; }, ([G, x, y, r, s]) => [r, s].every((t) => t <= x || t >= y) && !(Math.min(r, s) === x && Math.max(r, s) === y) && (polyAt(G, (x + y) / 2) < 0) === low && Math.abs(num(grow(G, x, y))) <= 120 && Math.abs(G[0]) <= 20);
+        const R = grow(F, p, q); const A = flip(R);
+        return quiz(rng, {
+          stem: `$y = ${poly(F)}$ eğrisi, $x$ ekseni, $x = ${p}$ ve $x = ${q}$ doğruları arasında kalan bölgenin alanı kaç birimkaredir?`, right: A, valid: low ? undefined : (v) => v > 0,
+          wrong: [...(low ? [[R, 'Bu, integralin değeri. Bölge eksenin altında; **alan** artı yazılır.']] : []), ...(p && q ? [[flip(grow(F, 0, q)), `Alt sınırın değeri çıkarılmamış.`], [flip(add(grow(F, 0, q), grow(F, 0, p))), 'İki sınırın değeri toplanmış; üst sınırdan alt sınır çıkarılır.']] : []), [Math.abs(polyAt(F, q) - polyAt(F, p)), 'İntegral alınmadan sınırlar yerine konmuş.'], ...spare(A)],
+          first: 'Aralığın içinde kök var mı?', solution: [`Kökler aralığın içinde değil; eğri burada hep eksenin **${low ? 'altında' : 'üstünde'}**. Bölmek gerekmez.`, `$${I(p, q, par(poly(F)))} = ${tex(R)}$.`, low ? `Alan, eksisini atarak: $${tex(A)}$.` : `Alan $${tex(A)}$.`], data: { kind, F: poly(F), p, q },
+        });
+      },
+    },
+    {
+      id: 'iki-yan', title: 'Eğri ekseni aralığın içinde kesiyor', exam: 'AYT',
+      see: 'Bir eğri, $x$ ekseni ve iki dik doğru var. Eğrinin kökü iki sınırın **arasına** düşüyor.',
+      move: '$f(x) = 0$ denklemini çöz. Aralığın içindeki kökte böl; her parçanın mutlak değerini topla.',
+      trap: 'Baştan sona tek integral almak: eksenin altındaki parça üsttekinden düşülür.',
+      make: (rng) => {
+        const [F, p, r, q] = until(rng, () => {
+          const kind = pick(rng, ['iki', 'iki', 'iki', 'kup', 'kayik']); if (kind === 'kup') return [[0, 0, 0, 4 * pick(rng, [1, 1, 2, -1])], int(rng, -3, -1), 0, int(rng, 1, 3), 99];
+          if (kind === 'kayik') { const c = pick(rng, [1, 1, 2, -1]); return [[-4 * c ** 3, 0, 0, 4], c - int(rng, 1, 3), c, c + int(rng, 1, 2), 99]; }
+          const [a, x, y] = [pick(rng, [1, -1, 3, -3]), int(rng, -3, 4), int(rng, -6, 7)]; return [[a * x * y, -a * (x + y), a], x - int(rng, 1, 4), x, x + int(rng, 1, 4), y];
+        }, ([G, x, y, z, w]) => w !== y && (w <= x || w >= z) && Math.abs(num(grow(G, x, y))) + Math.abs(num(grow(G, y, z))) <= 180 && Math.abs(G[0]) <= 32);
+        const [L, R] = [grow(F, p, r), grow(F, r, q)]; const [l, k] = [flip(L), flip(R)]; const [all, net] = [add(l, k), flip(add(L, R))]; const ask = num(net) > 0 && rng() < 0.28 ? 'fark' : 'toplam'; const right = ask === 'fark' ? net : all; const head = `$y = ${poly(F)}$ eğrisi, $x$ ekseni, $x = ${p}$ ve $x = ${q}$ doğruları`;
+        return quiz(rng, {
+          stem: ask === 'fark' ? `${head} ile sınırlanan iki bölge oluşuyor: biri eksenin üstünde, biri altında. Bu iki bölgenin alanları **farkı** kaç birimkaredir?` : `${head} arasında kalan bölgelerin alanları **toplamı** kaç birimkaredir?`, right, valid: (v) => v >= 0,
+          wrong: [ask === 'fark' ? [all, 'Alanlar toplanmış; fark soruluyor.'] : [net, `Bölmeden integral alınmış; eğri $x = ${r}$ noktasında ekseni kesiyor, parçalar birbirini götürmüş.`], [l, 'Yalnız soldaki bölge alınmış.'], [k, 'Yalnız sağdaki bölge alınmış.'], ...spare(right)],
+          first: 'Aralığın içinde kök var mı?', solution: [`$${poly(F)} = 0$: aralığın içindeki kök $x = ${r}$. Orada böl.`, `$${I(p, r, par(poly(F)))} = ${tex(L)}$ ve $${I(r, q, par(poly(F)))} = ${tex(R)}$.`, ask === 'fark' ? `Alanlar $${tex(l)}$ ve $${tex(k)}$; farkları $${tex(net)}$. Bölmeden alınan integralin mutlak değeri de budur.` : `Alanlar artı yazılır: $${tex(l)} + ${tex(k)} = ${tex(all)}$.`], data: { F: poly(F), p, q, ask },
+        });
+      },
+    },
+    {
+      id: 'uc-kesisim', title: 'İki eğri üç noktada kesişiyor', exam: 'AYT',
+      see: 'İki eğri **üç** noktada buluşuyor; ortadaki buluşmada üst ile alt yer değiştiriyor.',
+      move: 'Üç kökü bul, ortadakinde böl. İki bölgenin alanını ayrı ayrı artı yazıp topla.',
+      trap: 'Baştan sona “üst eksi alt” yazmak. Şıklardaki 0 çoğu zaman bu tuzağın sonucudur.',
+      make: (rng) => {
+        const [p, r, t, s, G] = until(rng, () => { const x = int(rng, -3, 1); const y = x + int(rng, 1, 3); const z = y + int(rng, 1, 3); const k = pick(rng, [1, 1, 1, -1, 2, 3]); return [x, y, z, k, rng() < 0.5 ? [k * x * y * z, -k * (x * y + x * z + y * z), k * (x + y + z)] : [int(rng, -4, 4), nz(rng, -6, 6), rng() < 0.5 ? 0 : nz(rng, -3, 3)]]; }, ([x, y, z, k, g]) => z - x <= 4 && (g[1] || g[2]) && polyMul([-x, 1], [-y, 1], [-z, 1]).every((v, i) => Math.abs(k * v + (g[i] ?? 0)) <= 12) && g.every((v) => Math.abs(v) <= 12));
+        const D = polyMul([-p, 1], [-r, 1], [-t, 1]).map((v) => s * v); const F = D.map((v, i) => v + (G[i] ?? 0)); const [A, B] = [flip(grow(D, p, r)), flip(grow(D, r, t))]; const all = add(A, B); const twin = num(A) === num(B); const name = G[2] ? 'eğrisi' : 'doğrusu'; const roots = [p, r, t].sort((a, b) => (b === 0) - (a === 0)).map((a) => (a ? `(x ${signed(-a)})` : 'x')).join(''); const top = (up) => (up ? `$y = ${poly(F)}$` : `$y = ${poly(G)}$`);
+        return quiz(rng, {
+          stem: `$y = ${poly(F)}$ eğrisi ile $y = ${poly(G)}$ ${name} arasında kalan bölgelerin alanları **toplamı** kaç birimkaredir?`, right: all, valid: (v) => v >= 0,
+          wrong: [[flip(minus(A, B)), `Bölmeden integral alınmış; $x = ${r}$ noktasında üst ile alt yer değiştiriyor, parçalar birbirini götürmüş.`], [A, twin ? 'İki bölgeden yalnız biri alınmış.' : 'Yalnız soldaki bölge alınmış.'], [B, 'Yalnız sağdaki bölge alınmış.'], ...spare(all)],
+          first: 'Eşitle: kaç kök çıkıyor?', solution: [`Fark: $${poly(D)} = ${coef(s, roots)}$. Kökler ${say(p)}, ${say(r)} ve ${say(t)}.`, `${say(p)} ile ${say(r)} arasında üstte ${top(s > 0)}: alan $${tex(A)}$.`, `${say(r)} ile ${say(t)} arasında üstte ${top(s < 0)}: alan $${tex(B)}$.`, `$${tex(A)} + ${tex(B)} = ${tex(all)}$.`], data: { F: poly(F), G: poly(G) },
+        });
+      },
+    },
+    {
+      id: 'kutu-cikar', title: 'Büyük dikdörtgenden çıkar', exam: 'AYT',
+      see: 'Eğrinin kuralı yok, iki noktası var. Boyalı yer eğrinin altında değil, **$y$ ekseni tarafında**.',
+      move: 'Köşeleri tamamla: büyük dikdörtgen = küçük dikdörtgen + boyalı bölge + eğrinin altı.',
+      trap: 'Köşedeki küçük dikdörtgeni unutmak ya da boyalı alanı doğrudan integral saymak.',
+      make: (rng) => {
+        const up = rng() < 0.6; const ask = rng() < 0.6 ? 'integral' : 'alan';
+        const [a, b, c, d, V, e] = until(rng, () => { const [x, w, y, h] = [int(rng, 1, 3), int(rng, 2, 5), int(rng, 1, 3), int(rng, 2, 6)]; const v = y * w + int(rng, 1, w * h - 1); return [x, x + w, y, y + h, v, (h * w) / (v - y * w) - 1]; }, ([, y, , t, , k]) => k >= 0.45 && k <= 2.4 && Math.abs(k - 1) > 0.15 && y <= 7 && t <= 8);
+        const f = (x) => c + (d - c) * Math.max(0, up ? (x - a) / (b - a) : (b - x) / (b - a)) ** e; const [left, base] = [a * (d - c), c * (b - a)]; const S = up ? b * d - a * c - V : V - base + left; const [P, Q] = up ? [c, d] : [d, c]; const right = ask === 'integral' ? V : S;
+        const pts = range(0, 60).map((i) => a + ((b - a) * i) / 60).map((x) => [x, f(x)]); const area = up ? [[0, c], ...pts, [0, d]] : [[0, c], [b, c], ...pts.reverse(), [0, d]]; const J = `$${I(a, b, 'f(x)')}$`;
+        const notes = up ? { integral: [[b * d - S, `Köşedeki $${a} \\cdot ${c}$ dikdörtgeni çıkarılmamış.`], [b * d - a * c, 'Boyalı alan çıkarılmamış.'], [(b - a) * d - S, `Dikdörtgen yalnız ${a} ile ${b} arasından alınmış; boyalı bölge ise $y$ eksenine kadar uzanıyor.`], [S, 'Bu, boyalı bölge; integral eğrinin **altını** sayar.']], alan: [[b * d - V, `Köşedeki $${a} \\cdot ${c}$ dikdörtgeni çıkarılmamış.`], [(b - a) * d - V, 'Boyalı bölge $y$ eksenine kadar uzanıyor; sol parçası unutulmuş.'], [b * d - a * c, 'Eğrinin altı çıkarılmamış.'], [V, 'Bu, eğrinin altı.']] } : { integral: [[S - left, `Eğrinin altındaki ${c} boylu dikdörtgen eklenmemiş.`], [S + base, `Boyalı bölgenin solundaki $${a} \\cdot ${d - c}$ dikdörtgeni sınırların dışında; çıkarılmalı.`], [S, 'Bu, boyalı bölge; integral eğrinin **altını** sayar.'], [b * d - S, null]], alan: [[V - base, `Soldaki $${a} \\cdot ${d - c}$ dikdörtgeni eklenmemiş.`], [V + left, `Boyalı bölge $y = ${c}$ düzeyinde başlıyor; altındaki dikdörtgen çıkarılmamış.`], [V, 'Bu, eğrinin altı.'], [b * d - V, null]] };
+        return quiz(rng, {
+          stem: `Şekilde, $[${a}, ${b}]$ aralığında ${up ? 'artan' : 'azalan'} $f$ fonksiyonunun grafiği $(${a}, ${P})$ ve $(${b}, ${Q})$ noktalarından geçiyor. ${ask === 'integral' ? `Boyalı $S$ bölgesinin alanı ${S} birimkare olduğuna göre, ${J} kaçtır?` : `${J.slice(0, -1)} = ${V}$ olduğuna göre, boyalı $S$ bölgesinin alanı kaç birimkaredir?`}`, right, valid: (v) => v > 0, wrong: notes[ask],
+          first: 'Dikdörtgenleri tamamla.', solution: up ? [`Büyük dikdörtgen $${b} \\cdot ${d} = ${b * d}$, köşedeki küçük dikdörtgen $${a} \\cdot ${c} = ${a * c}$.`, 'Büyük = küçük + boyalı bölge + eğrinin altı.', `$${b * d} - ${a * c} - ${ask === 'integral' ? S : V} = ${right}$.`] : [`Eğrinin altı: ${c} boylu dikdörtgen ($${b - a} \\cdot ${c} = ${base}$) ile onun üstündeki eğri parça.`, `Boyalı bölge: **aynı** eğri parça ile soldaki $${a} \\cdot ${d - c} = ${left}$ dikdörtgeni.`, ask === 'integral' ? `Eğri parça $${S} - ${left} = ${S - left}$; integral $${S - left} + ${base} = ${V}$.` : `Eğri parça $${V} - ${base} = ${V - base}$; boyalı alan $${V - base} + ${left} = ${S}$.`],
+          figure: { x: [-0.7, b + 1], y: [-0.8, d + 1], xTickStep: 1, yTickStep: 1, xLabel: 'x', yLabel: 'y', height: 310, items: [{ type: 'poly', points: area, closed: true, fill: 'green', fillOpacity: 0.32, stroke: false }, ...[[a, P], [b, Q]].flatMap(([x, y]) => [{ type: 'segment', from: [x, 0], to: [x, y], color: 'line', width: 2, dashed: true }, { type: 'segment', from: [0, y], to: [x, y], color: 'line', width: 2, dashed: true }]), { type: 'fn', f, domain: [a, b], color: 'navy', width: 3.8 }, { type: 'point', x: a, y: P, color: 'navy', r: 5 }, { type: 'point', x: b, y: Q, color: 'navy', r: 5 }, { type: 'text', x: a / 2, y: (c + d) / 2, text: 'S', anchor: 'middle', dy: 5 }], ariaLabel: `${up ? 'Artan' : 'Azalan'} eğri (${a}, ${P}) noktasından (${b}, ${Q}) noktasına gidiyor; eğri ile y ekseni arasında, y = ${c} ve y = ${d} düzeyleri arasındaki S bölgesi boyalı` }, data: { ask, given: ask === 'integral' ? S : V },
+        });
+      },
+    },
+    {
+      id: 'teget-alan', title: 'Teğet ile eğri arası', exam: 'AYT',
+      see: 'Bir eğri ve ona **teğet** olan bir doğru var; ikisinin arasındaki bölge soruluyor.',
+      move: 'Teğetin denklemini yaz, farkı al. Parabolde fark tam karedir: $a(x - t)^2$. Değme noktası sınırlardan biridir.',
+      trap: 'Kesen doğru kuralını ($d^3 \\div 6$) teğete uygulamak ya da teğeti unutup eksenle arasını bulmak.',
+      make: (rng) => {
+        const kind = pick(rng, ['y', 'y', 'eksen', 'dusey', 'kup']);
+        if (kind === 'kup') {
+          const [a, t] = pick(rng, [[1, 1], [1, -1], [2, 1], [2, -1], [3, 1], [4, 1], [4, -1], [1, 2], [1, -2]]); const A = val(rat(27 * a * t ** 4, 4)); const T = [-2 * a * t ** 3, 3 * a * t * t]; const E = [2 * a * t ** 3, -3 * a * t * t, 0, a]; const [lo, hi] = [Math.min(t, -2 * t), Math.max(t, -2 * t)];
+          return quiz(rng, {
+            stem: `$y = ${coef(a, 'x^3')}$ eğrisi ile bu eğrinin $x = ${t}$ noktasındaki teğeti arasında kalan bölgenin alanı kaç birimkaredir?`, right: A, valid: (v) => v > 0,
+            wrong: [[val(rat(3 * a * t ** 4, 4)), `Sınır 0 alınmış; teğet eğriyi $x = ${-2 * t}$ noktasında yeniden kesiyor.`], [4 * a * t ** 4, `İkinci ortak nokta $x = ${-t}$ sanılmış; doğrusu $x = ${-2 * t}$.`], [val(rat(9 * a * Math.abs(t) ** 3, 2)), 'Parabol ile kesen doğrunun kuralı kullanılmış; bu eğri üçüncü dereceden.'], ...spare(A)],
+            first: 'Teğeti yaz, sonra eğriyle **yeniden** kesiştir.', solution: [`$y' = ${coef(3 * a, 'x^2')}$: $x = ${t}$ için eğim ${3 * a * t * t}. Teğet $y = ${poly(T)}$.`, `Fark: $${poly(E)} = ${coef(a, `(x ${signed(-t)})^2(x ${signed(2 * t)})`)}$. Değme noktası çift kök, öbür kök $x = ${-2 * t}$.`, `$${I(lo, hi, t > 0 ? par(poly(E)) : par(poly(E.map((v) => -v))))} = ${tex(A)}$.`], data: { kind, F: coef(a, 'x^3'), t },
+          });
+        }
+        if (kind === 'eksen') {
+          const [a, t] = until(rng, () => [pick(rng, [1, 1, 2, 3, 4]), int(rng, 1, 6)], ([x, y]) => x * y ** 3 <= 256); const n = a * t ** 3; const A = val(rat(n, 12)); const T = [-a * t * t, 2 * a * t];
+          return quiz(rng, {
+            stem: `$y = ${coef(a, 'x^2')}$ eğrisi, bu eğrinin $x = ${t}$ noktasındaki teğeti ve $x$ ekseni arasında kalan bölgenin alanı kaç birimkaredir?`, right: A, valid: (v) => v > 0,
+            wrong: [[val(rat(n, 3)), 'Bu, eğrinin altının tamamı; teğetin altındaki üçgen çıkarılmamış.'], [val(rat(n, 4)), 'Bu, teğetin altındaki üçgen.'], [val(rat(7 * n, 12)), 'Üçgen eklenmiş; bölgenin dışında kaldığı için çıkarılır.'], [val(rat(n, 6)), null], ...spare(A)],
+            first: 'Teğet, $x$ eksenini nerede kesiyor?', solution: [`Teğet $y = ${poly(T)}$; $x$ eksenini $x = ${tex(val(rat(t, 2)))}$ noktasında, değme noktasının tam yarısında keser.`, `Eğrinin altı $\\dfrac{${n}}{3}$; teğetin altındaki üçgen $\\dfrac{1}{2} \\cdot ${tex(val(rat(t, 2)))} \\cdot ${a * t * t} = ${tex(val(rat(n, 4)))}$.`, `Fark $${tex(A)}$.`], data: { kind, F: coef(a, 'x^2'), t },
+          });
+        }
+        const [a, b, c, t, s] = until(rng, () => { const x = nz(rng, -4, 4); return [pick(rng, [1, 1, -1, 2, -2, 3]), int(rng, -4, 4), int(rng, -5, 5), x, kind === 'y' ? 0 : x + nz(rng, -4, 4)]; }, ([x, y, z, u, v]) => (kind === 'y' || v) && Math.abs(2 * x * u + y) <= 16 && Math.abs(z - x * u * u) <= 20 && (y || z) && Math.abs(x) * Math.abs(v - u) ** 3 <= 192);
+        const F = [c, b, a]; const m = 2 * a * t + b; const T = [c - a * t * t, m]; const E = [a * t * t, -2 * a * t, a]; const w = Math.abs(s - t); const k = Math.abs(a); const A = val(rat(k * w ** 3, 3)); const [lo, hi] = [Math.min(s, t), Math.max(s, t)]; const wall = s ? `$x = ${s}$ doğrusu` : '$y$ ekseni';
+        return quiz(rng, {
+          stem: `$y = ${poly(F)}$ eğrisi, bu eğrinin $x = ${t}$ noktasındaki teğeti ve ${wall} arasında kalan bölgenin alanı kaç birimkaredir?`, right: A, valid: (v) => v > 0,
+          wrong: [[val(rat(k * w ** 3, 6)), '$d^3 \\div 6$ kuralı **kesen** doğru içindir. Teğette fark tam kare, 3’e bölünür.'], [k * w * w, 'Bu, aradaki en uzun boy; alan değil.'], [flip(grow(F, lo, hi)), 'Teğet kullanılmamış; eğri ile $x$ ekseni arası bulunmuş.'], [k * w ** 3, 'Tam karenin integralinde 3’e bölünmemiş.'], ...spare(A)],
+          first: `$x = ${t}$ noktasındaki teğeti yaz.`, solution: [`$y' = ${poly([b, 2 * a])}$: $x = ${t}$ için eğim ${say(m)}. Teğet $y = ${poly(T)}$.`, `Fark tam kare: $${poly(E)} = ${coef(a, `(x ${signed(-t)})^2`)}$.`, `$${I(lo, hi, `${k > 1 ? k : ''}(x ${signed(-t)})^2`)} = \\dfrac{${k > 1 ? `${k} \\cdot ` : ''}${w}^3}{3} = ${tex(A)}$.`], data: { kind, F: poly(F), t, s },
+        });
+      },
+    },
+    {
+      id: 'harf-alan', title: 'Alan verilmiş, harf aranıyor', exam: 'AYT',
+      see: 'Alan **sayı** olarak yazılmış; kuralda ya da sınırda bir harf var.',
+      move: 'Harfi sayı say, alanı harfli yaz. En son verilen sayıya eşitle.',
+      trap: 'Küp kökü almadan bırakmak ya da harfin işaret koşulunu unutmak.',
+      make: (rng) => {
+        const kind = pick(rng, ['sabit', 'sinir', 'tepe', 'eksi', 'eksi']);
+        if (kind === 'sabit') {
+          const [k, b, m] = until(rng, () => [int(rng, 1, 3), int(rng, 1, 4), int(rng, 1, 9)], ([x, y, z]) => x * y ** 3 + z * y <= 160); const A = k * b ** 3 + m * b;
+          return quiz(rng, {
+            stem: `$m$ pozitif bir gerçel sayı olmak üzere, $y = ${3 * k}x^2 + m$ eğrisi, eksenler ve $x = ${b}$ doğrusu arasında kalan bölgenin alanı ${A} birimkaredir. $m$ kaçtır?`, right: m, valid: (v) => v > 0,
+            wrong: [[m * b, `Bu, $${coef(b, 'm')}$; ${ek(b, 'e')} bölünmemiş.`], [A - 3 * k * b * b, 'İntegral alınmadan $x$ yerine sınır konmuş.'], [A, null]],
+            first: 'Alanı $m$ cinsinden yaz.', solution: [`$${I(0, b, `(${3 * k}x^2 + m)`)} = ${k * b ** 3} + ${coef(b, 'm')}$.`, `$${k * b ** 3} + ${coef(b, 'm')} = ${A}$, $m = ${m}$.`], data: { kind, k, b, A },
+          });
+        }
+        if (kind === 'sinir') {
+          const [k, a] = until(rng, () => [pick(rng, [1, 2, 3, 6]), int(rng, 2, 6)], ([x, y]) => x * y ** 3 <= 324); const A = val(rat(k * a ** 3, 3));
+          return quiz(rng, {
+            stem: `$a > 0$ olmak üzere, $y = ${coef(k, 'x^2')}$ eğrisi, $x$ ekseni ve $x = a$ doğrusu arasında kalan bölgenin alanı ${show(A)} birimkaredir. $a$ kaçtır?`, right: a, valid: (v) => v > 0,
+            wrong: [[a ** 3, 'Bu, $a^3$; küp kökü alınmamış.'], [a * a, null], [3 * a, null]],
+            first: 'Alanı $a$ cinsinden yaz.', solution: [`$${I(0, 'a', coef(k, 'x^2'))} = ${k % 3 ? `\\dfrac{${coef(k, 'a^3')}}{3}` : coef(k / 3, 'a^3')}$.`, `$${k % 3 ? `\\dfrac{${coef(k, 'a^3')}}{3}` : coef(k / 3, 'a^3')} = ${tex(A)}$, $a^3 = ${a ** 3}$, $a = ${a}$.`], data: { kind, k, A: num(A) },
+          });
+        }
+        if (kind === 'tepe') {
+          const r = int(rng, 1, 6); const A = val(rat(4 * r ** 3, 3));
+          return quiz(rng, {
+            stem: `$k > 0$ olmak üzere, $y = k - x^2$ parabolü ile $x$ ekseni arasında kalan bölgenin alanı ${show(A)} birimkaredir. $k$ kaçtır?`, right: r * r, valid: (v) => v > 0,
+            wrong: [[r, 'Bu, parabolün kökü; $k$ onun karesi.'], [2 * r, 'Bu, tabanın uzunluğu.'], [r ** 3, null], [4 * r * r, 'Küpün önündeki 4 atlanmış.']],
+            first: 'Kökler $\\pm\\sqrt{k}$. Kısalık için $\\sqrt{k} = r$ de.', solution: ['Taban $2r$, tepe $r^2$. Kemer: $\\dfrac{2}{3} \\cdot 2r \\cdot r^2 = \\dfrac{4r^3}{3}$.', `$\\dfrac{4r^3}{3} = ${tex(A)}$, $r^3 = ${r ** 3}$, $r = ${r}$.`, `$k = r^2 = ${r * r}$.`], data: { kind, A: num(A) },
+          });
+        }
+        const [a, up] = until(rng, () => [nz(rng, -9, 9), rng() < 0.5], ([x]) => Math.abs(x) > 1 && x !== -4); const A = val(rat(Math.abs(a) ** 3, 6)); const F = up ? 'x^2 - ax' : 'ax - x^2';
+        return quiz(rng, {
+          stem: `$a$ **${a < 0 ? 'negatif' : 'pozitif'}** bir gerçel sayı olmak üzere, $y = ${F}$ parabolü ile $x$ ekseni arasında kalan bölgenin alanı ${show(A)} birimkaredir. $a$ kaçtır?`, right: a,
+          wrong: [[-a, `Soruda $a$ ${a < 0 ? 'negatif' : 'pozitif'} deniyor; işaret ters.`], [a ** 3, 'Bu, $a^3$; küp kökü alınmamış.'], [2 * a, null], [a + Math.sign(a), null], [a - Math.sign(a), null]],
+          first: 'Kökler 0 ve $a$: genişlik $|a|$.', solution: [`$${F} = 0$: $x = 0$ ve $x = a$.`, `Alan $\\dfrac{|a|^3}{6} = ${tex(A)}$, $|a|^3 = ${Math.abs(a) ** 3}$, $|a| = ${Math.abs(a)}$.`, `$a$ ${a < 0 ? 'negatif' : 'pozitif'}: $a = ${a}$.`], data: { kind, F, A: num(A), sign: Math.sign(a) },
+        });
+      },
+    },
+    {
+      id: 'esit-alan', title: 'İki bölgenin alanı eşit', exam: 'AYT',
+      see: 'Şekilde iki ayrı boyalı bölge var ve **alanları eşit**. Bir çizginin yeri soruluyor.',
+      move: 'İki bölgeye de aradaki **ortak parçayı** ekle. Geriye eğrinin altı = dikdörtgen kalır.',
+      trap: 'Bölgeleri ayrı ayrı hesaplamaya girişmek ya da çizgiyi tam ortaya koymak.',
+      make: (rng) => {
+        const kind = pick(rng, ['dikey', 'dikey', 'ust', 'yatay', 'yatay']); const frame = (w, h) => ({ x: [-0.13 * w, 1.24 * w], y: [-0.15 * h, 1.2 * h], xLabel: 'x', yLabel: 'y', height: 310 }); const mark = (x, y, text, dy = 5) => ({ type: 'text', x, y, text, anchor: 'middle', dy });
+        if (kind === 'yatay') {
+          const [q, u, r] = pick(rng, [[3, 3, 3], [3, 5, 3], [2, 2, 2], [1, 1, 1], [1, 3, 1], [3, 4, 3], [2, 4, 2], [3, 3, 4], [6, 6, 6], [3, 5, 6], [2, 2, 4], [6, 6, 8]]); const F = [q * u, q - u, -1]; const f = (x) => polyAt(F, x); const S = val(rat(q * q * (q + 3 * u), 6)); const k = val(rat(q * q * (q + 3 * u), 6 * r)); const K = num(k); const H = Math.max(...range(0, q, q / 40).map(f)); const cut = (q - u + Math.sqrt((q - u) ** 2 + 4 * (q * u - K))) / 2;
+          return quiz(rng, {
+            stem: `Şekilde birinci bölgede $y = ${poly(F)}$ eğrisi ile $y = k$ ve $x = ${r}$ doğruları verilmiştir. Boyalı $S_1$ ve $S_2$ bölgelerinin alanları **eşit** olduğuna göre, $k$ kaçtır?`, right: k, valid: (v) => v > 0,
+            wrong: [[val(rat(q * u, 2)), 'Çizgi, eğrinin en yüksek yerinin tam ortasına konmuş; eğri düz değil.'], [S, `Bu, eğrinin altındaki alan; dikdörtgenin tabanı ${r} ile bölünmemiş.`], ...(r !== q ? [[val(rat(S.d ? S.n : S, (S.d ?? 1) * q)), `Dikdörtgenin tabanı ${r}; eğrinin kökü ${q} ile bölünmüş.`]] : []), [val(rat(2 * q * u, 3)), null], [val(rat(q * u, 3)), null], ...spare(k)],
+            first: 'Çizginin altında, eğrinin altında kalan ortak parçayı iki yana da ekle.', solution: [`$S_1$ + ortak parça = eğrinin altı: $${I(0, q, par(poly(F)))} = ${tex(S)}$.`, `$S_2$ + ortak parça = dikdörtgen: $${r} \\cdot k$.`, `$${coef(r, 'k')} = ${tex(S)}$${r === 1 ? '' : `, $k = ${tex(k)}$`}.`],
+            figure: { ...frame(r, H), xTickStep: r, yTickStep: H * 9, items: [{ type: 'area', f, base: () => K, from: 0, to: cut, color: 'blue', opacity: 0.35 }, { type: 'area', f: () => K, base: (x) => Math.max(0, f(x)), from: cut, to: r, color: 'warn', opacity: 0.4 }, { type: 'fn', f, domain: [0, q], color: 'navy', width: 3.8 }, { type: 'segment', from: [0, K], to: [r * 1.08, K], color: 'ink', width: 2.4 }, { type: 'segment', from: [r, 0], to: [r, H * 1.05], color: 'ink', width: 2.4 }, mark(-0.06 * r, K, 'k'), mark(cut * 0.36, K + (f(cut * 0.36) - K) * 0.5, 'S₁'), mark(cut + (r - cut) * 0.66, K * 0.62, 'S₂')], ariaLabel: `Azalan bir eğri, yatay y = k doğrusu ve dikey x = ${r} doğrusu; S₁ eğrinin altında çizginin üstünde, S₂ çizginin altında eğrinin üstünde` }, data: { kind, F: poly(F), q, r },
+          });
+        }
+        const over = kind === 'ust'; const [n, k, c, h] = over ? [2, 1, ...pick(rng, [[3, 3], [9, 3], [6, 3], [4, 2], [1, 1], [3, 1], [2, 2]])] : until(rng, () => { const e = pick(rng, [2, 2, 3, 0.5]); return [e, int(rng, 1, 3), 0, pick(rng, e === 0.5 ? [1, 4, 9] : e === 3 ? [1, 2, 4] : [1, 2, 3, 4, 6])]; }, ([x, y, , z]) => !(x === 3 && z === 2) && y * z ** x <= 130);
+        const f = (x) => k * x ** n + c; const H = Math.round(f(h)); const F = over ? `x^2 + ${c}` : curve(k, n === 0.5 ? '1/2' : n); const S = over ? val(rat(h ** 3 + 3 * c * h, 3)) : val(n === 0.5 ? rat(2 * h * H, 3) : rat(h * H, n + 1)); const a = over ? val(rat(h ** 3 + 3 * c * h, 3 * H)) : val(n === 0.5 ? rat(h, 3) : rat(h * n, n + 1)); const A = num(a); const mid = [A * (n === 0.5 ? 0.55 : 0.76), A + (h - A) * 0.36];
+        return quiz(rng, {
+          stem: `Şekilde $y = ${F}$ eğrisi ile $y = ${H}$, $x = ${h}$ ve $x = a$ doğruları verilmiştir. Boyalı $S_1$ ve $S_2$ bölgelerinin alanları **eşit** olduğuna göre, $a$ kaçtır?`, right: a, valid: (v) => v > 0 && v < h,
+          wrong: [[val(rat(h, 2)), 'Çizgi tam ortaya konmuş; eğri düz değil.'], [minus(h, a), `Bu, $x = a$ ile $x = ${h}$ arasındaki genişlik.`], [val(rat(3 * h, 4)), null], [val(rat(h, 4)), null], [val(rat(3 * h, 5)), null], [val(rat(2 * h, 3)), null], [val(rat(h, 3)), null]],
+          first: 'İki bölgenin arasında kalan ortak parçayı ikisine de ekle.', solution: over ? [`Ortak parça: $x = a$ solunda, eğrinin altı. $S_2$ + ortak = eğrinin altı: $${I(0, h, `(${F})`)} = ${tex(S)}$.`, `$S_1$ + ortak = dikdörtgen: $${H}a$.`, `$${H}a = ${tex(S)}$, $a = ${tex(a)}$.`] : [`Ortak parça: $x = a$ sağında, eğrinin altı. $S_1$ + ortak = eğrinin altı: $${I(0, h, F)} = ${tex(S)}$.`, `$S_2$ + ortak = dikdörtgen: $${H === 1 ? '' : H}(${h} - a)$.`, `$${h} - a = ${tex(val(rat(typeof S === 'number' ? S : S.n, (typeof S === 'number' ? 1 : S.d) * H)))}$, $a = ${tex(a)}$.`],
+          figure: { ...frame(h, H), xTickStep: h, yTickStep: H, items: [...(over ? [{ type: 'area', f: () => H, base: f, from: 0, to: A, color: 'blue', opacity: 0.35 }, { type: 'area', f, from: A, to: h, color: 'warn', opacity: 0.4 }] : [{ type: 'area', f, from: 0, to: A, color: 'blue', opacity: 0.35 }, { type: 'area', f: () => H, base: f, from: A, to: h, color: 'warn', opacity: 0.4 }]), { type: 'segment', from: [0, H], to: [h * 1.1, H], color: 'ink', width: 2.4 }, { type: 'segment', from: [A, 0], to: [A, H], color: 'ink', width: 2.4 }, { type: 'segment', from: [h, 0], to: [h, H], color: 'ink', width: over ? 2.4 : 1.8, dashed: !over }, { type: 'fn', f, domain: [0, h * 1.03], color: 'navy', width: 3.8 }, mark(A, 0, 'a', 17), over ? mark(A / 2, (f(A / 2) + H) / 2, 'S₁') : mark(mid[0], f(mid[0]) * 0.4, 'S₁'), over ? mark((A + h) / 2, f((A + h) / 2) / 2, 'S₂') : mark(mid[1], (f(mid[1]) + H) / 2, 'S₂')], ariaLabel: `Artan eğri, y = ${H} ve x = a doğruları; ${over ? 'S₁ solda eğrinin üstünde, S₂ sağda eğrinin altında' : 'S₁ solda eğrinin altında, S₂ sağda eğrinin üstünde'}` }, data: { kind, F, h, H },
+        });
+      },
+    },
+    {
+      id: 'hiz-yol', title: 'Hız verilmiş, yol ya da konum soruluyor', exam: 'AYT',
+      see: 'Hız, kural ya da grafik olarak verilmiş; alınan **yol**, **konum** ya da uzaklık soruluyor.',
+      move: 'Konum değişimi: hızın integrali, işaretiyle. Yol: hız 0 olduğu anda böl, alanları artı topla.',
+      trap: 'Hız eksiyken yolu azaltmak ya da başlangıç konumunu eklemeyi unutmak.',
+      make: (rng) => {
+        const kind = pick(rng, ['yol', 'konum', 'donus', 'donus', 'grafik', 'grafik']);
+        if (kind === 'yol' || kind === 'konum') {
+          const away = kind === 'konum'; const [v, p, q, x0] = until(rng, () => { const s = away ? 0 : int(rng, 0, 3); return [[int(rng, away ? -6 : 0, 8), 2 * int(rng, away ? -3 : 0, 4), 3 * int(rng, 0, 2)], s, s + int(rng, 1, 4), away ? nz(rng, -12, 12) : 0]; }, ([w, x, y]) => (w[1] || w[2]) && Math.abs(grow(w, x, y)) <= 160 && grow(w, x, y) !== 0 && (away || range(x, y, 0.25).every((t) => polyAt(w, t) >= 0))); const D = grow(v, p, q); const V = poly(v, 't');
+          if (away) return quiz(rng, {
+            stem: `Sayı doğrusu üzerinde hareket eden bir cisim, $t = 0$ anında ${say(x0)} noktasındadır. Cismin $t$. saniyedeki hızı $v(t) = ${V}$ birim/sn olduğuna göre, cisim $t = ${q}$ anında hangi noktadadır?`, right: x0 + D,
+            wrong: [[D, 'Bu yalnız yer değiştirme; başlangıç noktası eklenmemiş.'], [x0 - D, 'Yer değiştirme eklenmeli.'], [polyAt(v, q), `Bu, $t = ${q}$ anındaki **hız**.`], [x0 + polyAt(v, q), 'Hızın son değeri eklenmiş; hızın integrali eklenir.'], [x0, null]],
+            first: 'Konum = başlangıç + hızın integrali.', solution: [`Yer değiştirme: $${I(0, q, par(V), 't')} = ${D}$.`, `Konum: $${x0} ${signed(D)} = ${x0 + D}$.`], data: { kind, v: V, q, x0 },
+          });
+          return quiz(rng, {
+            stem: `Doğrusal bir yolda giden bir aracın $t$. saniyedeki hızı $v(t) = ${V}$ m/sn’dir. Araç $t = ${p}$ ile $t = ${q}$ anları arasında kaç metre yol alır?`, right: D, valid: (w) => w > 0,
+            wrong: [[polyAt(v, q) - polyAt(v, p), 'Bu, hızdaki değişim; yol, hızın **integralidir**.'], [polyAt(v, q) * (q - p), 'Hız, son değerinde sabit sayılmış.'], ...(p ? [[grow(v, 0, q), `İlk ${p} saniyenin yolu çıkarılmamış.`]] : []), [polyAt(v, p) * (q - p), 'Hız, ilk değerinde sabit sayılmış.'], [polyAt(v, q), null]],
+            first: 'Yol, hızın integrali.', solution: ['Hız bu aralıkta hiç eksi olmuyor; bölmek gerekmez.', `Yol $${I(p, q, par(V), 't')} = ${D}$ m.`], data: { kind, v: V, p, q },
+          });
+        }
+        if (kind === 'donus') {
+          const [m, r, T, s] = until(rng, () => [int(rng, 1, 3), int(rng, 1, 5), int(rng, 2, 9), pick(rng, [1, 1, -1])], ([x, y, z]) => z > y && z <= 2 * y + 1 && x * (y * y + (z - y) ** 2) <= 120); const v = [2 * m * r * s, -2 * m * s]; const [go, back] = [m * r * r, m * (T - r) ** 2]; const ask = rng() < 0.6 ? 'yol' : 'uzak'; const gap = Math.abs(go - back); const V = poly(v, 't');
+          return quiz(rng, {
+            stem: `Doğrusal bir yolda hareket eden bir cismin $t$. saniyedeki hızı $v(t) = ${V}$ m/sn’dir. ${ask === 'yol' ? `Cisim ilk ${T} saniyede **toplam** kaç metre yol alır?` : `Cisim ${T}. saniyede, başladığı yerden kaç metre **uzaktadır**?`}`, right: ask === 'yol' ? go + back : gap, valid: (w) => w >= 0,
+            wrong: ask === 'yol' ? [[gap, 'Dönüş yolu düşülmüş; yol hiç azalmaz, düşen yalnız uzaklıktır.'], [go, `Cismin $t = ${r}$ anından sonraki hareketi unutulmuş.`], [back, null], [Math.abs(polyAt(v, T)), 'Bu, son andaki hızın büyüklüğü.']] : [[go + back, 'Bu, toplam yol; cisim yön değiştirdiği için uzaklık daha az.'], [go, `Bu, döndüğü andaki ($t = ${r}$) uzaklık.`], [back, 'Bu yalnız dönüşte alınan yol.'], [Math.abs(polyAt(v, T)), 'Bu, son andaki hızın büyüklüğü.']],
+            first: 'Hız ne zaman 0? Cisim orada yön değiştirir.', solution: [`$${V} = 0$: $t = ${r}$. Cisim burada geri döner.`, `Dönene kadar ${go} m, döndükten sonra ${back} m.`, ask === 'yol' ? `Yol: $${go} + ${back} = ${go + back}$ m.` : `Uzaklık: $|${go} - ${back}| = ${gap}$ m.`], data: { kind, v: V, T, ask },
+          });
+        }
+        const back = rng() < 0.6; const [a, b, c, d, u, w, s] = until(rng, () => { const x = int(rng, 1, 4); const y = x + int(rng, 1, 3); const z = y + int(rng, 1, 3); return [x, y, z, z + int(rng, 1, 3), int(rng, 2, 8), int(rng, 1, 6), int(rng, 0, 4)]; }, ([x, y, z, t, h, l, i]) => (back ? (h * (x + y)) % 2 === 0 && (l * (t - y)) % 2 === 0 && t <= 9 : ((i + h) * x + h * (z - y)) % 2 === 0 && i < h && z <= 9));
+        const P = back ? [[0, u], [a, u], [b, 0], [c, -w], [d, 0]] : [[0, s], [a, u], [b, u], [c, 0]]; const go = back ? (u * (a + b)) / 2 : ((s + u) * a) / 2 + u * (b - a) + (u * (c - b)) / 2; const rev = back ? (w * (d - b)) / 2 : 0; const ask = back && rng() < 0.5 ? 'uzak' : 'yol'; const T = P.at(-1)[0]; const room = 0.2 * (u + (back ? w : 0)) + 0.6; const [top, low] = [u + room, back ? -w - room : -1]; const right = ask === 'yol' ? go + rev : Math.abs(go - rev);
+        return quiz(rng, {
+          stem: `Şekilde, doğrusal yolda hareket eden bir cismin hız–zaman grafiği verilmiştir. ${ask === 'yol' ? `Cisim ${T} saniyede toplam kaç metre yol alır?` : `Cisim ${T}. saniyede başladığı yerden kaç metre uzaktadır?`}`, right, valid: (v) => v >= 0,
+          wrong: back ? [ask === 'yol' ? [Math.abs(go - rev), 'Eksenin altındaki alan düşülmüş; yol için o da **eklenir**.'] : [go + rev, 'Alanlar toplanmış; eksi hızda cisim geri gelir, uzaklık azalır.'], [go, 'Eksenin altındaki parça hiç katılmamış.'], [u * b, 'Yamuk yerine dikdörtgen alınmış.'], [rev, null]] : [[u * c, 'Hız baştan sona en büyük değerinde sayılmış.'], [go - ((s + u) * a) / 2, 'Hızlanma parçası unutulmuş.'], [go - (u * (c - b)) / 2, 'Yavaşlama parçası unutulmuş.'], [u, null]],
+          first: 'Grafiğin altını üçgen, yamuk ve dikdörtgene ayır.', solution: back ? [`Eksenin üstü yamuk: $\\dfrac{${a} + ${b}}{2} \\cdot ${u} = ${go}$ m ileri.`, `Eksenin altı üçgen: $\\dfrac{${d - b} \\cdot ${w}}{2} = ${rev}$ m geri.`, ask === 'yol' ? `Yol: $${go} + ${rev} = ${go + rev}$ m.` : `Uzaklık: $|${go} - ${rev}| = ${Math.abs(go - rev)}$ m.`] : [`0–${a}: $\\dfrac{${s} + ${u}}{2} \\cdot ${a} = ${tex(((s + u) * a) / 2)}$. ${a}–${b}: $${b - a} \\cdot ${u} = ${u * (b - a)}$. ${b}–${c}: $\\dfrac{${c - b} \\cdot ${u}}{2} = ${tex((u * (c - b)) / 2)}$.`, `Toplam ${go} m.`],
+          figure: { x: [-0.7, T + 1], y: [low, top], xTickStep: 1, yTickStep: u + w > 8 ? 2 : 1, xLabel: 't (sn)', yLabel: 'v (m/sn)', height: 300, items: [...P.filter(([x, y]) => x && y).map(([x, y]) => ({ type: 'segment', from: [x, 0], to: [x, y], color: 'line', width: 1.8, dashed: true })), ...P.filter(([x, y]) => x && y).map(([x, y]) => ({ type: 'segment', from: [0, y], to: [x, y], color: 'line', width: 1.8, dashed: true })), { type: 'poly', points: P, color: 'blue', width: 3.8 }, ...P.map(([x, y]) => ({ type: 'point', x, y, color: 'blue', r: 4.5 }))], ariaLabel: `Hız–zaman grafiği: ${P.map(([x, y]) => `(${x}, ${say(y)})`).join(', ')} noktalarından geçen kırık çizgi` }, data: { kind, ask },
+        });
+      },
+    },
+    {
+      id: 'hikaye', title: 'Günlük hayatta alan', exam: 'AYT',
+      see: 'Uzun metin: kanal, pencere, kuvvet, fidan… İçinde bir eğri ya da bir **değişim hızı** var.',
+      move: 'Neyin biriktiğini bul: kesit alanı mı, hızın toplamı mı? Sonra birimleri çarp.',
+      trap: 'İntegrali bulup son adımı (akış hızı, fiyat, baştaki boy) unutmak.',
+      make: (rng) => {
+        const kind = pick(rng, ['kanal', 'pencere', 'is', 'buyume', 'buyume']);
+        if (kind === 'kanal') {
+          const [r, v] = until(rng, () => [int(rng, 1, 3), int(rng, 2, 9)], ([x, y]) => !(x === 2 && y === 9)); const S = val(rat(4 * r ** 3, 3)); const A = times(v, S);
+          return quiz(rng, {
+            stem: `Bir sulama kanalının dik kesiti, metre cinsinden $y = x^2$ parabolü biçimindedir. Kanalda suyun derinliği ${r * r} metredir ve su saniyede ${v} metre yol almaktadır. Kanaldan bir saniyede kaç metreküp su geçer?`, right: A, valid: (w) => w > 0,
+            wrong: [[S, `Bu yalnız kesit alanı; suyun bir saniyede aldığı ${v} metre ile çarpılmamış.`], [2 * r ** 3 * v, 'Kesit dikdörtgen sayılmış; parabol, kutunun $\\dfrac{2}{3}$’ü.'], [times(v, val(rat(2 * r ** 3, 3))), 'Kesitin yarısı alınmış; parabolün iki yanı da su dolu.'], [r * r * v, null], ...spare(A)],
+            first: 'Bir saniyede geçen su: kesit alanı × alınan yol.', solution: [`Su yüzeyi $y = ${r * r}$: $x = \\pm ${r}$. Genişlik ${2 * r}, derinlik ${r * r}.`, `Kesit, kutunun $\\dfrac{2}{3}$’ü: $\\dfrac{2}{3} \\cdot ${2 * r} \\cdot ${r * r} = ${tex(S)}$ m².`, `$${tex(S)} \\cdot ${v} = ${tex(A)}$ m³.`], data: { kind, r, v },
+          });
+        }
+        if (kind === 'pencere') {
+          const [w, h, f, name] = until(rng, () => [int(rng, 2, 9), int(rng, 1, 6), 50 * int(rng, 2, 12), pick(rng, ['pencereye cam', 'kapıya ahşap kaplama', 'sahne arkasına kumaş'])], ([x, y]) => (x * y) % 3 === 0 && y <= 1.5 * x && x * y >= 3); const S = (2 * w * h) / 3;
+          return quiz(rng, {
+            stem: `Yan kenarları parabol biçiminde olan bir ${name} takılacaktır. Açıklığın tabanı ${w} metre, en yüksek yeri ${h} metredir. Malzemenin metrekaresi ${f} TL olduğuna göre toplam kaç TL ödenir?`, right: S * f, valid: (v) => v > 0, step: f,
+            wrong: [[w * h * f, 'Açıklık dikdörtgen sayılmış; parabol kutunun $\\dfrac{2}{3}$’ü.'], [(w * h * f) / 2, 'Üçgen sayılmış; kemer üçgenden büyüktür.'], [(w * h * f) / 3, 'Kutunun üçte biri alınmış; bu, kemerin dışındaki boşluk.'], [S, 'Yalnız alan bulunmuş; fiyatla çarpılmamış.']],
+            first: 'Parabol kemerin alanı: kutunun $\\dfrac{2}{3}$’ü.', solution: [`Alan $\\dfrac{2}{3} \\cdot ${w} \\cdot ${h} = ${S}$ m².`, `$${S} \\cdot ${f} = ${S * f}$ TL.`], data: { kind, w, h, f },
+          });
+        }
+        if (kind === 'is') {
+          const [F, p, q] = until(rng, () => { const x = int(rng, 0, 3); return [[int(rng, 0, 9), 2 * int(rng, 0, 5), 3 * int(rng, 0, 2)], x, x + int(rng, 1, 4)]; }, ([f, x, y]) => (f[1] || f[2]) && grow(f, x, y) <= 160); const W = grow(F, p, q);
+          return quiz(rng, {
+            stem: `Bir cisme, bulunduğu $x$ noktasında (metre) $F(x) = ${poly(F)}$ newton kuvvet uygulanıyor. Kuvvetin yaptığı iş, kuvvet–konum grafiğinin altındaki alandır. Cisim $x = ${p}$ noktasından $x = ${q}$ noktasına itildiğinde yapılan iş kaç joule olur?`, right: W, valid: (v) => v > 0,
+            wrong: [[polyAt(F, q) * (q - p), 'Kuvvet, son değerinde sabit sayılmış.'], [polyAt(F, q) - polyAt(F, p), 'Bu, kuvvetteki değişim.'], ...(p ? [[grow(F, 0, q), `Sınır 0’dan başlatılmış; cisim $x = ${p}$ noktasından yola çıkıyor.`]] : []), [polyAt(F, p) * (q - p), 'Kuvvet, ilk değerinde sabit sayılmış.'], [polyAt(F, q), null]],
+            first: 'Grafiğin altındaki alan: kuvvetin integrali.', solution: [`$${I(p, q, par(poly(F)))} = ${W}$.`, `Birim: newton × metre = joule.`], data: { kind, F: poly(F), p, q },
+          });
+        }
+        const root = rng() < 0.4; const [L, T, g, tail] = until(rng, () => { const s = root ? pick(rng, [4, 9, 16]) : int(rng, 2, 6); const k = int(rng, 1, 3); const l = root ? null : [int(rng, 1, 6), 2 * int(rng, 0, 3), 3 * int(rng, 0, 1)]; return [5 * int(rng, 2, 12), s, root ? 2 * k * s ** 1.5 : grow(l, 0, s), root ? [`${3 * k}\\sqrt{t}`, 3 * k * Math.sqrt(s)] : [poly(l, 't'), polyAt(l, s), l]]; }, ([, , x, y]) => x <= 220 && (root || y[2][1] || y[2][2]));
+        return quiz(rng, {
+          stem: `Dikildiğinde boyu ${L} cm olan bir fidanın, dikildikten $t$ hafta sonraki uzama hızı haftada $${tail[0]}$ cm’dir. Fidanın boyu ${T}. haftanın sonunda kaç cm olur?`, right: L + g, valid: (v) => v > 0,
+          wrong: [[g, `Bu yalnız uzama; baştaki ${L} cm eklenmemiş.`], [L + tail[1], 'Uzama hızının son değeri eklenmiş; hızın **integrali** eklenir.'], [L + tail[1] * T, 'Uzama hızı, son değerinde sabit sayılmış.'], [L, null]],
+          first: 'Uzama = uzama hızının integrali.', solution: [`$${I(0, T, root ? tail[0] : par(tail[0]), 't')} = ${g}$ cm uzar.`, `$${L} + ${g} = ${L + g}$ cm.`], data: { kind, h: tail[0], L, T },
         });
       },
     },
