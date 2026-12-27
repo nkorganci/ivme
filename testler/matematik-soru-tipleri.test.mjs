@@ -6,7 +6,7 @@ import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { READY } from '../frontend/src/interactive/math/catalog.js';
 import { parseKey, rateDaily, typeKey } from '../frontend/src/interactive/math/deck.js';
 import { rngFrom, shuffle } from '../frontend/src/interactive/math/make.js';
-import { buildTypes, moveChoices, nextLevel, nextQuestion, parseCode, spotRound, typeStatus } from '../frontend/src/interactive/math/types.js';
+import { buildTypes, byStop, moveChoices, nextLevel, nextQuestion, parseCode, spotRound, typeStatus } from '../frontend/src/interactive/math/types.js';
 
 const dir = new URL('../frontend/src/interactive/math/', import.meta.url);
 const json = (path) => JSON.parse(readFileSync(new URL(path, dir), 'utf8'));
@@ -56,6 +56,14 @@ test('her banka sorusu tek tipte; konunun bütün çıkmış soruları bir tipte
       for (const line of lines(text)) { const { code, level } = parseCode(line); if (level === 4) continue; assert.ok(!owner.has(code), `${code}: hem ${owner.get(code)} hem ${id}/${type}`); owner.set(code, `${id}/${type}`); }
     }
     for (const r of topic.real) assert.ok(here.has(r.code), `${id}: çıkmış soru ${r.code} hiçbir tipte değil`);
+  }
+});
+
+test('tipler konunun durak sırasıyla kümelenir, hiçbiri kaybolmaz', () => {
+  for (const { id, topic, data } of all) {
+    const groups = byStop(data.types, topic.stops);
+    assert.deepEqual(groups.flatMap((g) => g.types.map((t) => t.id)).sort(), data.types.map((t) => t.id).sort(), id);
+    assert.deepEqual(groups.map((g) => g.stop.id), topic.stops.map((s) => s.id).filter((s) => data.types.some((t) => t.stop === s)), `${id}: küme sırası`);
   }
 });
 

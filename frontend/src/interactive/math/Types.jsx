@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { Fragment, useEffect, useMemo, useRef, useState } from 'react';
 import { MathText } from '../../learn/math.jsx';
 import Bench, { useScene } from './Bench.jsx';
 import { Story } from './Flow.jsx';
@@ -7,7 +7,7 @@ import QuizCard from './QuizCard.jsx';
 import RealQuestion, { QuestionPicture, fetchQuestion } from './RealQuestion.jsx';
 import { shuffle } from './make.js';
 import { typeRecord } from './store.js';
-import { FIRM, FORMATS, LEVELS, firstTries, moveChoices, nextLevel, nextQuestion, solvedCount, spotRound, typeStatus } from './types.js';
+import { FIRM, FORMATS, LEVELS, byStop, firstTries, moveChoices, nextLevel, nextQuestion, solvedCount, spotRound, typeStatus } from './types.js';
 
 const mix = (list) => shuffle(Math.random, list);
 const STATUS = { yeni: ['', 'Yeni'], goruldu: ['•', 'Görüldü'], cozuldu: ['✓', 'Çözüldü'], pekisti: ['★', 'Pekişti'] };
@@ -28,11 +28,12 @@ function TypeCard({ type, no, entry, onOpen }) {
     <small>{type.questions.length} soru{type.formats.length > 0 && ` · ${type.formats.map((f) => FORMATS[f]).join(', ')}`}<span className="sr-only"> · {STATUS[status][1]}</span></small></button>;
 }
 
-/** Görürsen → ilk hamle tablosu: konunun bütün tipleri tek sayfada. */
-function Sheet({ types, onOpen }) {
+/** Görürsen → ilk hamle tablosu: konunun bütün tipleri tek sayfada, durak durak. */
+function Sheet({ groups, onOpen }) {
   return <div className="mx-sheet" role="table" aria-label="Görürsen, ilk hamle tablosu">
     <div role="row" className="head"><span role="columnheader">Soruda görürsen</span><span role="columnheader">İlk hamle</span><span role="columnheader">Hafıza kancası</span></div>
-    {types.map((t) => <div key={t.id} role="row"><span role="cell"><button type="button" onClick={() => onOpen(t.id)}><MathText text={t.title} /></button><MathText text={t.see} /></span><span role="cell"><MathText text={t.move} /></span><span role="cell"><MathText text={t.hook} /></span></div>)}
+    {groups.map(({ stop, types }) => <Fragment key={stop.id}><div role="row" className="group"><span role="cell"><MathText text={stop.short} /></span></div>
+      {types.map((t) => <div key={t.id} role="row"><span role="cell"><button type="button" onClick={() => onOpen(t.id)}><MathText text={t.title} /></button><MathText text={t.see} /></span><span role="cell"><MathText text={t.move} /></span><span role="cell"><MathText text={t.hook} /></span></div>)}</Fragment>)}
   </div>;
 }
 
@@ -164,6 +165,7 @@ export default function Types({ topic, data, views, lab, typeId, onOpen, onLab }
   const open = (id) => { setMode('atlas'); onOpen(id); };
   if (type) return <TypePage key={type.id} topic={topic} data={data} type={type} views={views} lab={lab} onOpen={open} onAtlas={() => open(null)} onLab={onLab} />;
   if (mode === 'tani') return <Spot data={data} record={record} onEnd={() => setMode('atlas')} onOpen={open} />;
+  const groups = byStop(data.types, topic.stops);
   const total = data.types.reduce((sum, t) => sum + t.questions.length, 0);
   const firm = data.types.filter((t) => typeStatus(record(t.id)) === 'pekisti').length;
   return <div className="mx-atlas">
@@ -171,7 +173,8 @@ export default function Types({ topic, data, views, lab, typeId, onOpen, onLab }
       <div className="mx-idea-side"><p><strong>{data.types.length}</strong> soru tipi, <strong>{total}</strong> soru{firm > 0 && <> · {firm} tip pekişti</>}</p>
         <button type="button" className="btn btn-primary" onClick={() => setMode('tani')}>👁 Bakışta tanı</button>
         <button type="button" className="btn btn-secondary" aria-pressed={mode === 'tablo'} onClick={() => setMode(mode === 'tablo' ? 'atlas' : 'tablo')}>{mode === 'tablo' ? 'Kartlara dön' : 'Görürsen → hamle tablosu'}</button></div></section>
-    {mode === 'tablo' ? <Sheet types={data.types} onOpen={open} />
-      : <div className="mx-types">{data.types.map((t, i) => <TypeCard key={t.id} type={t} no={i + 1} entry={record(t.id)} onOpen={() => open(t.id)} />)}</div>}
+    {mode === 'tablo' ? <Sheet groups={groups} onOpen={open} />
+      : groups.map(({ stop, types }) => <section key={stop.id} className="mx-typegroup"><h3><MathText text={stop.short} /> <small><MathText text={stop.title} /></small></h3>
+        <div className="mx-types">{types.map((t) => <TypeCard key={t.id} type={t} no={data.types.indexOf(t) + 1} entry={record(t.id)} onOpen={() => open(t.id)} />)}</div></section>)}
   </div>;
 }

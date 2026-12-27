@@ -23,6 +23,9 @@ export function buildTypes(data, codes) {
   };
 }
 
+/** Tipleri konunun duraklarına göre kümeler; küme içinde yazıldıkları sıra korunur. */
+export const byStop = (types, stops) => stops.map((stop) => ({ stop, types: types.filter((t) => t.stop === stop.id) })).filter((g) => g.types.length);
+
 const results = (entry) => Object.values(entry?.q ?? {});
 export const firstTries = (entry) => results(entry).filter((r) => r === 'first').length;
 export const solvedCount = (entry) => results(entry).filter((r) => r !== 'miss').length;
