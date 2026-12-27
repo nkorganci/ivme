@@ -11,6 +11,8 @@ export default {
       tip: 'Kuvvet, tek ya da çift olmayı değiştirmez: $b^5$ ile $b$ aynı huydadır. Büyük üssü sil, geç.',
       trap: 'Bölmede bu yöntem çalışmaz: $6 : 2 = 3$ ama $8 : 2 = 4$. Bölümü çarpım olarak yaz.',
       sample: { code: 'dd-tyt-matematik-17-07', steps: ['$a = 2$, $b = 1$ dene.', '$3a$, $a^b$ ve $a \\cdot b$ içinde çift çarpan var: çift.', '$a + b + 1 = 4$: çift.', '$b^a = 1$: tek sayıların çarpımı hep tektir.'] },
+      scene: 'huy', setup: { row: 0, c: 1 },
+      show: [{ say: 'Harfin değeri yok, yalnız huyu var. Tek yerine 1, çift yerine 0 koy; dört durum tabloya sığar.', set: { row: 0, c: 1 } }, { say: '$3a + b^2$ satırının renkleri $a + b$ ile aynı: tek katsayı da kuvvet de huyu değiştirmez.', set: { row: 2, c: 0 } }, { say: '$a^2 + a$ satırı tek renk. Sorudaki “her zaman” sözü, rengi hiç değişmeyen satırı ister.', set: { row: 4, c: 2 } }],
     },
     {
       id: 'carpim-tek', title: 'Çarpım tekse herkes tektir', stop: 'carpim', near: ['tek-cift'],
@@ -21,6 +23,8 @@ export default {
       tip: 'Kesri çarpıma çevir: $\\dfrac{x}{y} = 3$ yerine $x = 3y$. Bilgi hep çarpım tarafında saklıdır.',
       trap: '$b + c$ tek ise hangisinin tek olduğu bilinmez, ama $b \\cdot c$ kesinlikle çifttir.',
       sample: { code: 'dd-tyt-matematik-20-10', steps: ['$a + 3$ tek: $a$ çift. $b + c$ tek: biri tek, biri çift.', 'I: $b \\cdot c$ çift, $a$ çift: toplam çift.', 'II: $c^a$, $c$ ile aynı huyda; $b + c$ gibi tek.', 'III: $b^a + c^b$ tek, 1 çıkınca çift. Cevap I ve III.'] },
+      scene: 'tablo', setup: { a: 4, b: 5, step: 2 },
+      show: [{ say: 'Dört sıra, beşer kişi: her sırada biri artar, artan dört kişi de eşleşir. Çarpım çift.', set: { a: 4, b: 5, step: 2 } }, { say: 'Beş sıra, dörder kişi: kimse artmaz. Çarpanlardan **biri** çift olunca yalnız kalan olmuyor.', set: { a: 5, b: 4 } }, { say: 'Biri yalnız kaldıysa iki sayı da tektir. Geri oku: $(x + 1) \\cdot y$ tek ise $x + 1$ de $y$ de tek.', set: { a: 5, b: 5 } }],
     },
     {
       id: 'isaret', title: 'İşaretleri ipucundan çıkar', stop: 'carpim', pattern: 'isaret',
@@ -31,6 +35,8 @@ export default {
       tip: 'Şıkları elemek için üç ayrı durum dene: hepsi artı, hepsi eksi, ortadaki 0 civarında. Hiç bozulmayan şık cevaptır.',
       trap: '$a + b$ gibi toplamların işareti sıradan anlaşılmaz; büyüklükleri de bilmek gerekir.',
       sample: { code: 'dd-tyt-matematik-18-03', steps: ['Kesin olanlar yalnız farklar: $b - a < 0$ ve $c - a < 0$.', '$\\dfrac{b - a}{c - a}$: eksi bölü eksi, hep artı.', 'Öbür şıklarda toplam ya da harf var; uygun sayılarla eksi yapılabilir.'] },
+      scene: 'fark', setup: { s: 6, f: 'ab' },
+      show: [{ say: '$c < b < a$. Burada üçü de artı; harflere bakarsan her şey artı sanırsın.', set: { s: 6, f: 'ab' } }, { say: 'Sola kaydır: harflerin hepsi eksiye geçti, ok yönünü değiştirmedi. $a - b$ hâlâ artı.', set: { s: -4 } }, { say: 'Küçükten büyüğü çıkarırsan ok sola bakar: $b - a$ her yerde eksi.', set: { f: 'ba' } }, { say: 'Toplam böyle değil: burada $a + b$ eksi, az önce artıydı. Kesin konuşan yalnız farktır.', set: { s: -4, f: 'bc' } }],
     },
     {
       id: 'en-buyuk-carpim', title: 'Toplam belli, çarpım en çok', stop: 'en-buyuk',
@@ -41,6 +47,8 @@ export default {
       tip: 'Tersi de doğru: çarpım sabitse toplam, sayılar yaklaşınca **en küçük** olur. Çarpanları karşılaştırırken de aynı: $1320 \\cdot 1330$, $1299 \\cdot 1351$’den büyüktür.',
       trap: 'Tam sayı şartı varsa tam ortayı alamazsın: 15 için 7,5 değil 7 ile 8.',
       sample: { code: 'dd-tyt-matematik-17-05', steps: ['Toplam 15, iki doğal sayı.', 'En yakın çift: 7 ve 8.', '$7 \\cdot 8 = 56$.'] },
+      scene: 'cit', setup: { mode: 'toplam', total: 17, a: 3 },
+      show: [{ say: 'Kenarların toplamı 17. İnce uzun bahçe: 3’e 14, alanı küçük.', set: { mode: 'toplam', total: 17, a: 3 } }, { say: 'Kenarları birbirine yaklaştır. Toplam değişmedi, alan büyüdü.', set: { a: 6 } }, { say: 'Tam ortası 8,5; tam sayı şartı varsa en yakın iki komşu: 8 ile 9. Alan 72.', set: { a: 8 } }, { say: 'Çarpım sabitse tersi olur: 36 karelik bahçelerde kenar toplamı kareye varınca **en az**.', set: { mode: 'carpim', total: 36, a: 6 } }],
     },
     {
       id: 'iki-carpim', title: 'Aynı harf iki çarpımda', stop: 'en-buyuk',
@@ -51,6 +59,8 @@ export default {
       tip: '“En küçük” soruluyorsa eksi tam sayıları unutma: $b = -1$ alınca toplam bütünüyle eksiye döner.',
       trap: 'Harfler “tam sayı” mı “pozitif tam sayı” mı, önce onu oku. Farklı olma şartı da sonucu değiştirir.',
       sample: { code: 'dd-tyt-matematik-16-02', steps: ['$b$ hem 24’ü hem 32’yi bölmeli.', '$b = 1$: $a = 24$, $c = 32$.', '$a + c = 56$, en büyük değer.'] },
+      scene: 'kenar', setup: { b: 6, neg: false },
+      show: [{ say: '$ab = 18$ ve $bc = 30$. $b$ iki dikdörtgenin **ortak** kenarı; 18’i de 30’u da bölmeli.', set: { b: 6, neg: false } }, { say: 'Ortak kenarı kısalt. Alanlar aynı kalsın diye öbür kenarlar uzar.', set: { b: 3 } }, { say: '$b = 1$: en geniş hal. $a + c$ en çok burada.', set: { b: 1 } }, { say: 'Tam sayılar eksi de olabiliyorsa aynı çizim eksiyle okunur: en küçük toplam da burada.', set: { neg: true } }],
     },
     {
       id: 'carpan-ciftleri', title: 'Tek denklem, iki tam sayı', stop: 'carpim', pattern: 'carpan-ciftleri',
@@ -61,6 +71,8 @@ export default {
       tip: 'Eklenecek sayı, yanlarında duran katsayıların çarpımıdır: $3x$ ve $2y$ için $2 \\cdot 3 = 6$; sağ taraf $14 + 6 = 20$.',
       trap: 'Tam sayı dendiyse **eksi bölenler** de sayılır: 20’nin 6 değil 12 böleni var.',
       sample: { code: 'dd-tyt-matematik-16-13', steps: ['$xy - 3x - 2y = 14$.', '6 ekle: $(x - 2)(y - 3) = 20$.', '$x - 2$, 20’nin bir böleni: $\\pm 1, \\pm 2, \\pm 4, \\pm 5, \\pm 10, \\pm 20$.', '12 bölen, 12 farklı $x$.'] },
+      scene: 'kose', setup: { d: 3, step: 0 },
+      show: [{ say: '$xy - 2x - 4y = 4$. Önce $xy$: kenarları $x$ ve $y$ olan bir dikdörtgen.', set: { d: 3, step: 0 } }, { say: '$2x$ alttaki, $4y$ sağdaki şerit. Çıkarınca köşedeki 8 kare **iki kez** gitti.', set: { step: 1 } }, { say: 'Köşeyi bir kez geri ver, yani iki yana 8 ekle. Geriye düzgün bir dikdörtgen kaldı.', set: { step: 2 } }, { say: '12 karelik dikdörtgen çok az çeşittir. Çarpanları gez; $x$ ile $y$ kendiliğinden çıkar.', set: { d: 6 } }],
     },
     {
       id: 'tam-bolen', title: 'Kesir tam sayı olsun', stop: 'carpim', near: ['carpan-ciftleri'],
@@ -71,6 +83,8 @@ export default {
       tip: 'Değerlerin toplamı kısa yoldan çıkar: bölenler artı eksi birbirini götürür. $x - 2$ için 12 değer varsa toplam $12 \\cdot 2 = 24$.',
       trap: 'Paydayı 0 yapan değeri hiç yazma; doğal sayı isteniyorsa eksi çıkanları at.',
       sample: { code: '3a-tyt-matematik-07-01', steps: ['$x - 2$, 12’nin böleni: $\\pm 1, \\pm 2, \\pm 3, \\pm 4, \\pm 6, \\pm 12$.', 'Her bölen için $x$, bölen artı 2.', 'Bölenlerin toplamı 0, 12 tane 2 kalır.', 'Toplam $12 \\cdot 2 = 24$.'] },
+      scene: 'bolen', setup: { x: 8, all: false },
+      show: [{ say: '$\\dfrac{10}{x - 4}$ tam sayı olsun. $x = 8$ tutmadı: payda 4, 10’u bölmüyor.', set: { x: 8, all: false } }, { say: '$x = 9$: payda 5, 10’un böleni. Aranan $x$ değil, **paydanın** 10’un böleni olması.', set: { x: 9 } }, { say: 'Bölenler artı ve eksi gelir; uyan $x$’ler 4’ün iki yanına eşit uzaklıkta dizildi.', set: { all: true } }, { say: 'Eşler birbirini dengeler. Toplam soruluyorsa tek tek toplama: kaç değer varsa o kadar 4.', set: { x: -1 } }],
     },
     {
       id: 'ardisik', title: 'Ardışık sayılar', stop: 'ardisik', pattern: 'ardisik-toplam',
@@ -81,6 +95,8 @@ export default {
       tip: 'Toplam = ortadaki $\\cdot$ kaç tane. Ortadaki tam sayı çıkmıyorsa o toplam o kadar ardışık sayıyla yazılamaz; şıkları böyle elersin.',
       trap: 'Hangi harfin büyük olduğuna bak: $a < b < c$ ise $a - b$ **eksidir**.',
       sample: { code: 'dd-tyt-matematik-16-05', steps: ['Adım 2: $a - b = -2$, $a - c = -4$, $c - b = 2$.', '$\\dfrac{(-2) \\cdot (-4)}{2} = 4$.'] },
+      scene: 'duzle', setup: { n: 5, mid: 8, d: 2, t: 0 },
+      show: [{ say: 'Ardışık beş çift sayı. Ortadakine tutun: soldakiler ne kadar eksikse sağdakiler o kadar fazla.', set: { n: 5, mid: 8, d: 2, t: 0 } }, { say: 'Fazlaları kısalara ver: beş sütun da ortadakine eşitlendi. Toplam, ortadakinin beş katı.', set: { t: 1 } }, { say: 'Toplam 45 verilseydi ortadaki $45 : 5 = 9$ çıkardı. 9 tek: beş ardışık **çift** sayı 45 etmez.', set: { mid: 9, t: 0 } }],
     },
     {
       id: 'toplam-formulu', title: '1’den n’ye kadar topla', stop: 'ardisik', near: ['ardisik'],
@@ -91,6 +107,8 @@ export default {
       tip: 'Arka arkaya iki toplam bir **kare** eder: $(1 + \\dots + x) + (1 + \\dots + (x + 1)) = (x + 1)^2$. İki uzun toplam varsa önce terim terim farkına bak.',
       trap: 'Terim sayısı $\\dfrac{\\text{son} - \\text{ilk}}{\\text{adım}} + 1$: sondaki 1’i unutma.',
       sample: { code: 'dd-tyt-matematik-19-09', steps: ['$A = \\dfrac{x(x + 1)}{2}$, $B = \\dfrac{(x + 1)(x + 2)}{2}$.', '$A + B = \\dfrac{(x + 1)(2x + 2)}{2} = (x + 1)^2$.', '$(x + 1)^2 = 81$, $x = 8$.'] },
+      scene: 'kare', setup: { x: 4, t: 0 },
+      show: [{ say: 'İki ardışık toplam: 1’den 4’e ve 1’den 5’e. İkisi de birer merdiven.', set: { x: 4, t: 0 } }, { say: 'Küçüğü ters çevirip büyüğün boşluğuna oturt. Eksik yer kalmadı: bir **kare**.', set: { t: 1 } }, { say: 'Toplam 100 verilirse hesap yok: kare 10’a 10, büyük merdiven 10 basamaklı, küçüğü 9.', set: { x: 9, t: 1 } }],
     },
     {
       id: 'uclar', title: 'Toplam belli, biri en az ya da en çok', stop: 'en-buyuk',
@@ -101,6 +119,8 @@ export default {
       tip: '“En küçüğü en **çok**” soruluyorsa tersini yap: sayıları birbirine en yakın seç, toplamı kişi sayısına böl, ortadan başla.',
       trap: '“Farklı” sözcüğü yoksa sayılar eşit olabilir; hesabı baştan değiştirir.',
       sample: { code: 'dd-tyt-matematik-18-07', steps: ['En küçük az olsun: öbür üçü en büyük olsun.', '97, 96, 95: toplam 288.', '$328 - 288 = 40$.'] },
+      scene: 'pasta', setup: { a: 17, b: 15, c: 13 },
+      show: [{ say: 'Dört **farklı** sayı, toplam 60, en büyüğü 20. Şeridin boyu hiç değişmiyor.', set: { a: 20, b: 15, c: 11 } }, { say: 'Sana en az kalsın: öbürleri alabildiğinin en çoğunu alsın. 20, 19, 18. Farklı oldukları için birer birer indik.', set: { a: 20, b: 19, c: 18 } }, { say: 'Sana en çok kalsın: herkes birbirine yaklaşsın. Dördü de 15 olamaz; 17, 16, 14 ile sana 13 kalır.', set: { a: 17, b: 16, c: 14 } }],
     },
     {
       id: 'uc-deger', title: 'İfadeyi en büyük ya da en küçük yap', stop: 'en-buyuk', near: ['uclar'],
@@ -111,6 +131,8 @@ export default {
       tip: 'Karar veremediğinde iki harfin rakamlarını yer değiştir ve farkına bak; fark hangi seçimin iyi olduğunu söyler.',
       trap: 'Eksi katsayılı harf ters çalışır: sonucu küçültmek için **büyük** rakam ister.',
       sample: { code: 'dd-tyt-matematik-16-06', steps: ['$-2z$ küçülsün: $z = 9$.', 'En güçlü artı katsayı 5: $x = 0$.', 'Sıradaki 4: $y = 1$.', '$0 + 4 - 18 = -14$.'] },
+      scene: 'katsayi', setup: { x: 3, y: 4, z: 2 },
+      show: [{ say: '$6x + 2y - 3z$ en küçük olsun. Rakam adım sayısı, katsayı **adım boyu**.', set: { x: 3, y: 4, z: 2 } }, { say: '$z$ sola yürütüyor. Küçültmek istiyorsan ona en büyük rakamı ver.', set: { z: 9 } }, { say: 'Sağa yürüten iki harf kaldı. Adımı uzun olan $x$ önce seçer: 0.', set: { x: 0 } }, { say: '$y$’ye sıradaki rakam 1. İkisini değiştirsen: 6 ileri, 2 geri. Sonuç 4 büyürdü.', set: { y: 1 } }],
     },
     {
       id: 'sayi-kumeleri', title: 'Hangi sayı hangi kümede?', stop: 'sayi-kumeleri',
@@ -121,6 +143,8 @@ export default {
       tip: 'Matruşkayı çiz: $\\mathbb{N} \\subset \\mathbb{Z} \\subset \\mathbb{Q} \\subset \\mathbb{R}$; irrasyoneller $\\mathbb{Q}$’nun dışında, $\\mathbb{R}$’nin içindedir.',
       trap: 'Toplamanın etkisiz elemanı 0, çarpmanınki **1**; yerleri sık değiştirilir.',
       sample: { code: 'dd-tyt-matematik-16-07', steps: ['I, II, III: doğru.', 'IV: 0 ile çarpınca sayı değişir. Çarpmanın etkisiz elemanı 1’dir.', 'V: $\\sqrt{2} + (-\\sqrt{2}) = 0$, doğru.', 'Yanlış olan IV.'] },
+      scene: 'soz', setup: { c: 0, e: 0 },
+      show: [{ say: 'Cümle bir söz veriyor. İlk örnek sözü tuttu; ama tutan örnek hiçbir şeyi kanıtlamaz.', set: { c: 0, e: 0 } }, { say: 'Bozmaya çalış: $\\sqrt{2}$’nin yanına onu yok edecek sayıyı koy. Sonuç öbür kutuya düştü.', set: { e: 1 } }, { say: 'Çarpımda köklüyü köklüyle temizle: $\\sqrt{2} \\cdot \\sqrt{8} = \\sqrt{16}$.', set: { c: 1, e: 1 } }, { say: 'Sıfırı da dene: her şeyi yutar. “Rasyonel çarpı irrasyonel” sözünü tek başına o bozar.', set: { c: 3, e: 1 } }],
     },
     {
       id: 'asal', title: 'Asal sayılarla çarpım', stop: 'carpim', near: ['aralarinda-asal'],
@@ -131,6 +155,8 @@ export default {
       tip: 'Tek çift asal **2**’dir. İki asalın toplamı tek ise biri mutlaka 2’dir; iki asalın farkı 1 ise bunlar 2 ile 3’tür.',
       trap: '1 asal değildir. “Alabileceği değerler” deniyorsa $l$ ile $m$’nin yerini değiştirmeyi de say.',
       sample: { code: 'mt-tyt-matematik-01-01', steps: ['$k(l + m) = 36$: $k = 2$ ya da $k = 3$.', '$k = 2$: $l + m = 18$: 5 ile 13, 7 ile 11. $k + l$: 7, 15, 9, 13.', '$k = 3$: $l + m = 12$: 5 ile 7. $k + l$: 8, 10.', 'Toplam 62.'] },
+      scene: 'asal', setup: { k: 2 },
+      show: [{ say: '$k \\cdot (l + m) = 42$, hepsi asal. $k$, 42’nin asal bölenlerinden biri: 2, 3 ya da 7.', set: { k: 2 } }, { say: '$k = 3$: toplam 14. Asalları ortadan eşit uzaklıkta ara; eşleşen iki yer var.', set: { k: 3 } }, { say: '$k = 7$: toplam 6, yalnız 3 ile 3. Bitmeyecek gibi duran liste üç satırda bitti.', set: { k: 7 } }],
     },
     {
       id: 'aralarinda-asal', title: 'Aralarında asal ifadeler', stop: 'carpim',
@@ -141,6 +167,8 @@ export default {
       tip: 'Tek eşitlikten iki denklem çıkarır; “aralarında asal” sözü gizli ikinci denklemdir.',
       trap: 'Kesri önce **sonuna kadar** sadeleştir: $\\dfrac{38}{18}$ değil $\\dfrac{19}{9}$.',
       sample: { code: 'dd-tyt-matematik-19-08', steps: ['$\\dfrac{2a + 3b}{2a - 3b} = \\dfrac{38}{18} = \\dfrac{19}{9}$.', '$2a + 3b = 19$ ve $2a - 3b = 9$.', 'Topla: $4a = 28$, $a = 7$.'] },
+      scene: 'sade', setup: { g: 2 },
+      show: [{ say: '$10(a + b) = 22(a - b)$ eşitliğini oran yap. Her blokta 2 birim var.', set: { g: 2 } }, { say: 'Bloktaki sayı kaç olursa olsun blok sayısı 11’e 5. Demek ki bu eşitlik tek başına $a$’yı söylemez.', set: { g: 3 } }, { say: '“Aralarında asal” sözü bloğu 1’e indirir: $a + b = 11$, $a - b = 5$. Topla: $a = 8$, $b = 3$.', set: { g: 1 } }],
     },
     {
       id: 'faktoriyel', title: 'Faktöriyel', stop: 'ardisik',
@@ -151,6 +179,8 @@ export default {
       tip: 'Sondaki sıfırları 5’ler belirler: $n$’yi 5’e böl, bölümü yine 5’e böl, bölümleri topla. Toplamlı ifadede en küçük faktöriyeli paranteze al.',
       trap: '$0! = 1$ ve $1! = 1$: “$(a + 2)! = 1$” iki çözüm verir.',
       sample: { code: 'sb-87736', steps: ['$A = \\dfrac{13!}{3!}$, $B = \\dfrac{16!}{5!}$, $C = \\dfrac{14!}{10!}$.', '$\\dfrac{A \\cdot C}{B} = \\dfrac{5!}{3!} \\cdot \\dfrac{13!}{10!} \\cdot \\dfrac{14!}{16!}$.', '$= 20 \\cdot 1716 \\cdot \\dfrac{1}{240} = 143$.'] },
+      scene: 'fakt', setup: { mode: 'sade', n: 9, m: 6, t: 0 },
+      show: [{ say: '$9!$ da $6!$ da aynı kuyrukla bitiyor: 6’dan 1’e.', set: { mode: 'sade', n: 9, m: 6, t: 0 } }, { say: 'Aynı kuyruk altta ve üstte silinir. Dev sayılardan üç çarpan kaldı.', set: { t: 1 } }, { say: 'Sondaki sıfırlar için de hesap yok: her sıfır bir 2 ile bir 5 ister, az olan 5’tir.', set: { mode: 'sifir', z: 20 } }, { say: '25’e varınca dikkat: $25 = 5 \\cdot 5$, iki nokta taşıyor. Bir sayı geldi, sıfırlar **iki** arttı.', set: { z: 25 } }],
     },
     {
       id: 'yerlestir', title: 'Kutuları doldur', stop: 'tek-cift',
@@ -161,6 +191,8 @@ export default {
       tip: 'Üçlü toplamlar hep eşitse dizi üçte bir **tekrar eder**: birinci kutu dördüncüye eşittir. Köşe toplamlarında köşeler iki kez sayılır; toplam farkı köşeleri verir.',
       trap: 'Her kutuyu bulmaya çalışma; soru yalnız iki kutunun toplamını istiyor olabilir.',
       sample: { code: 'dd-tyt-matematik-18-06', steps: ['Köşedeki kutu $x$: $M + 1 + x = x + 6 + 8$, $M = 13$.', 'Alt köşe $y$: $6 + 8 + y = y + 2 + N$, $N = 12$.', '$M + N = 25$.'] },
+      scene: 'capraz', setup: { x: 3, sil: false },
+      show: [{ say: 'Satırın toplamı sütunun toplamına eşit. Ortadaki kutu **ikisinde de** var.', set: { x: 3, sil: false } }, { say: 'Ortadaki sayıyı büyüt: iki şerit birlikte uzadı, $M$ yerinden oynamadı.', set: { x: 8 } }, { say: 'Etkisi olmayanı sil. $M$’yi buldun; ortadaki kutunun kaç olduğunu ise hiç sormadın.', set: { sil: true } }],
     },
     {
       id: 'esitlik-kutulari', title: 'Her satır bir eşitlik', stop: 'carpim', pattern: 'esitlik-kutulari', near: ['yerlestir'],
@@ -171,6 +203,8 @@ export default {
       tip: '9’a kadar 5’in ve 7’nin başka katı yoktur. Bölme satırında ancak **1** ile yan yana gelirler; 1 başka yerdeyse onları çıkarma ile toplamaya ayır.',
       trap: 'Çarpımı 9 olan ikili $3 \\cdot 3$ değildir: kutular farklı sayı ister. $1 \\cdot 9$ yaz.',
       sample: { code: 'dd-tyt-matematik-38-18', steps: ['Çarpımı 3 olan ikili yalnız $1 \\cdot 3$.', 'Bölümü 3 olanlar $3 \\div 1$, $6 \\div 2$ ve $9 \\div 3$. 1 ile 3 kullanıldı: $6 \\div 2$.', 'Kalan $4, 5, 8, 9$ içinde farkı 3 olan yalnız $8 - 5$.', 'Toplama $4 + 9$ kalır: $A = 13$.'] },
+      scene: 'dar', setup: { step: 0 },
+      show: [{ say: '1’den 8’e her sayı bir kez. Satırları seçenek sayısına göre oku; en dar kapı çarpma.', set: { step: 0 } }, { say: 'Çarpma dolunca bölme satırının iki seçeneğinden biri kendiliğinden düştü.', set: { step: 1 } }, { say: 'Bölme dolunca çıkarmanın üç seçeneğinden de biri kaldı. Her adım sıradakini daraltıyor.', set: { step: 2 } }, { say: 'Toplama en geniş satır: ona sıra gelince seçecek bir şey kalmıyor.', set: { step: 4 } }],
     },
     {
       id: 'tanimli-islem', title: 'Yeni kural verilmiş', stop: 'sayi-kumeleri',
@@ -181,6 +215,8 @@ export default {
       tip: 'Eksi sayılarda sayı doğrusu çiz: $-\\dfrac{7}{4}$’ten **küçük** en büyük tam sayı $-1$ değil $-2$’dir.',
       trap: 'Kural koşulluysa (“tek ise … çift ise …”) her adımda koşulu yeniden sor.',
       sample: { code: '3a-ayt-matematik-04-04', steps: ['$K\\left(-\\dfrac{7}{4}\\right) = -2$: solundaki ilk tam sayı.', '$B\\left(-\\dfrac{11}{3}\\right) = -3$, $B\\left(-\\dfrac{9}{5}\\right) = -1$: sağındaki ilk tam sayı.', '$-2 - (-3) \\cdot (-1) = -5$.'] },
+      scene: 'komsu', setup: { x: 2.4 },
+      show: [{ say: '$B(x)$: $x$’ten büyük en küçük tam sayı. Kendi cümlen: **sağdaki ilk** tam sayı.', set: { x: 2.4 } }, { say: 'Eksi tarafta da kural aynı. $-1{,}6$’nın solundaki ilk tam sayı $-1$ değil, $-2$.', set: { x: -1.6 } }, { say: '$x$ tam sayının üstündeyse durma: “büyük” dediği için 3’ün cevabı 3 değil, 4.', set: { x: 3 } }, { say: 'İç içeyse içten başla: $K(-1{,}6) = -2$ bulundu, şimdi $B(-2)$ sorulur. Yürü: $-1$.', set: { x: -2 } }],
     },
     {
       id: 'hata-bul', title: 'Yanlış yapılan işlem', stop: 'tek-cift',
@@ -191,6 +227,8 @@ export default {
       tip: '“En çok” deniyorsa en büyük değişimi yapan hatayı seç: eksi sayıların büyüklüğü en fazla olanı.',
       trap: 'Artı bir sayıyı eksi görmek sonucu **azaltır**; yönü karıştırma.',
       sample: { code: 'dd-tyt-matematik-18-01', steps: ['Doğru toplam: $-5 - 2 - 1 + 3 = -5$.', 'En çok artıran hata: $-5$’i 5 görmek, sonuç 10 artar.', 'Yanlış toplam $-5 + 10 = 5$.', '$-5 + 5 = 0$.'] },
+      scene: 'ters', setup: { w: -1 },
+      show: [{ say: '$3 - 2 - 5 + 1$: her terim bir yürüyüş. Artı sağa, eksi sola.', set: { w: -1 } }, { say: '$-5$’i artı gören sola değil **sağa** yürür. Sonraki adımlar aynı, yalnız yerleri kaydı.', set: { w: 2 } }, { say: 'Kayma 5 değil 10: önce gidilmeyen 5, sonra ters yöne gidilen 5.', set: {} }, { say: 'Artı bir sayıyı eksi görmek ters yöne kaydırır: 3 yerine $-3$, sonuç 6 **azalır**.', set: { w: 0 } }],
     },
   ],
 };
