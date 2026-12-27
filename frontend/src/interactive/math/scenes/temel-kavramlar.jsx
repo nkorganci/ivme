@@ -22,8 +22,8 @@ function Esles({ s, set }) {
     <Stage h={236} label="İkişerli dizilen iki grup">
       {pairs.map((x, i) => <Move key={i} x={x} y={(top + low) / 2}><rect x="-18" y="-46" width="36" height="92" rx="18" fill={soft('green', 16)} stroke={tone('green')} strokeWidth="1.6" /></Move>)}
       {lonely.map(([x, y], i) => <circle key={`l${i}`} cx={x} cy={y} r="13" fill="none" stroke={tone('warn')} strokeWidth="2" strokeDasharray="4 4" />)}
-      {Array.from({ length: a }, (_, i) => { const [x, y] = seat(i, x0); return <Dot key={`a${i}`} x={x} y={y} r={13} color="blue" />; })}
-      {Array.from({ length: b }, (_, i) => { const [x, y] = join ? seat(a + i, x0) : seat(i, xB); return <Dot key={`b${i}`} x={x} y={y} r={13} color="red" />; })}
+      {Array.from({ length: a }, (_, i) => { const [x, y] = seat(i, x0); return <Dot ms={600} key={`a${i}`} x={x} y={y} r={13} color="blue" />; })}
+      {Array.from({ length: b }, (_, i) => { const [x, y] = join ? seat(a + i, x0) : seat(i, xB); return <Dot ms={600} key={`b${i}`} x={x} y={y} r={13} color="red" />; })}
       {!join && a > 0 && <T x={x0 + ((colsA - 1) * col) / 2} y={46} size={17} color="blue" bold>{a} · {kind(a)}</T>}
       {!join && b > 0 && <T x={xB + ((colsB - 1) * col) / 2} y={46} size={17} color="red" bold>{b} · {kind(b)}</T>}
       {join === 1 && <T x={280} y={46} size={18} bold color={total % 2 ? 'warn' : 'green'}>{a} + {b} = {total} · {kind(total)}</T>}

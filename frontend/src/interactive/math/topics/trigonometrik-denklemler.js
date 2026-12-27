@@ -51,6 +51,7 @@ export default {
     kutu: { title: 'Kutudaki t', initial: { p: 4, q: 3 } },
     kayip: { title: 'Bölünce kaybolan kökler', initial: { e: 0, bol: false } },
     misafir: { title: 'Kare alınca gelen misafirler', initial: { c: 3, kare: false } },
+    golge: { title: 'İki dalganın toplamı tek dalga', initial: { i: 0, x: 20, c: 4 }, smooth: ['x'] },
   },
   stops: [
     {

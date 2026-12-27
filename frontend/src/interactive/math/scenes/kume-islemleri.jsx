@@ -33,8 +33,8 @@ function Ortak({ s, set }) {
     <Stage h={314} label={`7 ve 5 kişilik iki listede ${k} ortak: birleşim ${u}`}>
       {[[205, 'blue'], [355, 'red']].map(([x, c]) => <circle key={c} cx={x} cy="128" r="112" fill={tone(c)} fillOpacity=".08" stroke={tone(c)} strokeWidth="3" />)}
       <T x={46} y={34} size={16} bold color="blue">futbol 7</T><T x={506} y={34} size={16} bold color="red">basket 5</T>
-      {RIGHT.map((_, i) => { const [x, y] = place(i, RIGHT); return <Dot key={`b${i}`} x={x} y={y} r={i < k ? 16 : 11} color={i < k ? 'purple' : 'red'} />; })}
-      {LEFT.map((_, i) => { const [x, y] = place(i, LEFT); return <Dot key={`a${i}`} x={x} y={y} r={i < k ? 14 : 11} color={i < k ? 'purple' : 'blue'}>{i < k && <T x={0} y={0} dy=".35em" size={12} bold color="surface">×2</T>}</Dot>; })}
+      {RIGHT.map((_, i) => { const [x, y] = place(i, RIGHT); return <Dot ms={600} key={`b${i}`} x={x} y={y} r={i < k ? 16 : 11} color={i < k ? 'purple' : 'red'} />; })}
+      {LEFT.map((_, i) => { const [x, y] = place(i, LEFT); return <Dot ms={600} key={`a${i}`} x={x} y={y} r={i < k ? 14 : 11} color={i < k ? 'purple' : 'blue'}>{i < k && <T x={0} y={0} dy=".35em" size={12} bold color="surface">×2</T>}</Dot>; })}
       <T x={280} y={264} size={15} bold><tspan fill={tone('blue')}>yalnız futbol {7 - k}</tspan> · <tspan fill={tone('purple')}>ortak {k}</tspan> · <tspan fill={tone('red')}>yalnız basket {5 - k}</tspan></T>
       <T x={280} y={306} size={20} bold><tspan fill={tone('blue')}>7</tspan> + <tspan fill={tone('red')}>5</tspan> − <tspan fill={tone('purple')}>{k}</tspan> = <tspan fill={tone('green')}>{u} kişi</tspan></T>
     </Stage>

@@ -3,6 +3,7 @@ import { poly, range, rat, tex } from '../make.js';
 import { INPUT, back } from '../topics/ters-trigonometrik-fonksiyonlar.js';
 import { rest } from '../topics/trigonometri-acilar.js';
 import { BOX, LEVELS, LOSS, SUMS, quad, roots, sumRoots } from '../topics/trigonometrik-denklemler.js';
+import { Golge } from './toplam-fark-iki-kat.jsx';
 
 const RAD = Math.PI / 180;
 const sin = (d) => Math.sin(d * RAD);
@@ -117,4 +118,4 @@ function Misafir({ s, set }) {
   </>;
 }
 
-export default { seviye: Seviye, hizli: Hizli, kutu: Kutu, kayip: Kayip, misafir: Misafir };
+export default { seviye: Seviye, hizli: Hizli, kutu: Kutu, kayip: Kayip, misafir: Misafir, golge: Golge };

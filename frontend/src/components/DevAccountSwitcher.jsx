@@ -15,9 +15,10 @@ export default function DevAccountSwitcher({ inline = false }) {
   const toolbar = useRef(null);
   useEffect(() => {
     if (!accounts.length || hidden || inline) return;
-    const update = () => document.documentElement.style.setProperty('--dev-toolbar-height', `${toolbar.current.offsetHeight}px`);
+    const element = toolbar.current;
+    const update = () => document.documentElement.style.setProperty('--dev-toolbar-height', `${element.offsetHeight}px`);
     const observer = new ResizeObserver(update);
-    observer.observe(toolbar.current); update();
+    observer.observe(element); update();
     return () => { observer.disconnect(); document.documentElement.style.removeProperty('--dev-toolbar-height'); };
   }, [accounts.length, hidden, inline]);
   useEffect(() => {

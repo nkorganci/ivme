@@ -10,6 +10,15 @@ const add = (a, b, s = 1) => rat(a.n * b.d + s * b.n * a.d, a.d * b.d);
 /** tan(a ± b) kesrinin payı ve paydası. */
 export const mix = ({ i, j, fark }) => { const [m, n] = [SLOPE[i], SLOPE[j]]; const top = add(m, n, fark ? -1 : 1); return [rat(Math.abs(top.n), top.d), add(rat(1), mul(m, n), fark ? 1 : -1)]; };
 const over = (a, b) => rat(a.n * b.d, a.d * b.n);
+/** Yarım açı sahnesinin dik üçgenleri: [komşu, karşı, hipotenüs]. */
+export const HALF = [[3, 4, 5], [4, 3, 5], [5, 12, 13], [15, 8, 17]];
+/** Gölge sahnesinin a cos x + b sin x ifadeleri; r, en büyük değer. */
+export const STICK = [
+  { a: 3, b: 4, r: 5, rTex: '5', rSay: '5', f: (t) => `3\\cos ${t} + 4\\sin ${t}` },
+  { a: 5, b: 12, r: 13, rTex: '13', rSay: '13', f: (t) => `5\\cos ${t} + 12\\sin ${t}` },
+  { a: 1, b: 1, r: Math.SQRT2, rTex: '\\sqrt{2}', rSay: '√2', f: (t) => `\\cos ${t} + \\sin ${t}` },
+  { a: Math.sqrt(3), b: 1, r: 2, rTex: '2', rSay: '2', f: (t) => `\\sqrt{3}\\cos ${t} + \\sin ${t}` },
+];
 
 const TRIPLES = [[3, 4, 5], [4, 3, 5], [5, 12, 13], [12, 5, 13], [8, 15, 17], [15, 8, 17]];
 /** Dik üçgenin (karşı, komşu, hipotenüs) oranları. */
@@ -59,6 +68,10 @@ export default {
     rampa: { title: 'Rampa üstüne rampa', initial: { i: 2, j: 2, fark: false } },
     ikizkenar: { title: 'Aynı alan, iki hesap', initial: { a: 35 }, smooth: ['a'] },
     ucyol: { title: 'Üç yol, aynı durak', initial: { a: 25, k: 'fark' }, smooth: ['a'] },
+    pano: { title: 'Panoyu en geniş nereden görürsün?', initial: { d: 16, alt: 4, boy: 12 }, smooth: ['d', 'alt', 'boy'] },
+    yarim: { title: 'Tabanı uzat, açı yarılansın', initial: { i: 0, u: 0 }, smooth: ['u'] },
+    kareler: { title: 'Kare içinde eğik kare', initial: { a: 30, u: 0 }, smooth: ['a', 'u'] },
+    golge: { title: 'Dönen doğruya düşen gölge', initial: { i: 0, x: 20, c: 0 }, smooth: ['x'] },
   },
   stops: [
     {

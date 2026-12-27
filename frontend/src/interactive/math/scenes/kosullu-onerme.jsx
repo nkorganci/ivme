@@ -38,7 +38,7 @@ function Halka({ s, set }) {
     <Stage h={266} label={`${sentence} ${name} bunu ${ok ? 'bozmuyor' : 'bozuyor'}`}>
       <circle cx="150" cy="134" r="120" fill={!ok ? soft('bad', 30) : soft('blue', s.yer === 'halka' ? 34 : 14)} stroke={tone('blue')} strokeWidth="3" /><circle cx="150" cy="168" r="64" fill={soft('green', s.yer === 'ic' ? 44 : 22)} stroke={tone('green')} strokeWidth="3" />
       <T x={150} y={48} size={16} bold color="blue">Ege</T><T x={150} y={136} size={15} bold color="green">İzmir</T>
-      {Object.entries(WHO).map(([k, [, , , x, y]]) => <g key={k} className="mx-tap" onClick={() => set({ yer: k })}><circle cx={x} cy={y} r="22" fill="transparent" /><Dot x={x} y={y} r={k === s.yer ? 13 : 8} color={k === s.yer ? (ok ? 'navy' : 'bad') : 'slate'} hollow={k !== s.yer} /></g>)}
+      {Object.entries(WHO).map(([k, [, , , x, y]]) => <g key={k} className="mx-tap" onClick={() => set({ yer: k })}><circle cx={x} cy={y} r="22" fill="transparent" /><Dot ms={600} x={x} y={y} r={k === s.yer ? 13 : 8} color={k === s.yer ? (ok ? 'navy' : 'bad') : 'slate'} hollow={k !== s.yer} /></g>)}
       <T x={432} y={40} size={17} bold color={ok ? 'navy' : 'bad'}>{name}</T>
       <T x={432} y={80} size={14}>İzmirli mi? <tspan fontWeight="700" fill={tone('green')}>p ≡ {p}</tspan></T><T x={432} y={114} size={14}>Egeli mi? <tspan fontWeight="700" fill={tone('blue')}>q ≡ {q}</tspan></T>
       <Line from={[336, 130]} to={[528, 130]} color="line" /><T x={432} y={164} size={18} bold color={color}>{plain} ≡ {+Boolean(ok)}</T><T x={432} y={200} size={15} bold color={color}>{ok ? 'bozmuyor ✓' : 'cümleyi bozuyor ✗'}</T>

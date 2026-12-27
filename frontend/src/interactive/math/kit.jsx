@@ -86,8 +86,9 @@ export function Move({ x, y, scale = 1, rotate = 0, opacity = 1, ms = 600, child
   return <g className="mx-move" style={{ transform: `translate(${x}px, ${y}px) rotate(${rotate}deg) scale(${scale})`, opacity, transitionDuration: `${ms}ms` }}>{children}</g>;
 }
 
-export function Dot({ x, y, r = 11, color = 'blue', hollow = false, opacity = 1, children }) {
-  return <Move x={x} y={y} opacity={opacity}><circle r={r} fill={hollow ? 'var(--surface)' : tone(color)} stroke={tone(color)} strokeWidth="2.5" />{children}</Move>;
+/** Nokta. Çizgilerle birlikte anında yer değiştirir; tek başına yer değiştiren noktalar ms verip süzülür. */
+export function Dot({ x, y, r = 11, color = 'blue', hollow = false, opacity = 1, ms = 0, children }) {
+  return <Move x={x} y={y} opacity={opacity} ms={ms}><circle r={r} fill={hollow ? 'var(--surface)' : tone(color)} stroke={tone(color)} strokeWidth="2.5" />{children}</Move>;
 }
 
 /** Etiketli kutu/karo. */
