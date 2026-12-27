@@ -35,9 +35,25 @@ Bunlar tasarım gerekçesidir; İvme öğrencisinde ölçülmüş etki değildir
 - `make.js`: `quiz`, `statements`, `rat`, `until`, `show`, `tex`, `signed`, `coef`, `poly`; değişen sayıya Türkçe ek `ek(9, 'e')` → 9’a. Sorunun içinde grafik gerekiyorsa `figure` ver: `Plot` özellikleri, düz metin `ariaLabel` zorunlu; birden çok eğrinin adını `curveNames` eksenlerden ve öteki eğrilerden uzağa koyar. `deck.js`: tekrar planı.
 - `testler/lib/cozucu/<id>.mjs`: bağımsız çözücüler, `export default { '<durak ya da kalıp kimliği>': (data, q) => değer }`. Ortak araçlar ve ilk üç konunun çözücüleri `testler/lib/matematik-cozucu.mjs`.
 
+## Soru tipleri: konunun bütün soru biçimleri
+
+`types/<id>.js` konuda çıkabilecek soruları tip tip anlatır; sayfada **Soru tipleri** sekmesidir. Her tip dört adımdır:
+
+1. **Tanı** (`see`): soruda görülen işaret. İlk hamle (`move`) üç seçenekten seçtirilir.
+2. **Mantığı** (`show`, `why`, `hook`, `tip`, `trap`): sahne üstünde kısa film, neden, en çok 60 karakterlik kanca, püf noktası ve tuzak.
+3. **Birlikte çöz** (`sample`): görseli okunmuş, çözülüp anahtarıyla karşılaştırılmış bir banka sorusu ve gerekçeli adımları.
+4. **Sen çöz**: `types/kodlar/<id>.json` içindeki banka soruları ve `pattern` alanındaki üreteçlerle yeni sayılı sorular.
+
+Kod satırı `<kod>:<düzey><biçim>` yazılır. Düzey 1 Isınma, 2 Orta, 3 İleri, 4 Çıkmış; biçim harfleri `types.js` içindeki `FORMATS` listesindedir. Örnek dosya `types/turev.js`.
+
+- Her üreteç en az bir tipe, her `real` kodu bir tipe bağlıdır. Bir pratik sorusu yalnız bir tipte durur. `kodlar/ozet.json` ana sayfadaki sayıları taşır.
+- Sorular yalnız bankada etkin kodlardır; yeni soru aranmaz ya da çıkarılmaz. Pratik sorusu çıkmış soru diye gösterilmez.
+- Cevap anahtarı yanlış, sorusu hatalı ya da müfredat dışı görünen soru alınmaz; kalıcı kayıt değiştirilmeden kullanıcı kararına bırakılır.
+- Filmdeki ve örnek anlatımdaki sayılar, öğrencinin çözeceği bir sorunun sayılarıyla aynı olmaz. Film sözü sahnenin canlı cümlesiyle çelişmez ve onu yinelemez.
+
 ## Yazma kuralları
 
-- Durak sayısı 3–5 (çok soru çıkan geniş konuda en çok 6), kalıp sayısı 3–5. Kalıp: soruda görülen işaret (`see`) → ilk hamle (`move`) → tuzak (`trap`).
+- Durak sayısı 3–5 (çok soru çıkan geniş konuda en çok 6), kalıp sayısı 3–5; soru tipleri yazılan konuda üreteç sayısını tipler belirler. Kalıp: soruda görülen işaret (`see`) → ilk hamle (`move`) → tuzak (`trap`).
 - Sahnede her renk, uzunluk ve hareket bir matematik bilgisi taşır. `Live` cümlesi görülen durumu sayılarla söyler. Ölçekli çizim yapılamıyorsa bunu yaz.
 - Görev başlangıç durumunda tamamlanmış olmamalı; `mission.sample` son görevi sağlamalı.
 - Sahne yazısı her ekranda aynı pikseldedir; 390 px genişlikte bir birim yazı 1,7 sahne birimi kaplar. Alt alta yazılara en az 2,1 × boyut aralık bırak, yan yana etiket yerine tek satırda renkli `tspan` kullan.
@@ -51,7 +67,8 @@ Bunlar tasarım gerekçesidir; İvme öğrencisinde ölçülmüş etki değildir
 
 1. `KONU=<id> node --test testler/matematik-studyo.test.mjs`; konuda `figure` varsa `node testler/matematik-studyo-sekil.mjs <id>` (uygulama gerekmez): her üreticinin şeklini çok sayıda sayıyla telefon ve masaüstü genişliğinde çizer, çakışan ya da taşan yazıyı bulur.
 2. `node testler/matematik-studyo-ui.mjs <id>` ve aynısı `--mobil` (birlikte koşabilir). `--ekran=klasör` ile her durağın görüntüsüne bak: sahne fikri tek bakışta anlatıyor mu? Ardından `<id> --cikmis` (bağlı ÖSYM soruları açılıyor mu) ve `<id> --tekrar --mobil` (kancalar tekrar kartına sığıyor mu). Bütün konular için `--parca=1/4` … `4/4` aynı anda koşabilir.
-3. `catalog.js` içinde `stops` sayısını yaz; `docs/urun/matematik-konu-listesi.md` laboratuvar bölümünü güncelle.
-4. `python scripts/ivme.py kontrol`, sonra yerel `test` dalına yalnız bu işin dosyalarıyla commit.
+3. Soru tipi yazıldıysa `node --test testler/matematik-soru-tipleri.test.mjs`, ardından `node testler/matematik-studyo-ui.mjs <id> --tipler --metin` (film sözü ile canlı cümle yan yana yazılır, oku), `<id> --tipler --mobil` ve `<id> --kodlar`.
+4. `catalog.js` içinde `stops` sayısını yaz; `docs/urun/matematik-konu-listesi.md` laboratuvar bölümünü güncelle.
+5. `python scripts/ivme.py kontrol`, sonra yerel `test` dalına yalnız bu işin dosyalarıyla commit.
 
 Teknik kabul öğretmen onayı ya da ölçülmüş öğrenme değildir.
