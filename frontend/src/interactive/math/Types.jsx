@@ -4,7 +4,7 @@ import Bench, { useScene } from './Bench.jsx';
 import { Story } from './Flow.jsx';
 import MoveFirst from './MoveFirst.jsx';
 import QuizCard from './QuizCard.jsx';
-import RealQuestion, { QuestionPicture, fetchQuestion } from './RealQuestion.jsx';
+import RealQuestion, { QuestionPicture, fetchQuestion, useTopOf } from './RealQuestion.jsx';
 import { shuffle } from './make.js';
 import { typeRecord } from './store.js';
 import { FIRM, FORMATS, LEVELS, byStop, firstTries, moveChoices, nextLevel, nextQuestion, solvedCount, spotRound, typeStatus } from './types.js';
@@ -118,7 +118,8 @@ function Solve({ topic, type, entry, lab, onLab, onAtlas }) {
   };
   const solved = solvedCount(entry);
   const first = firstTries(entry);
-  return <div className="mx-solve">
+  const top = useTopOf(question?.code);
+  return <div className="mx-solve mx-top" ref={top}>
     <div className="mx-levels"><nav className="mx-chips" aria-label="Soru düzeyi">{type.levels.map((l) => { const all = type.questions.filter((q) => q.level === l); return <button key={l} type="button" aria-current={!fresh && question?.level === l ? 'true' : undefined} onClick={() => pick(l)}>{LEVELS[l]} <small>{all.filter((q) => entry?.q?.[q.code] && entry.q[q.code] !== 'miss').length}/{all.length}</small></button>; })}
       {maker && <button type="button" aria-current={fresh ? 'true' : undefined} onClick={() => setFresh(true)}>∞ Yeni sayılarla</button>}</nav>
       <p className="muted small">{solved ? `${solved} soru çözdün. ` : ''}{first >= FIRM ? 'Bu tip pekişti; arada bir tekrar turunda yine gelecek.' : `Pekişmesi için ${FIRM - first} farklı soruyu daha ilk denemede çöz.`}</p></div>

@@ -23,6 +23,9 @@ export function buildTypes(data, codes) {
   };
 }
 
+/** Sorunun ait olduğu tip; anlatımda çözülen örnek de sayılır. */
+export const typeOfCode = (types, code) => types.find((t) => t.sample?.code === code || t.questions.some((q) => q.code === code));
+
 /** Tipleri konunun duraklarına göre kümeler; küme içinde yazıldıkları sıra korunur. */
 export const byStop = (types, stops) => stops.map((stop) => ({ stop, types: types.filter((t) => t.stop === stop.id) })).filter((g) => g.types.length);
 

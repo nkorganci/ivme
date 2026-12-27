@@ -4,8 +4,8 @@ import { usePageTitle } from '../../hooks.js';
 import { MathText, Markdown } from '../../learn/math.jsx';
 import { groupOf, neighbour, topicOf, topicPath } from './catalog.js';
 import { FreeBench } from './Bench.jsx';
+import Exams from './Exams.jsx';
 import Flow from './Flow.jsx';
-import RealQuestion from './RealQuestion.jsx';
 import { loadScenes, loadTopic, loadTypes } from './load.js';
 import { SAVED, stopState, useMathLab } from './store.js';
 import Types from './Types.jsx';
@@ -13,17 +13,6 @@ import { tone } from './kit.jsx';
 import './math.css';
 
 const TABS = [['adim', 'Adım adım', 'Tahmin, deney, neden'], ['kalip', 'Soru tipleri', 'Gör, tanı, çöz'], ['cikmis', 'Çıkmış sorular', 'Gerçek TYT–AYT'], ['kanca', 'Hafıza kancaları', 'Kısa hatırlama'], ['serbest', 'Serbest deney', 'Kendi sayılarınla']];
-
-function Reals({ topic, exam }) {
-  const [code, setCode] = useState(topic.real[0]?.code);
-  const item = topic.real.find((r) => r.code === code);
-  if (!item) return <p className="muted">Bu konu için görseli okunup eşlenmiş çıkmış soru yok.</p>;
-  const stop = topic.stops.find((s) => s.id === item.stop);
-  return <div className="mx-realtab">
-    <nav className="mx-chips" aria-label="Çıkmış sorular">{topic.real.map((r, i) => <button key={r.code} type="button" aria-current={r.code === code ? 'true' : undefined} onClick={() => setCode(r.code)}>{i + 1}. soru</button>)}</nav>
-    <RealQuestion key={code} item={item} eyebrow={stop ? `${exam} · ${stop.short ?? stop.title}` : undefined} />
-  </div>;
-}
 
 function Hooks({ topic, lab, onStop }) {
   const [open, setOpen] = useState({});
@@ -99,7 +88,7 @@ export default function TopicStudio({ id }) {
         <Flow key={`${topic.id}/${stop.id}`} topic={topic} stop={stop} views={views} lab={lab} next={topic.stops[index + 1]} onNext={() => go({ durak: topic.stops[index + 1].id })} onLab={toLab} types={types} onType={(tip) => go({ bolum: 'kalip', tip })} />
       </>}
       {tab === 'kalip' && <Types topic={topic} data={types} views={views} lab={lab} typeId={params.get('tip')} onOpen={(tip) => go({ tip })} onLab={toLab} />}
-      {tab === 'cikmis' && <Reals topic={topic} exam={meta.exam} />}
+      {tab === 'cikmis' && <Exams topic={topic} exam={meta.exam} types={types} lab={lab} onType={(tip) => go({ bolum: 'kalip', tip })} />}
       {tab === 'kanca' && <Hooks topic={topic} lab={lab} onStop={(s) => go({ bolum: null, durak: s })} />}
       {tab === 'serbest' && <Free topic={topic} views={views} request={request} />}
       <footer className="mx-foot">

@@ -23,6 +23,18 @@ export function useQuestion(code) {
   return state.code === code ? state : {};
 }
 
+/** Sıradaki soruya geçilince sayfa sorunun başına döner; ilk açılışta yerinden oynamaz. */
+export function useTopOf(code) {
+  const box = useRef(null);
+  const shown = useRef(code);
+  useEffect(() => {
+    if (shown.current === code) return;
+    shown.current = code;
+    box.current?.scrollIntoView({ block: 'start', behavior: 'smooth' });
+  }, [code]);
+  return box;
+}
+
 /** Hazır adım adım çözüm varsa (görseli okunmuş sorular) cevap verildikten sonra gösterilir. */
 function Worked({ code, steps }) {
   const [guide, setGuide] = useState(null);

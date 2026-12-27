@@ -137,16 +137,17 @@ async function examQuestions() {
   let solved = 0;
   for (const t of topics) {
     const { real } = await topicData(t.id); if (!real.length) continue;
-    await b.goto(`${topicPath(t.id)}?bolum=cikmis`); await b.wait("document.querySelector('.mx-realtab .mx-chips button')");
+    await b.goto(`${topicPath(t.id)}?bolum=cikmis`); await b.wait("document.querySelector('.mx-realtab .mx-nums button')");
     for (const [i, r] of real.entries()) {
       const where = `${t.id} ${r.code}${mobile ? ' (mobil)' : ''}`; if (lost.has(r.code)) continue;
-      await click(`.mx-realtab .mx-chips button:nth-child(${i + 1})`);
+      await click(`.mx-realtab .mx-nums button:nth-child(${i + 1})`);
       try {
         await b.wait(`document.querySelector('.mx-real')?.dataset.code === ${JSON.stringify(r.code)} && document.querySelector('.mx-real img')?.naturalWidth > 50 && document.querySelector('.mx-real .choice')`, 8000);
         if (r.first) { expect(await clickText('İlk hamle ipucu', '.mx-real'), `${where}: ipucu düğmesi yok`); await inspect(`${where} ipucu`); }
         await choose('A'); await clickText('Cevabımı kontrol et', '.mx-real'); await b.wait("document.querySelector('.mx-real .mx-feedback.bad')", 4000);
         await choose('C'); await clickText('Cevabımı kontrol et', '.mx-real'); await b.wait("document.querySelector('.mx-real .mx-feedback.ok')", 4000);
         await b.wait("document.querySelector('.mx-real .mx-solution li')", 4000);
+        expect(await count('.mx-kind button') && await count(`.mx-nums button.done:nth-child(${i + 1})`), `${where}: tip bağlantısı ya da çözüldü işareti yok`);
       } catch (e) { problems.push(`${where}: ${e.message.slice(0, 160)}`); continue; }
       await inspect(`${where} çözüm`); if (i === 0 || wanted.length) await capture(`cikmis-${t.id}-${r.code}`);
       solved += 1;

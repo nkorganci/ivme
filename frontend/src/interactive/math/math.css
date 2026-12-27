@@ -196,7 +196,15 @@ a.mx-tile:hover, a.mx-tile:focus-visible { transform: translateY(-3px); border-c
 .mx-real { max-width: 760px; padding: 14px 16px; border-radius: 18px; background: var(--surface); border: 1.5px solid var(--tone-line); }
 .mx-real .image-wrap { min-width: 0; }
 .mx-chips { display: flex; flex-wrap: wrap; gap: 8px; }
-.mx-realtab, .mx-free { display: grid; gap: 14px; }
+.mx-nums { display: grid; grid-template-columns: repeat(auto-fill, minmax(40px, 1fr)); gap: 6px; max-width: 760px; }
+.mx-nums button { min-height: 40px; padding: 0; border-radius: 12px; border: 1.5px solid var(--line); background: var(--surface); color: var(--ink); font-weight: 700; font-variant-numeric: tabular-nums; cursor: pointer; }
+.mx-nums button.done { border-color: var(--ok); background: var(--ok-soft); }
+.mx-nums button.done::after { content: ' ✓'; }
+.mx-nums button.miss { border-color: var(--bad); background: var(--bad-soft); }
+.mx-nums button[aria-current] { border-color: var(--tone); background: var(--tone); color: var(--surface); }
+.mx-top { min-width: 0; scroll-margin-top: 80px; }
+.mx-kind { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; max-width: 760px; padding: 12px 16px; border-radius: 14px; background: var(--warn-soft); }
+.mx-realtab, .mx-free { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; }
 .mx-free .mx-bench { max-width: 920px; width: 100%; }
 .mx-hooks { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); gap: 14px; align-items: start; }
 .mx-hooks article { border-radius: 18px; border: 1.5px solid var(--tone-line); background: var(--surface); overflow: hidden; }
@@ -262,7 +270,7 @@ a.mx-tile:hover, a.mx-tile:focus-visible { transform: translateY(-3px); border-c
 .mx-spark { display: grid; grid-template-columns: 34px minmax(0, 1fr); gap: 10px; align-items: start; padding: 13px 15px; border-radius: 16px; border: 2px solid var(--lr-gold); background: var(--surface); line-height: 1.6; }
 .mx-spark > span { font-size: 1.6rem; line-height: 1.2; }
 .mx-spark .mx-eyebrow { color: var(--lr-gold); }
-.mx-levels { display: grid; gap: 6px; }
+.mx-levels { display: grid; grid-template-columns: minmax(0, 1fr); gap: 6px; }
 .mx-chips button small { font-weight: 600; opacity: .85; }
 .mx-source { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
 .mx-source .image-wrap { flex: 1 1 100%; }

@@ -4,6 +4,7 @@ import Bench, { useScene } from './Bench.jsx';
 import QuizCard from './QuizCard.jsx';
 import RealQuestion from './RealQuestion.jsx';
 import { stopState } from './store.js';
+import { typeOfCode } from './types.js';
 
 const PHASES = ['Tahmin et', 'Dene', 'Nedenini gör', 'Kancala', 'Çöz'];
 
@@ -119,7 +120,7 @@ export default function Flow({ topic, stop, views, lab, next, onNext, onLab, typ
       <Bench topic={topic} views={views} sceneId={stop.scene} scene={scene} veil={phase === 0 && guess === undefined && !saved.done ? 'Önce tahminini seç, laboratuvar açılsın.' : null} tag={phase === 1 ? 'Deney sende' : phase === 2 ? 'İzle' : null} />
     </div>
     {phase === 4 && (solved || saved.done) && real.length > 0 && <section className="mx-reals"><h3>Bu fikir sınavda böyle soruldu</h3>
-      <div className="mx-real-list">{real.map((item) => <RealQuestion key={item.code} item={item} />)}</div></section>}
+      <div className="mx-real-list">{real.map((item) => <RealQuestion key={item.code} item={item} onResult={(result, before) => { const type = typeOfCode(types?.types ?? [], item.code); if (type) lab.typeResult(topic.id, type.id, item.code, result, !before); }} />)}</div></section>}
     {phase === 4 && (solved || saved.done) && kin.length > 0 && <section className="mx-reals"><h3>Bu fikirle çözülen soru tipleri</h3>
       <div className="mx-chips">{kin.map((t) => <button key={t.id} type="button" onClick={() => onType(t.id)}><MathText text={t.title} /> <small>{t.questions.length} soru</small></button>)}</div></section>}
   </div>;
