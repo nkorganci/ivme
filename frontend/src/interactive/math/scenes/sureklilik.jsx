@@ -2,6 +2,7 @@ import Plot from '../../kit/Plot.jsx';
 import { Act, Live, Pills, Range, Stage, Stepper, Switch, T, Tools, say, soft, tone } from '../kit.jsx';
 import { tex } from '../make.js';
 import { PLUGS, RAILS, bank, wades } from '../topics/sureklilik.js';
+import { Kutular, Pano } from './limit.jsx';
 
 const one = (v) => Number(v.toFixed(1)) || 0;
 const SOL = (end) => (x) => end + 0.5 * Math.sin((x - 2) * 1.1);
@@ -86,4 +87,98 @@ function Nehir({ s, set, go }) {
   </>;
 }
 
-export default { kalem: Kalem, tipa: Tipa, ekle: Ekle, makas: Makas, nehir: Nehir };
+const YASAK = [
+  { name: '\\dfrac{x + 1}{x^2 - 4}', f: (x) => (x + 1) / (x * x - 4), poles: [-2, 2], holes: [], bad: (x) => Math.abs(x) === 2, why: 'payda 0' },
+  { name: '\\dfrac{6x - 18}{x^2 - 9}', f: (x) => 6 / (x + 3), poles: [-3], holes: [[3, 1]], bad: (x) => Math.abs(x) === 3, why: 'payda 0' },
+  { name: '\\sqrt{x - 1}', f: (x) => Math.sqrt(x - 1), poles: [], holes: [], zone: [-5, 1], bad: (x) => x < 1, why: 'kökün içi eksi' },
+  { name: '\\dfrac{4}{x^2 + 1}', f: (x) => 4 / (x * x + 1), poles: [], holes: [], bad: () => false, why: '' },
+];
+const YASAK_ALAN = ['$\\mathbb{R} - \\{-2, 2\\}$', '$\\mathbb{R} - \\{-3, 3\\}$', '$[1, \\infty)$', '$\\mathbb{R}$'];
+/** Tek satırlık kural: tanımsız olduğu yerler x ekseninde kırmızı; geri kalan her yerde sürekli. */
+function Yasak({ s, set }) {
+  const { k, x } = s; const { name, f, poles, holes, zone, bad, why } = YASAK[k]; const stop = bad(x); const marks = [...poles, ...holes.map(([v]) => v)];
+  return <>
+    <Plot x={[-5, 5]} y={[-5, 5]} height={320} xTickStep={1} yTickStep={1} xLabel="x" yLabel="y" ariaLabel={`${marks.length ? `Tanımsız noktalar ${marks.map((v) => say(v)).join(' ve ')}` : zone ? '1’den küçük sayılarda tanımsız' : 'Tanımsız nokta yok'}; seçilen x = ${say(x)}`} items={[
+      ...poles.map((v) => ({ type: 'vline', x: v, color: 'bad', width: 2.2 })), ...(zone ? [{ type: 'segment', from: [zone[0], 0], to: [zone[1], 0], color: 'bad', width: 8 }] : []), { type: 'fn', f, color: 'green', width: 4, ...(zone ? { domain: [1, 5] } : {}) },
+      ...holes.map(([u, v]) => ({ type: 'point', x: u, y: v, color: 'green', r: 8, hollow: true })), ...marks.map((v) => ({ type: 'point', x: v, y: 0, color: 'bad', r: 8, hollow: true })), stop ? { type: 'point', x, y: 0, color: 'bad', r: 11 } : { type: 'point', x, y: f(x), color: 'green', r: 9 },
+    ]} />
+    <Pills label="$f(x)$" value={k} onChange={(v) => set({ k: v })} options={YASAK.map((v, i) => [i, `$${v.name}$`])} />
+    <Range label="$x$" value={x} min={-4} max={4} onChange={(v) => set({ x: v })} color={stop ? 'bad' : 'green'} />
+    <Live color={stop ? 'bad' : 'green'}>{`${stop ? `$x = ${x}$: ${why}, $f$ **tanımsız**.` : `$x = ${x}$: $f(${x}) = ${tex(f(x), 2)}$, tanımlı ve sürekli.`} Sürekli olduğu en geniş küme: ${YASAK_ALAN[k]}.`}</Live>
+  </>;
+}
+
+const KES = [[-5, -4], [-3, 4], [-1, -1], [1, 3], [3, -4], [5, 1]];
+const kesen = (c) => KES.slice(1).flatMap(([x1, y1], i) => { const [x0, y0] = KES[i]; const t = (c - y0) / (y1 - y0); return t > 0 && t <= 1 ? [x0 + t * (x1 - x0)] : t === 0 && !i ? [x0] : []; });
+/** Payda |f(x)| − c: grafiği y = c ve y = −c doğrularıyla kes; kesişim sayısı kadar yerde tanımsız. */
+function Kesik({ s, set }) {
+  const { c, abs } = s; const [up, down] = [kesen(c), abs && c ? kesen(-c) : []]; const n = up.length + down.length;
+  return <>
+    <Plot x={[-5.6, 5.6]} y={[-6, 6]} height={320} xTickStep={1} yTickStep={1} xLabel="x" yLabel="y" ariaLabel={`y = ${c} doğrusu ${up.length} kez${abs && c ? `, y = −${c} doğrusu ${down.length} kez` : ''} kesiyor`} items={[
+      { type: 'segment', from: [-5.6, c], to: [5.6, c], color: 'red', width: 3, dashed: true }, ...(abs && c ? [{ type: 'segment', from: [-5.6, -c], to: [5.6, -c], color: 'warn', width: 3, dashed: true }] : []), { type: 'poly', points: KES, color: 'blue', width: 4 },
+      ...up.map((x) => ({ type: 'point', x, y: c, color: 'red', r: 8 })), ...down.map((x) => ({ type: 'point', x, y: -c, color: 'warn', r: 8 })),
+    ]} />
+    <Range label="$c$" value={c} min={0} max={5} onChange={(v) => set({ c: v })} color="red" />
+    <Tools><Switch label="payda $|f(x)| - c$" checked={abs} onChange={(v) => set({ abs: v })} /></Tools>
+    <Live color={n ? 'bad' : 'green'}>{n ? `$f(x) = ${c}$ olan ${up.length} yer${abs && c ? `, $f(x) = -${c}$ olan ${down.length} yer` : ''}: payda **${n}** noktada 0.` : `Grafik $${abs ? '\\pm ' : ''}${c}$ yüksekliğine hiç çıkmıyor: payda 0 olmaz, kesir her yerde sürekli.`}</Live>
+  </>;
+}
+
+/** Payda x² + bx + 4: eksene değmiyorsa kesir her yerde sürekli. */
+function Havada({ s, go }) {
+  const { b } = s; const B = Math.round(b); const D = B * B - 16; const f = (x) => x * x + b * x + 4; const roots = D < 0 ? [] : D ? [(-B - Math.sqrt(D)) / 2, (-B + Math.sqrt(D)) / 2] : [-B / 2]; const color = D < 0 ? 'green' : 'bad';
+  return <>
+    <Plot x={[-6, 6]} y={[-6, 12]} height={320} xTickStep={1} yTickStep={2} xLabel="x" yLabel="y" ariaLabel={`Payda parabolü x eksenini ${roots.length} noktada kesiyor`} items={[{ type: 'segment', from: [-6, 0], to: [6, 0], color: 'navy', width: 2.4 }, { type: 'fn', f, color, width: 4.6 }, ...(Math.abs(b - B) < 1e-6 ? roots.map((x) => ({ type: 'point', x, y: 0, color: 'bad', r: 9 })) : [])]} />
+    <Range label="$b$" value={B} min={-6} max={6} onChange={(v) => go({ ...s, b: v }, 350)} color={color} />
+    <Live color={color}>{`$\\Delta = ${B < 0 ? `(${B})` : B}^2 - 16 = ${D}$. ${D < 0 ? 'Parabol havada: payda hiç 0 olmaz, kesir her yerde **sürekli**.' : D ? 'Payda iki yerde 0: iki kopukluk.' : 'Parabol eksene değiyor: payda bir yerde 0. Bu da olmaz.'}`}</Live>
+  </>;
+}
+
+/** Orta satır 6/(x − r) yalnız [1, 4) bölgesinde çalışır; kesik çizgi, satırın kullanılmayan kısmı. */
+function Nobet({ s, set }) {
+  const { r } = s; const f = (x) => 6 / (x - r); const inside = r >= 1 && r < 4; const edge = r === 4; const bad = inside || edge;
+  return <>
+    <Plot x={[-3, 8]} y={[-8, 8]} height={320} xTickStep={1} yTickStep={2} xLabel="x" yLabel="y" ariaLabel={`Payda kökü ${say(r)}; satırın bölgesi 1 ile 4 arası; ${bad ? 'kopuk' : 'zararsız'}`} items={[
+      { type: 'segment', from: [1, 0], to: [4, 0], color: 'blue', width: 9 }, { type: 'vline', x: r, color: bad ? 'bad' : 'line', width: 2.6 }, { type: 'fn', f, color: 'line', width: 2.4, dashed: true }, { type: 'fn', f, domain: [1, 4], color: bad ? 'bad' : 'green', width: 5 }, { type: 'point', x: r, y: 0, color: 'bad', r: 9, hollow: !bad },
+    ]} />
+    <Range label="paydanın kökü" value={r} min={-2} max={7} onChange={(v) => set({ r: v })} color={bad ? 'bad' : 'green'} />
+    <Live color={bad ? 'bad' : 'green'}>{`$1 \\le x < 4$ iken $f(x) = \\dfrac{6}{${r ? `x ${r < 0 ? '+' : '-'} ${Math.abs(r)}` : 'x'}}$. ${inside ? `Kök bölgenin **içinde**: $f$, $x = ${r}$ noktasında kopuk.` : edge ? 'Kök tam ek yerinde: 4’e soldan gelirken değerler sınırsız; kopuk.' : 'Kök bölgenin **dışında**: bu satır oraya hiç uğramaz, zararsız.'}`}</Live>
+  </>;
+}
+
+/** x < 0: x + a, 0 ≤ x ≤ 3: 2, x > 3: (x − a)² + 1. İki ek, tek harf. */
+function Ciftkapi({ s, set }) {
+  const { a } = s; const e = [a, (3 - a) ** 2 + 1]; const shut = e.map((v) => v === 2); const n = shut.filter((v) => !v).length; const joint = (x, v, ok, color) => (ok ? [{ type: 'point', x, y: 2, color: 'green', r: 8 }] : [{ type: 'segment', from: [x, 2], to: [x, v], color: 'bad', width: 5 }, { type: 'point', x, y: v, color, r: 7, hollow: true }, { type: 'point', x, y: 2, color: 'green', r: 7 }]);
+  return <>
+    <Plot x={[-3, 7]} y={[-3, 12]} height={310} xTickStep={1} yTickStep={2} xLabel="x" yLabel="y" ariaLabel={`a = ${say(a)}: x = 0 eki ${shut[0] ? 'kapalı' : 'açık'}, x = 3 eki ${shut[1] ? 'kapalı' : 'açık'}`} items={[{ type: 'fn', f: (x) => x + a, domain: [-3, 0], color: 'blue', width: 4.4 }, { type: 'segment', from: [0, 2], to: [3, 2], color: 'green', width: 4.4 }, { type: 'fn', f: (x) => (x - a) ** 2 + 1, domain: [3, 7], color: 'red', width: 4.4 }, ...joint(0, e[0], shut[0], 'blue'), ...joint(3, e[1], shut[1], 'red')]} />
+    <Kutular label={`Süreksiz nokta sayısı ${n}`} items={[['x = 0 eki', shut[0] ? 'kapalı' : 'açık', shut[0] ? 'ok' : 'bad', false], ['x = 3 eki', shut[1] ? 'kapalı' : 'açık', shut[1] ? 'ok' : 'bad', false], ['süreksiz nokta', String(n), n === 1 ? 'purple' : 'slate', n === 1]]} />
+    <Tools><Stepper label="$a$" value={a} min={0} max={5} onChange={(v) => set({ a: v })} color="purple" /></Tools>
+    <Live color={n === 1 ? 'purple' : n ? 'bad' : 'green'}>{`$x = 0$: $a = ${a}$ ile 2. $x = 3$: $(3 - a)^2 + 1 = ${e[1]}$ ile 2. ${n === 1 ? 'Yalnız bir ek açık.' : n ? 'İki ek de açık.' : 'İki ek de kapandı; süreksiz nokta kalmadı.'}`}</Live>
+  </>;
+}
+
+/** f, 1’den 3’e sıçrıyor (değeri sağdaki). g’nin sıçraması f’ninkini kapatırsa toplam sürekli olur. */
+function Onar({ s, set }) {
+  const { gl, gr, op } = s; const plus = op === '+'; const of = (u, v) => (plus ? u + v : u * v); const [l, r] = [of(1, gl), of(3, gr)]; const meet = l === r; const sg = plus ? '+' : '\\cdot'; const words = ['sürekli', 'kopuk'];
+  return <>
+    <Stage h={264} label={`f soldan 1, sağdan 3; g soldan ${gl}, sağdan ${gr}; ${plus ? 'toplam' : 'çarpım'} soldan ${l}, sağdan ${r}`}><Pano x={3} name="f" l={1} r={3} max={6} color="navy" words={words} /><Pano x={193} name="g" l={gl} r={gr} max={6} color="navy" words={words} /><Pano x={383} name={`f ${op} g`} l={l} r={r} max={plus ? 9 : 18} color={meet ? 'green' : 'bad'} words={words} /></Stage>
+    <Pills label="işlem" value={op} onChange={(v) => set({ op: v })} options={[['+', '$f + g$'], ['·', '$f \\cdot g$']]} />
+    <Tools><Stepper label="$g$ soldan" value={gl} min={0} max={6} onChange={(v) => set({ gl: v })} color="blue" /><Stepper label="$g$ sağdan" value={gr} min={0} max={6} onChange={(v) => set({ gr: v })} color="red" /></Tools>
+    <Live color={meet ? 'green' : 'bad'}>{`Soldan $1 ${sg} ${gl} = ${l}$, sağdan $3 ${sg} ${gr} = ${r}$. ${meet ? `${plus ? 'Toplam' : 'Çarpım'} **sürekli**${gl === gr ? '' : '; $g$ ise kopuk'}.` : `${Math.abs(l - r)} birim sıçrama var.`}`}</Live>
+  </>;
+}
+
+/** k’ya kadar sin x, k’dan sonra cos x; açı derece. */
+function Dalga({ s, set }) {
+  const { k } = s; const R = Math.PI / 180; const [f, g] = [(x) => Math.sin(x * R), (x) => Math.cos(x * R)]; const [u, v] = [f(k), g(k)]; const ok = Math.abs(u - v) < 1e-9; const is = (n) => (Math.abs(n - Math.round(n * 100) / 100) < 1e-9 ? '=' : '\\approx');
+  return <>
+    <Plot x={[-4, 94]} y={[-0.15, 1.25]} height={310} xTickStep={15} yTickStep={0.5} xLabel="x" yLabel="y" ariaLabel={`Ek yeri ${k} derece; sinüs ${say(u, 2)}, kosinüs ${say(v, 2)}`} items={[
+      { type: 'fn', f, domain: [0, 90], color: 'blue', width: 2, dashed: true, opacity: 0.5 }, { type: 'fn', f: g, domain: [0, 90], color: 'red', width: 2, dashed: true, opacity: 0.5 }, ...(k ? [{ type: 'fn', f, domain: [0, k], color: 'blue', width: 5.5 }] : []), ...(k < 90 ? [{ type: 'fn', f: g, domain: [k, 90], color: 'red', width: 5.5 }] : []),
+      ...(ok ? [{ type: 'point', x: k, y: u, color: 'green', r: 10 }] : [{ type: 'segment', from: [k, u], to: [k, v], color: 'bad', width: 6 }, { type: 'point', x: k, y: u, color: 'blue', r: 7, hollow: true }, { type: 'point', x: k, y: v, color: 'red', r: 7 }]),
+    ]} />
+    <Range label="ek yeri $k$" value={k} min={0} max={90} step={15} onChange={(x) => set({ k: x })} format={(x) => `${x}°`} color={ok ? 'green' : 'warn'} />
+    <Live color={ok ? 'green' : 'bad'}>{`$\\sin ${k}^\\circ ${is(u)} ${tex(u, 2)}$, $\\cos ${k}^\\circ ${is(v)} ${tex(v, 2)}$. ${ok ? 'Eşitler: $\\tan k = 1$, sıçrama yok.' : `Sıçrama ${say(Math.abs(u - v), 2)}.`}`}</Live>
+  </>;
+}
+
+export default { kalem: Kalem, tipa: Tipa, ekle: Ekle, makas: Makas, nehir: Nehir, yasak: Yasak, kesik: Kesik, havada: Havada, nobet: Nobet, ciftkapi: Ciftkapi, onar: Onar, dalga: Dalga };

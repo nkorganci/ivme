@@ -1,5 +1,5 @@
 import { coef, ek, int, pick, poly, polyAt, polyMul, quiz, range, rat, say, shuffle, signed, statements, tex, until } from '../make.js';
-import { LIM, cases } from './limit.js';
+import { LIM, cases, frame } from './limit.js';
 
 /** Tıpa sahnesi: x = 2’de delikli üç kesir; f, 2 dışındaki değerler; L, deliğin yüksekliği. */
 export const PLUGS = [
@@ -19,6 +19,8 @@ const lin = (k, n, v = 'x') => poly([n, k], v);
 const root = (a) => (a ? `(${lin(1, -a)})` : 'x');
 const par = (v) => (v < 0 ? `(${tex(v)})` : tex(v));
 const sum = (L) => L.reduce((s, x) => s + x, 0);
+/** Ardışık köşe yükseklikleri V olan kırık çizginin y düzeyini kesme sayısı (köşe düzeyde değil). */
+const cuts = (V, y) => V.slice(1).filter((v, i) => (v - y) * (V[i] - y) < 0).length;
 
 export default {
   id: 'sureklilik',
@@ -28,6 +30,13 @@ export default {
     ekle: { title: 'Üç parçayı birbirine ekle', initial: { a: 1, b: 2 }, smooth: ['a', 'b'] },
     makas: { title: 'Bir raydan ötekine geç', initial: { a: 1 } },
     nehir: { title: 'Eğriyi karşı kıyıya götür', initial: { v: 5, w: 0 }, smooth: ['v', 'w'] },
+    yasak: { title: 'Yasak noktaları çıkar', initial: { k: 0, x: 0 } },
+    kesik: { title: 'Yatay çizgiyle kes', initial: { c: 2, abs: false } },
+    havada: { title: 'Paydayı eksenden kaldır', initial: { b: 5 }, smooth: ['b'] },
+    nobet: { title: 'Kök kendi bölgesinde mi?', initial: { r: 3 } },
+    ciftkapi: { title: 'İki eki ayrı ayrı dene', initial: { a: 0 } },
+    onar: { title: 'Kopuğu kopukla onar', initial: { gl: 2, gr: 2, op: '+' } },
+    dalga: { title: 'İki dalganın buluştuğu açı', initial: { k: 30 } },
   },
   stops: [
     {
@@ -297,6 +306,123 @@ export default {
           wrong: [[0, '$\\dfrac{0}{0}$, 0 demek değil.'], [val(flip ? rat(c, m) : rat(m, c)), `Eşlenik $x = ${a}$ için $${c} + ${c} = ${2 * c}$ olur; ${c} alınmış.`], [val(rat(R.d, R.n)), 'Kesir ters çevrilmiş.'], [m > 1 ? val(flip ? rat(2 * c) : rat(1, 2 * c)) : val(rat(R.n, 2 * R.d)), m > 1 ? `$${m}x$ teriminin katsayısı unutulmuş.` : null], [val(rat(-R.n, R.d)), 'İşaret hatası.'], [val(rat(R.n + R.d, R.d)), null]],
           first: `Eşleniği $${u} + ${c}$ ile genişlet.`, solution: [`$(${u} - ${c})(${u} + ${c}) = ${m > 1 ? m : ''}${m > 1 ? root(a) : lin(1, -a)}$.`, `Sadeleşince $${flip ? (m > 1 ? `\\dfrac{${u} + ${c}}{${m}}` : `${u} + ${c}`) : `\\dfrac{${m}}{${u} + ${c}}`}$; $x = ${a}$ için $k = ${tex(R)}$.`], data: { src, a },
         });
+      },
+    },
+    {
+      id: 'en-genis', title: 'Nerede sürekli, nerede değil?', exam: 'AYT',
+      see: '“$f(x) = \\dfrac{x + 1}{x^2 + ax + b}$ fonksiyonunun sürekli olduğu en geniş küme $\\mathbb{R} - \\{-1, 4\\}$. $a + b$ kaçtır?”',
+      move: 'Tek satırlık bir kural, **tanımlı olduğu her yerde** süreklidir. Yasak yerleri bul: payda 0, kökün içi eksi.',
+      trap: 'Pay ile paydada ortak çarpan var diye o sayıyı serbest bırakmak. Sadeleşse de ilk kesirde payda 0’dır.',
+      make: (rng) => {
+        const way = pick(rng, ['payda', 'toplam', 'kok']);
+        if (way === 'payda') {
+          const [r, z, t] = until(rng, () => [int(rng, -6, 6), int(rng, -5, 8), int(rng, -7, 9)], ([x, y, w]) => x < y && x && y && x + y && w && w !== -x && w !== -y); const [a, b] = [-(r + z), r * z]; const [ask, f] = pick(rng, [['a + b', (x, y) => x + y], ['a - b', (x, y) => x - y], ['b - a', (x, y) => y - x]]); const right = f(a, b);
+          return quiz(rng, { stem: `$f(x) = \\dfrac{${lin(1, t)}}{x^2 + ax + b}$ fonksiyonunun sürekli olduğu en geniş küme $\\mathbb{R} - \\{${r}, ${z}\\}$ olduğuna göre, $${ask}$ kaçtır?`, right, wrong: [[f(-a, b), '$a$’nın işareti ters: köklerin toplamı $-a$.'], [f(a, -b), '$b$’nin işareti ters: köklerin çarpımı $b$.'], [a, 'Bu, yalnız $a$.'], [b, 'Bu, yalnız $b$.'], [right + 1, null], [right - 1, null], [right + 2, null]], first: 'Çıkarılan sayılar, paydanın hangi sayıları?', solution: [`Paydanın kökleri ${say(r)} ve ${say(z)}.`, `Toplam $${r + z} = -a$, çarpım $${b} = b$: $a = ${a}$, $b = ${b}$.`, `$${ask} = ${right}$.`], data: { way, r, z, ask } });
+        }
+        if (way === 'toplam') {
+          const [r, z, k] = until(rng, () => [int(rng, -6, 7), int(rng, -6, 7), int(rng, 2, 3)], ([x, y]) => x !== y && x + y && x && y); const src = `\\dfrac{${lin(k, -k * r)}}{${poly(polyMul([-r, 1], [-z, 1]))}}`; const right = r + z;
+          return quiz(rng, { stem: `$f(x) = ${src}$ fonksiyonunun sürekli **olmadığı** noktaların apsisleri toplamı kaçtır?`, right, wrong: [[z, `$${lin(1, -r)}$ sadeleşir ama $f(${r})$ yine tanımsızdır; orada delik var.`], [-right, 'İşaret hatası.'], [r * z, 'Kökler çarpılmış.'], [r, 'Yalnız delik sayılmış; öteki kök unutulmuş.'], [right + 1, null], [right - 1, null], [right + 2, null]], first: 'Paydayı 0 yapan sayılar hangileri? Sadeleştirmeden bak.', solution: [`Payda $${root(r)}${root(z)}$: kökler ${say(r)} ve ${say(z)}.`, `$x = ${r}$ için kesir sadeleşir, delik kalır; $x = ${z}$ için eğri sınırsız uzaklaşır. İkisinde de $f$ tanımsız.`, `$${r} ${signed(z)} = ${right}$.`], data: { way, src } });
+        }
+        const [a, w, b, k] = until(rng, () => [int(rng, -6, 3), int(rng, 5, 9), int(rng, -8, 11), int(rng, 0, 1)], ([x, y, z]) => x && z > x && z < x + y && z); const end = a + w; const src = k ? `\\dfrac{\\sqrt{${lin(1, -a)}}}{${lin(1, -b)}}` : `\\sqrt{${lin(1, -a)}} + \\dfrac{1}{${lin(1, -b)}}`; const right = w;
+        return quiz(rng, { stem: `$f(x) = ${src}$ fonksiyonu, $x \\le ${end}$ koşulunu sağlayan kaç farklı **tam sayı** değeri için tanımlıdır?`, right, valid: (x) => x > 0, wrong: [[w + 1, `$x = ${b}$ için payda 0; o değer çıkarılmamış.`], [w - 1, `$x = ${a}$ elenmiş; $\\sqrt{0} = 0$ tanımlıdır.`], [w + 2, null], [w - 2, null], [w + 3, null]], first: 'Kökün içi eksi olamaz, payda 0 olamaz: hangi tam sayılar kalıyor?', solution: [`Kök: $x \\ge ${a}$. Kalan tam sayılar ${say(a)}, …, ${say(end)}: ${w + 1} tane.`, `Payda: $x \\neq ${b}$; biri eksilir.`, `$${w + 1} - 1 = ${w}$.`], data: { way, src, end } });
+      },
+    },
+    {
+      id: 'payda-grafik', title: 'Grafikten paydanın sıfırları', exam: 'AYT',
+      see: '$f$’nin grafiği; “$g(x) = \\dfrac{1}{|f(x)| - 2}$ kaç noktada süreksizdir?”',
+      move: '$|f(x)| = 2$ demek $f(x) = 2$ ya da $f(x) = -2$. Grafiği bu iki yatay çizgiyle kes, kesişimleri say.',
+      trap: 'Yalnız $y = 2$ çizgisini saymak; mutlak değer varken $y = -2$ de paydayı 0 yapar.',
+      make: (rng) => {
+        const abs = rng() < 0.65; const c = int(rng, 1, 3); const from = int(rng, -5, -2);
+        const V = until(rng, () => range(0, 5).map(() => int(rng, -5, 5)), (L) => L.every((v, i) => ![c, -c].includes(v) && (!i || Math.abs(v - L[i - 1]) > 2)) && cuts(L, c) && (!abs || cuts(L, -c)) && cuts(L, c) + (abs ? cuts(L, -c) : 0) <= 7); const hits = (y) => cuts(V, y); const [up, down] = [hits(c), hits(-c)]; const right = abs ? up + down : up; const pts = V.map((y, i) => [from + 2 * i, y]);
+        return quiz(rng, {
+          stem: `Şekilde $[${from}, ${from + 10}]$ aralığında sürekli $f$ fonksiyonunun grafiği verilmiştir. $g(x) = \\dfrac{${pick(rng, ['x + 1', '1', 'x^2 + 3', '5'])}}{${abs ? '|f(x)|' : 'f(x)'} - ${c}}$ fonksiyonu bu aralıkta kaç noktada tanımsızdır?`, right, valid: (x) => x >= 0,
+          wrong: [[abs ? up : up + down, abs ? `Yalnız $f(x) = ${c}$ sayılmış; $f(x) = ${-c}$ de paydayı 0 yapar.` : `$f(x) = ${-c}$ de sayılmış; burada mutlak değer yok.`], [hits(0), '$f(x) = 0$ olan yerler sayılmış; paydayı 0 yapan o değil.'], [down, null], [right + 1, null], [right - 1, null], [right + 2, null]],
+          first: 'Payda hangi yüksekliklerde 0 olur? Oraya yatay çizgi çek.', figure: { ...frame([from - 0.8, from + 10.8], [{ type: 'poly', points: pts, color: 'blue', width: 3 }, ...pts.filter((_, i) => i === 0 || i === 5).map(([x, y]) => ({ type: 'point', x, y, color: 'blue', r: 5 }))], `Kırık çizgi. Köşeler: ${pts.map(([x, y]) => `(${say(x)}; ${say(y)})`).join(', ')}`), y: [-6, 6] },
+          solution: [abs ? `Payda 0: $f(x) = ${c}$ ya da $f(x) = ${-c}$.` : `Payda 0: $f(x) = ${c}$.`, abs ? `$y = ${c}$ grafiği ${up} kez, $y = ${-c}$ grafiği ${down} kez keser.` : `$y = ${c}$ doğrusu grafiği ${up} kez keser.`, `${say(right)} noktada tanımsız.`], data: { c, abs },
+        });
+      },
+    },
+    {
+      id: 'parcali-kopuk', title: 'Parçalı fonksiyonda bütün kopuk yerler', exam: 'AYT',
+      see: 'Üç satır, satırlarda kesir var; “$f$’nin süreksiz olduğu noktaların apsisleri toplamı kaçtır?”',
+      move: 'İki liste yap. Bir: ek yerlerinde iki satır eşit mi? İki: paydanın kökü, **o satırın kendi bölgesinde** mi?',
+      trap: 'Paydanın her kökünü saymak. Kök başka bölgedeyse o satır oraya hiç uğramaz.',
+      make: (rng) => {
+        const [p, w, inn, out, join1, join2] = until(rng, () => [int(rng, -3, 1), int(rng, 3, 5), rng() < 0.6, rng() < 0.6, rng() < 0.5, rng() < 0.5], ([, , i, o, x, y]) => [i, o, !x, !y].filter(Boolean).length >= 2); const q = p + w;
+        // Orta satır k/(x − r): kök içerideyse kopuk. Son satır doğrusal, ilk satır k/(x − z): kök dışarıdaysa zararsız.
+        const r = inn ? int(rng, p + 1, q - 1) : pick(rng, [p - 2, q + 2]); const z = out ? int(rng, p - 4, p - 1) : int(rng, p + 1, p + 3); const K = until(rng, () => int(rng, 1, 14), (k) => k % (p - r) === 0 && k % (q - r) === 0); const M = [K / (p - r), K / (q - r)]; const J = join1 ? M[0] * (p - z) : until(rng, () => pick(rng, [1, 2, -1, 3, -2]) * (p - z), (j) => j / (p - z) !== M[0]); const [u, v] = until(rng, () => { const x = pick(rng, [1, 2, -1, -2, 3]); return [x, join2 ? M[1] - x * q : int(rng, -9, 9)]; }, ([x, y]) => y && join2 === (x * q + y === M[1]));
+        const rows = [`${J < 0 ? '-' : ''}\\dfrac{${Math.abs(J)}}{${lin(1, -z)}}`, `\\dfrac{${K}}{${lin(1, -r)}}`, lin(u, v)]; const bad = [...(out ? [z] : []), ...(join1 ? [] : [p]), ...(inn ? [r] : []), ...(join2 ? [] : [q])]; const right = sum(bad); const roots = [z, r]; const every = sum([...new Set([...bad, ...roots])]);
+        return quiz(rng, {
+          stem: `$f(x) = ${cases([[rows[0], `x < ${p}`], [rows[1], `${p} \\le x < ${q}`], [rows[2], `x \\ge ${q}`]])}$ fonksiyonunun sürekli **olmadığı** noktaların apsisleri toplamı kaçtır?`, right,
+          wrong: [[every, 'Bölgesi dışında kalan payda kökü de sayılmış; o satır oraya uğramaz.'], [sum([...(out ? [z] : []), ...(inn ? [r] : [])]), 'Ek yerleri hiç denetlenmemiş.'], [sum(join1 && join2 ? [p, q] : [p, q].filter((_, i) => ![join1, join2][i])), 'Yalnız ek yerlerine bakılmış; satırların içindeki payda kökleri atlanmış.'], [sum([...new Set([...bad, p, q])]), 'Kapalı ek yeri de sayılmış; iki satır orada aynı değeri veriyor.'], [right + 1, null], [right - 1, null], [right + 2, null]],
+          first: 'Dört şüpheli var: iki ek yeri, iki payda kökü. Tek tek dene.',
+          solution: [`Paydalar: $x = ${z}$, ilk satırın bölgesi $x < ${p}$ ${out ? 'içinde: **kopuk**' : 'dışında: zararsız'}. $x = ${r}$, orta satırın bölgesi ${inn ? 'içinde: **kopuk**' : 'dışında: zararsız'}.`, `$x = ${p}$: soldan $${tex(rat(J, p - z))}$, sağdan ${say(M[0])}; ${join1 ? 'eşit' : '**kopuk**'}. $x = ${q}$: soldan ${say(M[1])}, sağdan ${say(u * q + v)}; ${join2 ? 'eşit' : '**kopuk**'}.`, `Toplam ${say(right)}.`], data: { P: [[rows[0], -1e9, p], [rows[1], p, q], [rows[2], q, 1e9]], roots, joints: [p, q] },
+        });
+      },
+    },
+    {
+      id: 'uc-satir', title: 'Tek noktada üç satır', exam: 'AYT',
+      see: '“$x < 1$, $x = 1$, $x > 1$” diye üç satır; fonksiyon $x = 1$’de sürekli, $a - b$ soruluyor.',
+      move: 'Üç satıra da $x = 1$ yaz. Üç sonuç aynı sayı olmalı: iki eşitlik, iki bilinmeyen.',
+      trap: 'Yalnız alt ile üst satırı eşitlemek. Ortadaki satır $f(1)$’in kendisi; o da aynı olmalı.',
+      make: (rng) => {
+        // Sağ satır vx + b, orta satır ua + w, sol satır mx² + ax + p; üçü de x = c için V verir.
+        const [c, a, b, u, v, m, V, wmid, p] = until(rng, () => { const [x, y, z, k, l, n] = [pick(rng, [-2, -1, 1, 2, 3]), int(rng, -6, 7), int(rng, -6, 7), pick(rng, [1, -1, 2]), pick(rng, [-3, -2, 2, 3, 4]), pick(rng, [1, 2, 3])]; const T = l * x + z; return [x, y, z, k, l, n, T, T - k * y, T - n * x * x - y * x]; }, ([x, y, z, k, , , , s, t]) => x !== k && y && z && Math.abs(y) !== Math.abs(z) && s && t && Math.abs(s) < 20 && Math.abs(t) < 25);
+        const rows = [`${m === 1 ? '' : m}x^2 + ax ${signed(p)}`, `${coef(u, 'a')} ${signed(wmid)}`, `${coef(v, 'x')} + b`]; const [ask, f] = pick(rng, [['a + b', (x, y) => x + y], ['a - b', (x, y) => x - y], ['a \\cdot b', (x, y) => x * y]]); const right = f(a, b);
+        return quiz(rng, {
+          stem: `$f(x) = ${cases([[rows[0], `x < ${c}`], [rows[1], `x = ${c}`], [rows[2], `x > ${c}`]])}$ fonksiyonu $x = ${c}$ noktasında sürekli olduğuna göre, $${ask}$ kaçtır?`, right,
+          wrong: [[f(a, -b), '$b$’nin işareti ters.'], [f(-a, b), '$a$’nın işareti ters.'], [a, 'Bu, yalnız $a$.'], [b, 'Bu, yalnız $b$.'], [f(a, V), 'Ortak değer $b$ sanılmış.'], [right + 1, null], [right - 1, null], [right + 2, null]],
+          first: `Üç satıra da $x = ${c}$ yaz. Hangi ikisinde tek harf var?`, solution: [`Üst satır $${m * c * c} ${c < 0 ? '-' : '+'} ${Math.abs(c) === 1 ? '' : Math.abs(c)}a ${signed(p)}$, orta satır $${rows[1]}$.`, `Eşitle: $a = ${a}$, ortak değer ${say(V)}.`, `Alt satır $${v * c} + b = ${V}$: $b = ${b}$. $${ask} = ${right}$.`], data: { c, rows, ask },
+        });
+      },
+    },
+    {
+      id: 'trigli-ek', title: 'Ek yerinde sinüs ile kosinüs', exam: 'AYT',
+      see: 'Satırlardan biri $\\sin x$, öteki $\\cos x$; ek yeri $k$ ya da bir katsayı soruluyor.',
+      move: 'Yine ek yerini iki satıra yaz. Ek yeri bilinmiyorsa $\\tan k$ çıkar; biliniyorsa $\\sin$ ile $\\cos$’un oradaki değerini koy.',
+      trap: '$\\sin \\dfrac{\\pi}{2}$ ile $\\cos \\dfrac{\\pi}{2}$’yi karıştırmak: biri 1, öteki 0.',
+      make: (rng) => {
+        if (rng() < 0.5) {
+          const PI = [[6, '\\sqrt{3}\\sin x', '\\cos x', '\\dfrac{1}{\\sqrt{3}}'], [4, '\\sin x', '\\cos x', '1'], [3, '\\sin x', '\\sqrt{3}\\cos x', '\\sqrt{3}'], [6, '3\\sin x', '\\sqrt{3}\\cos x', '\\dfrac{1}{\\sqrt{3}}'], [3, '\\sqrt{3}\\sin x', '3\\cos x', '\\sqrt{3}'], [4, '2\\sin x', '2\\cos x', '1']]; const [d, A, B, t] = pick(rng, PI); const [L, R] = rng() < 0.5 ? [A, B] : [B, A]; const name = (n) => `$\\dfrac{\\pi}{${n}}$`;
+          return quiz(rng, { stem: `$0 < k < \\dfrac{\\pi}{2}$ olmak üzere, $f(x) = ${cases([[L, '0 < x < k'], [R, 'k \\le x < \\dfrac{\\pi}{2}']])}$ fonksiyonu tanımlı olduğu aralıkta sürekli olduğuna göre, $k$ kaçtır?`, right: name(d), keep: false, wrong: [12, 8, 6, 4, 3, 5].filter((n) => n !== d).map((n) => [name(n), n === 6 && d === 3 ? '$\\tan \\dfrac{\\pi}{6} = \\dfrac{1}{\\sqrt{3}}$; ters alınmış.' : n === 3 && d === 6 ? '$\\tan \\dfrac{\\pi}{3} = \\sqrt{3}$; ters alınmış.' : null]).sort((x, y) => (y[1] ? 1 : 0) - (x[1] ? 1 : 0)), first: '$x = k$ yaz, iki satırı eşitle; $\\cos k$’ya böl.', solution: [`$${A.replace('x', 'k')} = ${B.replace('x', 'k')}$.`, `$\\cos k$’ya böl: $\\tan k = ${t}$.`, `$k = \\dfrac{\\pi}{${d}}$.`], data: { kind: 'aci', L, R } });
+        }
+        const [half, a, m, n] = until(rng, () => [rng() < 0.5, int(rng, -6, 8), int(rng, 2, 5), int(rng, -7, 8)], ([h, x, , z]) => x && z && (h ? x + z : z - x)); const at = half ? '\\dfrac{\\pi}{2}' : '\\pi'; const [up, off] = half ? ['\\sin', '\\cos'] : ['\\cos', '\\sin']; // up: ek yerinde 1 ya da −1 olan, off: 0 olan
+        const left = `a${up} x ${signed(n)}`; const q = half ? a + n : n - a; const right = `${m}${off} x ${signed(q)}`;
+        return quiz(rng, { stem: `Gerçel sayılar kümesinde sürekli olan $f(x) = ${cases([[left, `x < ${at}`], [right, `x \\ge ${at}`]])}$ fonksiyonu için $a$ kaçtır?`, right: a, wrong: [[-a, half ? 'İşaret hatası.' : '$\\cos \\pi = -1$; eksi unutulmuş.'], [half ? q + m - n : n - q - m, `$${off} ${at} = 0$; o terim 1 alınmış.`], [q, null], [a + 1, null], [a - 1, null], [a + 2, null]], first: `$x = ${at}$ için $\\sin x$ ve $\\cos x$ kaç?`, solution: [`$\\sin ${at} = ${half ? 1 : 0}$, $\\cos ${at} = ${half ? 0 : -1}$.`, `Sol satır $${half ? 'a' : '-a'} ${signed(n)}$, sağ satır $${q}$.`, `Eşitle: $a = ${a}$.`], data: { kind: 'katsayi', left, right, at: half ? 0.5 : 1 } });
+      },
+    },
+    {
+      id: 'toplam-surekli', title: 'Bozuk iki parça, sağlam toplam', exam: 'AYT',
+      see: '$f$, $x = 2$’de sıçrıyor; $g$’nin satırlarında $a$ var ve “$f + g$ sürekli” deniyor.',
+      move: 'Ek yerinde iki **toplamı** yaz: soldaki $f$ + soldaki $g$, sağdaki $f$ + sağdaki $g$. Eşitle.',
+      trap: '$g$’nin tek başına sürekli olmasını istemek. $g$ tam tersi yönde sıçramalı ki $f$’yi onarsın.',
+      make: (rng) => {
+        const times = rng() < 0.3; const [c, m, n, u, v, k, w] = until(rng, () => [int(rng, -2, 3), pick(rng, [-2, -1, 1, 2, 3]), int(rng, -6, 7), pick(rng, [-2, -1, 1, 2, 3]), int(rng, -6, 7), pick(rng, [1, 2, 3, -1]), int(rng, -6, 7)], ([x, p, q, r, s, t, z]) => { const [F, G] = [p * x + q, r * x + s]; const R = t * x + z; const L = times ? (G * R) / F : G + R - F; return q && s && z && F && G && F !== G && Number.isInteger(L) && R && L !== R && L !== x && Math.abs(L - x) < 16; });
+        const [F, G, R] = [m * c + n, u * c + v, k * c + w]; const L = times ? (G * R) / F : G + R - F; const a = L - c; const T = times ? F * L : F + L; const op = times ? '\\cdot' : '+';
+        return quiz(rng, {
+          stem: `$f(x) = ${cases([[lin(m, n), `x < ${c}`], [lin(u, v), `x \\ge ${c}`]])}$ ve $g(x) = ${cases([['x + a', `x < ${c}`], [lin(k, w), `x \\ge ${c}`]])}$ olmak üzere, $f ${op} g$ fonksiyonu gerçel sayılar kümesinde sürekli olduğuna göre, $a$ kaçtır?`, right: a,
+          wrong: [[R - c, `$g$ tek başına sürekli yapılmış; sürekli olması istenen $f ${op} g$.`], [L, `Bu, $g$’nin soldan limiti; $${c} + a$ ona eşit.`], [times ? null : F + R - G - c, 'Sıçramanın yönü ters alınmış.'], [-a, 'İşaret hatası.'], [a + 1, null], [a - 1, null], [a + 2, null]],
+          first: `$x = ${c}$ için sol ${times ? 'çarpımı' : 'toplamı'} ve sağ ${times ? 'çarpımı' : 'toplamı'} ayrı yaz.`, solution: [`Sağ: $${G} ${op} ${par(R)} = ${T}$.`, `Sol: $${F} ${op} g$, soldan $g \\to ${L}$ olmalı.`, c ? `$${c} + a = ${L}$, $a = ${a}$.` : `$x = 0$ için $x + a = a$: $a = ${a}$.`], data: { c, F: [lin(m, n), lin(u, v)], G: ['x + a', lin(k, w)], times },
+        });
+      },
+    },
+    {
+      id: 'surekli-oncul', title: 'Süreklilik üzerine yargılar', exam: 'AYT',
+      see: '“$f$ sürekli, $g$ kopuk” gibi iki bilgi ve altında $f + g$, $f \\cdot g$, $|f|$ hakkında üç cümle.',
+      move: 'Her cümle için onu **bozacak** en basit örneği ara: sıçrayan $-1$ ile $1$, ya da hep $0$ olan fonksiyon.',
+      trap: '“Bozuk bir şey girdiyse sonuç da bozuktur” demek. $0$ ile çarpım ve mutlak değer kopukluğu gizleyebilir.',
+      make: (rng) => {
+        const a = int(rng, -3, 5); const given = pick(rng, ['biri', 'ikisi', 'fark']);
+        const pool = given === 'biri' ? [
+          ['toplamKopuk', '$f + g$ sürekli değildir.', true, 'Sürekli olsaydı $(f + g) - f = g$ de sürekli olurdu.'], ['carpimKopuk', '$f \\cdot g$ sürekli değildir.', false, '$f(x) = 0$ al: çarpım hep 0, sürekli.'], ['mutlakF', '$|f|$ süreklidir.', true, 'Değerler $f(a)$’ya yaklaşırken mutlak değerleri de $|f(a)|$’ya yaklaşır.'], ['kareG', '$g^2$ sürekli değildir.', false, '$g$ soldan $-1$, noktada ve sağdan $1$ ise $g^2$ hep 1.'], ['ucKat', '$5g$ sürekli değildir.', true, 'Farklı sayıları 5 ile çarpmak eşitlemez.'],
+        ] : given === 'ikisi' ? [
+          ['toplamKopuk', '$f + g$ sürekli değildir.', false, '$g = -f$ al: toplam hep 0, sürekli.'], ['ikisiSurekli', '$f + g$ ile $f - g$’nin ikisi birden sürekli olamaz.', true, 'Olsaydı toplamları $2f$, yani $f$ sürekli olurdu.'], ['carpimKopuk', '$f \\cdot g$ sürekli değildir.', false, '$f$ de $g$ de soldan $-1$, noktada ve sağdan $1$ ise çarpım hep 1.'], ['ucKat', '$5g$ sürekli değildir.', true, 'Farklı sayıları 5 ile çarpmak eşitlemez.'], ['mutlakSurekli', '$|f|$ sürekli değildir.', false, '$f$ soldan $-1$, noktada ve sağdan $1$ ise $|f|$ hep 1.'],
+        ] : [
+          ['esit', `$f(${a}) = g(${a})$`, false, 'Fark sürekli olabilir ve 0’dan farklı bir sayı olabilir: $f = g + 3$.'], ['farkLimit', `$f - g$ fonksiyonunun $x = ${a}$ noktasında limiti vardır.`, true, 'Süreklilik, limitin var olmasını da söyler.'], ['fSurekli', `$f$ fonksiyonu $x = ${a}$ noktasında süreklidir.`, false, 'İkisi de kopuk olup birbirini onarabilir.'], ['tersFark', `$g - f$ fonksiyonu $x = ${a}$ noktasında süreklidir.`, true, '$g - f = -(f - g)$; $-1$ ile çarpmak sürekliliği bozmaz.'], ['kareFark', `$(f - g)^2$ fonksiyonu $x = ${a}$ noktasında süreklidir.`, true, 'Sürekli bir fonksiyonun karesi de süreklidir.'],
+        ];
+        const three = until(rng, () => shuffle(rng, pool).slice(0, 3), (L) => L.some((c) => c[2]) && L.some((c) => !c[2])); const at = `$x = ${a}$ noktasında`;
+        return statements(rng, { stem: given === 'biri' ? `Gerçel sayılarda tanımlı $f$ fonksiyonu ${at} sürekli, $g$ fonksiyonu ise aynı noktada sürekli **değildir**. Buna göre bu noktada` : given === 'ikisi' ? `Gerçel sayılarda tanımlı $f$ ve $g$ fonksiyonlarının ikisi de ${at} sürekli **değildir**. Buna göre bu noktada` : `Gerçel sayılarda tanımlı $f$ ve $g$ fonksiyonları için $f - g$ fonksiyonu ${at} süreklidir. Buna göre`, items: three.map(([, text, ok, why]) => [text, ok, why]), first: 'Her cümleyi bozacak basit bir örnek ara: $-1$ ile $1$ arasında sıçrayan, ya da hep $0$ olan.', data: { given, claims: three.map(([id]) => id) } });
       },
     },
   ],

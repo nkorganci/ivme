@@ -1,6 +1,7 @@
 import { compileTex, evalTex, roman, seq } from '../matematik-cozucu.mjs';
 import { sole } from './ikinci-derece-esitsizlikler.mjs';
-import { lim, side } from './limit.mjs';
+import { graph, lim, side } from './limit.mjs';
+import { trig } from './trigonometrik-fonksiyonlar.mjs';
 
 const near = (a, b, e = 1e-6) => Math.abs(a - b) < e * Math.max(1, Math.abs(a), Math.abs(b));
 const num = (v) => (typeof v === 'object' ? v.n / v.d : v);
@@ -51,4 +52,25 @@ export default {
     return kind === 'say' ? seq(-40, 40).filter((m) => least(m, c) > 1e-9).length : seq(-10, 60).find((m) => least(b, m) > 1e-9);
   },
   'koklu-delik': ({ src, a }) => tidy(lim((x) => evalTex(src, { x }), a)),
+  'en-genis': (d) => {
+    if (d.way === 'payda') { const hit = seq(-40, 40).flatMap((a) => seq(-80, 80).map((b) => [a, b])).filter(([a, b]) => [d.r, d.z].every((x) => x * x + a * x + b === 0)); return hit.length === 1 ? evalTex(d.ask, { a: hit[0][0], b: hit[0][1] }) : NaN; }
+    const f = compileTex(d.src, ['x']); const fine = (x) => Number.isFinite(f(x));
+    return d.way === 'toplam' ? seq(-40, 40).filter((x) => !fine(x)).reduce((s, x) => s + x, 0) : seq(-40, d.end).filter(fine).length;
+  },
+  // Kırık çizgi boyunca küçük adımlarla yürür, paydanın işaret değiştirdiği yerleri sayar.
+  'payda-grafik': ({ c, abs }, q) => { const { at } = graph(q); const P = q.figure.items.find((i) => i.type === 'poly').points; const [lo, hi] = [P[0][0], P.at(-1)[0]]; const f = (x) => (abs ? Math.abs(at(x)) : at(x)) - c; const n = 9973; const X = seq(1, n - 1).map((i) => lo + ((hi - lo) * i) / n); return X.slice(1).filter((x, i) => f(x) * f(X[i]) < 0).length; },
+  'parcali-kopuk': ({ P }) => { const f = (x) => { const [src] = P.find(([, lo, hi]) => x >= lo && x < hi); return evalTex(src, { x }); }; return seq(-15, 15).filter((x) => !holds(f, x)).reduce((s, x) => s + x, 0); },
+  'uc-satir': ({ c, rows, ask }) => { const [l, m, r] = rows.map((t) => compileTex(t, ['x', 'a', 'b'])); const hit = seq(-40, 40).flatMap((a) => seq(-40, 40).map((b) => [a, b])).filter(([a, b]) => near(side((x) => l(x, a, b), c, -1), m(c, a, b)) && near(side((x) => r(x, a, b), c, 1), m(c, a, b))); return hit.length === 1 ? evalTex(ask, { a: hit[0][0], b: hit[0][1] }) : NaN; },
+  'trigli-ek': (d, q) => {
+    const row = (src) => (x, a = 0) => trig(src, { x, a });
+    if (d.kind === 'aci') return sole(q.options.map((o) => o.value).filter((v) => { const k = Math.PI / Number(v.match(/\{(\d+)\}\$$/)[1]); return near(row(d.L)(k), row(d.R)(k)); }));
+    return among(q, (a) => near(row(d.left)(d.at * Math.PI, a), row(d.right)(d.at * Math.PI)));
+  },
+  'toplam-surekli': ({ c, F, G, times }, q) => among(q, (a) => { const f = (x) => evalTex(F[x < c ? 0 : 1], { x }); const g = (x) => evalTex(G[x < c ? 0 : 1], { x, a }); return holds((x) => (times ? f(x) * g(x) : f(x) + g(x)), c); }),
+  // 0 noktasında soldan, noktada ve sağdan değerleri ayrı seçilen bütün f, g çiftleri denenir.
+  'surekli-oncul': ({ given, claims }) => {
+    const V = [-1, 0, 1, 2]; const T = V.flatMap((l) => V.flatMap((v) => V.map((r) => [l, v, r]))); const ok = ([l, v, r]) => l === v && v === r; const mix = (f, g, op) => f.map((x, i) => op(x, g[i])); const minus = (x, y) => x - y;
+    const CLAIMS = { toplamKopuk: (f, g) => !ok(mix(f, g, (x, y) => x + y)), carpimKopuk: (f, g) => !ok(mix(f, g, (x, y) => x * y)), mutlakF: (f) => ok(f.map(Math.abs)), mutlakSurekli: (f) => !ok(f.map(Math.abs)), kareG: (f, g) => !ok(g.map((x) => x * x)), ucKat: (f, g) => !ok(g.map((x) => 5 * x)), ikisiSurekli: (f, g) => !(ok(mix(f, g, (x, y) => x + y)) && ok(mix(f, g, minus))), esit: (f, g) => f[1] === g[1], farkLimit: (f, g) => f[0] - g[0] === f[2] - g[2], fSurekli: (f) => ok(f), tersFark: (f, g) => ok(mix(g, f, minus)), kareFark: (f, g) => ok(mix(f, g, minus).map((x) => x * x)) };
+    const fit = { biri: (f, g) => ok(f) && !ok(g), ikisi: (f, g) => !ok(f) && !ok(g), fark: (f, g) => ok(mix(f, g, minus)) }[given]; const list = T.flatMap((f) => T.map((g) => [f, g])).filter(([f, g]) => fit(f, g)); return roman(claims.map((k) => list.every(([f, g]) => CLAIMS[k](f, g))));
+  },
 };
