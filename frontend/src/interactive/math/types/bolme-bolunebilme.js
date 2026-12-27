@@ -11,6 +11,8 @@ export default {
       tip: 'İki şemada aynı $A$ varsa iki eşitliği birbirine eşitle: $2B + 3 = 3C + 2$. $A$’yı hiç bulman gerekmez.',
       trap: 'Bölen ile bölümün yerini karıştırma: kalan **bölenden** küçüktür, bölümden değil.',
       sample: { code: 'dd-tyt-matematik-22-01', steps: ['$3x + 5 = 4(6 - x) + 2$.', '$3x + 5 = 26 - 4x$.', '$7x = 21$, $x = 3$.', 'Denetle: $14 = 4 \\cdot 3 + 2$ ve $2 < 4$.'] },
+      scene: 'sema', setup: { m: 'tek', B: 7, C: 3, K: 4, n: 1 },
+      show: [{ say: 'Şemada dört koltuk var. Aynı renkleri alttaki şeritte bul: üç yeşil parça, bir turuncu artan.', set: { m: 'tek', B: 7, C: 3, K: 4, n: 1 } }, { say: 'Şerit, bölünen sayının kendisi. Bölüm 5 olsa iki yeşil parça daha eklenir, artan aynı kalır.', set: { C: 5 } }, { say: 'İki şemada aynı sayı bölünüyorsa iki şerit aynı boydadır. $2x + 3 = 3y + 2$ yaz.', set: { m: 'iki', n: 1 } }, { say: 'Sayı büyüdü, eşitlik bozulmadı. Bölünenin kaç olduğunu hiç sormadın.', set: { n: 3 } }],
     },
     {
       id: 'kalan-siniri', title: 'En büyük, en küçük bölünen', stop: 'kalan', near: ['esitlik'],
@@ -21,6 +23,8 @@ export default {
       tip: 'Bölen de harfliyse iki koşul birden gelir: $x^2 < x + 5$ gibi. Küçük tam sayıları dene, ilk bozulduğu yerde dur.',
       trap: 'Kalan 0 olabilir ama eksi olamaz: $2x - 5 \\ge 0$ koşulunu da yaz.',
       sample: { code: 'dd-tyt-matematik-22-02', steps: ['$x = 11(y - 3) + y = 12y - 33$.', 'Kalan bölenden küçük: $y < 11$.', 'En büyük $y = 10$.', '$x = 120 - 33 = 87$.'] },
+      scene: 'duvar', setup: { m: 'sayi', B: 9, y: 6 },
+      show: [{ say: 'Bölen 9, bölüm $y - 2$, kalan $y$. Turuncu çubuk yeşil çizgiye değemez.', set: { m: 'sayi', B: 9, y: 6 } }, { say: '“En çok” soruluyor: çizginin bir altına çık, $y = 8$. Daha büyüğü yok.', set: { y: 8 } }, { say: '$y = 9$ deseydin 9 tane artardı, bir grup daha olurdu. Bu yüzden eşitlik de yasak.', set: { y: 9 } }, { say: 'Bölen de harfliyse iki çubuk birlikte uzar. Küçükten dene; turuncunun geçtiği ilk yerde dur.', set: { m: 'harf', y: 4 } }],
     },
     {
       id: 'bolum-kalan', title: 'Bölüm ile kalan bağlı', stop: 'kalan', pattern: 'bolum-kalan', near: ['kalan-siniri', 'esitlik'],
@@ -31,6 +35,8 @@ export default {
       tip: 'Bütün sayıların toplamı isteniyorsa $k$’ları topla, katsayıyla çarp: $9(0 + 1 + \\dots + 7)$.',
       trap: 'Sınır bölümden değil bölenden gelir: 8’e bölerken $k$ en çok 7.',
       sample: { code: '3d-ayt-esit-agirlik-12-02', steps: ['$A = 8k + k = 9k$.', 'Kalan 8’den küçük: $k = 0, 1, \\dots, 7$.', '$0 + 1 + \\dots + 7 = 28$.', '$9 \\cdot 28 = 252$.'] },
+      scene: 'esles', setup: { B: 7, k: 4, m: 1, t: 0 },
+      show: [{ say: '7’ye böldün: 4 grup çıktı, 4 tane arttı. Grup sayısı ile artan sayısı aynı.', set: { B: 7, k: 4, m: 1, t: 0 } }, { say: 'Öyleyse her gruba bir artan düşer. Gruplar 8’er oldu, açıkta kimse kalmadı.', set: { t: 1 } }, { say: 'Sayı artık $8k$. $k$ kalandır, 7’ye ulaşamaz: 0’dan 6’ya yedi sayı var.', set: { k: 6 } }, { say: 'Bölüm, kalanın iki katıysa her artana iki grup düşer: demet $2 \\cdot 7 + 1 = 15$ olur.', set: { m: 2, k: 4, t: 1 } }],
     },
     {
       id: 'art-arda', title: 'Zincir bölme', stop: 'kalan', pattern: 'art-arda',
@@ -41,6 +47,8 @@ export default {
       tip: '$A = 48k + 22$ bulduysan 12 ile kalan için $k$ gereksizdir: 48 zaten 12’nin katı, 22’ye bakman yeter.',
       trap: 'Kalanları toplama. İçteki kalan, dıştaki bölenle **çarpılır**.',
       sample: { code: '3a-tyt-matematik-13-09', steps: ['$B = 8k + 3$.', '$A = 6B + 4 = 48k + 22$.', '48, 12’nin katı; 22’ye bak.', '$22 = 12 + 10$: kalan 10.'] },
+      scene: 'koli', setup: { k: 2, w: 3, r: 2, m: 10 },
+      show: [{ say: 'Taneler 5’erli kutulara, kutular 4’erli kolilere girdi. Dışarıda 3 kutu ile 2 tane kaldı.', set: { k: 2, w: 3, r: 2, m: 10 } }, { say: 'Açık 3 kutuyu taneye çevir: $3 \\cdot 5$. İçteki kalan bu yüzden dıştaki bölenle çarpılır.', set: {} }, { say: 'Koli ekle: sayı büyüdü, açıktakiler kıpırdamadı. Bir koli 20 tane, 10’un katı.', set: { k: 3 } }, { say: 'Başka bir bölen sorulsa da iş aynı: kolileri unut, açıktaki 17’yi böl.', set: { m: 4 } }],
     },
     {
       id: 'kalan-islem', title: 'Kalanlarla hesap yap', stop: 'saat', pattern: 'kalan-islem',
@@ -51,6 +59,8 @@ export default {
       tip: 'Bölen 9 ise büyük sayıların çarpımını da böyle denetlersin: rakam toplamlarını çarp, sonucun rakam toplamıyla karşılaştır.',
       trap: 'Sonuç eksi çıkarsa böleni ekle. Sonuç bölenden büyükse bir daha böl.',
       sample: { code: 'dd-tyt-matematik-21-06', steps: ['$x \\to 3$, $y \\to 2$.', '$3 \\cdot 2 + 2 \\cdot 3 + 3 \\cdot 2 + 4 = 22$.', '$22 = 3 \\cdot 7 + 1$.', 'Kalan 1.'] },
+      scene: 'kose', setup: { m: 5, x: 13, y: 7 },
+      show: [{ say: '$x$’in 5 ile kalanı 3, $y$’nin 2. Çarpımları bu dikdörtgendeki kareler.', set: { m: 5, x: 13, y: 7 } }, { say: 'Yeşil parçaların hepsinde bir kenar 5’in katı. 5’e bölünmeyen yalnız köşe.', set: {} }, { say: 'Sayılar büyüsün, kalanlar aynı kalsın: köşe yine $3 \\cdot 2$. Sayıları bilmen gerekmiyormuş.', set: { x: 18, y: 12 } }, { say: 'Köşe bölenden büyükse onu bir daha böl. Toplamada da aynı: yalnız kalanları topla.', set: { x: 14, y: 8 } }],
     },
     {
       id: 'bolen-ara', title: 'Bölünen ve kalan belli, bölen kim?', stop: 'kalan',
@@ -61,6 +71,8 @@ export default {
       tip: 'Fark asalsa cevap tektir: $208 - 9 = 199$ asal olduğu için bölen 199.',
       trap: 'Kalandan küçük ya da kalana eşit bölenleri listeden silmeyi unutma.',
       sample: { code: 'dd-tyt-matematik-25-06', steps: ['$2709 - 9 = 2700 = 2^2 \\cdot 3^3 \\cdot 5^2$.', 'Tek bölenler: $4 \\cdot 3 = 12$ tane.', '9’dan büyük olmalı: 1, 3, 5, 9 gider.', '$12 - 4 = 8$.'] },
+      scene: 'bolen', setup: { A: 53, K: 5, i: 6 },
+      show: [{ say: '53’ü bir sayıya bölmüşler, 5 artmış. Artanı kenara koy: geriye tam bölünen 48 kaldı.', set: { A: 53, K: 5, i: 6 } }, { say: 'Aranan sayı 48’in bölenlerinden biri. 4’ü dene: 48’i böler ama 5 artandan bir grup daha çıkar.', set: { i: 3 } }, { say: 'Kalana eşit ya da kalandan küçük bölenleri çiz. “Kaç farklı sayı olabilir?” dendiyse çizilmeyenleri say.', set: { i: 5 } }],
     },
     {
       id: 'rakamli-bolme', title: '$AB$ kendi rakamlarına bölünüyor', stop: 'kalan', near: ['esitlik'],
@@ -71,6 +83,8 @@ export default {
       tip: 'Son adımda her çifti **kalan < bölen** ile denetle; burada bir çift hep elenir.',
       trap: 'Bölen rakamlar toplamıysa kalan ondan küçük olmalı: 22 sayısında toplam 4, kalan 6 olamaz.',
       sample: { code: '3a-tyt-matematik-13-02', steps: ['$10a + b = 4(a + b) + 6$.', '$6a = 3b + 6$, $b = 2a - 2$.', 'Çiftler: 22, 34, 46, 58.', '$a + b > 6$ olmalı: 22 elenir. 3 sayı.'] },
+      scene: 'yasak', setup: { i: 0, wall: false },
+      show: [{ say: '$AB$, rakamları toplamına bölünmüş: bölüm 7, kalan 3. Çözümleyince $A = 2B + 1$ kaldı.', set: { i: 0, wall: false } }, { say: 'Rakam kutusunda beş nokta eşitliği sağlıyor. Ama eşitlik, kalanın sınırını bilmez.', set: {} }, { say: 'Kalan 3 ise bölen, yani rakamlar toplamı 3’ten büyük olmalı. 10 sayısı elendi.', set: { wall: true } }, { say: 'Bölüm değişince noktalar değişir, köşedeki denetim değişmez. Burada da ilk nokta düştü.', set: { i: 1 } }],
     },
     {
       id: 'kuyruk', title: 'Son basamaklar: 2, 4, 5, 8, 25', stop: 'kuyruk',
@@ -81,6 +95,8 @@ export default {
       tip: '5 ile kalan yalnız son rakamdan okunur: son rakam 7 ise kalan 2. Birler basamağı 0 ya da 5 demek, iki seçenek demek.',
       trap: '4’e bölünen sayının **son rakamı** 4’ün katı olmak zorunda değildir: 12, 36.',
       sample: { code: 'dd-tyt-matematik-21-01', steps: ['5’e bölünür: $C = 0$ ya da $C = 5$.', '$A = 3B$: (3, 1), (6, 2), (9, 3).', '3 çift, her biri için 2 $C$.', '$3 \\cdot 2 = 6$.'] },
+      scene: 'uclar', setup: { m: 5, k: 0, odd: false },
+      show: [{ say: 'Bölen 5: boyalı yerler iki sütun. Son rakam 0 ya da 5; onlar basamağına bakılmadı.', set: { m: 5, k: 0, odd: false } }, { say: 'Kalan 2 isteniyor: sütunlar kaydı, son rakam 2 ya da 7 oldu.', set: { k: 2 } }, { say: 'Bölen 4: sütun bozuldu. Onlar çiftse 0, 4, 8; onlar tekse 2, 6. Bölmeden okursun.', set: { m: 4, k: 0 } }, { say: 'Bölen 8: yüzler çiftse son iki basamak 8’in katı olmalı, yüzler tekse 8’in katından 4 fazla.', set: { m: 8, k: 0, odd: true } }],
     },
     {
       id: 'dokuz-uc', title: 'Rakamları topla: 3 ve 9', stop: 'rakam-toplami',
@@ -91,6 +107,8 @@ export default {
       tip: 'Toplarken 9’ları ve 9 eden çiftleri atla: 2745’te 2 + 7 ve 4 + 5 gider, kalan 0.',
       trap: 'Bu kural 3 ve 9 içindir. 6, 12 ya da 7 için rakam toplamı tek başına bir şey söylemez.',
       sample: { code: 'dd-tyt-matematik-23-04', steps: ['$a + b$’nin 9 ile kalanı 7.', '$ab7b$: $a + b + 7 + b$’nin kalanı 3.', '$7 + 7 + b = 14 + b$; kalanı 3 olmalı.', '$b = 7$: $21 = 18 + 3$.'] },
+      scene: 'tamamla', setup: { x: 0, m: 9 },
+      show: [{ say: '$27x51$, 9’a bölünsün. Mavi 2 ile kırmızı 7 bir tepsiyi doldurdu; onları hiç toplama.', set: { x: 0, m: 9 } }, { say: 'İkinci tepside $5 + 1 = 6$ var, üç yer boş. $x = 3$ tam oturur.', set: { x: 3 } }, { say: '$x = 5$ olsa iki tane taşar. Taşan kısım, sayının 9 ile kalanıdır.', set: { x: 5 } }, { say: 'Bölen 3 ise tepsiler küçük: $x$; 0, 3, 6 ya da 9 olabilir. Dört cevap çıkar.', set: { m: 3, x: 6 } }],
     },
     {
       id: 'on-bir', title: '11 kuralı: bir artı, bir eksi', stop: 'rakam-toplami', near: ['dokuz-uc'],
@@ -101,6 +119,8 @@ export default {
       tip: 'Dört basamaklıda kısa yol: sayıyı ikişerli böl ve topla. $4532 \\to 45 + 32 = 77$, 11’in katı.',
       trap: 'Soldan başlarsan işaret ters düşebilir. Kalan soruluyorsa mutlaka birler basamağından başla.',
       sample: { code: 'dd-tyt-matematik-21-04', steps: ['10 ile kalan son rakam: $A = 8$.', 'Rakam toplamı 25: $B = 7$. 5 ile kalan: $C = 3$.', '$873$: $3 - 7 + 8 = 4$.', '11 ile kalan 4.'] },
+      scene: 'salla', setup: { a: 5, b: 8, c: 3, t: 0 },
+      show: [{ say: '583: sağdan başla, işaretler sırayla artı, eksi, artı.', set: { a: 5, b: 8, c: 3, t: 0 } }, { say: 'Bir onluk $11 - 1$’dir: 11 olmasına bir eksik kalır. Kesikli halkalar bu boşluklar.', set: {} }, { say: 'Her birlik ve yüzlük bir boşluğu doldurdu. Açıkta kimse kalmadı: 583, 11’in katı.', set: { t: 1 } }, { say: '274’te bir boşluk dolmadı: $-1$. Kalan eksi olamaz, bir 11 ekle.', set: { a: 2, b: 7, c: 4, t: 1 } }],
     },
     {
       id: 'birlikte', title: 'Bileşik bölen: 12, 15, 18, 36, 45', stop: 'birlikte',
@@ -111,6 +131,8 @@ export default {
       tip: '$x + y$ soruluyorsa tek tek bulma: toplam 9’un katı olmalı diye listele, kuyruk koşuluyla en uygununu seç.',
       trap: '12’yi $2 \\cdot 6$ diye ayırma: aralarında asal değiller. Doğrusu $3 \\cdot 4$.',
       sample: { code: 'dd-tyt-matematik-22-04', steps: ['$18 = 2 \\cdot 9$: $y$ çift olmalı.', 'Rakam toplamı $14 + x + y$, 9’un katı: $x + y = 4$ ya da $13$.', '13 olabilir mi? $x = 5$, $y = 8$: evet.', 'En çok 13.'] },
+      scene: 'kilit', setup: { m: 45, a: false, b: false },
+      show: [{ say: '$5x3y$, 45’e bölünsün. İki bilinmeyen rakam, 100 aday.', set: { m: 45, a: false, b: false } }, { say: 'Önce 5 kilidi. Kuyruk $y$’yi tek başına bitirdi: 0 ya da 5.', set: { a: true } }, { say: 'Şimdi 9 kilidi. $y$ bilindiği için toplamda tek harf kaldı; her sütunda tek yer.', set: { b: true } }, { say: '12’nin kilitleri 4 ile 3. $2 \\cdot 6$ deseydin ikisi de “çift mi” diye sorar, 4 denetlenmezdi.', set: { m: 12 } }],
     },
     {
       id: 'kalanli-birlikte', title: '45’e bölününce 17 kalıyor', stop: 'birlikte', near: ['birlikte'],
@@ -121,6 +143,8 @@ export default {
       tip: 'Kalan 0 olsun istersen kalanı sayıdan çıkar: $A - 17$, 45’e tam bölünür. Son rakam uygunsa bu yol daha kısa.',
       trap: '5 ile kalan 2 ise son rakam 2 **ya da** 7’dir. İki durumu da dene.',
       sample: { code: 'dd-tyt-matematik-21-08', steps: ['5’e göre kalan 2: $B = 2$ ya da $7$.', '9’a göre kalan 8: $A + 5 + B$.', '$B = 2$: $A = 1$. $B = 7$: $A = 5$.', 'Toplam $1 + 5 = 6$.'] },
+      scene: 'parcala', setup: { m: 36, r: 23 },
+      show: [{ say: 'Sayı 36’ya bölününce 23 artıyor. Kaç tane 36 olduğu belli değil, gerek de yok.', set: { m: 36, r: 23 } }, { say: '4’erli kes, 9’arlı kes: lacivert blok ikisinde de tam kesildi. Artanlar yalnız 23’ten geldi.', set: {} }, { say: 'Tek soru ikiye ayrıldı: 4 ile kalan kuyruğa, 9 ile kalan rakam toplamına bakar.', set: {} }, { say: 'Kalan zaten küçükse değişmeden iner: 7’nin 9 ile kalanı yine 7.', set: { r: 7 } }],
     },
     {
       id: 'fark-kalan', title: 'Sayı biraz değişti, kalan ne oldu?', stop: 'saat', near: ['kalan-islem'],
@@ -131,6 +155,8 @@ export default {
       tip: '17, 13, 19 gibi kuralı olmayan bölenlerde bu yol neredeyse tek yoldur. Bölen garipse iki sayı arasındaki farkı ara.',
       trap: 'Farkın işaretine dikkat: bir basamak artıp öbürü azaldıysa ikisini birden hesaba kat.',
       sample: { code: 'dd-tyt-matematik-24-04', steps: ['Binler 1 arttı: $+1000$. Onlar 5 azaldı: $-50$.', 'Fark $+950$; $950 = 17 \\cdot 55 + 15$.', '$13 + 15 = 28$.', '$28 - 17 = 11$.'] },
+      scene: 'fark', setup: { r: 6, t: 0, h: 0 },
+      show: [{ say: '$3a2b$’nin 13 ile kalanı 6. 13’ün kolay bir kuralı yok, harfler de gizli.', set: { r: 6, t: 0, h: 0 } }, { say: 'Onlar basamağı 2’den 7’ye çıktı. İki sayıyı çıkarınca $a$ ile $b$ gider, fark tam 50.', set: { t: 5 } }, { say: '50 adımın üç turu boşa gitti; ibre 11 dilim ilerledi.', set: {} }, { say: 'Binler de 1 artsın: fark 1050. Değişimleri **birlikte** say, işaretlerine dikkat et.', set: { h: 1 } }],
     },
     {
       id: 'tekrarli-sayi', title: 'Upuzun sayı: 525 … 525', stop: 'rakam-toplami',
@@ -141,6 +167,8 @@ export default {
       tip: '11 için aynı rakamlar çift sayıda yan yanaysa birbirini götürür: kalan 0. Tek sayıdaysa bir rakam artar.',
       trap: 'Basamak sayısı grubun uzunluğuna tam bölünmüyorsa sonda yarım bir grup vardır; onu ayrı ekle.',
       sample: { code: '3a-tyt-matematik-13-04', steps: ['525 üç basamaklı: $21 : 3 = 7$ grup.', 'Bir grubun toplamı $5 + 2 + 5 = 12$.', '$7 \\cdot 12 = 84$.', '$84 = 81 + 3$: kalan 3.'] },
+      scene: 'vagon', setup: { n: 1, e: 0, m: 9 },
+      show: [{ say: 'Upuzun sayı, aynı üç rakamın tekrarı. Önce tek vagonu tart: $2 + 7 + 4 = 13$.', set: { n: 1, e: 0, m: 9 } }, { say: '18 basamak, 6 vagon eder. Rakamları tek tek toplamadın, vagonu 6 ile çarptın.', set: { n: 6 } }, { say: '17 basamak 3’e tam bölünmez: 5 vagon ve 2 rakam. Yarım vagonu ayrı ekle.', set: { n: 5, e: 2 } }, { say: '4 ile kalan sorulunca bütün vagonlar susar, yalnız **son iki rakam** konuşur.', set: { m: 4 } }],
     },
     {
       id: 'ifade', title: 'Bir ifade tam bölünüyor', stop: 'saat',
@@ -151,6 +179,8 @@ export default {
       tip: 'Asal sayı bir kareyi bölüyorsa tabanı da böler: $59 \\mid (a + 3)^2$ ise $59 \\mid a + 3$.',
       trap: 'Bölen asal değilse son adım geçmez: $4 \\mid 2^2$ ama $4 \\nmid 2$.',
       sample: { code: 'dd-tyt-matematik-25-07', steps: ['$-50$ yerine $9 - 59$ yaz.', '$a^2 + 6a + 9 - 59 = (a + 3)^2 - 59$.', '59 asal: $a + 3 = 59k$.', '$a = 59k - 3 < 500$: $k = 1, \\dots, 8$. 8 değer.'] },
+      scene: 'ifade', setup: { m: 'kare', a: 6, t: 0 },
+      show: [{ say: '$a^2 + 4a$ neredeyse bir kare; köşede 4 birim boş. Soru 13’e bölünmesini istiyor.', set: { m: 'kare', a: 6, t: 0 } }, { say: '$-9$ yerine $4 - 13$ yaz. Köşe doldu; dışarıda kalan 13, bölünmeye dokunmaz.', set: { t: 1 } }, { say: 'Tek soru kaldı: $(a + 2)^2$, 13’e bölünüyor mu? 13 asal olduğu için $a + 2$ bölünmeli.', set: { a: 11, t: 1 } }, { say: 'Ardışık üç sayıda hesap bile gerekmez: pencereyi kaydır, 2 ile 3 hep içeride.', set: { m: 'uc', a: 4 } }],
     },
     {
       id: 'kac-tane', title: 'Aralıkta kaç tane var?', stop: 'birlikte',
@@ -161,6 +191,8 @@ export default {
       tip: '“Hem çift hem 7’nin katı” demek 14’ün katı demektir. İki koşulu tek adıma indir.',
       trap: '“Ya da” sorusunda iki listeyi toplarsan ortak katları iki kez sayarsın.',
       sample: { code: 'sb-23765', steps: ['Çift ve 7’nin katı: 14’ün katı.', 'İlk üç basamaklı 112, son 994.', '$(994 - 112) : 14 = 63$ aralık.', '$63 + 1 = 64$.'] },
+      scene: 'direk', setup: { p: 7, q: 0 },
+      show: [{ say: '20 ile 80 arasında 7’nin katları, eşit aralıklı direkler gibi. Sekiz aralık, dokuz direk.', set: { p: 7, q: 0 } }, { say: 'Bölme aralıkları sayar, direkleri değil. Baştaki direk için 1 eklersin.', set: {} }, { say: '5’in katları da gelsin. Mor direkler iki listede birden var; toplarsan iki kez sayarsın.', set: { q: 5 } }, { say: '“Hem 7’nin hem 5’in katı” dense yalnız morlar kalır: 35’in katları.', set: {} }],
     },
     {
       id: 'gun', title: 'Kaç gün sonra hangi gün?', stop: 'saat', pattern: 'gun',
@@ -171,6 +203,8 @@ export default {
       tip: '10. nöbete kadar 9 aralık vardır. Gün sayısı = (nöbet sırası − 1) · aralık.',
       trap: '“Dün perşembe” denmişse saymaya **bugünden**, cumadan başla.',
       sample: { code: 'dd-tyt-matematik-22-11', steps: ['Dün perşembe: bugün cuma.', '$25 = 3 \\cdot 7 + 4$.', 'Cumadan 4 gün ileri: cumartesi, pazar, pazartesi, salı.', 'Salı.'] },
+      scene: 'takvim', setup: { g: 1, step: 17, k: 2 },
+      show: [{ say: 'Bugün salı, 17 gün sonrası soruluyor. Takvimi satır satır yürü.', set: { g: 1, step: 17, k: 2 } }, { say: 'Bir satır inince gün değişmez. İki satır boşa; yalnız 3 günlük artan sütun değiştirir.', set: {} }, { say: 'Nöbet 4 günde bir, 6. nöbet soruluyor. İlk nöbet bugün: arada 6 değil **5** aralık var.', set: { step: 4, k: 6 } }],
     },
     {
       id: 'dongu', title: 'Dönen dizi: 123. harf', stop: 'saat', near: ['gun'],
@@ -181,6 +215,8 @@ export default {
       tip: 'İki dönen dizi varsa her birinin kalanını ayrı bul, sonra yan yana koy.',
       trap: 'Kalan 0 ise **son** harftir, birinci değil.',
       sample: { code: 'dd-tyt-matematik-21-15', steps: ['AYDIN 5 harf: tur 5.', '$123 = 5 \\cdot 24 + 3$.', 'Turun 3. harfi: A, Y, **D**.', 'D.'] },
+      scene: 'kelime', setup: { w: 0, n: 38 },
+      show: [{ say: 'KALEMKALEM… diye giden dizinin 38. harfi soruluyor. Her satıra bir tur yaz.', set: { w: 0, n: 38 } }, { say: 'Dolu satırların hepsi aynı, soruyu değiştirmezler. Son satırda 3. koltuktasın.', set: {} }, { say: '40. harfte artan 0: satır tam doldu. 0. koltuk yok, **son** koltuktasın.', set: { n: 40 } }, { say: 'Kelime 4 harfli olsa tur 4 olurdu. Önce turu say, sonra böl.', set: { w: 1, n: 38 } }],
     },
     {
       id: 'sifre', title: 'Şifre: ipuçlarını sırala', stop: 'birlikte',
@@ -191,6 +227,8 @@ export default {
       tip: '“Rakamları asal ve sayı çift” demek birler basamağı 2 demektir. İki ipucu birleşince tek rakam bulunur.',
       trap: 'Rakamlar farklı mı, ilk basamak sıfır olabilir mi: iki ipucunu en sonda bir kez daha oku.',
       sample: { code: 'yk-matematik-tyt-test-03-01-02', steps: ['Asal rakamlar: 2, 3, 5, 7. Çift: birler 2.', 'Öbür iki rakam 3, 5, 7’den; $2 + \\dots$ 3’ün katı.', '$3 + 7 + 2 = 12$ olur; öbürleri olmaz.', '372 ve 732: en çok 2 deneme.'] },
+      scene: 'ipucu', setup: { bes: false, tek: false, fark: false, dokuz: false },
+      show: [{ say: 'Üç basamaklı şifre ve dört ipucu. Hangisinden başlayacağını sen seçersin.', set: { bes: false, tek: false, fark: false, dokuz: false } }, { say: '“9 ile kalanı 4” ile başla: aday azaldı ama koltuklarda tek rakam sönmedi. Tutunacak yer yok.', set: { dokuz: true } }, { say: 'Baştan: “5’in katı” ve “hepsi tek”. Birler koltuğu tek rakama indi.', set: { dokuz: false, bes: true, tek: true } }, { say: 'Sona kalan ağır ipucu artık birkaç sayıya uygulanıyor.', set: { fark: true, dokuz: true } }],
     },
     {
       id: 'tanimli-islem', title: 'Yeni işaret ya da yeni ad', stop: 'kalan',
@@ -201,6 +239,8 @@ export default {
       tip: 'Harfli rakam 0 ile 9 arasındadır. Kural 4 ve 5 ile kalan istiyorsa on rakamı denemek bir dakika sürmez.',
       trap: 'Çokgenin kenar sayısı bölendir; sayının kendisini kenar sayısıyla çarpma.',
       sample: { code: 'sb-89148', steps: ['Kare: 4 ile kalan, beşgen: 5 ile kalan.', '$25a$: 4 ile kalan $a + 2$’den, 5 ile kalan $a$’dan gelir.', 'Toplamı 5 yapan rakam: $a = 8$ ($2 + 3$).', '$258 = 6 \\cdot 43$: altıgen 0.'] },
+      scene: 'cokgen', setup: { n: 23, k: 3 },
+      show: [{ say: 'Yeni kural: çokgenin içindeki sayı, kenar sayısına bölününce kalanı verir. Örneği kendin kur.', set: { n: 23, k: 3 } }, { say: '23 taneyi köşelere birer birer dağıt. Son tur yarım kaldı; turuncular cevap.', set: {} }, { say: 'Şekil değişti, sayı aynı. Kare dörde böler: artan 3.', set: { k: 4 } }, { say: '“Kare ile beşgenin toplamı 5” denirse sayıyı birer artırıp dene: 27’de $3 + 2$.', set: { n: 27 } }],
     },
     {
       id: 'yargi', title: 'Hangileri doğru?', stop: 'saat',
@@ -211,6 +251,8 @@ export default {
       tip: 'Uzun sayılarda (12345…1112 gibi) kuyruk ve rakam toplamını bir kez hesapla; bütün öncüllere yeter.',
       trap: 'Katsayı bölenlerden birine bölünmüyorsa harf susmaz; o öncülü ayrı incele.',
       sample: { code: '3a-tyt-matematik-15-09', steps: ['$n$ koltuk: $A = 60n + 160$.', '60; 3’ün, 12’nin ve 15’in katı: 160’a bak.', '160: 3’e kalan 1, 12’ye kalan 4, 15’e kalan 10.', 'II ve III doğru.'] },
+      scene: 'sabit', setup: { m: 8, n: 2 },
+      show: [{ say: '$A = 24n + 17$. Birinci öncül 8’i soruyor: 24 tam kesiliyor, geriye yalnız 17’nin artanı kalıyor.', set: { m: 8, n: 2 } }, { say: '12 için de 24 susar. Bütün sütunlarda aynı kalan.', set: { m: 12 } }, { say: '7 ile 24 tam kesilmez. Kalan $n$ ile oynuyor; “her zaman” diyen öncül burada yanlıştır.', set: { m: 7 } }, { say: 'Öncüllere geçmeden katsayıya sor: “Sen bu bölenin katı mısın?”', set: { m: 6 } }],
     },
   ],
 };
