@@ -287,5 +287,6 @@ export default {
     { code: 'TYT-0737', first: 'Sıra sayısı $r$, sütun sayısı $c$: iki durumu çarpımla yaz.', steps: ['Sıra $r$, sütun $c$: $(r - 2)(c - 1) = (r - 1)(c - 3)$.', 'Açınca $2r - c = 1$, $c = 2r - 1$.', '$r(2r - 1) = 120$: $r = 8$, $c = 15$.', '$(8 - 2)(15 - 1) = 6 \\cdot 14 = 84$.'] },
     { code: 'TYT-0694', first: 'Budamadan önceki hafta sayısına $k$ de; boyu iki dönemde kur.', steps: ['Budanana kadar $k$ hafta: $40 + 2k$. Budanınca $40 + 2k - 25 = 15 + 2k$.', 'Kalan $11 - k$ haftada 3’er cm uzar: $15 + 2k + 3(11 - k) = 40$.', '$48 - k = 40$, $k = 8$.', 'Budandıktan hemen sonra $15 + 2 \\cdot 8 = 31$ cm.'] },
     { code: 'TYT-0682', first: 'Klasör → alt klasör → test → soru: zinciri çarpımla kur, silineni çıkar.', steps: ['Hepsi: $5 \\cdot n \\cdot p \\cdot 12 = 60np$ soru.', 'Silinen bir alt klasör: $p$ test, $12p$ soru.', '$60np - 12p = 12p(5n - 1)$.'] },
+    { code: 'TYT-0556', first: 'Bardağın kendi ağırlığını çıkar; geriye yalnız su kalsın.', steps: ['Bardak doluyken su: $400 - 280 = 120$ gram.', 'Son tartıda su: $355 - 280 = 75$ gram.', 'Dolu kısım: $\\dfrac{75}{120} = \\dfrac{5}{8}$.'] },
   ],
 };

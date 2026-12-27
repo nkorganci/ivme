@@ -41,6 +41,10 @@ export const SOLVE = {
     const fits = seq(0, 7).map((i) => ({ a: 2 + (i & 1), b: 4 + ((i >> 1) & 1), c: 6 + ((i >> 2) & 1) })).filter((v) => clues.every(([t, w]) => (odd(evalTex(t, v)) ? 'tek' : 'çift') === w));
     const hit = [good, ...bad].filter((t) => fits.every((v) => odd(evalTex(t, v)) === !!target)); return fits.length === 1 && hit.length === 1 ? `$${hit[0]}$` : 'belirsiz';
   },
+  'temel-kavramlar/esitlik-kutulari': ({ set, d, m, s }) => {
+    const sums = new Set(); const go = (left, row) => { if (left.length === 2) { sums.add(left[0] + left[1]); return; } for (const a of left) for (const b of left) if (a !== b && [a / b === d, a * b === m, a - b === s][row]) go(left.filter((n) => n !== a && n !== b), row + 1); };
+    go(set, 0); return sums.size === 1 ? [...sums][0] : `${sums.size} ayrı sonuç`;
+  },
   'temel-kavramlar/isaret': ({ clues }) => { const fits = [-1, 1].flatMap((x) => [-1, 1].flatMap((y) => [-1, 1].map((z) => ({ x: 2 * x, y: 3 * y, z: 5 * z })))).filter((v) => clues.every(([t, w]) => Math.sign(evalTex(t, v)) === w)); return fits.length === 1 ? Object.values(fits[0]).map((v) => (v > 0 ? '+' : '−')).join(' ; ') : 'belirsiz'; },
   'temel-kavramlar/carpan-ciftleri': ({ N, k, big }) => Math[big ? 'max' : 'min'](...seq(1, N).flatMap((a) => seq(1, N).filter((b) => a * b + k * a === N).map((b) => a + b))),
   'temel-kavramlar/ardisik-toplam': ({ n, step, start, total, big }) => { for (let f = start; f < 400; f += step) { const l = seq(0, n - 1).map((i) => f + i * step); if (l.reduce((x, y) => x + y, 0) === total) return big ? l.at(-1) : l[0]; } return NaN; },

@@ -163,6 +163,16 @@ export default {
       sample: { code: 'dd-tyt-matematik-18-06', steps: ['Köşedeki kutu $x$: $M + 1 + x = x + 6 + 8$, $M = 13$.', 'Alt köşe $y$: $6 + 8 + y = y + 2 + N$, $N = 12$.', '$M + N = 25$.'] },
     },
     {
+      id: 'esitlik-kutulari', title: 'Her satır bir eşitlik', stop: 'carpim', pattern: 'esitlik-kutulari', near: ['yerlestir'],
+      see: 'Boş kutular, her satırda bir işlem ve “her kutuya **farklı** bir sayı” sözü.',
+      move: '**En az seçeneği olan** satırdan başla: önce bölme ve çarpma, sonra çıkarma, en son toplama.',
+      why: 'Toplamı 9 eden çok ikili vardır, çarpımı 15 eden yalnız $3 \\cdot 5$. Dar satır sayıları erkenden harcar ve geniş satırlara seçenek bırakmaz.',
+      hook: 'Önce dar kapıdan geç.',
+      tip: '9’a kadar 5’in ve 7’nin başka katı yoktur. Bölme satırında ancak **1** ile yan yana gelirler; 1 başka yerdeyse onları çıkarma ile toplamaya ayır.',
+      trap: 'Çarpımı 9 olan ikili $3 \\cdot 3$ değildir: kutular farklı sayı ister. $1 \\cdot 9$ yaz.',
+      sample: { code: 'dd-tyt-matematik-38-18', steps: ['Çarpımı 3 olan ikili yalnız $1 \\cdot 3$.', 'Bölümü 3 olanlar $3 \\div 1$, $6 \\div 2$ ve $9 \\div 3$. 1 ile 3 kullanıldı: $6 \\div 2$.', 'Kalan $4, 5, 8, 9$ içinde farkı 3 olan yalnız $8 - 5$.', 'Toplama $4 + 9$ kalır: $A = 13$.'] },
+    },
+    {
       id: 'tanimli-islem', title: 'Yeni kural verilmiş', stop: 'sayi-kumeleri',
       see: '“$B(x)$: $x$’ten büyük en küçük tam sayı” gibi bir tanım ve iç içe bir işlem.',
       move: 'Tanımı kendi cümlenle söyle, bir sayıda dene, sonra **parça parça** hesapla.',

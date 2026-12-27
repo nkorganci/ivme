@@ -23,6 +23,12 @@ const NUMBERS = [
 ];
 const KIND = { I: 'irrasyonel: virgülden sonrası ne biter ne tekrar eder', Q: 'iki tam sayının oranı, ama tam sayı değil', Z: 'negatif tam sayı', N: 'doğal sayı' };
 
+/** □ ÷ □ = d, □ · □ = m, □ − □ = s satırlarının bütün yerleşimleri; her sayı bir kez, kalan iki sayı toplamaya gider. */
+const pairsOf = (set) => set.flatMap((a) => set.filter((b) => b < a).map((b) => [a, b]));
+const without = (set, ...used) => set.filter((n) => !used.flat().includes(n));
+const layouts = (set, { d, m, s }) => pairsOf(set).filter(([a, b]) => a === d * b).flatMap((q) => pairsOf(without(set, q)).filter(([a, b]) => a * b === m)
+  .flatMap((p) => pairsOf(without(set, q, p)).filter(([a, b]) => a - b === s).map((r) => ({ q, p, r, rest: without(set, q, p, r) }))));
+
 export default {
   id: 'temel-kavramlar',
   scenes: {
@@ -311,6 +317,39 @@ export default {
         });
       },
     },
+    {
+      id: 'esitlik-kutulari', title: 'Kutular: her satır bir eşitlik', exam: 'TYT',
+      see: 'Boş kutular, her satırda bir işlem ve “her kutuya farklı bir sayı” sözü.',
+      move: '**En az seçeneği olan** satırdan başla: önce bölme ve çarpma, sonra çıkarma, en son toplama.',
+      trap: 'Bir satıra uyan ikiliyi hemen yazma; sayılarından biri başka satırda zorunlu olabilir.',
+      make: (rng) => {
+        const { set, rows, fits } = until(rng, () => {
+          const out = int(rng, 1, 9); const list = range(1, 9).filter((n) => n !== out);
+          const q = pick(rng, pairsOf(list).filter(([a, b]) => a % b === 0 && a / b <= 4));
+          const p = pick(rng, pairsOf(without(list, q))); const r = pick(rng, pairsOf(without(list, q, p)));
+          const want = { d: q[0] / q[1], m: p[0] * p[1], s: r[0] - r[1] };
+          return { set: list, rows: want, fits: layouts(list, want) };
+        }, ({ set: list, rows: want, fits: f }) => f.length === 1 && pairsOf(list).filter(([a, b]) => a === want.d * b).length > 1);
+        const { d, m, s } = rows; const [{ q, p, r, rest }] = fits;
+        const all = pairsOf(set); const four = without(set, q, p); const names = (list, sign) => list.map(([a, b]) => `$${a} ${sign} ${b}$`).join(', ');
+        const divs = all.filter(([a, b]) => a === d * b); const muls = all.filter(([a, b]) => a * b === m);
+        const other = divs.flatMap((x) => muls.filter((y) => !y.some((n) => x.includes(n)) && (x[0] !== q[0] || y[0] !== p[0])).map((y) => [x, y]));
+        return quiz(rng, {
+          stem: `Aşağıdaki kutuların içine ${set.join(', ')} sayıları, her kutuya farklı bir sayı gelecek şekilde yerleştirildiğinde bütün eşitlikler sağlanıyor.`,
+          lines: [`$\\square \\div \\square = ${d}$`, `$\\square \\cdot \\square = ${m}$`, `$\\square - \\square = ${s}$`, `$\\square + \\square = A$`],
+          ask: 'Buna göre $A$ kaçtır?',
+          right: rest[0] + rest[1],
+          wrong: [[r[0] + r[1], `Bu iki sayı çıkarma satırına gidiyor: farkları ${s}.`], ...pairsOf(four).map(([a, b]) => [a + b, `$${b}$ ile $${a}$ toplama satırına giderse kalan iki sayının farkı ${s} olmaz.`]), [q[0] + q[1], 'Bu ikili bölme satırında kullanıldı.'], [p[0] + p[1], 'Bu ikili çarpma satırında kullanıldı.']],
+          solution: [
+            `Dar satırlar: bölümü ${d} olanlar ${names(divs, '\\div')}; çarpımı ${m} olanlar ${names(muls, '\\cdot')}.`,
+            other.length ? `Ortak sayısı olmayan seçimleri dene. Yalnız $${q[0]} \\div ${q[1]}$ ile $${p[0]} \\cdot ${p[1]}$ seçilince kalanlarda farkı ${s} olan bir ikili bulunur.` : `Sayılar bir kez kullanılacak: ikisi birlikte yalnız $${q[0]} \\div ${q[1]}$ ve $${p[0]} \\cdot ${p[1]}$ olur.`,
+            `Kalan $${four.join(', ')}$ içinde farkı ${s} olan $${r[0]} - ${r[1]}$.`,
+            `Toplama satırına $${rest[0]}$ ile $${rest[1]}$ gelir: $A = ${rest[0] + rest[1]}$.`,
+          ],
+          data: { set, d, m, s },
+        });
+      },
+    },
   ],
   real: [
     { code: 'TYT-0554', stop: 'tek-cift', first: 'Üç ifadenin ikisi tek, biri çift. Harflere 0 ve 1 vererek hangi durumun buna uyduğunu ara.' },
@@ -326,5 +365,25 @@ export default {
     { code: 'AYT_Sayisal-0037', first: 'Aralıkları ayır: 0 ile 1 arası, 1’den büyük, negatifler. Her birinde sırala.', steps: ['$x > 1$ (örnek 2): $-x < -\\dfrac{1}{x} < x < x^2 < x^3$. Ortada $x$.', '$0 < x < 1$ (örnek $\\dfrac{1}{2}$): $-\\dfrac{1}{x} < -x < x^3 < x^2 < x$. Ortada $x^3$.', '$-1 < x < 0$ (örnek $-\\dfrac{1}{2}$): $x < x^3 < x^2 < -x < -\\dfrac{1}{x}$. Ortada $x^2$.', '$x < -1$ (örnek $-2$): $x^3 < x < -\\dfrac{1}{x} < -x < x^2$. Ortada $-\\dfrac{1}{x}$.', 'Hiç ortaya gelmeyen $-x$.'] },
     { code: 'TYT-0588', first: 'Yanlış ve doğru işlemi iki ayrı denklem olarak yaz, sonra eşitle.' },
     { code: 'AYT_Sayisal-0012', first: 'Zincirdeki her eşitsizliği “işaret” cümlesine çevir; çift kuvvetler pozitiftir.' },
+    { code: 'TYT-0547', first: 'En az seçeneği olan satırdan başla: çarpımı 4 eden iki **farklı** sayı.', steps: ['Çarpımı 4 olan ikili: $2 \\cdot 2$ olmaz, kutular farklı. $1$ ile $4$.', 'Bölümü 4 olan ikili: $4$ kullanıldı, geriye $8 \\div 2$ kalır.', 'Farkı 4 olan ikili: kalan $3, 5, 6, 7$ içinde yalnız $7 - 3$.', 'Son kutulara $5$ ile $6$ gelir: $A = 11$.'] },
+    { code: 'TYT-0563', first: 'En zor yerleşen sayıdan başla: 7 hangi bölmede yer bulabilir?', steps: ['10’a kadar 7’nin başka katı yok; 7’yi bölen tek sayı 1. $7 \\div 1 = 7$.', '1 kullanıldı. 5’in tek katı 10: $10 \\div 5 = 2$. 9’u bölen tek sayı 3: $9 \\div 3 = 3$.', 'Kalan $2, 4, 6, 8$: $8 \\div 2$ yapılırsa $6 \\div 4$ tam çıkmaz. $8 \\div 4 = 2$, $6 \\div 2 = 3$.', '$7 + 2 + 3 + 2 + 3 = 17$.'] },
+    { code: 'AYT_Sayisal-0009', first: 'Bölümü 5 olan tek bir ikili var. Oradan başla.', steps: ['9’a kadar bölümü 5 olan ikili yalnız $5 : 1$.', 'Toplamı 5: $1$ kullanıldığı için $1 + 4$ olmaz. $2 + 3$.', 'Farkı 5: $6 - 1$, $7 - 2$ ve $8 - 3$ kullanılmış sayı ister. $9 - 4$ kalır.', 'Kullanılmayanlar $6$, $7$ ve $8$: toplamları $21$.'] },
+    { code: 'AYT_Sayisal-0032', first: '12 iki türlü çarpılır. Hangisinin olmayacağını bölme satırı söyler.', steps: ['Çarpımı 12 olan ikililer: $2 \\cdot 6$ ve $3 \\cdot 4$.', '$3 \\cdot 4$ olsa bölüm için $4 \\div 2$, $6 \\div 3$ ve $8 \\div 4$ hep kullanılmış bir sayı ister. Demek ki $2 \\cdot 6$.', 'Bölümü 2 olan ikililerden yalnız $8 \\div 4$ kalır: $A = 8$.', 'Kalan $3, 5, 7, 9$: toplam $5 + 7$ olsa fark $9 - 3 = 6$ çıkar. Toplam $3 + 9$, fark $7 - 5 = 2$: $B = 7$.', '$A + B = 15$.'] },
+    { code: 'TYT-0542', stop: 'tek-cift', first: 'Üç satırın alabileceği sonuçları yaz, ortak olanı ara.', steps: ['Sırayla $+$, $-$, $\\times$ denersen I: $0, -4, -4$. II: $0, 4, -4$. III: $-4, 0, 4$.', 'Sonuç 0 olsa I de II de $+$ ister; işaretler birer kez kullanılıyor. Sonuç 4 olsa I’e uyan işaret yok.', 'Sonuç $-4$: III için $+$, II için $\\times$, I için $-$ kalır.', 'Sıra: $-$, $\\times$, $+$.'] },
+    { code: 'TYT-0553', first: 'Dört sayı iki kesre üç ayrı biçimde eşlenir. Her eşlemede tam sayı sonuçları yaz.', steps: ['$-4$ ile $-1$, $2$ ile $8$: her kesir $4$ ya da $\\dfrac{1}{4}$. Tam sonuç $4 + 4 = 8$.', '$-4$ ile $2$, $-1$ ile $8$: tam sonuç $-2 - 8 = -10$.', '$-4$ ile $8$, $-1$ ile $2$: her kesir $-2$ ya da $-\\dfrac{1}{2}$. Tam sonuçlar $-4$ ve $-1$.', '$-10, -4, -1$ ve $8$ çıkıyor; $2$ hiç çıkmıyor.'] },
+    { code: 'TYT-0558', stop: 'carpim', first: 'Çarpılacak bütün sayıları yan yana yaz; ardışık olduklarını göreceksin.', steps: ['Kent $11$, ilçe $12$, okul $13$; her okulda $2 \\cdot 7 = 14$ derslik.', 'Toplam derslik: $11 \\cdot 12 \\cdot 13 \\cdot 14$.', '$14!$’in içinde bu çarpımın altında $10!$ durur: $\\dfrac{14!}{10!}$.'] },
+    { code: 'TYT-0560', stop: 'carpim', first: 'Basamak sayısı = kat farkı × bir katın basamağı. Çarpım tekse iki çarpan da tektir.', steps: ['Arif ile Berk arasında çarpım tek: hem kat farkı tek hem bir katın basamak sayısı tek.', 'Berk ile Can arasında çarpım çift. Bir katın basamağı tek olduğuna göre kat farkı çift.', '$8, 5, 7$: farklar $3$ ve $2$. Uyar.', 'Öbür seçeneklerde ya ilk fark çift ya ikinci fark tek.'] },
+    { code: 'TYT-0575', stop: 'sayi-kumeleri', first: 'Her seçeneği sadeleştir. Sonra iki soru sor: gerçek sayı mı, kesir olarak yazılır mı?', steps: ['$\\dfrac{1}{3}$ ve $-1$ rasyonel. $\\sqrt[3]{8} = 2$ de rasyonel.', '$i + 3$ gerçek sayı değil, karmaşık sayı.', '$\\sqrt{2}$ gerçek sayıdır ama iki tam sayının oranı olarak yazılamaz.'] },
+    { code: 'TYT-0589', stop: 'tek-cift', first: 'Beş sayıdan yalnız biri tek. Rakamların tek–çift durumlarını sırayla dene.', steps: ['Rakamların biri tek, biri çift olsa toplam da fark da tek olur: iki tek, olmaz.', 'İkisi de tek olsa sayının kendisi ile rakamların çarpımı tek olur; yine olmaz.', 'İkisi de çift: kendisi, toplam, çarpım ve fark çift. Tek olan **oran**.', 'Sıfırsız çift rakamlarda oranı tek doğal sayı olan yalnız $6$ ile $2$: sayı $62$, oran $3$.', '$62 + 8 + 12 + 4 + 3 = 89$.'] },
+    { code: 'TYT-0598', first: 'Toplamı 11 olan çiftleri yaz. Her çarpım başka bir çiftle de elde ediliyor mu?', steps: ['Toplamı 11: $1$ ile $10$, $2$ ile $9$, $3$ ile $8$, $4$ ile $7$, $5$ ile $6$.', 'Gökay çarpımı duyunca bulamadı: aynı çarpımı veren **başka** bir çift daha var.', '$10 = 2 \\cdot 5$, $18 = 3 \\cdot 6$, $24 = 4 \\cdot 6$, $30 = 3 \\cdot 10$ olur. $28$ için 10’a kadar yalnız $4 \\cdot 7$ var.', '$4$ ile $7$ elenir. Farkın $3$ olması imkânsız.'] },
+    { code: 'TYT-0623', first: 'Kuralı cümleyle söyle: üstteki sayı, alttaki ikisinin toplamıyla çarpılıyor.', steps: ['$8 \\cdot (7 + 6) = 104$ ve $6 \\cdot (5 + 4) = 54$. Fark $50$.', 'Sağ taraf: $x \\cdot (x + x) = 2x^2$.', '$2x^2 = 50$, $x^2 = 25$. $x$ pozitif: $x = 5$.'] },
+    { code: 'TYT-0627', first: 'Alanları çarpanlarına ayır. Kenarlar 1’den büyük olduğu için her alan tek türlü yazılır.', steps: ['$46 = 2 \\cdot 23$, $65 = 5 \\cdot 13$, $93 = 3 \\cdot 31$.', 'Kısa kenarlar $2 < 3 < 5$: $A$’nın alanı 46, $B$’nin 93, $C$’nin 65.', 'Uzun kenarlar: $u_A = 23$, $u_B = 31$, $u_C = 13$.', '$u_C < u_A < u_B$.'] },
+    { code: 'AYT_Sayisal-0001', first: 'Parantezleri aç, taraf tarafa çıkar: ortak terim $x \\cdot y$ gider.', steps: ['$xz - xy = 18$ ve $yz - xy = 40$. Çıkarınca $z(y - x) = 22$.', '$z$ asal: $2$ ya da $11$. $z = 2$ olsa $z - y$ pozitif olamaz. $z = 11$ ve $y = x + 2$.', '$x(11 - y) = 18$: $x(9 - x) = 18$, $x = 3$ ya da $6$. Asal olan $x = 3$, $y = 5$.', '$3 + 5 + 11 = 19$.'] },
+    { code: 'AYT_Sayisal-0025', first: '5’in katı olmayan terimi ara: yalnız $2p$ kuşkulu.', steps: ['$2p = 5pqr - 10r - 270$: sağdaki her terim 5’in katı. $p$ asal olduğundan $p = 5$.', 'Yerine yaz: $25qr - 10 - 10r = 270$. 5’e böl: $5qr - 2r = 56$.', '$r(5q - 2) = 56$. $r$ asal: $2$ ya da $7$. $r = 2$ için $q = 6$ çıkar, asal değil.', '$r = 7$: $5q - 2 = 8$, $q = 2$.', '$5 + 2 + 7 = 14$.'] },
+    { code: 'AYT_Sayisal-0031', first: '$y \\cdot z$ iki farklı asalın çarpımı. $x$ için asalları sırayla dene.', steps: ['$y \\cdot z = 21 - x$ ve en az $2 \\cdot 3 = 6$: $x$ en çok $15$.', '$x = 2, 3, 5, 13$ için $19, 18, 16, 8$ kalır. Hiçbiri iki farklı asalın çarpımı değil.', '$x = 7$: $14 = 2 \\cdot 7$, ama 7 kullanıldı. $x = 11$: $10 = 2 \\cdot 5$ olur.', '$11 + 2 + 5 = 18$.'] },
+    { code: 'AYT_Sayisal-0036', first: '$ABCABC$’yi $ABC$’nin katı olarak yaz: $1001 \\cdot ABC$.', steps: ['$ABCABC = 1000 \\cdot ABC + ABC = 1001 \\cdot ABC$ ve $1001 = 7 \\cdot 11 \\cdot 13$.', 'Beş asalın üçü belli: $7 + 11 + 13 = 31$. Öbür ikisinin toplamı $100 - 31 = 69$.', '69 tek: asalların biri $2$, öbürü $67$.', '$ABC = 2 \\cdot 67 = 134$. Rakamların toplamı $1 + 3 + 4 = 8$.'] },
+    { code: 'AYT_Sayisal-0011', first: 'Kenar sayısı kaç çarpan olduğunu söyler: sekizgende 8, altıgende 6 çarpan.', steps: ['İçinde 4 yazan sekizgen: $5 \\cdot 6 \\cdot 7 \\cdots 12$. İçinde 5 yazan altıgen: $6 \\cdot 7 \\cdots 11$.', 'Sadeleşince $5 \\cdot 12 = 60$ kalır.', '$60 = 3 \\cdot 4 \\cdot 5$: üç çarpan, ilki 2’nin bir fazlası.', 'İçinde 2 yazan **üçgen**.'] },
+    { code: 'AYT_Sayisal-0023', first: 'Kural: kenar sayısı × köşelerin toplamı + ortadaki sayı. Önce harfi olmayan kareyi hesapla.', steps: ['Kare: $4 \\cdot (4 + 9 + 7 + 12) + 3 = 131$.', 'Beşgen: $5 \\cdot (1 + 2 + 3 + 5 + x) + 6 = 5(11 + x) + 6$.', '$5(11 + x) = 125$, $11 + x = 25$, $x = 14$.'] },
+    { code: 'TYT-0585', stop: 'ardisik', first: 'Beşi de aynı onlukta olsa rakamlar toplamı 5’in katı olurdu. Demek ki arada onluk değişiyor.', steps: ['Aynı onlukta $1, 3, 5, 7, 9$ ile biterler: toplam $5t + 25$. 42 böyle yazılamaz.', 'Üçü $t$ onluğunda, ikisi sonrakinde olsun: son rakamlar $5, 7, 9$ ve $1, 3$.', 'Toplam $3t + 21 + 2(t + 1) + 4 = 5t + 27 = 42$, $t = 3$. Öbür bölünüşlerde $t$ tam sayı çıkmaz.', 'Sayılar $35, 37, 39, 41, 43$. En büyüğü $43$: $4 \\cdot 3 = 12$.'] },
   ],
 };

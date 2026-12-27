@@ -287,5 +287,6 @@ export default {
     { code: 'TYT-0637', stop: 'eslenik', first: 'Doğru işlem iki kare farkı; yanlış bölmeyi eşlenikle temizle.' },
     { code: 'TYT-0635', first: 'Karesiz kısmı aynı olan kökleri eşle.', steps: ['Sadeleştir: $\\sqrt{8} = 2\\sqrt{2}$, $\\sqrt{18} = 3\\sqrt{2}$, $\\sqrt{12} = 2\\sqrt{3}$, $\\sqrt{27} = 3\\sqrt{3}$, $\\sqrt{20} = 2\\sqrt{5}$.', 'Aynı köklüler eşleşir: $\\sqrt{5} \\cdot \\sqrt{20} = 10$, $\\sqrt{8} \\cdot \\sqrt{18} = 12$, $\\sqrt{12} \\cdot \\sqrt{27} = 18$.', 'Toplam 40.'] },
     { code: 'TYT-0639', first: 'İki tarafın karesini al: $A^2 B = C^2 D$.', steps: ['Kare al: $A^2 B = C^2 D$. Kök içleri aynı köke inmeli.', '$\\sqrt{8} = 2\\sqrt{2}$: $3\\sqrt{8} = 6\\sqrt{2}$.', 'Kullanılan 2, 3, 6, 8; yer almayan 4.'] },
+    { code: 'AYT_Sayisal-0039', first: 'İlk eşitlikte yalnız $x$ var. İki yanın karesini al, tek başına kalan $x$’ler gider.', steps: ['$x + 2\\sqrt{x} + 1 = x + 7$, $\\sqrt{x} = 3$, $x = 9$.', 'İkinci eşitlik: $2\\sqrt{y} - 6 = \\sqrt{y + 36}$. $\\sqrt{y} = t$ yaz ve kareyi al: $4t^2 - 24t + 36 = t^2 + 36$.', '$3t^2 = 24t$: $t = 8$. ($t = 0$ olsa sol taraf $-6$ kalır, kök eksi olamaz.)', '$y = 64$ ve $x + y = 73$.'] },
   ],
 };
