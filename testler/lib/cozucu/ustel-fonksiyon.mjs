@@ -24,4 +24,6 @@ export default {
   'gizli-ikinci': ({ src, ask }) => { const X = zeros(compileTex(src, ['x']), -6, 8); return ask === 'kac' ? X.length : ask === 'toplam' ? sum(X) : X.reduce((p, x) => p * x, 1); },
   'grafik-oku': ({ icpt, asym, P, k }) => { const hit = seq(1, 6).flatMap((n) => seq(1, 6).map((d) => n / d)).filter((a, i, all) => a !== 1 && all.indexOf(a) === i).flatMap((a) => seq(-12, 12).map((b) => (x) => a ** x + b)).filter((f) => near(f(P[0]), P[1]) && (icpt === null ? near(Math.min(f(60), f(-60)), asym) : near(f(0), icpt))); return hit.length === 1 ? hit[0](k) : NaN; },
   'kat-suresi': (d) => { if (d.kind === 'cogal') { let v = d.A; for (let t = d.T; t <= d.end; t += d.T) v *= d.k; return v; } let m = d.M; let t = 0; while (d.kind === 'yari' ? t < d.end : m > d.m) { m /= 2; t += d.T; } return d.kind === 'yari' ? m : t; },
+  // Faiz her dönemde yeniden hesaplanıp paraya eklenir.
+  'bilesik-faiz': (d) => Math.round(seq(1, d.N).reduce((m) => m + (m * d.r) / (100 * d.per), d.A) * 1e6) / 1e6,
 };

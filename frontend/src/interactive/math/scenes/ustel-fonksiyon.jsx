@@ -1,6 +1,6 @@
-import { Arrow, Line, Live, Pills, Range, Stage, Stepper, T, Tile, Tools, say, scaleOf, soft, tone, trace } from '../kit.jsx';
-import { ek, range, tex } from '../make.js';
-import { BASES, MOST, TIMES, grow, part, pow, power } from '../topics/ustel-fonksiyon.js';
+import { Arrow, Line, Live, Pills, Range, Stage, Stepper, Switch, T, Tile, Tools, say, scaleOf, soft, tone, trace } from '../kit.jsx';
+import { ek, poly, range, rat, signed, tex } from '../make.js';
+import { BASES, LAP, MOST, RACE, SHIFT, TIMES, grow, part, pow, power } from '../topics/ustel-fonksiyon.js';
 
 const Point = ({ p, color = 'green', r = 9, hollow = false }) => <circle cx={p[0]} cy={p[1]} r={r} fill={hollow ? tone('surface') : tone(color)} stroke={tone(color)} strokeWidth="3" />;
 /** Sağ sütunda ad ve değer. */
@@ -99,4 +99,86 @@ function Faiz({ s, set }) {
   </>;
 }
 
-export default { adim: Adim, egri: Egri, esle: Esle, karo: Karo, faiz: Faiz };
+const KX = scaleOf(-4, 5, 30, 396);
+const KY = (v) => 148 - 22 * v;
+/** y = a^(x−h) + k: yatay asimptot k; üssün 0 olduğu nokta (h, k+1), bir adım sonrası (h+1, k+a). */
+function Kay({ s, set }) {
+  const { t, h, k } = s; const a = SHIFT[t]; const A = a.n / a.d; const [H, K] = [Math.round(h), Math.round(k)]; const next = rat(K * a.d + a.n, a.d);
+  const curve = trace(range(0, 180).map((j) => -4 + j / 20).map((x) => [x, A ** (x - h) + k]).filter(([, y]) => y <= 6.1).map(([x, y]) => [KX(x), KY(y)]));
+  return <>
+    <Stage h={272} label={`Taban ${say(a)}; asimptot y = ${say(K)}; x = ${say(H)} iken değer ${say(K + 1)}, bir adım sonra ${say(next)}`}>
+      {range(-3, 4).map((u) => <g key={u}><Line from={[KX(u), 14]} to={[KX(u), 240]} color="line" width={1} /><T x={KX(u)} y={264} size={12} color="slate">{say(u)}</T></g>)}
+      {range(-4, 6, 2).map((w) => <g key={w}><Line from={[KX(-4), KY(w)]} to={[KX(5), KY(w)]} color="line" width={1} /><T x={22} y={KY(w)} dy=".35em" size={12} anchor="end" color="slate">{say(w)}</T></g>)}
+      <Line from={[KX(-4), KY(0)]} to={[KX(5), KY(0)]} color="slate" width={2} /><Line from={[KX(0), 12]} to={[KX(0), 240]} color="slate" width={2} />
+      <Line from={[KX(-4), KY(k)]} to={[KX(5), KY(k)]} color="purple" width={3} dashed /><path d={curve} fill="none" stroke={tone('blue')} strokeWidth="5" strokeLinecap="round" strokeLinejoin="round" />
+      <Point p={[KX(h), KY(k + 1)]} color="warn" /><Point p={[KX(h + 1), KY(k + A)]} color="green" />
+      <Value y={26} name="asimptot" value={`y = ${say(K)}`} color="purple" /><Value y={114} name={`üs 0: x = ${say(H)}`} value={say(K + 1)} color="warn" /><Value y={202} name="bir adım sonra" value={say(next)} color="green" />
+    </Stage>
+    <Pills label="taban $a$" value={t} onChange={(v) => set({ t: v })} options={SHIFT.map((v, i) => [i, `$${tex(v)}$`])} />
+    <Range label="sağa–sola $h$" value={H} min={-2} max={3} onChange={(v) => set({ h: v })} color="warn" /><Range label="yukarı–aşağı $k$" value={K} min={-3} max={3} onChange={(v) => set({ k: v })} color="purple" />
+    <Live color="blue">{`$f(x) = ${pow(tex(a), H ? `x ${signed(-H)}` : 'x')}${K ? ` ${signed(K)}` : ''}$. Asimptot $y = ${K}$. $x = ${H}$ olunca üs 0: değer ${K ? `$1 ${signed(K)} = ${K + 1}$` : '1'}; bir adım sonra ${K ? `$${tex(a)} ${signed(K)} = ${tex(next)}$` : `$${tex(a)}$`}.`}</Live>
+  </>;
+}
+
+const RX = scaleOf(-2.4, 2.4, 22, 392);
+const RY = (v) => 250 - 43 * v;
+/** Üç üstel eğri ve x = 1 doğrusu: doğrunun eğriyi kestiği yükseklik tabanın kendisi. */
+function Sira({ s, set }) {
+  const { d } = s; const L = [['a', 'blue', 'mavi'], ['b', 'red', 'kırmızı'], ['c', 'green', 'yeşil']]; const num = (id) => RACE[s[id]].n / RACE[s[id]].d; const order = L.map(([id]) => id).sort((p, q) => num(p) - num(q));
+  return <>
+    <Stage h={280} label={d ? `x = 1 doğrusu eğrileri a = ${say(RACE[s.a])}, b = ${say(RACE[s.b])}, c = ${say(RACE[s.c])} yüksekliğinde kesiyor` : 'Üç üstel eğri; hepsi (0, 1) noktasından geçiyor'}>
+      {range(-2, 2).map((u) => <g key={u}><Line from={[RX(u), 30]} to={[RX(u), RY(0)]} color="line" width={1.2} /><T x={RX(u)} y={272} size={12} color="slate">{say(u)}</T></g>)}
+      <Line from={[10, RY(0)]} to={[404, RY(0)]} color="slate" width={2} /><Line from={[RX(0), 30]} to={[RX(0), RY(0)]} color="slate" width={2} />
+      {L.map(([id, color], i) => { const A = num(id); const side = A > 1 ? 1 : -1; const x = side * Math.min(2.4, Math.abs(Math.log(5.1) / Math.log(A))); const same = L.slice(0, i).filter(([o]) => num(o) === A).length; return <g key={id}><path d={trace(range(0, 192).map((j) => -2.4 + j / 40).map((u) => [u, A ** u]).filter(([, w]) => w <= 5.1).map(([u, w]) => [RX(u), RY(w)]))} fill="none" stroke={tone(color)} strokeWidth="4.5" strokeLinecap="round" /><T x={RX(x) - side * 18 * same} y={RY(A ** x) - 16} dy=".35em" size={16} bold halo color={color}>{id}</T></g>; })}
+      <Point p={[RX(0), RY(1)]} color="warn" r={6} />{d && <><Line from={[RX(1), 30]} to={[RX(1), RY(0)]} color="ink" width={2.6} dashed />{L.map(([id, color]) => <Point key={id} p={[RX(1), RY(num(id))]} color={color} r={8} />)}</>}
+      {L.map(([id, color, name], i) => <Value key={id} y={26 + 84 * i} name={`${name}: ${id}ˣ`} value={d ? `${id} = ${say(RACE[s[id]])}` : `${id} = ?`} color={color} />)}
+    </Stage>
+    <Tools><Switch label="$x = 1$ doğrusunu çiz" checked={d} onChange={(v) => set({ d: v })} /></Tools>
+    {L.map(([id, color, name]) => <Range key={id} label={`${name} taban $${id}$`} value={s[id]} min={0} max={RACE.length - 1} onChange={(v) => set({ [id]: v })} format={(v) => `$${tex(RACE[v])}$`} color={color} />)}
+    <Live color={d ? 'green' : 'warn'}>{d ? `$x = 1$’de yükseklik $a^1 = a$: tabanın kendisi. Sıralama: $${order.map((id, i) => `${i ? (num(id) === num(order[i - 1]) ? ' = ' : ' < ') : ''}${id}`).join('')}$.` : 'Üçü de (0, 1)’den geçiyor; oradan sıralama okunmaz. Hangi düşey çizgiye bakmalı?'}</Live>
+  </>;
+}
+
+const CX = scaleOf(-2.6, 3.4, 30, 392);
+const CY = (v) => 210 - 19 * v;
+/** t² − (p+q)t + pq = 0 denkleminin kökleri yatay çizgi; y = b^x eğrisine değen kök x verir, değmeyen vermez. */
+function Kesit({ s, set }) {
+  const { b, p, q } = s; const [P, Q] = [Math.round(p), Math.round(q)]; const at = (t) => Math.log(t) / Math.log(b); const L = P === Q ? [[p, P, 'blue', 't']] : [[p, P, 'blue', 't₁'], [q, Q, 'purple', 't₂']]; const neat = (t) => Number.isInteger(Number(at(t).toFixed(9)));
+  const word = ([, t]) => (t <= 0 ? `$t = ${t}$: $${b}^x$ buraya inmez, kök yok` : neat(t) ? `$t = ${t}$: $x = ${Math.round(at(t))}$` : `$t = ${t}$: $x = \\log_${b} ${t} \\approx ${tex(at(t), 2)}$`);
+  return <>
+    <Stage h={300} label={`y = ${b} üzeri x eğrisi; ${L.map(([, t]) => (t > 0 ? `t = ${t} çizgisi eğriyi x = ${say(at(t), 2)} yerinde kesiyor` : `t = ${say(t)} çizgisi eğriye değmiyor`)).join('; ')}`}>
+      <rect x={CX(-2.6)} y={CY(9.7)} width={CX(3.4) - CX(-2.6)} height={CY(0) - CY(9.7)} rx={8} fill={soft('green', 12)} />
+      {range(-2, 3).map((u) => <g key={u}><Line from={[CX(u), CY(0) - 5]} to={[CX(u), CY(0) + 5]} color="slate" width={1.6} /><T x={CX(u)} y={CY(0) + 24} size={12} halo color="slate">{say(u)}</T></g>)}
+      <Line from={[14, CY(0)]} to={[404, CY(0)]} color="slate" width={2} /><Line from={[CX(0), 18]} to={[CX(0), 292]} color="slate" width={1.6} />
+      <path d={trace(range(0, 120).map((j) => -2.6 + j / 20).map((u) => [u, b ** u]).filter(([, w]) => w <= 9.7).map(([u, w]) => [CX(u), CY(w)]))} fill="none" stroke={tone('navy')} strokeWidth="5" strokeLinecap="round" />
+      {L.map(([t, T0, color]) => <g key={color}><Line from={[CX(-2.6), CY(t)]} to={[CX(3.4), CY(t)]} color={T0 > 0 ? color : 'bad'} width={3} dashed />{t > 0.05 && at(t) > -2.6 && <><Line from={[CX(at(t)), CY(t)]} to={[CX(at(t)), CY(0)]} color={color} width={2.4} /><Point p={[CX(at(t)), CY(t)]} color={color} /></>}</g>)}
+      {L.map(([, t, color, name], i) => <Value key={color} y={60 + 112 * i} name={`${name} = ${say(t)}`} value={t > 0 ? `x ${neat(t) ? '=' : '≈'} ${say(at(t), 2)}` : 'x yok'} color={t > 0 ? color : 'bad'} />)}
+    </Stage>
+    <Pills label="taban" value={b} onChange={(v) => set({ b: v })} options={[2, 3].map((v) => [v, `$${v}$`])} />
+    <Range label="birinci kök $t_1$" value={P} min={-4} max={9} onChange={(v) => set({ p: v })} color="blue" /><Range label="ikinci kök $t_2$" value={Q} min={-4} max={9} onChange={(v) => set({ q: v })} color="purple" />
+    <Live color={L.some(([, t]) => t > 0) ? 'green' : 'bad'}>{`$${poly([P * Q, -(P + Q), 1], 't')} = 0$, $t = ${b}^x$. ${L.map(word).join('; ')}.`}</Live>
+  </>;
+}
+
+/** Süre ÷ bir turun süresi = tur sayısı; her turda aynı kat. Hedef çizgisi eğriyi kaçıncı turda kesiyor? */
+export function Tur({ s, set, log = false }) {
+  const { k, T: long, n, h } = s; const a = LAP[k]; const A = a.n / a.d; const most = A === 3 ? 3 : 5; const [N, up] = [Math.round(n), A > 1]; const X = scaleOf(0, most, 44, 380); const top = up ? A ** most : 1; const Y = (v) => 226 - (196 * v) / top; const goal = h ? (up ? h : 1 / h) : 0; const hit = h ? Math.log(h) / Math.log(up ? A : 1 / A) : 0; const goalTex = up ? String(h) : `\\dfrac{1}{${h}}`; const near = Math.abs(hit - Math.round(hit)) < 1e-9; const V = power(a, N);
+  return <>
+    <Stage h={270} label={`Bir tur ${long} saat, her turda ${say(a)} kat; ${N} tur sonra ${say(V)} kat${h ? `; hedef ${up ? h : `1/${h}`} kat, ${say(hit, 2)}. turda` : ''}`}>
+      {range(0, most).map((j) => <g key={j}><Line from={[X(j), 26]} to={[X(j), 226]} color="line" width={1.4} /><T x={X(j)} y={248} size={13} bold={j === N} color={j === N ? 'purple' : 'slate'}>{j * long}</T></g>)}
+      <Line from={[30, 226]} to={[398, 226]} color="slate" width={2} /><T x={X(most)} y={267} size={12} color="slate">saat</T>
+      <path d={trace(range(0, 100).map((j) => (most * j) / 100).map((u) => [X(u), Y(A ** u)]))} fill="none" stroke={tone('blue')} strokeWidth="5" strokeLinecap="round" />
+      {range(0, most).map((j) => <Point key={j} p={[X(j), Y(A ** j)]} color="blue" r={5} />)}
+      {h > 0 && <><Line from={[34, Y(goal)]} to={[396, Y(goal)]} color="green" width={3} dashed /><Line from={[X(hit), Y(goal)]} to={[X(hit), 226]} color="green" width={2.4} dashed /><Point p={[X(hit), Y(goal)]} color="green" r={8} /></>}
+      <Line from={[X(n), Y(A ** n)]} to={[X(n), 226]} color="purple" width={3} /><Point p={[X(n), Y(A ** n)]} color="purple" />
+      <Value y={26} name={`${N * long} saat`} value={`${N} tur`} color="purple" /><Value y={114} name="kaç kat oldu?" value={say(V)} color="navy" />{h > 0 && <Value y={202} name={`hedef ${up ? h : `1/${h}`} kat`} value={log || near ? `${near ? '' : '≈ '}${say(hit, 2)} tur` : `${Math.floor(hit)} ile ${Math.ceil(hit)} arası`} color="green" />}
+    </Stage>
+    <Pills label="her turda" value={k} onChange={(v) => set({ k: v, n: Math.min(N, v === 2 ? 3 : 5) })} options={LAP.map((v, i) => [i, i ? `${v.n} katına çıkar` : 'yarıya iner'])} />
+    <Range label="geçen tur" value={N} min={0} max={most} onChange={(v) => set({ n: v })} color="purple" />
+    <Tools><Stepper label="bir tur kaç saat?" value={long} min={1} max={10} onChange={(v) => set({ T: v })} color="blue" /></Tools>
+    <Pills label="hedef" value={h} onChange={(v) => set({ h: v })} options={[[0, 'yok'], ...[3, 5, 10, 20].map((v) => [v, up ? `${v} kat` : `$\\dfrac{1}{${v}}$`])]} />
+    <Live color={h ? 'green' : 'purple'}>{h ? (log ? `$${pow(tex(a), 'n')} = ${goalTex}$, $n = \\log_${up ? A : 2} ${h}${near ? ` = ${Math.round(hit)}` : ` \\approx ${tex(hit, 2)}`}$ tur. Süre: $${near ? Math.round(hit) : tex(hit, 2)} \\cdot ${long}${near ? ` = ${Math.round(hit) * long}` : ` \\approx ${tex(Number(hit.toFixed(2)) * long, 1)}`}$ saat.` : `Hedef $${goalTex}$ kat: ${near ? `tam ${Math.round(hit)}. turda, ${Math.round(hit) * long}. saatte.` : `${Math.floor(hit)}. tur ile ${Math.ceil(hit)}. tur arasında, yani ${Math.floor(hit) * long} ile ${Math.ceil(hit) * long} saat arasında.`}`) : `$${N * long} \\div ${long} = ${N}$ tur. Kat: $${pow(tex(a), N)} = ${tex(V)}$.`}</Live>
+  </>;
+}
+
+export default { adim: Adim, egri: Egri, esle: Esle, karo: Karo, faiz: Faiz, kay: Kay, sira: Sira, kesit: Kesit, tur: Tur };

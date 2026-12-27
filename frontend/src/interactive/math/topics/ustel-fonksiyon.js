@@ -10,6 +10,10 @@ export const pow = (base, e) => `${/dfrac|-/.test(base) ? `\\left(${base}\\right
 export const part = (b, n) => { const k = Math.round(b ** (1 / n)); return k ** n === b ? k : b ** (1 / n); };
 /** Karo sahnesinde tabana göre en büyük k. */
 export const MOST = { 2: 5, 3: 3, 5: 2 };
+/** Kaydırma, sıralama ve tur sahnelerinin tabanları. */
+export const SHIFT = [rat(1, 2), rat(2), rat(3)];
+export const RACE = [rat(1, 4), rat(1, 2), rat(3, 2), rat(2), rat(3), rat(4)];
+export const LAP = [rat(1, 2), rat(2), rat(3)];
 /** Faizin yılda işleme sayısı. */
 export const TIMES = [1, 2, 4, 12, 52, 365];
 export const grow = (n) => (1 + 1 / n) ** n;
@@ -21,6 +25,11 @@ const lin = (p, q, v = 'x') => `${coef(p, v)}${q ? ` ${signed(q)}` : ''}`;
 const times = (k, body) => (Math.abs(k) === 1 ? body : `${Math.abs(k)} \\cdot ${body}`);
 const ORDERS = [[0, 1, 2], [0, 2, 1], [1, 0, 2], [1, 2, 0], [2, 0, 1], [2, 1, 0]].map((o) => `$${o.map((i) => 'abc'[i]).join(' < ')}$`);
 const E_FORMS = [[-3, '\\left(\\dfrac{1}{e}\\right)^3'], [-2, 'e^{-2}'], [-1, '\\dfrac{1}{e}'], [-0.5, '\\dfrac{1}{\\sqrt{e}}'], [0, '1'], [0.5, '\\sqrt{e}'], [1, 'e'], [2, '\\left(\\dfrac{1}{e}\\right)^{-2}'], [3, 'e^3']];
+/** Bileşik faiz sorusu: dönem oranı kata çevrilir, dönem sayısı üsse yazılır. */
+const interest = (rng) => {
+  const [r, per, t, A] = until(rng, () => [...pick(rng, [[10, 1, 2], [10, 1, 3], [20, 1, 2], [20, 1, 3], [50, 1, 2], [50, 1, 3], [20, 2, 1], [40, 2, 1], [100, 2, 1], [40, 4, 1], [20, 2, 1.5], [40, 2, 1.5]]), pick(rng, [1000, 2000, 4000, 5000, 10000])], ([a, b, c, d]) => Number.isInteger(Number((d * (1 + a / b / 100) ** (b * c)).toFixed(6)))); const N = per * t; const rate = r / per; const end = (k, n) => Number((A * (1 + k / 100) ** n).toFixed(4)); const right = end(rate, N); const time = t === 1.5 ? '18 ay' : `${t} yıl`;
+  return quiz(rng, { stem: `${A} lira, yıllık %${r} bileşik faizle yatırılıyor. Faiz ${per === 1 ? 'yılda bir' : per === 2 ? '6 ayda bir' : '3 ayda bir'} işletiliyor. ${time} sonra hesapta kaç lira olur?`, right, valid: (v) => v > A && Number.isInteger(v), wrong: [[A * (1 + (r * t) / 100), 'Basit faiz: faizin faizi unutulmuş.'], [per > 1 ? end(r, N) : null, 'Her dönemde yıllık oranın tamamı verilmiş.'], [per > 1 && t === 1 ? end(r, 1) : end(rate, N + 1), per > 1 && t === 1 ? 'Faiz yılda bir işletilmiş.' : 'Bir dönem fazla sayılmış.'], [right + A / 100, null], [right + A / 10, null], [right - A / 100, null]], step: A / 100, first: `Her dönemde kat: $1 + \\dfrac{${rate}}{100}$. Kaç dönem var?`, solution: [`Dönem oranı %${rate}, dönem sayısı ${N}.`, `$${A} \\cdot ${tex(1 + rate / 100)}^{${N}} = ${tex(right)}$ lira.`], data: { kind: 'faiz', A, r, per, N } });
+};
 
 export default {
   id: 'ustel-fonksiyon',
@@ -30,6 +39,10 @@ export default {
     esle: { title: 'Üsten değere giden yollar', initial: { t: 4, m: 1, n: 3 } },
     karo: { title: 'Kuvveti karo say', initial: { b: 2, k: 1, e: 0 } },
     faiz: { title: '1 lira bir yılda', initial: { n: 0 } },
+    kay: { title: 'Kaydırılmış üstel eğri', initial: { t: 1, h: 0, k: 0 }, smooth: ['h', 'k'] },
+    sira: { title: 'Kimin tabanı büyük?', initial: { a: 3, b: 4, c: 1, d: false } },
+    kesit: { title: 'Kök eğriye değiyor mu?', initial: { b: 2, p: 2, q: 4 }, smooth: ['p', 'q'] },
+    tur: { title: 'Kaç tur döndü?', initial: { k: 1, T: 3, n: 0, h: 0 }, smooth: ['n'] },
   },
   stops: [
     {
@@ -183,8 +196,7 @@ export default {
           const L = until(rng, () => shuffle(rng, E_FORMS).slice(0, 3), (l) => l.some(([, t]) => t.includes('dfrac{1}{e}') || t.includes('-'))); const at = [0, 1, 2].sort((i, j) => L[i][0] - L[j][0]); const text = (o) => `$${o.map((i) => 'abc'[i]).join(' < ')}$`; const right = text(at);
           return quiz(rng, { stem: `$a = ${L[0][1]}$, $b = ${L[1][1]}$, $c = ${L[2][1]}$ sayılarının sıralaması hangisidir?`, right, wrong: [[text([...at].reverse()), '$e > 1$: büyük üs, büyük değer.'], ...shuffle(rng, ORDERS).map((o) => [o, null])], first: 'Hepsini $e$’nin kuvveti olarak yaz; $e > 1$.', solution: [`Üsler sırayla: ${L.map(([x]) => say(x)).join('; ')}.`, `$e^x$ artan; sıralama ${right}.`], data: { kind: 'sirala', L: L.map(([, t]) => t) } });
         }
-        const [r, per, t, A] = until(rng, () => [...pick(rng, [[10, 1, 2], [10, 1, 3], [20, 1, 2], [20, 1, 3], [50, 1, 2], [50, 1, 3], [20, 2, 1], [40, 2, 1], [100, 2, 1], [40, 4, 1], [20, 2, 1.5], [40, 2, 1.5]]), pick(rng, [1000, 2000, 4000, 5000, 10000])], ([a, b, c, d]) => Number.isInteger(Number((d * (1 + a / b / 100) ** (b * c)).toFixed(6)))); const N = per * t; const rate = r / per; const end = (k, n) => Number((A * (1 + k / 100) ** n).toFixed(4)); const right = end(rate, N); const time = t === 1.5 ? '18 ay' : `${t} yıl`;
-        return quiz(rng, { stem: `${A} lira, yıllık %${r} bileşik faizle yatırılıyor. Faiz ${per === 1 ? 'yılda bir' : per === 2 ? '6 ayda bir' : '3 ayda bir'} işletiliyor. ${time} sonra hesapta kaç lira olur?`, right, valid: (v) => v > A && Number.isInteger(v), wrong: [[A * (1 + (r * t) / 100), 'Basit faiz: faizin faizi unutulmuş.'], [per > 1 ? end(r, N) : null, 'Her dönemde yıllık oranın tamamı verilmiş.'], [per > 1 && t === 1 ? end(r, 1) : end(rate, N + 1), per > 1 && t === 1 ? 'Faiz yılda bir işletilmiş.' : 'Bir dönem fazla sayılmış.'], [right + A / 100, null], [right + A / 10, null], [right - A / 100, null]], step: A / 100, first: `Her dönemde kat: $1 + \\dfrac{${rate}}{100}$. Kaç dönem var?`, solution: [`Dönem oranı %${rate}, dönem sayısı ${N}.`, `$${A} \\cdot ${tex(1 + rate / 100)}^{${N}} = ${tex(right)}$ lira.`], data: { kind: 'faiz', A, r, per, N } });
+        return interest(rng);
       },
     },
   ],
@@ -242,6 +254,13 @@ export default {
         if (kind === 'yari') return quiz(rng, { stem: `Yarı ömrü ${T} gün olan bir maddeden ${M} gram var. ${T * n} gün sonra kaç gram kalır?`, right: m, valid: (v) => v > 0, wrong: [[Number.isInteger(M / (2 * n)) ? M / (2 * n) : null, 'Her turda **kalanın** yarısı gider; toplu bölünmez.'], [2 * m, 'Bir tur eksik.'], [m % 2 ? null : m / 2, 'Bir tur fazla.'], [M - 2 * n, null], [3 * m, null], [4 * m, null]], first: `${T * n} gün kaç yarı ömür eder?`, solution: [`${n} kez yarılanır: $${M} \\div 2^{${n}}$.`, `$${M} \\div ${2 ** n} = ${m}$ gram.`], data: { kind, M, T, end: T * n } });
         return quiz(rng, { stem: `Yarı ömrü ${T} gün olan bir maddeden ${M} gram vardı, geriye ${m} gram kaldı. Kaç gün geçmiştir?`, right: T * n, valid: (v) => v > 0, step: T, wrong: [[T * 2 ** n, 'Kat, tur sayısı sanılmış.'], [T * (n - 1), 'Bir tur eksik.'], [T * (n + 1), 'Bir tur fazla.'], [2 * T * n, null], [T * (n + 2), null]], first: `${m} grama inmek için kaç kez yarılanmalı?`, solution: [`$${M} \\div ${m} = ${2 ** n} = 2^{${n}}$: ${n} yarı ömür.`, `$${n} \\cdot ${T} = ${T * n}$ gün.`], data: { kind, M, m, T } });
       },
+    },
+    {
+      id: 'bilesik-faiz', title: 'Bileşik faiz', exam: 'AYT',
+      see: '“5000 lira, yıllık %20 bileşik faiz, 6 ayda bir işliyor. 1 yıl sonra kaç lira olur?”',
+      move: 'Bir dönemin oranını bul, **kata** çevir, dönem sayısını üsse yaz.',
+      trap: 'Yıllık oranı her dönemde olduğu gibi kullanmak: altı ayda bir işleyen %20, dönem başına %10’dur.',
+      make: (rng) => interest(rng),
     },
   ],
   real: [
