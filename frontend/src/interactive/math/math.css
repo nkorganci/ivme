@@ -196,19 +196,8 @@ a.mx-tile:hover, a.mx-tile:focus-visible { transform: translateY(-3px); border-c
 .mx-real { max-width: 760px; padding: 14px 16px; border-radius: 18px; background: var(--surface); border: 1.5px solid var(--tone-line); }
 .mx-real .image-wrap { min-width: 0; }
 .mx-chips { display: flex; flex-wrap: wrap; gap: 8px; }
-.mx-realtab, .mx-free, .mx-patterns { display: grid; gap: 14px; }
+.mx-realtab, .mx-free { display: grid; gap: 14px; }
 .mx-free .mx-bench { max-width: 920px; width: 100%; }
-.mx-patterns { grid-template-columns: minmax(210px, 280px) minmax(0, 680px); align-items: start; gap: 22px; }
-.mx-patterns nav { display: grid; gap: 7px; }
-.mx-patterns nav button { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 9px; min-height: 48px; padding: 8px 12px; border-radius: 12px; border: 1.5px solid var(--line); background: var(--surface); color: var(--ink); text-align: left; line-height: 1.35; cursor: pointer; }
-.mx-patterns nav button[aria-current] { border-color: var(--tone); background: var(--tone-soft); font-weight: 700; }
-.mx-pattern { display: grid; gap: 14px; }
-.mx-card { border-radius: 14px; background: var(--warn-soft); padding: 4px 16px; }
-.mx-card summary { min-height: 44px; display: flex; align-items: center; font-weight: 700; cursor: pointer; }
-.mx-card dl { margin: 0 0 12px; display: grid; gap: 3px; line-height: 1.55; }
-.mx-card dt { font-weight: 800; font-size: var(--fs-sm); color: var(--lr-gold); }
-.mx-card dt.bad { color: var(--bad); }
-.mx-card dd { margin: 0 0 7px; }
 .mx-hooks { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); gap: 14px; align-items: start; }
 .mx-hooks article { border-radius: 18px; border: 1.5px solid var(--tone-line); background: var(--surface); overflow: hidden; }
 .mx-hooks article > button { width: 100%; display: grid; grid-template-columns: 46px 1fr; gap: 2px 12px; align-items: center; padding: 16px; border: 0; background: none; color: var(--ink); text-align: left; cursor: pointer; }
@@ -303,8 +292,6 @@ a.mx-tile:hover, a.mx-tile:focus-visible { transform: translateY(-3px); border-c
   .mx-whygrid > .mx-bench { grid-column: 1; grid-row: auto; }
   /* Dar ekranda yalnız o anki kare durur; sahne görünür kalır. */
   .mx-beats li:not(.now) { display: none; }
-  .mx-patterns { grid-template-columns: minmax(0, 1fr); }
-  .mx-patterns nav { grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr)); }
 }
 @media (max-width: 640px) {
   .mx-hero { grid-template-columns: minmax(0, 1fr); padding: 20px 18px; }

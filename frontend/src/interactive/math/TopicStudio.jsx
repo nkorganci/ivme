@@ -5,7 +5,6 @@ import { MathText, Markdown } from '../../learn/math.jsx';
 import { groupOf, neighbour, topicOf, topicPath } from './catalog.js';
 import { FreeBench } from './Bench.jsx';
 import Flow from './Flow.jsx';
-import QuizCard from './QuizCard.jsx';
 import RealQuestion from './RealQuestion.jsx';
 import { loadScenes, loadTopic, loadTypes } from './load.js';
 import { stopState, useMathLab } from './store.js';
@@ -14,27 +13,6 @@ import { tone } from './kit.jsx';
 import './math.css';
 
 const TABS = [['adim', 'Adım adım', 'Tahmin, deney, neden'], ['kalip', 'Soru tipleri', 'Gör, tanı, çöz'], ['cikmis', 'Çıkmış sorular', 'Gerçek TYT–AYT'], ['kanca', 'Hafıza kancaları', 'Kısa hatırlama'], ['serbest', 'Serbest deney', 'Kendi sayılarınla']];
-
-function Patterns({ topic, lab, onLab }) {
-  const [id, setId] = useState(topic.patterns[0].id);
-  const [seen, setSeen] = useState({});
-  const pattern = topic.patterns.find((p) => p.id === id);
-  const at = topic.patterns.indexOf(pattern);
-  const next = topic.patterns[at + 1];
-  const open = seen[id];
-  return <div className="mx-patterns">
-    <nav aria-label="Soru kalıpları">{topic.patterns.map((p) => { const past = lab.state.patterns[`${topic.id}/${p.id}`]; return <button key={p.id} type="button" aria-current={p.id === id ? 'true' : undefined} onClick={() => setId(p.id)}>
-      <span className="mx-exam">{p.exam}</span><MathText text={p.title} />{past && <small>{past.right}/{past.tries}</small>}</button>; })}</nav>
-    <div className="mx-pattern">
-      <QuizCard key={id} make={pattern.make} hint={pattern.move} eyebrow={`${pattern.exam} kalıbı`} onLab={onLab} onNext={next ? () => setId(next.id) : undefined} nextLabel="Sonraki kalıp →"
-        onResult={(result) => { setSeen((s) => ({ ...s, [id]: true })); lab.pattern(topic.id, id, result); }} />
-      <details className="mx-card" open={open} onToggle={(e) => { const now = e.currentTarget.open; setSeen((s) => (s[id] === now ? s : { ...s, [id]: now })); }}>
-        <summary>Kalıp kartı</summary>
-        <dl><dt>Soruda görürsen</dt><dd><MathText text={pattern.see} /></dd><dt>İlk hamle</dt><dd><MathText text={pattern.move} /></dd><dt className="bad">Tuzak</dt><dd><MathText text={pattern.trap} /></dd></dl>
-      </details>
-    </div>
-  </div>;
-}
 
 function Reals({ topic, exam }) {
   const [code, setCode] = useState(topic.real[0]?.code);
@@ -67,7 +45,7 @@ function Free({ topic, views, request }) {
   </div>;
 }
 
-/** Konu stüdyosu: duraklar, kalıplar, gerçek sorular, kancalar ve serbest deney. */
+/** Konu stüdyosu: duraklar, soru tipleri, gerçek sorular, kancalar ve serbest deney. */
 export default function TopicStudio({ id }) {
   const meta = topicOf(id);
   const lab = useMathLab();
@@ -119,7 +97,7 @@ export default function TopicStudio({ id }) {
         <ol className="mx-rail">{topic.stops.map((s, i) => { const st = stopState(lab.state, topic.id, s.id); return <li key={s.id}><button type="button" className={st.done ? 'done' : ''} aria-current={i === index ? 'step' : undefined} onClick={() => go({ durak: s.id })}><i>{st.done ? '✓' : i + 1}</i><MathText text={s.short ?? s.title} /></button></li>; })}</ol>
         <Flow key={`${topic.id}/${stop.id}`} topic={topic} stop={stop} views={views} lab={lab} next={topic.stops[index + 1]} onNext={() => go({ durak: topic.stops[index + 1].id })} onLab={toLab} types={types} onType={(tip) => go({ bolum: 'kalip', tip })} />
       </>}
-      {tab === 'kalip' && (types ? <Types topic={topic} data={types} views={views} lab={lab} typeId={params.get('tip')} onOpen={(tip) => go({ tip })} onLab={toLab} /> : <Patterns topic={topic} lab={lab} onLab={toLab} />)}
+      {tab === 'kalip' && <Types topic={topic} data={types} views={views} lab={lab} typeId={params.get('tip')} onOpen={(tip) => go({ tip })} onLab={toLab} />}
       {tab === 'cikmis' && <Reals topic={topic} exam={meta.exam} />}
       {tab === 'kanca' && <Hooks topic={topic} lab={lab} onStop={(s) => go({ bolum: null, durak: s })} />}
       {tab === 'serbest' && <Free topic={topic} views={views} request={request} />}

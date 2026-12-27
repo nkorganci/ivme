@@ -3,7 +3,7 @@ import { useAuth } from '../../auth.jsx';
 import { typeStatus } from './types.js';
 import { hookKey, quizKey, rate, rateDaily, ratingOf, typeKey } from './deck.js';
 
-const EMPTY = { stops: {}, patterns: {}, types: {}, hooks: {}, cards: {}, last: null };
+const EMPTY = { stops: {}, types: {}, hooks: {}, cards: {}, last: null };
 
 function read(key) {
   try { return { ...EMPTY, ...JSON.parse(localStorage.getItem(key) ?? 'null') }; } catch { return EMPTY; }
@@ -32,14 +32,6 @@ export function useMathLab() {
       let { cards } = s;
       if (first) cards = rate(rate(cards, hookKey(topic, stop), rating), quizKey(topic, stop), rating);
       return { ...s, cards, stops: { ...s.stops, [id]: { ...s.stops[id], done: true, at: Date.now() } } };
-    }),
-    pattern: (topic, id, result) => update((s) => {
-      const old = s.patterns[`${topic}/${id}`] ?? { right: 0, tries: 0 };
-      return {
-        ...s,
-        cards: rate(s.cards, quizKey(topic, id), ratingOf(result)),
-        patterns: { ...s.patterns, [`${topic}/${id}`]: { right: old.right + (result === 'first' ? 1 : 0), tries: old.tries + 1, at: Date.now() } },
-      };
     }),
     seeType: (topic, id) => update((s) => (s.types[`${topic}/${id}`] ? s : { ...s, types: { ...s.types, [`${topic}/${id}`]: { at: Date.now(), q: {} } } })),
     /** Tipin banka sorusu sonuçlandı. Her sorunun ilk sonucu kartı planlar; yanlış kalan sonradan çözülürse yalnız kayıt düzelir. */

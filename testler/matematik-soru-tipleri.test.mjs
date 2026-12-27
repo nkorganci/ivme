@@ -21,9 +21,12 @@ function clean(text, where) {
   assert.ok(!/[{}]/.test(text.replace(/\$[^$]*\$/g, '')), `${where}: $ dışında süslü parantez → ${text}`);
 }
 
+test('her konunun soru tipleri yazılı', () => {
+  assert.deepEqual([...ids].sort(), READY.map((t) => t.id).sort());
+});
+
 test('tip yazıları konu dosyalarıyla uyuşuyor', () => {
   for (const { id, topic, data, codes } of all) {
-    assert.ok(READY.some((t) => t.id === id), `${id} katalogda yok`);
     clean(data.idea, `${id}: konunun mantığı`);
     assert.ok(data.types.length >= 5, `${id}: en az 5 tip`);
     assert.equal(new Set(data.types.map((t) => t.id)).size, data.types.length, `${id}: tip kimlikleri tekil`);

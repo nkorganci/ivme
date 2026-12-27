@@ -7,7 +7,7 @@ const LETTERS = 'ABCDE';
 const newSeed = () => Math.floor(Math.random() * 2 ** 31);
 
 /** Soru metni; varsa grafiği, öncülleri ve kökü. */
-export function Stem({ q }) {
+function Stem({ q }) {
   return <><div className="mx-stem"><MathText text={q.stem} /></div>
     {q.figure && <Plot height={320} {...q.figure} className="mx-figure" />}
     {q.lines && <ul className="mx-lines">{q.lines.map((line, i) => <li key={i}><MathText text={line} /></li>)}</ul>}
@@ -15,8 +15,8 @@ export function Stem({ q }) {
 }
 
 /** Her açılışta yeni sayılarla kurulan soru. İki deneme vardır; yanlış şık kendi hatasını söyler. */
-export default function QuizCard({ make, hint, seed: start, onResult, onLab, onNext, nextLabel, eyebrow = 'Kendin çöz' }) {
-  const [seed, setSeed] = useState(() => start ?? newSeed());
+export default function QuizCard({ make, hint, onResult, onLab, onNext, nextLabel, eyebrow = 'Kendin çöz' }) {
+  const [seed, setSeed] = useState(newSeed);
   const [picks, setPicks] = useState([]);
   const [helped, setHelped] = useState(false);
   const q = useMemo(() => make(rngFrom(seed)), [make, seed]);

@@ -74,7 +74,7 @@ async function inspect(where) {
 }
 async function capture(name) {
   if (!shots) return;
-  const box = await b.evalJs(`(() => { const r = document.querySelector('.mx-grid, .mx-free, .mx-patterns, .mx-hooks, .mx-home, .mx-review, .mx-realtab, .mx-typepage, .mx-atlas, .mx-spot')?.getBoundingClientRect(); return r && { x: r.left - 8, y: r.top + scrollY - 8, width: r.width + 16, height: Math.min(r.height + 16, 2600) }; })()`);
+  const box = await b.evalJs(`(() => { const r = document.querySelector('.mx-grid, .mx-free, .mx-hooks, .mx-home, .mx-review, .mx-realtab, .mx-typepage, .mx-atlas, .mx-spot')?.getBoundingClientRect(); return r && { x: r.left - 8, y: r.top + scrollY - 8, width: r.width + 16, height: Math.min(r.height + 16, 2600) }; })()`);
   // Ekrana sığan alan pencere büyütülmeden çekilir; büyütme, soru görselini görüntüde geçici olarak daraltıyor.
   const beyond = !(await b.evalJs(`scrollY === 0 && innerHeight >= ${box.y + box.height}`));
   const { data } = await b.cdp('Page.captureScreenshot', { format: 'png', captureBeyondViewport: beyond, clip: { ...box, scale: 1 } });
@@ -84,8 +84,8 @@ function expect(ok, text) { if (!ok) problems.push(text); }
 const read = (sel) => b.evalJs(`document.querySelector(${JSON.stringify(sel)})?.textContent ?? ''`);
 const typeFiles = new URL('../frontend/src/interactive/math/types/', import.meta.url);
 const codesOf = (id) => JSON.parse(fs.readFileSync(new URL(`kodlar/${id}.json`, typeFiles), 'utf8'));
-/** Konunun soru tipleri; yazılmamışsa null. */
-const typeData = async (id) => (fs.existsSync(new URL(`${id}.js`, typeFiles)) ? buildTypes((await import(`../frontend/src/interactive/math/types/${id}.js`)).default, codesOf(id)) : null);
+/** Konunun soru tipleri ve banka soruları. */
+const typeData = async (id) => buildTypes((await import(`../frontend/src/interactive/math/types/${id}.js`)).default, codesOf(id));
 const topicData = async (id) => (await import(`../frontend/src/interactive/math/topics/${id}.js`)).default;
 const clearProgress = () => b.evalJs(`(() => { for (const k of Object.keys(localStorage)) if (k.startsWith('ivme:matlab:')) localStorage.removeItem(k); })()`);
 /** Soru ve şıkların işaretsiz hali; aynı soru yeniden geldi mi diye karşılaştırılır. */
@@ -167,7 +167,7 @@ async function typeTour() {
   await practiceFixture(b);
   let toured = 0;
   for (const t of topics) {
-    const data = await typeData(t.id); if (!data) continue;
+    const data = await typeData(t.id);
     const tag = `${t.id}${mobile ? ' (mobil)' : ''}`;
     await clearProgress();
     await b.goto(`${topicPath(t.id)}?bolum=kalip`); await b.wait("document.querySelector('.mx-type')");
@@ -220,7 +220,7 @@ async function typeTour() {
 /** Tip dosyalarındaki bütün kodlar uygulamadaki etkin matematik sorularında bulunmalı. */
 async function bankCodes() {
   const wantedCodes = new Map();
-  for (const t of topics) if (await typeData(t.id)) for (const text of Object.values(codesOf(t.id))) for (const line of text.split(' ')) wantedCodes.set(parseCode(line).code, t.id);
+  for (const t of topics) for (const text of Object.values(codesOf(t.id))) for (const line of text.split(' ')) wantedCodes.set(parseCode(line).code, t.id);
   const live = new Set(await b.evalJs(`(async () => {
     const out = []; const get = async (exam, page) => {
       for (let k = 0; k < 20; k += 1) { const r = await fetch('/api/questions?subject=Matematik&examType=' + exam + '&size=100&page=' + page); if (r.ok) return r.json(); await new Promise((go) => setTimeout(go, 500)); } // istek sınırına takılırsa bekler
@@ -255,17 +255,17 @@ async function reviewTour() {
   await inspect(`tekrar${tag} boş`);
   // Gerçek anahtar adı uygulamadan okunur; kartlar yaklaşık bir ay önce çalışılmış gibi kurulur.
   await b.goto(topicPath(topics[0].id)); await b.wait("Object.keys(localStorage).some((k) => k.startsWith('ivme:matlab:'))");
-  const state = { stops: {}, patterns: {}, types: {}, hooks: {}, cards: {}, last: { topic: topics[0].id } };
+  const state = { stops: {}, types: {}, hooks: {}, cards: {}, last: { topic: topics[0].id } };
   for (const [i, t] of topics.entries()) {
     const data = await topicData(t.id);
     const stop = data.stops[i % data.stops.length]; const pattern = data.patterns[i % data.patterns.length];
     const then = Date.now() - (30 + (i % 7)) * 86400000;
     state.stops[`${t.id}/${stop.id}`] = { done: true, at: then };
     if (i % 5 === 0) state.hooks[`${t.id}/${stop.id}`] = 'Kendi cümlem: önce bak, sonra yaz.';
-    // Dar ekranda bütün kancalar, geniş ekranda konu başına bir kanca; ayrıca birer durak ve kalıp sorusu.
+    // Dar ekranda bütün kancalar, geniş ekranda konu başına bir kanca; ayrıca birer durak sorusu, soru tipi ve eskiden kalmış kalıp kartı.
     const hooks = (mobile ? data.stops : [stop]).map((x) => hookKey(t.id, x.id));
-    const kinds = await typeData(t.id); const kind = kinds?.types[i % kinds.types.length];
-    for (const key of [...hooks, quizKey(t.id, stop.id), quizKey(t.id, pattern.id), ...(kind ? [typeKey(t.id, kind.id)] : [])]) state.cards = rate(state.cards, key, RATING.good, then);
+    const { types } = await typeData(t.id); const kind = types[i % types.length];
+    for (const key of [...hooks, quizKey(t.id, stop.id), quizKey(t.id, pattern.id), typeKey(t.id, kind.id)]) state.cards = rate(state.cards, key, RATING.good, then);
   }
   const total = Object.keys(state.cards).length;
   await b.evalJs(`localStorage.setItem(Object.keys(localStorage).find((k) => k.startsWith('ivme:matlab:')), ${JSON.stringify(JSON.stringify(state))})`);
@@ -309,14 +309,13 @@ async function reviewTour() {
   for (let k = 0; k < size; k += 1) {
     const where = `karışık${tag} soru ${k + 1}`;
     await b.wait("document.querySelector('.mx-move-first')", 4000); await inspect(where);
-    const real = await count('.mx-picture'); const stem = real ? await b.evalJs("document.querySelector('.mx-picture').dataset.code") : await read('.mx-quiz .mx-stem');
+    const code = await b.evalJs("document.querySelector('.mx-picture').dataset.code");
     if (k < 2) await capture(`karisik-${k + 1}a`);
     await click('.mx-guess button'); await pause(40);
     expect(await count('.mx-guess button.right') === 1, `${where}: doğru ilk hamle tek değil`);
     await inspect(`${where} hamle`); if (k < 2) await capture(`karisik-${k + 1}b`);
     await clickText('Şimdi çöz'); await pause(40);
-    if (real) { await b.wait("document.querySelector('.mx-real[data-code]')", 4000); expect((await b.evalJs("document.querySelector('.mx-real').dataset.code")) === stem, `${where}: çözerken soru değişti`); await solveReal(where); }
-    else { expect((await read('.mx-quiz .mx-stem')) === stem, `${where}: çözerken soru değişti`); await solve(where); if (k < 3) await freshNumbers(where); }
+    await b.wait("document.querySelector('.mx-real[data-code]')", 4000); expect((await b.evalJs("document.querySelector('.mx-real').dataset.code")) === code, `${where}: çözerken soru değişti`); await solveReal(where);
     await inspect(`${where} çözüm`);
     expect(await clickText(k + 1 < size ? 'Sonraki soru' : 'Turu bitir'), `${where}: ilerleme düğmesi yok`); await pause(60);
   }
@@ -370,8 +369,7 @@ try {
     }
     expect(await b.evalJs(`document.querySelectorAll('.mx-rail button.done').length === ${data.stops.length}`), `${topic.id}: duraklar tamamlanmadı`);
     await clickText('Soru tipleri', '.mx-tabs');
-    if (await typeData(topic.id)) { await b.wait("document.querySelector('.mx-type')"); await inspect(`${topic.id} soru tipleri`); }
-    else for (const [k, p] of data.patterns.entries()) { await click(`.mx-patterns nav button:nth-child(${k + 1})`); await inspect(`${topic.id} kalıp ${p.id}`); if (await count('.mx-figure')) await capture(`${topic.id}-k${k + 1}${p.id}`); expect(await count('.mx-options button') >= 3, `${topic.id}/${p.id}: şık yok`); }
+    await b.wait("document.querySelector('.mx-type')"); await inspect(`${topic.id} soru tipleri`);
     await clickText('Hafıza kancaları', '.mx-tabs'); await pause(40);
     expect(await count('.mx-hooks article') === data.stops.length, `${topic.id}: kanca sayısı`);
     await clickText('Serbest deney', '.mx-tabs');

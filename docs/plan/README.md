@@ -19,7 +19,7 @@ Tek güncel durum kaydı bu dosyadır; ayrıntılı gereksinim yalnız açık ad
 | MAT-TYT / 12.02 | SURUYOR (etkin) | Önce TYT konu içerikleri, lab en son; sıradaki konu `node scripts/konu-ogrenme-kapsam.mjs --liste --kontrol` ile bulunur ([liste](../urun/matematik-konu-listesi.md); TYT 29/32, Sayma dersinde 4/4 keşif bağlı) |
 | MAT-LAB-02 / 12.02 | BEKLEMEDE | TYT 16/32 lab TEKNİK HAZIR; TYT içerikleri bitince ilk eksik lab `hareket-problemleri` |
 | MAT-LAB-03 / 12.02 | TEKNİK HAZIR; insan girdisi açık | İnteraktif Öğrenme › Matematik Laboratuvarı: 56/56 konu, duraklı simülasyon + kanca + üreticili soru + tekrar. Öğretmen incelemesi ve öğrenci ölçümü açık |
-| MAT-LAB-04 / 12.02 | SÜRÜYOR | "Soru tipleri" 55/56 konuda hazır: 1.092 tip, OGM pratik ve çıkmış sorularıyla. Kalan: `integral-uygulamalari`, ardından ilerlemenin sunucuya kaydı ([devam noktası](../devam.md)) |
+| MAT-LAB-04 / 12.02 | SÜRÜYOR | "Soru tipleri" 56 konunun hepsinde hazır: 1.108 tip, OGM pratik ve çıkmış sorularıyla. Kalan: ilerlemenin sunucuya kaydı ([devam noktası](../devam.md)) |
 | PHYS-PILOT-01, PHYS-INTERACTIVE-02 / 12.02 | Kullanıcı değerlendirmesi bekliyor | `/konuyu-ogrenelim/fizik/hareket-kuvvet` (8 bölüm, MotionLab); kabul `python scripts/ivme.py kalite calistir PHYS-PILOT-01`; kullanıcı onaylamadan başka konuya geçme |
 | TAS-06 / 12.10 | Karışık pratik | [Kişisel zorluk, aralıklı tekrar ve konu seçimi](../sistem/ilerleme.md#kişisel-zorluk-ve-tekrar-tercihleri-tas-06) |
 | TAS-08 / 12.12 | KISMI | Öğretmen kararı (8 bölüm, 4 soru) ve görülmemiş öğrenciyle gözlem; `teacherApproved`/`studentTransferObserved` insan girdisi olmadan değişmez |

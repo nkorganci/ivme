@@ -37,7 +37,7 @@ Bunlar tasarım gerekçesidir; İvme öğrencisinde ölçülmüş etki değildir
 
 ## Soru tipleri: konunun bütün soru biçimleri
 
-`types/<id>.js` konuda çıkabilecek soruları tip tip anlatır; sayfada **Soru tipleri** sekmesidir. Her tip dört adımdır:
+`types/<id>.js` konuda çıkabilecek soruları tip tip anlatır; sayfada **Soru tipleri** sekmesidir ve her konuda bulunur. Her tip dört adımdır:
 
 1. **Tanı** (`see`): soruda görülen işaret. İlk hamle (`move`) üç seçenekten seçtirilir.
 2. **Mantığı** (`show`, `why`, `hook`, `tip`, `trap`): sahne üstünde kısa film, neden, en çok 60 karakterlik kanca, püf noktası ve tuzak.
@@ -53,7 +53,8 @@ Kod satırı `<kod>:<düzey><biçim>` yazılır. Düzey 1 Isınma, 2 Orta, 3 İl
 
 ## Yazma kuralları
 
-- Durak sayısı 3–5 (çok soru çıkan geniş konuda en çok 6), kalıp sayısı 3–5; soru tipleri yazılan konuda üreteç sayısını tipler belirler. Kalıp: soruda görülen işaret (`see`) → ilk hamle (`move`) → tuzak (`trap`).
+- Durak sayısı 3–5 (çok soru çıkan geniş konuda en çok 6). Üreteç (`patterns`) sayısını soru tipleri belirler; en az 3. Üretecin yazısı: soruda görülen işaret (`see`) → ilk hamle (`move`) → tuzak (`trap`).
+- Yuvarlanan sonuç `=` ile değil `≈` ile, gerekirse tam kesirle yazılır.
 - Sahnede her renk, uzunluk ve hareket bir matematik bilgisi taşır. `Live` cümlesi görülen durumu sayılarla söyler. Ölçekli çizim yapılamıyorsa bunu yaz.
 - Görev başlangıç durumunda tamamlanmış olmamalı; `mission.sample` son görevi sağlamalı.
 - Sahne yazısı her ekranda aynı pikseldedir; 390 px genişlikte bir birim yazı 1,7 sahne birimi kaplar. Alt alta yazılara en az 2,1 × boyut aralık bırak, yan yana etiket yerine tek satırda renkli `tspan` kullan.
@@ -67,7 +68,7 @@ Kod satırı `<kod>:<düzey><biçim>` yazılır. Düzey 1 Isınma, 2 Orta, 3 İl
 
 1. `KONU=<id> node --test testler/matematik-studyo.test.mjs`; konuda `figure` varsa `node testler/matematik-studyo-sekil.mjs <id>` (uygulama gerekmez): her üreticinin şeklini çok sayıda sayıyla telefon ve masaüstü genişliğinde çizer, çakışan ya da taşan yazıyı bulur.
 2. `node testler/matematik-studyo-ui.mjs <id>` ve aynısı `--mobil` (birlikte koşabilir). `--ekran=klasör` ile her durağın görüntüsüne bak: sahne fikri tek bakışta anlatıyor mu? Ardından `<id> --cikmis` (bağlı ÖSYM soruları açılıyor mu) ve `<id> --tekrar --mobil` (kancalar tekrar kartına sığıyor mu). Bütün konular için `--parca=1/4` … `4/4` aynı anda koşabilir.
-3. Soru tipi yazıldıysa `node --test testler/matematik-soru-tipleri.test.mjs`, ardından `node testler/matematik-studyo-ui.mjs <id> --tipler --metin` (film sözü ile canlı cümle yan yana yazılır, oku), `<id> --tipler --mobil` ve `<id> --kodlar`.
+3. `node --test testler/matematik-soru-tipleri.test.mjs`, ardından `node testler/matematik-studyo-ui.mjs <id> --tipler --metin` (film sözü ile canlı cümle yan yana yazılır, oku), `<id> --tipler --mobil` ve `<id> --kodlar`.
 4. `catalog.js` içinde `stops` sayısını yaz; `docs/urun/matematik-konu-listesi.md` laboratuvar bölümünü güncelle.
 5. `python scripts/ivme.py kontrol`, sonra yerel `test` dalına yalnız bu işin dosyalarıyla commit.
 
