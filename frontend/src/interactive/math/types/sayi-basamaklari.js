@@ -11,6 +11,8 @@ export default {
       tip: '$(ab)^2 - (ba)^2$ görünce çarpanlarına ayır: $99(a + b)(a - b)$. 99’a bölünce soru iki rakama iner.',
       trap: '$ab$ iki basamaklı bir sayıdır, çarpım değildir. $ba$ da iki basamaklıysa $b \\ne 0$.',
       sample: { code: 'dd-tyt-matematik-16-12', steps: ['$ab + ba = 33$: $11(a + b) = 33$.', '$a + b = 3$.', '$b \\ne 0$: $ab$ yalnız 12 ya da 21 olabilir.', 'En fazla 21.'] },
+      scene: 'takas', setup: { A: 6, B: 2, view: 'toplam', swap: 0 },
+      show: [{ say: '$AB + BA$: her rakam bir kez çubuk, bir kez küp oldu. $A + B$ kadar parça var, her biri 11.', set: { A: 6, B: 2, view: 'toplam', swap: 0 } }, { say: '$AB - BA$: ortak parçalar birbirini götürür. Geriye $A - B$ kadar çubuk kalır.', set: { view: 'fark' } }, { say: 'Her çubuk bir küpe indi: 10 gitti, 1 geldi. Fark bu yüzden hep 9’un katı.', set: { swap: 1 } }, { say: '$(ab)^2 - (ba)^2$ bu ikisinin çarpımıdır: $11 \\cdot 9 = 99$ öne çıkar, geriye $(a + b)(a - b)$ kalır.', set: {} }],
     },
     {
       id: 'uc-harf', title: 'Aynı harfler sırayla dolaşıyor', stop: 'takas', pattern: 'uc-harf',
@@ -21,6 +23,8 @@ export default {
       tip: 'Üç farklı rakamla yazılan 6 sayının toplamı $222(a + b + c)$’dir: her rakam her koltukta 2 kez oturur.',
       trap: 'Rakamların **farklı** olması istenmemişse aynısını kullanabilirsin; en büyük değer buna göre değişir.',
       sample: { code: 'sb-87113', steps: ['$111(x + y + z) = 2553$.', '$x + y + z = 23$.', 'Farklı olma şartı yok: 9, 9, 5.', 'En büyük $xyz = 995$.'] },
+      scene: 'dolas', setup: { mode: 'iki', h: 'A' },
+      show: [{ say: '$AB + BC + CA$ içinde yalnız $A$’yı izle: bir kez onlar, bir kez birler koltuğunda.', set: { mode: 'iki', h: 'A' } }, { say: 'Üç basamaklıda her koltuğa bir kez oturdu. Önünde 111 oluştu.', set: { mode: 'uc' } }, { say: 'Başka harfi izle: aynı gezi, aynı 111. Herkes eşit gezdiği için harf toplamı paranteze girer.', set: { h: 'C' } }, { say: 'Altı sıralamanın hepsi toplanırsa her harf her koltuğa **ikişer** kez oturur.', set: { mode: 'alti' } }],
     },
     {
       id: 'ters-fark', title: 'ABC ile CBA', stop: 'takas', pattern: 'uc-basamak-fark', near: ['cozumle'],
@@ -31,6 +35,8 @@ export default {
       tip: 'Geriye $A = 2C$ gibi bir bağ kalır. Önce ona uyan rakam çiftlerini say, sonra $B$ için kaç seçenek kaldığını çarp.',
       trap: '$CBA$ üç basamaklıysa $C$ sıfır olamaz; rakamlar farklıysa $B$, $A$ ve $C$ olamaz.',
       sample: { code: 'yk-matematik-tyt-test-02-01-10', steps: ['$100C + 10B + A = 40A + 10B + 22C$.', '$78C = 39A$, $A = 2C$.', '$C$: 1, 2, 3, 4. Dört çift.', '$B$ öbürlerinden farklı: 8 seçenek. $4 \\cdot 8 = 32$.'] },
+      scene: 'aynala', setup: { A: 7, B: 4, C: 2, t: 0 },
+      show: [{ say: '$ABC$ ile $CBA$: yalnız uçtakiler koltuk değiştirecek.', set: { A: 7, B: 4, C: 2, t: 0 } }, { say: '$A$ yüzlerden birlere indi, 99 katını kaybetti. $C$ aynı yolu tersine gitti.', set: { t: 1 } }, { say: '$B$’yi değiştir: fark kıpırdamadı. Ortadaki rakam yalnız “kaç farklı değer alır” diye sayılır.', set: { B: 9, t: 1 } }],
     },
     {
       id: 'rakam-kati', title: 'Sayı, parçalarının katı', stop: 'takas', pattern: 'rakam-kati',
@@ -41,6 +47,8 @@ export default {
       tip: 'Katsayıları sadeleştirince ters eşleşir: $5B = 4C$ ise $B$, 4’ün katı; $C$, 5’in katı.',
       trap: '$B = C = 0$ da eşitliği sağlar; “sıfırdan farklı” sözü bunu eler.',
       sample: { code: 'yk-matematik-tyt-test-02-01-08', steps: ['$100A + 10B + C = 5(10A + B + 10A + C)$.', '$100A$’lar gider: $5B = 4C$.', 'Sıfırdan farklı rakam: $B = 4$, $C = 5$.'] },
+      scene: 'kafes', setup: { p: 2, q: 3 },
+      show: [{ say: 'Çözümleyip sadeleştirdin, elinde $2B = 3C$ kaldı. Eğik çizgi bu eşitliği sağlayan yerler.', set: { p: 2, q: 3 } }, { say: 'Çizgi sonsuza gider ama rakam kutusu 9’da biter. İçeride üç çift var; köşedeki sıfırları “sıfırdan farklı” sözü eler.', set: {} }, { say: 'Katsayılar büyüyünce noktalar seyrekleşir. $7B = 4C$ görürsen denemeden yaz: tek çift.', set: { p: 7, q: 4 } }],
     },
     {
       id: 'yanlis-rakam', title: 'Çarpmada yapılan hata', stop: 'deger', pattern: 'yanlis-rakam',
@@ -51,6 +59,8 @@ export default {
       tip: 'Onlar basamağı 3 eksik görülmüşse sonuç $30 \\cdot$ öbür çarpan kadar eksiktir. Farkı bölünce öbür çarpan çıkar.',
       trap: 'Hatayı bulduktan sonra durma; soru **doğru** sonucu istiyor.',
       sample: { code: '3a-ayt-matematik-01-06', steps: ['4’le çarpılan satır sola kaymış, 2’yle çarpılan kaymamış.', 'Yapılan işlem: $40 \\cdot ab + 2 \\cdot ab = 42 \\cdot ab$.', '$42 \\cdot ab = 882$, $ab = 21$.', 'Doğrusu $21 \\cdot 24 = 504$.'] },
+      scene: 'kayma', setup: { m: 'dogru' },
+      show: [{ say: '$23 \\cdot 35$: ikinci satırda 3 **onlukla** çarparsın, satır bu yüzden bir koltuk sola yazılır.', set: { m: 'dogru' } }, { say: 'Satır kaymadı: 3 onluk, 3 birlik sayıldı. Yanlış yapan aslında başka bir sayıyla çarptı.', set: { m: 'kaymamis' } }, { say: 'Rakam yanlış görülünce de çarpan değişir. Sonuçtaki eksiği çarpandaki eksiğe böl: öbür sayı elinde.', set: { m: 'gorulmus' } }],
     },
     {
       id: 'ekle', title: 'Başına ya da sonuna rakam yaz', stop: 'ekle',
@@ -61,6 +71,8 @@ export default {
       tip: 'Rakamları ayrı ayrı çözmeye çalışma; blok harfle soru tek bilinmeyenli denklem olur.',
       trap: 'Başa yazılan 5’in değeri, bloğun basamak sayısına bağlıdır: iki basamaklının önünde 500.',
       sample: { code: 'sb-89772', steps: ['$ab = x$: $5ab = 500 + x$.', '$500 + x = 10x - 4$.', '$9x = 504$, $x = 56$.', '$a + b = 11$.'] },
+      scene: 'kaydir', setup: { A: 6, B: 2, C: 5, mode: 'yok' },
+      show: [{ say: '62’yi rakamlarına ayırma; bütün bloğa tek harf ver: $x$.', set: { A: 6, B: 2, C: 5, mode: 'yok' } }, { say: 'Sağına 5 gelince blok kaydı: $10x + 5$. İçindeki rakamlara bakman gerekmedi.', set: { mode: 'sag' } }, { say: 'Soluna gelince blok kıpırdamadı: $500 + x$. İki yazılış da tek harfli; aralarına eşitlik koy, çöz.', set: { mode: 'sol' } }],
     },
     {
       id: 'kur', title: 'Koşula uyan en büyük, en küçük sayı', stop: 'kur',
@@ -71,6 +83,8 @@ export default {
       tip: 'İki sayının toplamı isteniyorsa büyük rakamlar **onlar** koltuklarına gider; hangisi hangi sayıda, fark etmez.',
       trap: 'En küçük sayıda en sola 0 yazılmaz; 0 ikinci koltuğa oturur.',
       sample: { code: 'dd-tyt-matematik-16-04', steps: ['Onlar koltuklarına en büyük iki rakam: 9 ve 8.', 'Birlere kalanlar: 1 ve 2.', '$90 + 80 + 1 + 2 = 173$.'] },
+      scene: 'dagit', setup: { p: 0, cross: false },
+      show: [{ say: '2, 3, 7, 9 ile iki basamaklı iki sayı. Onlar koltuğunda 2 ile 7 varken toplam ortalarda.', set: { p: 0, cross: false } }, { say: 'Onlar koltuğu rakamı **on kez** sayar. Büyük ikisini oraya oturt.', set: { p: 5 } }, { say: 'Birleri kendi arasında değiştir: sayılar değişti, toplam değişmedi. Hangisi hangi sayıda, fark etmez.', set: { cross: true } }, { say: 'En küçük toplam mı isteniyor? Pahalı koltuklara en küçükler.', set: { p: 1 } }],
     },
     {
       id: 'kac-tane', title: 'Kaç tane sayı yazılır?', stop: 'kur', near: ['kur'],
@@ -81,6 +95,8 @@ export default {
       tip: 'Denemeyi katsayısı büyük olan taraftan başlat: $B$’yi denersen $A$ hızla 9’u aşar, liste erken biter.',
       trap: 'Sıfırı unutma: $B = 0$ birler basamağında serbesttir, onlar basamağında değildir.',
       sample: { code: '3d-tyt-15-04', steps: ['$B = 0, 1, 2, 3, 4$ için $A = 1, 3, 5, 7, 9$.', '$B = 5$: $A = 11$, rakam değil.', '5 sayı: 10, 31, 52, 73, 94.'] },
+      scene: 'dene', setup: { p: 2, q: 2 },
+      show: [{ say: '$A = 2B + 2$. $B$’yi sırayla dene; $A$ kendiliğinden gelir.', set: { p: 2, q: 2 } }, { say: '9 çizgisini aşan çubuk rakam değildir. İlk aşan yerde listeyi kapat; sonrakiler daha da uzun.', set: {} }, { say: '$A = 3B$ olsaydı $B = 0$ için $A$ da 0 olurdu. Sıfır sonda oturur, **başa** oturamaz.', set: { p: 3, q: 0 } }],
     },
     {
       id: 'rakam-degisir', title: 'Rakam artarsa sayı ne kadar değişir?', stop: 'deger',
@@ -91,6 +107,8 @@ export default {
       tip: 'Şıklarda “azalır” ile “artar” ayrı ayrı varsa önce işareti belirle: en soldaki değişim çoğu zaman yönü verir.',
       trap: 'Basamaktaki rakam artınca eldeli geçiş olmadığı varsayılır; değişim rakam değişimidir, sayının yeniden yazımı değil.',
       sample: { code: 'sb-87482', steps: ['Yüzler: $-2 \\cdot 100 = -200$.', 'Onlar ve birler: $6 \\cdot 10 + 6 = 66$.', 'Bir sayı $-134$ değişir.', 'Üç sayı: $3 \\cdot (-134) = -402$. 402 azalır.'] },
+      scene: 'degis', setup: { h: -2, t: 5, o: 3, i: 0 },
+      show: [{ say: 'Yüzler 2 azalıyor, onlar 5, birler 3 artıyor. Sayının kendisi soruda yok.', set: { h: -2, t: 5, o: 3, i: 0 } }, { say: 'Bambaşka bir sayıyla dene: değişim aynı. Sonuç sayıya değil koltuklara bağlı.', set: { i: 1 } }, { say: 'Aynı işlem üç sayıya yapılırsa toplam da üç kat değişir: $3 \\cdot (-147) = -441$.', set: { i: 2 } }],
     },
     {
       id: 'rakamlar-toplami', title: 'Dev sayının rakamları toplamı', stop: 'takas',
@@ -101,6 +119,8 @@ export default {
       tip: 'En çok $n$ basamaklı bir sayıyı $n$ tane 9’la çarparsan rakamlar toplamı hep $9n$ çıkar. $99 \\cdot 37 = 3663$: toplam 18.',
       trap: '$10^{18} - ab$ sayısında 9’ların sayısı 18 değil **16**’dır; son iki basamak $100 - ab$’den gelir.',
       sample: { code: 'dd-tyt-matematik-20-01', steps: ['$X = 10^{42} - 1$.', '$2022 \\cdot X = 2022 \\cdot 10^{42} - 2022$.', 'Başta 2021, ortada 38 tane 9, sonda 7978.', '$5 + 342 + 31 = 378$.'] },
+      scene: 'dokuz', setup: { n: 6, k: 37, t: 0 },
+      show: [{ say: '$10^6$, yazması en kolay sayı. Dev sayıyı onun komşusu olarak gör.', set: { n: 6, k: 37, t: 0 } }, { say: '37 çıkınca baştaki sıfırlar 9’a döndü. Uğraşılacak yer yalnız son iki koltuk.', set: { t: 1 } }, { say: 'Dokuzların sayısı 6 değil 4: iki koltuğu $100 - 37$ aldı. Sıfır sayısı artsa da son iki koltuk aynı kalır.', set: { n: 9, t: 1 } }],
     },
     {
       id: 'eksik-rakam', title: 'İşlemde eksik rakamlar', stop: 'takas',
@@ -111,6 +131,8 @@ export default {
       tip: 'Aynı iki harf iki sütunda toplanıyorsa ($Y + Z$ ve $Z + Y$) sonuçlar yalnız elde kadar farklıdır; eldeyi buradan yakalarsın.',
       trap: 'İki rakamın toplamının sonu 3 ise toplam 3 de olabilir **13** de; ikisini de dene.',
       sample: { code: 'mt-tyt-matematik-01-05', steps: ['Birler: $Z + Y$ sonu 3: 3 ya da 13.', '13 ise onlar: $13 + 1 = 14$, yani $X = 4$, elde 1.', 'Yüzler: $4 + 4 + 1 = 9 = Z$, $Y = 4$.', '$X \\cdot Y - Z = 16 - 9 = 7$.'] },
+      scene: 'elde', setup: { K: 3, M: 3 },
+      show: [{ say: '$K8 + 4M = 125$. Birlerden gir: $8 + M$’nin sonu 5 olacak. $M = 3$ tutmadı.', set: { K: 3, M: 3 } }, { say: '8’e ne eklersen ekle 5’e inemezsin, 15’e çıkarsın: $M = 7$. Artan 1 onların üstüne geçti.', set: { M: 7 } }, { say: 'Onlar sütununda tek bilinmeyen kaldı. Eldeyi unutan $K = 8$ bulur; elde sayılınca $K = 7$.', set: { K: 7 } }],
     },
     {
       id: 'yan-yana', title: 'Sayılar yan yana yazılıyor', stop: 'deger',
@@ -121,6 +143,8 @@ export default {
       tip: 'Bölümde kalan 0 ise aranan rakam grubun **son** rakamı, kalan 1 ise sıradaki sayının **ilk** rakamıdır.',
       trap: 'İki basamaklılar 10’dan başlar: $k$. iki basamaklı sayı $9 + k$’dır.',
       sample: { code: '3a-ayt-matematik-05-10', steps: ['1’den 9’a: 9 rakam. $90 - 9 = 81$.', '$81 = 2 \\cdot 40 + 1$: 40 sayı biter, bir rakam daha gerekir.', '40. iki basamaklı sayı 49, sıradaki 50.', '50’nin ilk rakamı 5.'] },
+      scene: 'rakamlar', setup: { n: 9 },
+      show: [{ say: 'İlk 9 sayı birer rakam harcadı. Bundan sonrakiler ikişer harcar.', set: { n: 9 } }, { say: '34. rakam: önce 9’u düş, kalanı ikişer ikişer bitir. Bir rakam arttı, sıradaki sayıya geçtin.', set: { n: 34 } }, { say: '35. rakam: artan yok. Bu kez son biten sayının **son** rakamındasın.', set: { n: 35 } }],
     },
     {
       id: 'ozel-sayi', title: 'Adı yeni konmuş sayı', stop: 'kur',
@@ -131,6 +155,8 @@ export default {
       tip: 'Sıradaki sayı soruluyorsa her baş rakama kaç sayı düştüğünü bul; sırayı ona bölünce baş rakam çıkar.',
       trap: 'Baş rakam 1’den başlar, ikinci rakam **0**’dan: 6. grupta ilk sayı 6006’dır.',
       sample: { code: 'dd-tyt-matematik-20-04', steps: ['Biçim $abba$: her $a$ için 10 sayı.', '54 sayının 50’si $a = 1, \\dots, 5$ ile biter.', '51: 6006, 52: 6116, 53: 6226.', '54. sayı 6336.'] },
+      scene: 'palin', setup: { a: 4, b: 7, c: 3, len: 4 },
+      show: [{ say: '$abba$: son iki rakam, ilk ikisinin aynadaki görüntüsü. Seçilecek yalnız iki koltuk var.', set: { a: 4, b: 7, c: 3, len: 4 } }, { say: 'Her $a$ için 10 sayı var ve grup $b = 0$ ile açılır. Sıra soruluyorsa önce 10’a böl.', set: { a: 3, b: 0 } }, { say: 'Beş basamaklıda ortadaki rakam da serbest. Gruptaki sayı 10’dan 100’e çıktı.', set: { len: 5 } }],
     },
     {
       id: 'gunluk', title: 'Şifre, plaka, kapı numarası', stop: 'kur', near: ['ozel-sayi'],
@@ -141,6 +167,8 @@ export default {
       tip: 'Şıklar varsa sayıyı kurma, şıkları dene; çoğu soru on saniyede üç şıkkı eler.',
       trap: '“Asaldır” ipucunda yalnız 2, 3, 5’e bakmak yetmez; 7, 11, 13’e de böl.',
       sample: { code: 'dd-tyt-matematik-20-05', steps: ['Rakamlar toplamı 22 olanlar: 7861, 6781.', 'İkisinde de baş ile son toplamı yüzler basamağı: $7 + 1 = 8$, $6 + 1 = 7$.', '$7861 = 7 \\cdot 1123$: asal değil.', 'Şifre 6781.'] },
+      scene: 'elek', setup: { cift: true, on4: false, bas: false },
+      show: [{ say: 'On iki aday. “Çift” geniş bir elek: yedi sayı hâlâ duruyor.', set: { cift: true, on4: false, bas: false } }, { say: 'Baştan başla, bu kez “rakamlar toplamı 14” ile. Tek ipucu dokuz sayıyı eledi.', set: { cift: false, on4: true } }, { say: 'Kalan üçünü öbür iki ipucuyla yokla. Zor denetim, az sayıya uygulanınca kolaylaşır.', set: { cift: true, bas: true } }],
     },
     {
       id: 'tanimli-islem', title: 'Sembolün içindeki sayı', stop: 'deger',
@@ -151,6 +179,8 @@ export default {
       tip: 'Bilinmeyen rakam varsa kuralı çözümlenmiş halde yaz; “kaç farklı sayı” sorusu rakam denemesine iner.',
       trap: '24 çıktıysa bir sonraki adımda $a = 2$, $b = 4$’tür; eski rakamları kullanma.',
       sample: { code: '3a-tyt-matematik-07-09', steps: ['Daire 64: $6 \\cdot 4 = 24$, $x = 24$.', 'Kare 24: $(2 + 4) \\cdot 4 = 24$, $y = 24$.', 'Daire 24: $2 \\cdot 4 = 8$.'] },
+      scene: 'sembol', setup: { n: 47, k: 0 },
+      show: [{ say: 'Kural $a \\cdot b + a$. 47’yi tek sayı olarak değil, 4 ile 7 olarak oku.', set: { n: 47, k: 0 } }, { say: 'Sonuç 32. 4 ile 7’nin işi bitti; kural yeniden uygulanırsa yeni rakamlar geçerli.', set: { k: 1 } }, { say: 'İç içe sembolde hep içten dışa yürü. Her durakta “şimdi $a$ kim, $b$ kim?” diye sor.', set: { k: 2 } }],
     },
   ],
 };
