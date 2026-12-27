@@ -1,4 +1,5 @@
-import { coef, gcd, int, numeric, pick, plug, poly, polyAt, polyMul, quiz, rat, say, shuffle, signed, statements, tex, until } from '../make.js';
+import { coef, ek, gcd, int, numeric, pick, plug, poly, polyAt, polyMul, quiz, rat, say, shuffle, signed, statements, tex, until } from '../make.js';
+import { cases } from './limit.js';
 import { slopeOf } from './turev.js';
 
 /** Aile sahnesi: eğimi 2x olan eğriler y = x² + c. */
@@ -27,14 +28,21 @@ export const over = (p, q, body) => { const r = rat(p, q); const top = Math.abs(
 /** Integral işaretinin önündeki katsayı: lead(1, 2) → \dfrac{1}{2}. */
 export const lead = (p, q) => { const r = rat(p, q); return r.d === 1 && r.n === 1 ? '' : tex(r); };
 const du = (p, q) => `${lead(p, q)}\\,du`;
-/** Kesir katsayılı polinom (en küçük üs 2): [.., rat, rat] → \dfrac{3x^4}{4} - \dfrac{2x^3}{3}. */
-const fracs = (c) => c.map((k, i) => [k, i]).reverse().filter(([k]) => numeric(k)).map(([k, i], at) => `${at ? (k.n < 0 ? ' - ' : ' + ') : k.n < 0 ? '-' : ''}${over(Math.abs(k.n), k.d, `x^${i}`)}`).join('');
+/** Kesir katsayılı, sabit terimsiz polinom: [.., rat, rat] → \dfrac{3x^4}{4} - \dfrac{2x^3}{3}. */
+const fracs = (c) => c.map((k, i) => [k, i]).reverse().filter(([k]) => numeric(k)).map(([k, i], at) => `${at ? (k.n < 0 ? ' - ' : ' + ') : k.n < 0 ? '-' : ''}${over(Math.abs(k.n), k.d, i > 1 ? `x^${i}` : 'x')}`).join('');
 /** İçteki birinci derece ifade; x’in katsayısı eksiyse sayı öne yazılır: 5 - 2x. */
 const line = (a, b) => (a < 0 && b > 0 ? `${b} - ${coef(-a, 'x')}` : poly([b, a]));
 const up = (base, n) => (n === 1 ? base : `${base}^${n}`);
 const plus = (t) => `$${t} + c$`;
 const good = (...list) => new Set(list).size === list.length;
 const nz = (rng, lo, hi) => until(rng, () => int(rng, lo, hi), Boolean);
+const val = (r) => (r.d === 1 ? r.n : r);
+/** Bir toplamın devamı olarak polinom: tail([3, -2]) → - 2x + 3. */
+const tail = (c) => { const t = poly(c); return t[0] === '-' ? `- ${t.slice(1)}` : `+ ${t}`; };
+/** Sabiti bulan satır: seal(2, 6, 10) → $f(2) = 6 + c = 10$, $c = 4$. */
+const seal = (p, K, P) => (K ? `$f(${p}) = ${K} + c = ${P}$, $c = ${P - K}$.` : `$f(${p}) = c = ${P}$.`);
+/** İki değerin farkı, işlemiyle: gap(9, 4) → 9 - 4 = 5. */
+const gap = (u, v) => (u && v ? `${u} ${signed(-v)} = ${u - v}` : `${u - v}`);
 /** Kök, üs ve payda biçimli dört temel ters türev sorusu. */
 const roots = (rng) => {
   const k = pick(rng, [3, 6, 9, 12, 15, 18]);
@@ -58,6 +66,19 @@ export default {
     depo: { title: 'Depodaki suyu bul', initial: { c: 0, t: 0 }, smooth: ['c', 't'] },
     borc: { title: 'Fazlalığı geri al', initial: { q: 0, m: 1 } },
     kilit: { title: 'İçin türevi dışarıda mı?', initial: { g: 0, d: 0 } },
+    makine: { title: 'Sabit nerede siliniyor?', initial: { k: 0, n: 0 } },
+    cetvel: { title: 'dx küçük, d(x²) kaç kat?', initial: { x: 1, h: 0.5 }, smooth: ['x', 'h'] },
+    egim: { title: 'Üstteki yükseklik, alttaki eğim', initial: { q: 0, x: 1, c: 0 }, smooth: ['x', 'c'] },
+    terazi: { title: 'İki yanın türevini al', initial: { n: 0 } },
+    saglama: { title: 'Şıkkın türevi içini veriyor mu?', initial: { q: 0, a: 0, x: 1 }, smooth: ['x'] },
+    bilgi: { title: 'Bir bilgi eğime, bir bilgi yüksekliğe', initial: { k: -2, c: 2 } },
+    uckat: { title: 'İki integral, iki sabit', initial: { a: 0, b: 0, x: 1 }, smooth: ['a', 'b', 'x'] },
+    dikis: { title: 'İki parçayı uç uca dik', initial: { c: 1, d: 2 } },
+    akis: { title: 'Kısa çizgileri izle', initial: { q: 0, y: 2, x: 1 }, smooth: ['x', 'y'] },
+    matruska: { title: 'Çarpan içeri girebiliyor mu?', initial: { g: 0, d: 1 } },
+    cerceve: { title: 'Dikdörtgeni iki yönden büyüt', initial: { x: 2 }, smooth: ['x'] },
+    ceviri: { title: 'Her parçayı u’ya çevir', initial: { k: 0, a: 0, b: 0, d: 0 } },
+    kaydir: { title: 'Eğriyi sola kaydır', initial: { h: 0 }, smooth: ['h'] },
   },
   stops: [
     {
@@ -398,6 +419,347 @@ export default {
           stem: `$\\int x^3(x^2 ${signed(b)})^${n}\\,dx$ integralinde $u = x^2 ${signed(b)}$ dönüşümü yapılırsa aşağıdakilerden hangisi elde edilir?`, right: conv(1, 2, -1, P), format: String,
           wrong: [[conv(1, 1, -1, P), '$x\\,dx = \\dfrac{1}{2}\\,du$; bu $\\dfrac{1}{2}$ unutulmuş.'], [conv(1, 2, 1, P), `$u = x^2 ${signed(b)}$ ise $x^2 = ${lin(1, -b, 'u')}$.`], [`$\\dfrac{1}{2}\\int ${P}\\,du$`, '$x^3 = x^2 \\cdot x$; kalan $x^2$ kaybolmuş.'], [conv(2, 1, -1, P), '2 ile çarpılmış; bölünmeliydi.']],
           first: '$x^3$’ü $x^2 \\cdot x$ diye ayır: $x\\,dx$, $du$ için gerekli.', solution: [`$du = 2x\\,dx$, $x\\,dx = \\dfrac{1}{2}\\,du$; kalan $x^2 = ${lin(1, -b, 'u')}$.`, `$\\dfrac{1}{2}\\int (${lin(1, -b, 'u')})u^${n}\\,du$.`], data: { src: `x^3(x^2 ${signed(b)})^${n}`, inner: `x^2 ${signed(b)}` },
+        });
+      },
+    },
+    {
+      id: 'd-ile-integral', title: 'd ile ∫ yan yana', exam: 'AYT',
+      see: 'Aynı satırda hem $\\int$ hem de $\\dfrac{d}{dx}$, $d(\\ldots)$ ya da $dy$ var.',
+      move: 'İçten dışa oku. Önce $\\int$, sonra türev: içerideki **aynen** kalır. Önce türev, sonra $\\int$: sonuna $c$ gelir.',
+      trap: '“Birbirini götürür” deyip geçmek. Türev **sonda** ise $c$ silinir; türev **başta** ise sabit silinmiştir, yerine $c$ yazılır.',
+      make: (rng) => {
+        const kind = pick(rng, ['deger', 'sabit', 'sabit', 'dif', 'harf']);
+        if (kind === 'sabit') {
+          const [G, p, t, P] = until(rng, () => [[nz(rng, -7, 8), nz(rng, -6, 6), pick(rng, [1, 1, 2, -1])], int(rng, -2, 2), int(rng, -3, 4), nz(rng, -9, 9)], ([g, x, y, z]) => { const v = polyAt(g, y); return x !== y && polyAt(g, x) - g[0] !== z && good(v - polyAt(g, x) + z, v, v - g[0] + z, polyAt(slopeOf(g), y), v - polyAt(g, x)); });
+          const [m, b, a] = G; const K = polyAt([0, b, a], p); const right = polyAt(G, t) - polyAt(G, p) + P;
+          return quiz(rng, {
+            stem: `$f(x) = \\int d(${poly(G)})$ ve $f(${p}) = ${P}$ olduğuna göre, $f(${t})$ kaçtır?`, right,
+            wrong: [[polyAt(G, t), `İçteki ${say(m)} aynen bırakılmış; türevde silinir, yerine $c$ gelir.`], [polyAt(slopeOf(G), t), "Bu, $f'(" + t + ')$.'], [polyAt([0, b, a], t) + P, `$c = ${P}$ sanılmış; $f(${p})$ içinde $x$’li terimler de var.`], [polyAt([0, b, a], t), '$c$ yazılmamış.']],
+            first: `Önce türev, sonra integral: $f(x) = ${poly([0, b, a])} + c$.`, solution: [`İçteki ${say(m)} türevde silinir: $f(x) = ${poly([0, b, a])} + c$.`, seal(p, K, P), `$f(${t}) = ${polyAt([0, b, a], t) ? `${polyAt([0, b, a], t)} ${signed(P - K)}` : 'c'} = ${right}$.`], data: { kind, src: poly(G), p, P, t },
+          });
+        }
+        if (kind === 'harf') {
+          const [a, n] = [pick(rng, [1, 2, 3, 4, 5, 6]), pick(rng, [2, 3, 4])]; const [x, down] = [coef(a, `x^${n}`), `${n - 1 > 1 ? `x^${n - 1}` : 'x'}`];
+          return quiz(rng, {
+            stem: `$\\dfrac{d}{dx}\\left(\\int ${x}\\,dk\\right)$ ifadesinin eşiti aşağıdakilerden hangisidir?`, right: `$${a * n}k${down}$`, format: String,
+            wrong: [[`$${x}$`, 'Harflere bakılmamış: integral $dk$, türev $dx$. Farklı harfler birbirini götürmez.'], [`$${coef(a, `kx^${n}`)} + c$`, 'Bu yalnız integral; dıştaki türev alınmamış.'], [`$${a * n}${down}$`, `$k$ kaybolmuş: $\\int ${x}\\,dk = ${coef(a, `kx^${n}`)} + c$.`], [`$${a * n}k${down} + c$`, 'Türev en son alındı; $c$ silinir.'], [`$${coef(a, `k^${n}`)}$`, null]],
+            first: '$dk$: burada değişen harf $k$, $x$ ise sabit.', solution: [`$\\int ${x}\\,dk = ${coef(a, `kx^${n}`)} + c$; $x$ burada sayı gibi durur.`, `Şimdi $x$’e göre türev: $${a * n}k${down}$.`], data: { kind, src: x },
+          });
+        }
+        const [F, t] = until(rng, () => [[0, nz(rng, -7, 8), nz(rng, -4, 5), pick(rng, [1, 1, 2, -1])], nz(rng, -3, 3)], ([G, x]) => { const g = slopeOf(G); return good(polyAt(g, x), polyAt(G, x), polyAt(slopeOf(g), x), polyAt(g, x) - g[0]); }); const f = slopeOf(F);
+        if (kind === 'dif') {
+          const plain = rng() < 0.4; const [src, d] = plain ? [poly(F), f] : [`\\int (${poly(f)})\\,dx`, f]; const back = slopeOf(f);
+          return quiz(rng, {
+            stem: `$y = ${src}$ olduğuna göre, $dy$ aşağıdakilerden hangisidir?`, right: `$(${poly(d)})\\,dx$`, format: String,
+            wrong: [[`$${poly(d)}$`, '$dx$ yazılmamış: $dy = y\' \\cdot dx$.'], [`$(${poly(back)})\\,dx$`, plain ? 'Türev iki kez alınmış.' : 'Önce integral, sonra türev: içerideki aynen kalmalıydı; bir türev daha alınmış.'], [plain ? `$(${poly(F)})\\,dx$` : `$(${poly(F)} + c)\\,dx$`, 'Bu, $y \\cdot dx$; $y$’nin türevi yazılmalıydı.'], [plain ? `$(${poly(d)})\\,dx + c$` : `$${poly(F)} + c$`, plain ? '$c$ integralden gelir; burada integral yok.' : 'Bu, $y$’nin kendisi.']],
+            first: "$dy = y' \\cdot dx$. $y'$ nedir?", solution: [plain ? `$y' = ${poly(d)}$.` : `$y$ bir integral; türevi, integralin içi: $y' = ${poly(d)}$.`, `$dy = (${poly(d)})\\,dx$.`], data: { kind, src: poly(plain ? F : f), plain },
+          });
+        }
+        const right = polyAt(f, t);
+        return quiz(rng, {
+          stem: `$f(x) = \\dfrac{d}{dx}\\left(\\int (${poly(f)})\\,dx\\right)$ olduğuna göre, $f(${t})$ kaçtır?`, right,
+          wrong: [[polyAt(slopeOf(f), t), 'Bir türev fazla alınmış.'], [polyAt(F, t), 'İntegral alınmış, dıştaki türev unutulmuş.'], [right - f[0], `Sabit terim ${say(f[0])} silinmiş. Silinen, integralden gelen $c$’dir.`]],
+          first: 'İçten dışa: önce integral, sonra türev. Geriye ne kalır?', solution: [`İntegral $c$’yi ekler, türev siler: $f(x) = ${poly(f)}$.`, `$f(${t}) = ${plug(f, t)}$.`], data: { kind, src: poly(f), t },
+        });
+      },
+    },
+    {
+      id: 'd-ac', title: 'dx yerine d(…): d’yi aç', exam: 'AYT',
+      see: 'İntegralin sonunda $dx$ yerine $d(x^2 + 7)$ gibi **bir ifadenin $d$’si** var.',
+      move: "$d(h)$ yerine $h'(x)\\,dx$ yaz, çarp, terim terim integral al. İçerisi $h$’nin kendisiyse hiç açma: $\\int h^n\\,d(h) = \\dfrac{h^{n+1}}{n+1} + c$.",
+      trap: '$d(x^2)$’yi $dx$ gibi okumak. $x^2$ cetvelindeki adım, $x$ cetvelindekinin $2x$ katıdır.',
+      make: (rng) => {
+        const kind = pick(rng, ['kare', 'kare', 'kup', 'ayni']); const k = nz(rng, -6, 9);
+        if (kind === 'ayni') {
+          const n = int(rng, 2, 6); const [h, e] = [`x^2 ${signed(k)}`, n + 1]; const H = `(${h})^${e}`;
+          return quiz(rng, {
+            stem: `$\\int (${h})^${n}\\,d(${h})$ integralinin eşiti aşağıdakilerden hangisidir?`, right: plus(over(1, e, H)), format: String,
+            wrong: [[plus(over(1, 2 * e, H)), '2’ye bölünmüş. $dx$ yazsaydı dışarıda $2x$ aranırdı; burada $d$’nin içi zaten hazır.'], [plus(H), `Yeni üsse, ${ek(e, 'e')} bölünmemiş.`], [plus(`${n}(${h})^${n - 1}`.replace('^1', '')), 'Bu, türev.'], [plus(over(1, e, `x${H}`)), 'Fazladan bir $x$ gelmiş; integral $x$’e göre değil, parantezin tamamına göre.']],
+            first: 'Üssün içi ile $d$’nin içi aynı. Parantezin tamamına $u$ de.', solution: [`$u = ${h}$ dersek soru $\\int u^${n}\\,du$ olur.`, `$${over(1, e, `u^${e}`)} + c = ${over(1, e, H)} + c$.`], data: { src: `(${h})^${n}`, inner: h },
+          });
+        }
+        if (kind === 'kup') {
+          const m = pick(rng, [4, 8, 12]); const h = poly([0, k, 0, 1]); const F = [0, 0, (m * k) / 2, 0, (3 * m) / 4]; const f = [0, m * k, 0, 3 * m];
+          return quiz(rng, {
+            stem: `$\\int ${lin(m, 0)}\\,d(${h})$ integralinin eşiti aşağıdakilerden hangisidir?`, right: plus(poly(F)), format: String,
+            wrong: [[plus(poly([0, 0, m / 2])), `$d(${h})$, $dx$ gibi okunmuş; $${poly([k, 0, 3])}$ çarpanı kaybolmuş.`], [plus(poly(f)), 'Çarpım açılmış ama integrali alınmamış.'], [plus(poly([0, 0, m * k, 0, 3 * m])), 'Üsler artmış ama yeni üsse bölünmemiş.'], [plus(poly([0, 0, m * k, 0, m])), `$${lin(m, 0)}$ ile $${h}$ çarpılmış; ne türev ne integral var.`], [plus(poly([0, 0, (-m * k) / 2, 0, (3 * m) / 4])), null]],
+            first: `$d(${h}) = (${poly([k, 0, 3])})\\,dx$.`, solution: [`$${lin(m, 0)} \\cdot (${poly([k, 0, 3])}) = ${poly(f)}$.`, `$\\int (${poly(f)})\\,dx = ${poly(F)} + c$.`], data: { src: lin(m, 0), inner: h },
+          });
+        }
+        const [a, b, r] = until(rng, () => [pick(rng, [1, 2, 3, -1]), nz(rng, -3, 3), nz(rng, -6, 6)], ([x, y, z]) => good(x, y, z)); const g = [r, 3 * b, 2 * a]; const f = [0, 2 * r, 6 * b, 4 * a]; const h = `x^2 ${signed(k)}`;
+        return quiz(rng, {
+          stem: `$\\int (${poly(g)})\\,d(${h})$ integralinin eşiti aşağıdakilerden hangisidir?`, right: plus(poly([0, 0, r, 2 * b, a])), format: String,
+          wrong: [[plus(fracs([0, rat(r), rat(3 * b, 2), rat(2 * a, 3)])), `$d(${h})$, $dx$ gibi okunmuş; $2x$ çarpanı kaybolmuş.`], [plus(fracs([0, 0, rat(r, 2), rat(b), rat(a, 2)])), `$d(${h}) = 2x\\,dx$; baştaki 2 unutulmuş.`], [plus(poly(f)), 'Çarpım açılmış ama integrali alınmamış.'], [plus(poly([0, 0, 2 * r, 6 * b, 4 * a])), 'Üsler artmış ama yeni üsse bölünmemiş.']],
+          first: `$d(${h}) = 2x\\,dx$.`, solution: [`$(${poly(g)}) \\cdot 2x = ${poly(f)}$.`, `$\\int (${poly(f)})\\,dx = ${poly([0, 0, r, 2 * b, a])} + c$.`], data: { src: poly(g), inner: h },
+        });
+      },
+    },
+    {
+      id: 'turevi-hazir', title: 'f = ∫… : türevi hazır', exam: 'AYT',
+      see: "$f(x) = \\int (\\ldots)\\,dx$ verilmiş ama soru **eğim, ekstremum, artan–azalan** ya da $f'$, $f''$ hakkında.",
+      move: "İntegrali **alma**. İntegralin içi zaten $f'(x)$; soruyu onunla bitir.",
+      trap: 'Önce integral alıp sonra yeniden türev almak. Yol uzar, $c$ bulunamadığı için de takılırsın.',
+      make: (rng) => {
+        const kind = pick(rng, ['egim', 'uc', 'uc', 'toplam', 'ikinci', 'azalan']);
+        if (kind === 'uc' || kind === 'azalan') {
+          const [r, s, m] = until(rng, () => [int(rng, -6, 5), int(rng, -5, 7), pick(rng, [1, 1, -1, 3, 2])], ([x, y]) => x + y && x * y && y - x > 1); const P = polyMul([m], [-r, 1], [-s, 1]); const I = `$f(x) = \\int (${poly(P)})\\,dx$`; const sg = (v) => (v > 0 ? 'artı' : 'eksi');
+          if (kind === 'azalan') {
+            const inside = m > 0; const T = (x) => `$${x}$`; const mid = tex((r + s) / 2); const right = inside ? T(`[${r}, ${s}]`) : T(`(-\\infty, ${r}]`); const half = "Bu, $f'$’nün kendi yönünü anlatır. $f$’nin yönünü $f'$’nün **işareti** söyler.";
+            return quiz(rng, {
+              stem: `${I} fonksiyonu aşağıdaki aralıkların hangisinde **azalandır**?`, right, format: String,
+              wrong: [[inside ? T(`(-\\infty, ${r}]`) : T(`[${r}, ${s}]`), 'Bu aralıkta integralin içi artı: $f$ artan.'], inside ? [T(`[${-s}, ${-r}]`), 'Köklerin işareti ters alınmış.'] : [T(`[${r}, \\infty)`), `${say(r)} ile ${say(s)} arasında $f$ artıyor.`], [T(`(-\\infty, ${mid}]`), half], [T(`[${mid}, \\infty)`), half]],
+              first: "$f'(x)$ integralin içi. Nerede eksi?", solution: [`$f'(x) = ${m === 1 ? '' : m === -1 ? '-' : m}(${lin(1, -r)})(${lin(1, -s)})$; kökler ${say(r)} ve ${say(s)}.`, `$f'$ ${inside ? 'köklerin **arasında**' : 'köklerin **dışında**'} eksi: $f$ orada azalır. Şıklarda bu ${right}.`], data: { kind, src: poly(P) },
+            });
+          }
+          const max = rng() < 0.5; const right = max === m > 0 ? r : s;
+          return quiz(rng, {
+            stem: `${I} fonksiyonunun yerel ${max ? 'maksimum' : 'minimum'} noktasının apsisi kaçtır?`, right,
+            wrong: [[right === r ? s : r, `Orada $f'$ ${max ? 'eksiden artıya' : 'artıdan eksiye'} geçer: yerel ${max ? 'minimum' : 'maksimum'}.`], [val(rat(r + s, 2)), "Bu, $f'$ parabolünün tepe noktası; $f$’nin değil."], [-right, 'Kökün işareti ters.'], [P[0], "Bu, $f'(0)$."], [r + s, 'Bu, iki apsisin toplamı.']],
+            first: "İntegral alma: $f'(x)$ integralin içi. Sıfır yap.", solution: [`$f'(x) = ${m === 1 ? '' : m === -1 ? '-' : m}(${lin(1, -r)})(${lin(1, -s)}) = 0$: $x = ${r}$ ya da $x = ${s}$.`, `$f'$ işareti soldan sağa: ${[m, -m, m].map(sg).join(', ')}.`, `${max ? 'Artıdan eksiye' : 'Eksiden artıya'} geçtiği yer $x = ${right}$.`], data: { kind, src: poly(P), max },
+          });
+        }
+        if (kind === 'toplam') {
+          const [a, b, c] = until(rng, () => [pick(rng, [1, 1, 2, 3, -1]), nz(rng, -12, 12), nz(rng, -9, 9)], ([x, y, z]) => { const D = y * y - 4 * x * z; return D > 0 && !Number.isInteger(Math.sqrt(D)) && good(-y / x, z / x, y / x, -y / (2 * x), -z / x); }); const P = [c, b, a];
+          return quiz(rng, {
+            stem: `$f(x) = \\int (${poly(P)})\\,dx$ fonksiyonunun yerel ekstremum noktalarının apsisleri toplamı kaçtır?`, right: val(rat(-b, a)),
+            wrong: [[val(rat(c, a)), 'Bu, apsislerin çarpımı.'], [val(rat(b, a)), 'Toplam $-\\dfrac{b}{a}$; eksi unutulmuş.'], [val(rat(-b, 2 * a)), "Bu, $f'$ parabolünün tepe noktası; toplamın yarısı."], [val(rat(-c, a)), null], [val(rat(-2 * b, a)), null]],
+            first: "Ekstremum apsisleri $f'(x) = 0$ denkleminin kökleri. $f'$ hazır.", solution: [`$f'(x) = ${poly(P)}$; $\\Delta = ${b * b - 4 * a * c} > 0$, iki farklı kök var ve ikisinde de işaret değişir.`, `Kökler toplamı $-\\dfrac{b}{a} = ${tex(rat(-b, a))}$.`], data: { kind, src: poly(P) },
+          });
+        }
+        const second = kind === 'ikinci'; const [F, t] = until(rng, () => [[0, nz(rng, -7, 9), nz(rng, -5, 5), pick(rng, [1, 1, 2, -1])], nz(rng, -3, 3)], ([G, x]) => good(polyAt(slopeOf(G), x), polyAt(G, x), polyAt(slopeOf(slopeOf(G)), x), polyAt(slopeOf(G), x) - G[1])); const f = slopeOf(F); const g = slopeOf(f);
+        return quiz(rng, {
+          stem: second ? `$f(x) = \\int (${poly(f)})\\,dx$ olduğuna göre, $f''(${t})$ kaçtır?` : `$f(x) = \\int (${poly(f)})\\,dx$ fonksiyonunun grafiğine $x = ${t}$ apsisli noktasında çizilen teğetin eğimi kaçtır?`, right: polyAt(second ? g : f, t),
+          wrong: [[polyAt(second ? f : g, t), second ? `Bu, $f'(${t})$; bir türev daha alınmalı.` : `Bu, $f''(${t})$; bir türev fazla alınmış.`], [polyAt(F, t), 'İntegral alınmış. Eğim için integrale gerek yoktu.'], ...(second ? [[6 * (F[3] < 0 ? -1 : 1), null]] : [[polyAt(f, t) - f[0], `Sabit terim ${say(f[0])} unutulmuş.`]])],
+          first: "İntegralin içi $f'(x)$ demek.", solution: [`$f'(x) = ${poly(f)}$.`, ...(second ? [`$f''(x) = ${poly(g)}$.`] : []), `$${second ? "f''" : "f'"}(${t}) = ${plug(second ? g : f, t)}$.`], data: { kind, src: poly(f), t },
+        });
+      },
+    },
+    {
+      id: 'turev-iki-yanda', title: 'f hem içeride hem dışarıda', exam: 'AYT',
+      see: '$f$ hem $\\int$ işaretinin **içinde** hem de eşitliğin öbür yanında var: $\\int (f(x) + \\ldots)\\,dx = x \\cdot f(x)$.',
+      move: 'İki yanın türevini al. Solda integral kalkar; sağda çarpım ya da zincir kuralı çalışır. Aynı terimler sadeleşir.',
+      trap: "$x \\cdot f(x)$’in türevini $f'(x)$ sanmak. Çarpım kuralı **iki** terim verir: $f(x) + x \\cdot f'(x)$.",
+      make: (rng) => {
+        const kind = pick(rng, ['carpim', 'carpim', 'kaydir', 'kare', 'polinom']);
+        if (kind === 'kare') {
+          const [m, k, n, t] = until(rng, () => [int(rng, 1, 12), pick(rng, [1, 2, 3]), pick(rng, [1, 1, 2, 3]), int(rng, 2, 4)], ([a, e, b, x]) => { const v = (a * x ** e) / (2 * b); return Number.isInteger(v) && v < 90 && !(a === 1 && b === 1) && good(v, 2 * v, (v * e) / x) && (b === 1 || good(v, 2 * v, 2 * b * v, (v * e) / x)); }); const up1 = `${k > 1 ? `x^${k}` : 'x'}`; const right = (m * t ** k) / (2 * n); const own = over(m, 2 * n, up1);
+          return quiz(rng, {
+            stem: `Pozitif gerçel sayılarda tanımlı ve türevi hiç 0 olmayan bir $f$ fonksiyonu için $\\int ${coef(m, up1)} \\cdot f'(x)\\,dx = ${n === 1 ? '' : n}f^2(x) + c$ olduğuna göre, $f(${t})$ kaçtır?`, right,
+            wrong: [[2 * right, "$f^2(x)$’in türevi $2f(x) \\cdot f'(x)$; 2 unutulmuş."], ...(n > 1 ? [[2 * n * right, `Bu, $${coef(m, up1)}$ ifadesinin değeri; $f(x)$’i yalnız bırak.`]] : []), [val(rat(m * k * t ** (k - 1), 2 * n)), `Bu, $f'(${t})$.`], [-right, null]],
+            first: "$f^2(x)$’in türevi: $2f(x) \\cdot f'(x)$.", solution: [`İki yanın türevi: $${coef(m, up1)} \\cdot f'(x) = ${2 * n}f(x) \\cdot f'(x)$.`, `$f'(x)$ hiç 0 olmadığından sadeleşir: $f(x) = ${own}$.`, `$f(${t}) = ${right}$.`], data: { kind, src: coef(m, up1), n, t },
+          });
+        }
+        if (kind === 'polinom') {
+          const [a, b, d, t] = until(rng, () => [nz(rng, -4, 4), nz(rng, -7, 8), nz(rng, -9, 9), nz(rng, -4, 5)], ([x, y, z, u]) => good(2 * x * u + y, x * u * u + y * u + z, 2 * x, y)); const G = [d, b, a]; const right = 2 * a * t + b;
+          return quiz(rng, {
+            stem: `$f$ bir polinom fonksiyondur. $f'(x) + \\int f(x)\\,dx = ${poly(G)}$ olduğuna göre, $f(${t})$ kaçtır?`, right,
+            wrong: [[polyAt(G, t), `Sağ tarafa $x = ${t}$ konmuş; türev alınmamış.`], [2 * a, "Bu, $f'(x)$."], [right - 2 * a, null], [right + 2 * a, null], [b, 'Bu, $f(0)$.']],
+            first: 'İki yanın türevini al: integral kalkar.', solution: [`$f''(x) + f(x) = ${lin(2 * a, b)}$.`, "$f$’nin derecesi 2 ya da daha büyük olsaydı sol yanın derecesi de öyle olurdu. Demek $f$ birinci derece ve $f''(x) = 0$.", `$f(x) = ${lin(2 * a, b)}$, $f(${t}) = ${right}$.`], data: { kind, src: poly(G), t },
+          });
+        }
+        const [a, b, s] = until(rng, () => [pick(rng, [2, 4, 6, -2]), nz(rng, -6, 7), kind === 'kaydir' ? pick(rng, [1, 2, 3, -1, -2]) : 0], ([x, y, z]) => x * z + y !== 0 && z * y !== 1); const Q = polyMul([s, 1], [b, a]); const ask = kind === 'carpim' && rng() < 0.5; const left = s ? `(${lin(1, s)})` : 'x';
+        const [t, p, P] = until(rng, () => [nz(rng, -3, 5), nz(rng, -2, 3), nz(rng, -8, 9)], ([x, y, z]) => { const f = [0, b, a / 2]; const v = polyAt(f, x) - polyAt(f, y) + z; return x !== y && x !== -s && polyAt(f, y) !== z && (ask ? good(v, polyAt(f, x), a * x + b, polyAt(f, x) + z) : good(a * x + b, polyAt(Q, x), polyAt(slopeOf(Q), x), a * x)); });
+        const same = `$\\int \\left(f(x) ${tail(Q)}\\right)dx = ${left} \\cdot f(x)$`; const f = [0, b, a / 2]; const K = polyAt(f, p); const right = ask ? polyAt(f, t) - K + P : a * t + b;
+        return quiz(rng, {
+          stem: `Gerçel sayılarda türevlenebilir bir $f$ fonksiyonu için ${same}${ask ? ` ve $f(${p}) = ${P}$` : ''} olduğuna göre, ${ask ? `$f(${t})$` : `$f'(${t})$`} kaçtır?`, right,
+          wrong: ask ? [[polyAt(f, t), '$c$ bulunmamış.'], [a * t + b, `Bu, $f'(${t})$.`], [polyAt(f, t) + P, `$c = ${P}$ sanılmış.`]] : [[polyAt(Q, t), `Bu, $${left} \\cdot f'(x)$ ifadesinin değeri; $${left}$ çarpanına bölünmemiş.`], [polyAt(slopeOf(Q), t), 'İntegralin içinin türevi alınmış. Türev alınınca integral kalkar, içerisi **aynen** kalır.'], [a * t, `$${b}$ unutulmuş.`]],
+          first: `Sağın türevi: $f(x) + ${left} \\cdot f'(x)$.`, solution: [`İki yanın türevi: $f(x) ${tail(Q)} = f(x) + ${left} \\cdot f'(x)$.`, `$f(x)$ sadeleşir, $${left}$ çarpanına böl: $f'(x) = ${lin(a, b)}$.`, ...(ask ? [`$f(x) = ${poly(f)} + c$. ${seal(p, K, P)}`, `$f(${t}) = ${polyAt(f, t)} ${signed(P - K)} = ${right}$.`] : [`$f'(${t}) = ${plug([b, a], t)}$.`])], data: { kind, src: poly(Q), left, ask, p, P, t },
+        });
+      },
+    },
+    {
+      id: 'egim-sozle', title: 'Eğim sözle anlatılmış', exam: 'AYT',
+      see: '“Her noktasındaki **teğetinin eğimi**, o noktanın apsisinin…” diye uzun bir cümle; yanında eğrinin geçtiği **bir nokta**.',
+      move: "Cümleyi $f'(x) = \\ldots$ diye yaz: apsis $x$, ordinat $y$, teğetin eğimi $f'(x)$. İntegral al, noktayı koyup $c$’yi bul.",
+      trap: "Cümledeki ifadeyi $f(x)$ sanmak. “Teğetin eğimi” her zaman $f'(x)$’tir; $f$’ye ulaşmak için geri sarman gerekir.",
+      make: (rng) => {
+        const kind = pick(rng, ['kat', 'kat', 'kare', 'kaymis']); const F0 = (c, k) => (x) => polyAt(c, kind === 'kaymis' ? x - k : x);
+        const [m, k, p, P, q] = until(rng, () => [kind === 'kat' ? pick(rng, [2, 4, 6]) : pick(rng, [3, 3, 6]), nz(rng, -7, 7), nz(rng, -2, 3), nz(rng, -9, 9), int(rng, -2, 4)], ([a, b, x, y, z]) => { const G = kind === 'kat' ? [0, b, a / 2] : kind === 'kare' ? [0, b, 0, a / 3] : [0, 0, 0, a / 3]; const h = F0(G, b); const g = F0(slopeOf(G), b); const v = h(z) - h(x) + y; return x !== z && Math.abs(v) < 200 && (kind !== 'kaymis' || Math.abs(b) < 5) && good(v, h(z), g(z), h(z) + y) && h(x) !== 0 && h(x) !== y; });
+        const G = kind === 'kat' ? [0, k, m / 2] : kind === 'kare' ? [0, k, 0, m / 3] : [0, 0, 0, m / 3]; const h = F0(G, k); const g = F0(slopeOf(G), k); const more = k > 0 ? 'fazlasına' : 'eksiğine'; const n = Math.abs(k);
+        const says = { kat: `apsisinin ${m} katının ${n} ${more}`, kare: `apsisinin karesinin ${m} katının ${n} ${more}`, kaymis: `apsisinin ${n} ${k > 0 ? 'eksiğinin' : 'fazlasının'} karesinin ${m} katına` }[kind];
+        const u = `(${lin(1, -k)})`; const slopeTex = kind === 'kaymis' ? `${m}${u}^2` : poly(slopeOf(G)); const F = kind === 'kaymis' ? coef(m / 3, `${u}^3`) : poly(G); const right = h(q) - h(p) + P; const c = P - h(p);
+        return quiz(rng, {
+          stem: `Bir $y = f(x)$ eğrisinin her noktasındaki teğetinin eğimi, o noktanın ${says} eşittir. Eğri $(${p}, ${P})$ noktasından geçtiğine göre, ${q ? `$f(${q})$ kaçtır?` : '$y$ eksenini kestiği noktanın ordinatı kaçtır?'}`, right,
+          wrong: [[h(q), 'Sabit bulunmamış: verilen nokta kullanılmamış.'], [g(q), `Bu, $x = ${q}$ noktasındaki **eğim**; soru yüksekliği istiyor.`], [h(q) + P, `$c = ${P}$ sanılmış; $x = ${p}$ konunca $x$’li terimler de değer alır.`], [h(q) - P, null]],
+          first: `Cümle: $f'(x) = ${slopeTex}$.`, solution: [`$f'(x) = ${slopeTex}$, $f(x) = ${F} + c$.`, `$f(${p}) = ${h(p)} + c = ${P}$, $c = ${c}$.`, `$f(${q}) = ${h(q) ? `${h(q)} ${signed(c)}` : 'c'} = ${right}$.`], data: { p, P, q },
+        });
+      },
+    },
+    {
+      id: 'teget-bilgi', title: 'Bilinmeyen harf ve ekstremum noktası', exam: 'AYT',
+      see: "İntegralin içinde bir **harf** ($k$, $a$) var; ekstremum noktası ya da bir teğetin eğimi verilmiş.",
+      move: "Önce eğim bilgisi: $f'(p)$ yaz, harfi bul. Sonra nokta bilgisi: $f(p)$ yaz, $c$’yi bul.",
+      trap: "“$(p, r)$ yerel ekstremum noktası” sözünden yalnız $f(p) = r$ yazmak. Türevlenebilir fonksiyonda $f'(p) = 0$ da oradadır.",
+      make: (rng) => {
+        const kind = pick(rng, ['kare', 'kup', 'egim']);
+        if (kind === 'egim') {
+          const [k, d, s, p, P, q] = until(rng, () => [nz(rng, -4, 4) * 2, nz(rng, -6, 6), pick(rng, [-2, -1, 1, 2]), int(rng, -1, 2), nz(rng, -9, 9), int(rng, -2, 3)], ([a, b, x, y, z, w]) => { const G = [0, b, a / 2, 1]; const v = polyAt(G, w) - polyAt(G, y) + z; const E = polyAt(slopeOf(G), x); return w !== y && x !== y && E && good(v, polyAt(G, w), polyAt([0, b, 0, 1], w) - polyAt([0, b, 0, 1], y) + z, polyAt(slopeOf(G), w), a) && polyAt(G, y) && polyAt(G, y) !== z; });
+          const G = [0, d, k / 2, 1]; const E = polyAt(slopeOf(G), s); const right = polyAt(G, q) - polyAt(G, p) + P; const K = polyAt(G, p); const known = 3 * s * s + d;
+          return quiz(rng, {
+            stem: `$f(x) = \\int (3x^2 + kx ${signed(d)})\\,dx$ fonksiyonunun grafiği $(${p}, ${P})$ noktasından geçiyor ve $x = ${s}$ apsisli noktasındaki teğetinin eğimi ${say(E)}. Buna göre $f(${q})$ kaçtır?`, right,
+            wrong: [[polyAt(G, q), 'Harf bulunmuş ama $c$ bulunmamış.'], [polyAt([0, d, 0, 1], q) - polyAt([0, d, 0, 1], p) + P, '$k$ bulunmadan 0 alınmış.'], [polyAt(slopeOf(G), q), `Bu, $f'(${q})$.`], [k, 'Bu, $k$.']],
+            first: `Teğetin eğimi integralin içi: $f'(${s}) = ${E}$.`, solution: [`$f'(${s}) = ${known} ${s < 0 ? '-' : '+'} ${coef(Math.abs(s), 'k')} = ${E}$, $k = ${k}$.`, `$f(x) = ${poly(G)} + c$. ${seal(p, K, P)}`, `$f(${q}) = ${polyAt(G, q) ? `${polyAt(G, q)} ${signed(P - K)}` : 'c'} = ${right}$.`], data: { src: `3x^2 + kx ${signed(d)}`, s, E, p, P, q },
+          });
+        }
+        const cube = kind === 'kup'; const [a, p, P, q] = until(rng, () => [cube ? 1 : pick(rng, [1, 2, 3, -1, -2]), pick(rng, [-3, -2, -1, 1, 2, 3]), nz(rng, -9, 9), int(rng, -2, 4)], ([x, y, z, w]) => { const G = cube ? [0, -3 * y * y, 0, 1] : [0, -2 * x * y, x]; const v = polyAt(G, w) - polyAt(G, y) + z; return w !== y && polyAt(G, y) !== z && good(v, z, polyAt(G, w), polyAt(slopeOf(G), w), polyAt(G, w) + z, G[1]); });
+        const G = cube ? [0, -3 * p * p, 0, 1] : [0, -2 * a * p, a]; const k = G[1]; const K = polyAt(G, p); const right = polyAt(G, q) - K + P; const inside = cube ? '3x^2 + k' : `${lin(2 * a, 0)} + k`; const word = pick(rng, ['yerel ekstremum', cube ? (p > 0 ? 'yerel minimum' : 'yerel maksimum') : a > 0 ? 'yerel minimum' : 'yerel maksimum']);
+        return quiz(rng, {
+          stem: `$f(x) = \\int (${inside})\\,dx$ fonksiyonunun bir ${word} noktası $(${p}, ${P})$ olduğuna göre, $f(${q})$ kaçtır?`, right,
+          wrong: [[polyAt(G, q), '$k$ bulunmuş ama $c$ bulunmamış.'], [polyAt(slopeOf(G), q), `Bu, $f'(${q})$.`], [polyAt(G, q) + P, `$c = ${P}$ sanılmış; $f(${p})$ içinde $x$’li terimler de var.`], [k, 'Bu, $k$.'], [P, `Bu, $f(${p})$.`]],
+          first: `Ekstremumda teğet yatay: $f'(${p}) = 0$.`, solution: [`$f'(${p}) = ${cube ? 3 * p * p : 2 * a * p} + k = 0$, $k = ${k}$.`, `$f(x) = ${poly(G)} + c$. ${seal(p, K, P)}`, `$f(${q}) = ${polyAt(G, q) ? `${polyAt(G, q)} ${signed(P - K)}` : 'c'} = ${right}$.`], data: { src: inside, s: p, E: 0, p, P, q },
+        });
+      },
+    },
+    {
+      id: 'parcali-turev', title: 'Parçalı türev, sürekli f', exam: 'AYT',
+      see: "$f'$ **iki satırla** verilmiş, $f$ için “sürekli” denmiş ve yalnız **bir** değer biliniyor.",
+      move: 'Bilinen noktadan sınıra kadar bir satırla, sınırdan sonra öbür satırla git. Sınırdaki yükseklik iki parça için de aynı.',
+      trap: 'İki parçaya aynı $c$’yi yazmak. Aynı olan $c$ değil, **sınırdaki değerdir**.',
+      make: (rng) => {
+        const [L, R, b, p, q, P, diff] = until(rng, () => [[0, nz(rng, -5, 6), int(rng, -2, 3)], pick(rng, [[0, 0, 0, 1], [0, nz(rng, -5, 6)], [0, nz(rng, -5, 5), pick(rng, [1, 2, -1])], [0, 0, pick(rng, [1, 2, 3, -2])]]), int(rng, -1, 2), int(rng, -4, 1), int(rng, 1, 5), nz(rng, -9, 9), rng() < 0.3], ([l, r, x, y, z, w, t]) => { if (y >= x || z <= x) return false; const [A, B] = [polyAt(l, x) - polyAt(l, y), polyAt(r, z) - polyAt(r, x)]; const s = t ? 0 : w; return A && B && Math.abs(A + B) < 90 && good(A + B + s, polyAt(r, z) - polyAt(l, y) + s, polyAt(l, z) - polyAt(l, y) + s, polyAt(r, z) - polyAt(r, y) + s, t ? B : A + s); });
+        const [A, B] = [polyAt(L, b) - polyAt(L, p), polyAt(R, q) - polyAt(R, b)]; const s = diff ? 0 : P; const right = A + B + s; const swap = !diff && rng() < 0.35; const side = (c) => poly(slopeOf(c)); const F = `f'(x) = ${cases([[side(L), `x < ${b}`], [side(R), `x > ${b}`]])}`;
+        if (swap) {
+          const Q = P; const back = Q - B - A; const G = [Q - A - B, Q + A + B, Q - B, Q - (polyAt(R, q) - polyAt(R, p)), Q - (polyAt(L, q) - polyAt(L, p))];
+          return quiz(rng, {
+            stem: `Gerçel sayılarda **sürekli** bir $f$ fonksiyonu için $${F}$ ve $f(${q}) = ${Q}$ olduğuna göre, $f(${p})$ kaçtır?`, right: back,
+            wrong: [[G[1], 'Değişim ters yönde eklenmiş: geriye giderken çıkar.'], [G[2], `Bu, sınırdaki değer: $f(${b})$.`], [G[3], 'Yalnız ikinci satır kullanılmış.'], [G[4], 'Yalnız ilk satır kullanılmış.']],
+            first: `Önce ${ek(q, 'den')} sınıra, ${ek(b, 'e')} in; orada ikinci satır geçerli.`, solution: [`${say(b)} ile ${say(q)} arasında değişim: $${gap(polyAt(R, q), polyAt(R, b))}$. Demek $f(${b}) = ${Q} ${signed(-B)} = ${Q - B}$.`, `${say(p)} ile ${say(b)} arasında değişim: $${gap(polyAt(L, b), polyAt(L, p))}$.`, `$f(${p}) = ${Q - B} ${signed(-A)} = ${back}$.`], data: { left: side(L), right: side(R), b, from: q, P: Q, to: p },
+          });
+        }
+        return quiz(rng, {
+          stem: `Gerçel sayılarda **sürekli** bir $f$ fonksiyonu için $${F}$${diff ? ' olduğuna göre' : ` ve $f(${p}) = ${P}$ olduğuna göre`}, ${diff ? `$f(${q}) - f(${p})$` : `$f(${q})$`} kaçtır?`, right,
+          wrong: [[polyAt(R, q) - polyAt(L, p) + s, `İki parçaya aynı $c$ yazılmış; $x = ${b}$ noktasında grafik kopuyor.`], [polyAt(L, q) - polyAt(L, p) + s, 'Yalnız ilk satır kullanılmış.'], [polyAt(R, q) - polyAt(R, p) + s, 'Yalnız ikinci satır kullanılmış.'], diff ? [B, 'Yalnız sınırdan sonraki değişim sayılmış.'] : [A + s, `Bu, sınırdaki değer: $f(${b})$.`]],
+          first: `Yolu sınırda böl: önce ${ek(p, 'den')} ${ek(b, 'e')}, sonra ${ek(b, 'den')} ${ek(q, 'e')}.`, solution: [`${say(p)} ile ${say(b)} arasında $f = ${poly(L)} + c$: değişim $${gap(polyAt(L, b), polyAt(L, p))}$.`, `${say(b)} ile ${say(q)} arasında $f = ${poly(R)} + d$: değişim $${gap(polyAt(R, q), polyAt(R, b))}$.`, diff ? `$f(${q}) - f(${p}) = ${A} ${signed(B)} = ${right}$.` : `$f(${q}) = ${P} ${signed(A)} ${signed(B)} = ${right}$.`], data: { left: side(L), right: side(R), b, from: p, P: s, to: q },
+        });
+      },
+    },
+    {
+      id: 'degisken-ayir', title: 'Eğim y’ye de bağlı: değişkenleri ayır', exam: 'AYT',
+      see: "$f'(x)$ eşitliğinin öbür yanında **$f(x)$’in kendisi** var: $f'(x) = f^2(x)$ ya da “eğim, apsisin ordinata oranıdır”.",
+      move: "$y$’li her şeyi $y'$ yanına, $x$’li her şeyi öbür yana topla. Sonra iki yanın integralini al; tek $c$ yeter.",
+      trap: '$y$’yi sabit sayı sanıp $x$’e göre integral almak. $y$ de $x$ ile birlikte değişir.',
+      make: (rng) => {
+        const kind = pick(rng, ['oran', 'cember', 'kare', 'kare', 'xkare']);
+        if (kind === 'oran' || kind === 'cember') {
+          const s = kind === 'oran' ? 1 : -1; const [p, P, q, Q] = pick(rng, s > 0 ? [[1, 4, 7, 8], [0, 4, 3, 5], [2, 5, 10, 11], [4, 5, 0, 3], [1, 5, 5, 7], [2, 7, 6, 9], [3, 7, 9, 11], [2, 6, 7, 9], [1, 7, 4, 8], [4, 8, 11, 13], [-2, 5, 10, 11], [-1, 4, 7, 8], [-1, 7, 4, 8]] : [[3, 4, 0, 5], [3, 4, 4, 3], [1, 7, 5, 5], [6, 8, 0, 10], [-3, 4, 4, 3], [5, 12, 0, 13], [2, 9, 6, 7], [2, 9, 7, 6], [4, 7, 1, 8], [1, 8, 7, 4], [-1, 7, 5, 5], [6, 7, 2, 9]]); const c = P * P - s * p * p; const words = rng() < 0.5;
+          const stem = words ? `Ordinatları pozitif olan bir eğrinin her noktasındaki teğetinin eğimi, o noktanın apsisinin ordinatına oranı${s > 0 ? 'na eşittir' : 'nın ters işaretlisidir'}. Eğri $(${p}, ${P})$ noktasından geçiyor. Bu eğri üzerinde apsisi ${say(q)} olan noktanın ordinatı kaçtır?` : `Pozitif değerler alan bir $f$ fonksiyonu tanımlı olduğu aralıkta $f'(x) = ${s < 0 ? '-' : ''}\\dfrac{x}{f(x)}$ eşitliğini sağlıyor. $f(${p}) = ${P}$ olduğuna göre, $f(${q})$ kaçtır?`;
+          return quiz(rng, {
+            stem, right: Q, valid: (v) => v > 0,
+            wrong: [[Q * Q, `Bu, $y^2$; karekökü alınmamış.`], [Math.abs(q) || c, q ? '$c$ unutulmuş.' : 'Bu, $y^2$.'], [P, 'Eğim 0 sanılmış.'], [Math.abs(c), 'Bu, $c$.']],
+            first: "İçler dışlar çarpımı: $y$’ler bir yanda, $x$’ler öbür yanda.", solution: [`$y \\cdot y' = ${s < 0 ? '-x' : 'x'}$. İki yanın integrali: $\\dfrac{y^2}{2} = ${s < 0 ? '-' : ''}\\dfrac{x^2}{2} + c$, yani $y^2 ${s > 0 ? '-' : '+'} x^2$ hep aynı.`, `$(${p}, ${P})$: $${P * P} ${s > 0 ? '-' : '+'} ${p * p} = ${c}$. Demek $y^2 = ${s > 0 ? `x^2 + ${c}` : `${c} - x^2`}$.`, `$x = ${q}$: $y^2 = ${Q * Q}$ ve $y > 0$: $y = ${Q}$.`], data: { slope: `${s < 0 ? '-' : ''}\\dfrac{x}{y}`, p, P, q },
+          });
+        }
+        // 1/f = n − k·(q − p) ya da 1/f = n − (q² − p²): payda yol boyunca 0 olmaz.
+        const two = kind === 'xkare'; const [k, n, p, q] = until(rng, () => [two ? pick(rng, [2, 4, -2]) : nz(rng, -4, 4), nz(rng, -5, 5), int(rng, -1, 3), int(rng, -1, 5)], ([a, b, x, y]) => { const step = two ? (a / 2) * (y * y - x * x) : a * (y - x); const end = b - step; return x !== y && step && b + step !== 0 && Math.sign(end) === Math.sign(b) && end !== 1 && end !== -1 && good(end, b + step, b, -end, step) && Math.abs(end) < 40 && (!two || (x >= 0 && y >= 0)) && b + (two ? (a / 2) * x * x : a * x) !== 0; });
+        const step = two ? (k / 2) * (q * q - p * p) : k * (q - p); const end = n - step; const right = val(rat(1, end)); const [rule, prim] = two ? [`${coef(k, 'x')} \\cdot f^2(x)`, coef(k / 2, 'x^2')] : [coef(k, 'f^2(x)'), lin(k, 0)]; const at = two ? (k / 2) * p * p : k * p; const c = -n - at;
+        return quiz(rng, {
+          stem: `Tanımlı olduğu aralıkta 0 değerini almayan bir $f$ fonksiyonu için $f'(x) = ${rule}$ ve $f(${p}) = ${tex(rat(1, n))}$ olduğuna göre, $f(${q})$ kaçtır?`, right,
+          wrong: [[val(rat(1, n + step)), '$\\dfrac{1}{y^2}$ ifadesinin integrali $-\\dfrac{1}{y}$; eksi unutulmuş.'], [end, `Bu, $\\dfrac{1}{f(${q})}$; ters çevrilmemiş.`], [val(rat(-1, end)), 'Son adımda işaret kaçmış.'], [val(rat(1, n)), 'Fonksiyon sabit sanılmış.'], [val(rat(-1, step)), '$c$ hesaba katılmamış.'], [val(rat(1, end + 1)), null]],
+          first: "$f^2(x)$’e böl: $\\dfrac{f'(x)}{f^2(x)}$ tek yanda kalsın.", solution: [`$\\dfrac{f'(x)}{f^2(x)} = ${two ? lin(k, 0) : k}$. İki yanın integrali: $-\\dfrac{1}{f(x)} = ${prim} + c$.`, `$x = ${p}$: $${-n} = ${at ? `${at} + ` : ''}c$${at ? `, $c = ${c}$` : ''}.`, `$x = ${q}$: $-\\dfrac{1}{f(${q})} = ${at + step ? `${at + step} ${signed(c)}` : 'c'} = ${-end}$, $f(${q}) = ${tex(rat(1, end))}$.`], data: { slope: two ? `${coef(k, 'x')}y^2` : coef(k, 'y^2'), p, P: 1 / n, q },
+        });
+      },
+    },
+    {
+      id: 'fonksiyonlu', title: 'Kural yok, yalnız f var', exam: 'AYT',
+      see: "$f$’nin kuralı verilmemiş; içeride $f'(x^2)$, $f(x) \\cdot f'(x)$ gibi **harfle duran** fonksiyon ve yanında bir çarpan var.",
+      move: "İçteki ifadeye $u$ de. Çarpan $u$’nun türevinin katıysa $\\int f'(u)\\,du = f(u) + c$; kat sayısını öne yaz.",
+      trap: "Çarpanı görmezden gelip $\\int x \\cdot f'(x^2)\\,dx = f(x^2) + c$ yazmak. Sağlaması $2x \\cdot f'(x^2)$ verir; iki katı çıktı, öne $\\dfrac{1}{2}$ gelir.",
+      make: (rng) => {
+        const kind = pick(rng, ['deger', 'deger', 'ic', 'us', 'ters', 'kok', 'kesir']);
+        if (kind === 'deger') {
+          const cube = rng() < 0.45; const n = cube ? 3 : 2; const [m, b, p, q] = until(rng, () => [int(rng, 1, 4), nz(rng, -5, 6), int(rng, -2, 2), int(rng, -2, 3)], ([, , x, y]) => x ** n !== y ** n); const [u, w] = [p ** n + b, q ** n + b];
+          const [H, A, B] = until(rng, () => [nz(rng, -9, 9), nz(rng, -7, 8), nz(rng, -7, 8)], ([x, y, z]) => y !== z && x !== m * y && good(x + m * (z - y), m === 1 ? '' : x + (z - y), x + n * m * (z - y), m * z, x + m * z)); const inner = `x^${n} ${signed(b)}`; const right = H + m * (B - A); const out = `${coef(m * n, n > 2 ? 'x^2' : 'x')}`;
+          return quiz(rng, {
+            stem: `$h(x) = \\int ${out} \\cdot f'(${inner})\\,dx$ fonksiyonu için $h(${p}) = ${H}$; ayrıca $f(${u}) = ${A}$ ve $f(${w}) = ${B}$ olduğuna göre, $h(${q})$ kaçtır?`, right,
+            wrong: [[H + n * m * (B - A), `İçin türevi $${n > 2 ? '3x^2' : '2x'}$ hesaba katılmamış; öne ${say(m * n)} değil ${say(m)} gelir.`], ...(m === 1 ? [] : [[H + (B - A), `Öndeki ${say(m)} unutulmuş.`]]), [m * B, '$c$ bulunmamış.'], [m * B + H, `$c = ${H}$ sanılmış; önce $x = ${p}$ koy.`], [H - m * (B - A), 'Fark ters alınmış.']],
+            first: `$u = ${inner}$ dersen $du = ${n > 2 ? '3x^2' : '2x'}\\,dx$.`, solution: [`$h(x) = ${coef(m, `f(${inner})`)} + c$.`, `$h(${p}) = ${coef(m, `f(${u})`)} + c = ${m * A} + c = ${H}$, $c = ${H - m * A}$.`, `$h(${q}) = ${coef(m, `f(${w})`)} ${signed(H - m * A)} = ${right}$.`], data: { kind, src: out, inner, p, H, q, at: [u, w], val: [A, B] },
+          });
+        }
+        if (kind === 'ic') {
+          const [n, b] = [pick(rng, [2, 2, 3, 4]), nz(rng, -7, 9)]; const m = until(rng, () => int(rng, 1, 12), (x) => x !== n); const x1 = n > 2 ? `x^${n - 1}` : 'x'; const inner = `x^${n} ${signed(b)}`; const f = `f(${inner})`; const src = `${coef(m, x1)} \\cdot f'(${inner})`;
+          return quiz(rng, {
+            stem: `$\\int ${src}\\,dx$ ifadesinin eşiti aşağıdakilerden hangisidir?`, right: plus(over(m, n, f)), format: String,
+            wrong: [[plus(coef(m, f)), `Sağlaması $${m * n}${x1} \\cdot f'(${inner})$ verir, yani ${n} katını. Öne $${tex(rat(m, n))}$ gelmeli.`], [plus(over(m, n, `f'(${inner})`)), "$\\int f'(u)\\,du = f(u)$; $f'$ üstündeki işaret kalkmalıydı."], [plus(coef(m * n, f)), 'Bölmek yerine çarpılmış.'], [plus(over(m, n * n, `x^${n} \\cdot ${f}`)), 'Çarpanın integrali ayrıca alınmış; o çarpan $du$’nun içine girer.']],
+            first: `İçin türevi $${n}${x1}$. Dışarıda bunun kaç katı var?`, solution: [`$u = ${inner}$, $du = ${n}${x1}\\,dx$; $${coef(m, x1)}\\,dx = ${tex(rat(m, n))}\\,du$.`, `$${lead(m, n)}\\int f'(u)\\,du = ${over(m, n, 'f(u)')} + c$.`], data: { kind, src },
+          });
+        }
+        if (kind === 'us') {
+          const n = int(rng, 1, 5); const e = n + 1; const m = int(rng, 1, 9); const fn = n > 1 ? `f^${n}(x)` : 'f(x)'; const src = `${coef(m, fn)} \\cdot f'(x)`;
+          return quiz(rng, {
+            stem: `$\\int ${src}\\,dx$ ifadesinin eşiti aşağıdakilerden hangisidir?`, right: plus(over(m, e, `f^${e}(x)`)), format: String,
+            wrong: [[plus(coef(m, `f^${e}(x)`)), `Yeni üsse, ${ek(e, 'e')} bölünmemiş.`], [plus(coef(m, fn)), "Üs artmamış; yalnız $f'(x)$ silinmiş."], [plus(over(m, e, `f^${e}(x) \\cdot f'(x)`)), "$f'(x)\\,dx$ birlikte $du$ olur; sonuçta $f'$ kalmaz."], [plus(coef(m * e, `f^${e}(x)`)), 'Bölmek yerine çarpılmış.'], [plus(over(m, 2 * e, `f^${2 * e}(x)`)), null]],
+            first: '$u = f(x)$ de. $du$ nedir?', solution: [`$u = f(x)$, $du = f'(x)\\,dx$: soru $\\int ${coef(m, n > 1 ? `u^${n}` : 'u')}\\,du$ olur.`, `$${over(m, e, `u^${e}`)} + c = ${over(m, e, `f^${e}(x)`)} + c$.`], data: { kind, src },
+          });
+        }
+        if (kind === 'kesir') {
+          const m = pick(rng, [1, 2, 3, 4, 5, 6]); const src = `\\dfrac{${coef(m, "f'(x)")}}{f^2(x)}`;
+          return quiz(rng, {
+            stem: `$f(x) \\neq 0$ olmak üzere, $\\int ${src}\\,dx$ ifadesinin eşiti aşağıdakilerden hangisidir?`, right: plus(`-\\dfrac{${m}}{f(x)}`), format: String,
+            wrong: [[plus(`\\dfrac{${m}}{f(x)}`), '$\\int u^{-2}\\,du = \\dfrac{u^{-1}}{-1}$; işaret eksi.'], [plus(`-\\dfrac{${m}}{f^3(x)}`), 'Üs $-2$ iken 1 artar: $-1$ olur, $-3$ değil.'], [plus(coef(m, 'f(x)')), 'Payda kaybolmuş.'], [plus(`\\dfrac{${m}}{f^3(x)}`), null]],
+            first: "$u = f(x)$ de: $f'(x)\\,dx = du$.", solution: [`$\\int \\dfrac{${m}}{u^2}\\,du = \\int ${m === 1 ? '' : m}u^{-2}\\,du$.`, `$-\\dfrac{${m}}{u} + c = -\\dfrac{${m}}{f(x)} + c$.`], data: { kind, src },
+          });
+        }
+        const root = kind === 'kok'; const m = pick(rng, [1, 2, 3, 4, 5, 6]); const [g, down] = root ? ['\\sqrt{x}', '\\sqrt{x}'] : ['\\dfrac{1}{x}', 'x^2']; const f = `f\\left(${g}\\right)`; const src = `\\dfrac{${m}}{${down}} \\cdot f'\\left(${g}\\right)`; const r = root ? 2 * m : -m;
+        return quiz(rng, {
+          stem: `$\\int ${src}\\,dx$ ifadesinin eşiti aşağıdakilerden hangisidir?`, right: plus(coef(r, f)), format: String,
+          wrong: root ? [[plus(coef(m, f)), "$\\sqrt{x}$’in türevi $\\dfrac{1}{2\\sqrt{x}}$; öne 2 gelmeliydi."], [plus(over(m, 2, f)), '2 ile çarpmak yerine 2’ye bölünmüş.'], [plus(coef(-2 * m, f)), 'İşaret fazladan.'], [plus(coef(2 * m, `\\sqrt{x} \\cdot ${f}`)), "Çarpanın integrali ayrıca alınmış; $\\dfrac{dx}{\\sqrt{x}}$ zaten $du$’nun içinde."]] : [[plus(coef(m, f)), '$\\dfrac{1}{x}$’in türevi $-\\dfrac{1}{x^2}$; öne eksi gelmeliydi.'], [plus(`\\dfrac{${m}}{x} \\cdot ${f}`), "Çarpanın integrali ayrıca alınmış; $\\dfrac{dx}{x^2}$ zaten $du$’nun içinde."], [plus(coef(-2 * m, f)), null], [plus(`-\\dfrac{${m}}{x} \\cdot ${f}`), "Çarpan sonuçta kalmaz; $du$’nun içine girer."]],
+          first: `$u = ${g}$ de. $du$ nedir?`, solution: root ? [`$du = \\dfrac{1}{2\\sqrt{x}}\\,dx$, yani $\\dfrac{dx}{\\sqrt{x}} = 2\\,du$.`, `$${2 * m}\\int f'(u)\\,du = ${coef(r, f)} + c$.`] : ['$du = -\\dfrac{1}{x^2}\\,dx$, yani $\\dfrac{dx}{x^2} = -du$.', `$${coef(-m, '')}\\int f'(u)\\,du = ${coef(r, f)} + c$.`], data: { kind, src },
+        });
+      },
+    },
+    {
+      id: 'kural-geri', title: 'Çarpım ya da bölüm kuralı, tersten', exam: 'AYT',
+      see: "Yarısı türevli, yarısı türevsiz iki terim yan yana: $x \\cdot f'(x) + f(x)$ ya da $\\dfrac{x \\cdot f'(x) - f(x)}{x^2}$.",
+      move: "Toplamsa çarpımın türevi: $(x \\cdot f(x))'$. Farksa ve altında kare varsa bölümün türevi: $\\left(\\dfrac{f(x)}{x}\\right)'$. İki terimi **tek** türev diye topla.",
+      trap: 'İki terimin integralini ayrı ayrı aramak. Tek başına ikisi de alınamaz; birlikte bir kuralın iki yarısıdır.',
+      make: (rng) => {
+        const kind = pick(rng, ['carpim', 'bolum', 'tablo', 'tablobol']);
+        if (kind === 'tablo' || kind === 'tablobol') {
+          const div = kind === 'tablobol'; const [p, q, gp, gq, hp, hq, A] = until(rng, () => [int(rng, -2, 2), int(rng, 1, 5), nz(rng, -6, 8), nz(rng, -6, 8), nz(rng, -4, 5), nz(rng, -4, 5), nz(rng, -9, 9)], ([x, y, a, b, c, d, z]) => { const [K, L] = div ? [a, b] : [a * c, b * d]; const [u, w] = div ? [a * c, b * d] : [a, b]; return x < y && z !== K && good(z + L - K, z + K - L, L, z + L, z + (w - u) * (d - c)); });
+          const [Gp, Gq] = div ? [gp * hp, gq * hq] : [gp, gq]; const [K, L] = div ? [gp, gq] : [gp * hp, gq * hq]; const right = A + L - K; const body = div ? "\\dfrac{g'(x) \\cdot h(x) - g(x) \\cdot h'(x)}{h^2(x)}" : "\\left(g'(x) \\cdot h(x) + g(x) \\cdot h'(x)\\right)"; const form = div ? '\\dfrac{g(x)}{h(x)}' : 'g(x) \\cdot h(x)';
+          return quiz(rng, {
+            stem: `$f(x) = \\int ${body}\\,dx$ ve $f(${p}) = ${A}$ veriliyor. $g(${p}) = ${Gp}$, $h(${p}) = ${hp}$, $g(${q}) = ${Gq}$ ve $h(${q}) = ${hq}$ olduğuna göre, $f(${q})$ kaçtır?`, right,
+            wrong: [[L, '$c$ bulunmamış.'], [A + L, `$c = ${A}$ sanılmış; $f(${p})$ içinde $${div ? `\\dfrac{g(${p})}{h(${p})}` : `g(${p}) \\cdot h(${p})`}$ de var.`], [A + K - L, 'Fark ters alınmış.'], [A + (Gq - Gp) * (hq - hp), '$g$ ve $h$’nin değişimleri çarpılmış; böyle bir kural yok.']],
+            first: div ? 'Pay fark, payda kare: hangi türev kuralı?' : 'İki terimde de bir türevli, bir türevsiz çarpan: hangi türev kuralı?', solution: [`İçerisi $\\left(${form}\\right)'$: $f(x) = ${form} + c$.`, `$f(${p}) = ${K} + c = ${A}$, $c = ${A - K}$.`, `$f(${q}) = ${L} ${signed(A - K)} = ${right}$.`], data: { kind, p, q, A, g: [Gp, Gq], h: [hp, hq] },
+          });
+        }
+        const div = kind === 'bolum'; const [F, p, q, c] = until(rng, () => [[0, nz(rng, -5, 6), nz(rng, -3, 4), pick(rng, [0, 0, 1])], int(rng, 1, 3), int(rng, 1, 5), nz(rng, -9, 9)], ([G, x, y, z]) => { if (x === y) return false; const [u, v] = [polyAt(G, x) + z, polyAt(G, y) + z]; return div ? Math.abs(v * y) < 160 && u && good(v * y, v, polyAt(G, y) * y, (polyAt(G, y) + u * x) * y, polyAt(G, y) + u * x) : Number.isInteger(u / x) && Number.isInteger(v / y) && u && good(v / y, v, polyAt(G, y) / y, (polyAt(G, y) + u / x) / y, u / x); });
+        const f = slopeOf(F); const [u, v] = [polyAt(F, p) + c, polyAt(F, q) + c]; const [P, right] = div ? [u * p, v * q] : [u / p, v / q]; const K = polyAt(F, p);
+        return quiz(rng, {
+          stem: `Pozitif gerçel sayılarda türevlenebilir bir $f$ fonksiyonu için $${div ? "\\dfrac{x \\cdot f'(x) - f(x)}{x^2}" : "x \\cdot f'(x) + f(x)"} = ${poly(f)}$ ve $f(${p}) = ${P}$ olduğuna göre, $f(${q})$ kaçtır?`, right,
+          wrong: [[v, div ? `Bu, $\\dfrac{f(${q})}{${q}}$; ${say(q)} ile çarpılmamış.` : `Bu, $${q} \\cdot f(${q})$; ${ek(q, 'e')} bölünmemiş.`], div ? [polyAt(F, q) * q, '$c$ bulunmamış.'] : [val(rat(polyAt(F, q), q)), '$c$ bulunmamış.'], div ? [(polyAt(F, q) + P) * q, `$c = ${P}$ sanılmış; önce $x = ${p}$ koy.`] : [val(rat(polyAt(F, q) + P, q)), `$c = ${P}$ sanılmış; önce $x = ${p}$ koy.`], [P, null]],
+          first: div ? "Bu, $\\dfrac{f(x)}{x}$ bölümünün türevi." : "Bu, $x \\cdot f(x)$ çarpımının türevi.", solution: [`$\\left(${div ? '\\dfrac{f(x)}{x}' : 'x \\cdot f(x)'}\\right)' = ${poly(f)}$, yani $${div ? '\\dfrac{f(x)}{x}' : 'x \\cdot f(x)'} = ${poly(F)} + c$.`, `$x = ${p}$: $${u} = ${K ? `${K} + ` : ''}c$${K ? `, $c = ${c}$` : ''}.`, div ? `$x = ${q}$: $\\dfrac{f(${q})}{${q}} = ${polyAt(F, q)} ${signed(c)} = ${v}$, $f(${q}) = ${right}$.` : `$x = ${q}$: $${q === 1 ? '' : `${q} \\cdot `}f(${q}) = ${polyAt(F, q)} ${signed(c)} = ${v}$${q === 1 ? '' : `, $f(${q}) = ${right}$`}.`], data: { kind, src: poly(f), p, P, q },
+        });
+      },
+    },
+    {
+      id: 'zor-yerine', title: 'u dedin, dışarıda x kaldı', exam: 'AYT',
+      see: 'Kökün ya da üssün içi birinci derece ama dışarıda **fazladan bir $x$** var: $x\\sqrt{x + 9}$, $x(x + 9)^5$.',
+      move: '$u$ içerisi olsun; kalan $x$’i de $u$ cinsinden yaz: $x = u - 9$. Çarpımı dağıt, üsler ayrılır; terim terim integral al.',
+      trap: '$x$’i sabit sayı gibi integralin önüne almak ya da çarpanların integrallerini çarpmak.',
+      make: (rng) => {
+        const kind = pick(rng, ['us', 'kok', 'carpim', 'bolu']); const a = nz(rng, -2, 6); const w = lin(1, a); const W = (n) => (n === 1 ? `(${w})` : `(${w})^${n > 9 ? `{${n}}` : n}`); const two = (r, s, A, B) => `${over(r.n, r.d, A)} ${s.n < 0 ? '-' : '+'} ${over(Math.abs(s.n), s.d, B)}`; const note = { ters: `$u = ${w}$ ise $x = ${lin(1, -a, 'u')}$; işaret kaçmış.`, carp: 'Çarpanların integrali ayrı ayrı alınıp çarpılmış. İntegralde böyle bir kural yok.', disari: '$x$ sabit gibi dışarı alınmış; oysa $x$ de değişiyor.', us: 'Üsler artmış ama yeni üslere bölünmemiş.' };
+        if (kind === 'kok') {
+          const s = `\\sqrt{${w}}`; const T = (p, q) => plus(`${p}(${w})^2${s} ${signed(q)}(${w})${s}`);
+          return quiz(rng, {
+            stem: `$\\int 15x${s}\\,dx$ integralinin eşiti aşağıdakilerden hangisidir?`, right: T(6, -10 * a), format: String,
+            wrong: [[T(6, 10 * a), note.ters], [T(15, -15 * a), note.us], [plus(`10x(${w})${s}`), note.disari], [plus(`5x^2(${w})${s}`), note.carp], [T(10, -6 * a), null]],
+            first: `$u = ${w}$ de; dışarıdaki $x$ de $u$ cinsinden yazılsın.`, solution: [`$x = ${lin(1, -a, 'u')}$: $\\int 15(${lin(1, -a, 'u')})\\sqrt{u}\\,du = \\int \\left(15u\\sqrt{u} ${signed(-15 * a)}\\sqrt{u}\\right)du$.`, `Üsler $\\dfrac{3}{2}$ ve $\\dfrac{1}{2}$; 1 artınca $\\dfrac{5}{2}$ ve $\\dfrac{3}{2}$: $6u^2\\sqrt{u} ${signed(-10 * a)}u\\sqrt{u} + c$.`, `$u = ${w}$ yaz.`], data: { src: `15x${s}` },
+          });
+        }
+        if (kind === 'bolu') {
+          const n = pick(rng, [3, 4, 5]); const m = (n - 1) * (n - 2); const T = (p, q) => plus(`${p < 0 ? '-' : ''}\\dfrac{${Math.abs(p)}}{${n === 3 ? w : W(n - 2)}} ${q < 0 ? '-' : '+'} \\dfrac{${Math.abs(q)}}{${W(n - 1)}}`); const [r, s] = [-(n - 1), a * (n - 2)];
+          return quiz(rng, {
+            stem: `$\\int \\dfrac{${m}x}{${W(n)}}\\,dx$ integralinin eşiti aşağıdakilerden hangisidir?`, right: T(r, s), format: String,
+            wrong: [[T(r, -s), note.ters], [T(-r, -s), 'Üsler eksi: bölünce işaretler değişmeliydi.'], [T(-m, m * a), 'Üsler artmış ama yeni üslere bölünmemiş.'], [plus(`-\\dfrac{${coef(n - 2, 'x')}}{${W(n - 1)}}`), note.disari], [T(-r, s), null]],
+            first: `$u = ${w}$ de; paydaki $x$ de $u$ cinsinden yazılsın.`, solution: [`$x = ${lin(1, -a, 'u')}$: $\\dfrac{${m}(${lin(1, -a, 'u')})}{u^${n}} = ${m}u^{-${n - 1}} ${signed(-m * a)}u^{-${n}}$.`, `Terim terim: $-\\dfrac{${n - 1}}{u${n > 3 ? `^${n - 2}` : ''}} ${signed(s).replace(/(\d+)$/, `\\dfrac{$1}{u^${n - 1}}`)} + c$. Yerine $u = ${w}$ yaz.`], data: { src: `\\dfrac{${m}x}{${W(n)}}` },
+          });
+        }
+        const b = kind === 'us' ? 0 : until(rng, () => nz(rng, -5, 6), (x) => x !== a); const n = int(rng, 3, 8); const d = b - a; const out = b ? `(${lin(1, b)})` : 'x'; const [r, s] = [rat(1, n + 2), rat(d, n + 1)]; const T = (x, y) => plus(two(x, y, W(n + 2), W(n + 1)));
+        return quiz(rng, {
+          stem: `$\\int ${out}${W(n)}\\,dx$ integralinin eşiti aşağıdakilerden hangisidir?`, right: T(r, s), format: String,
+          wrong: [[T(r, rat(-d, n + 1)), b ? `$u = ${w}$ ise $${lin(1, b)} = ${lin(1, d, 'u')}$; işaret kaçmış.` : note.ters], [T(rat(1), rat(d)), note.us], [plus(over(1, n + 1, `${out}${W(n + 1)}`)), b ? `$${lin(1, b)}$ sabit gibi dışarı alınmış.` : note.disari], [plus(over(1, 2 * (n + 1), `${b ? `${out}^2` : 'x^2'}${W(n + 1)}`)), note.carp]],
+          first: `$u = ${w}$ de; $${b ? lin(1, b) : 'x'}$ de $u$ cinsinden yazılsın.`, solution: [`$${b ? lin(1, b) : 'x'} = ${lin(1, d, 'u')}$: $\\int (${lin(1, d, 'u')})u^${n}\\,du = \\int \\left(u^{${n + 1}} ${d < 0 ? '-' : '+'} ${coef(Math.abs(d), `u^{${n}}`)}\\right)du$.`, `Terim terim: $${two(r, s, `u^{${n + 2}}`, `u^{${n + 1}}`)} + c$. Yerine $u = ${w}$ yaz.`], data: { src: `${out}${W(n)}` },
         });
       },
     },
