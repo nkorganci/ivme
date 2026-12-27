@@ -32,7 +32,7 @@ Bunlar tasarım gerekçesidir; İvme öğrencisinde ölçülmüş etki değildir
 - `topics/<id>.js`: React'siz veri. `scenes` (başlık, `initial`, canlanan sayı alanları `smooth`), `stops`, `patterns`, `real`. Node testleri aynı dosyayı okur.
 - `scenes/<id>.jsx`: `export default { sahneKimliği: Bileşen }`; bileşen `({ s, set, go })` alır ve yalnız `s`'yi çizer. Deneme izi gerekiyorsa `s.seen` içinde tut.
 - `kit.jsx`: `Stage`, `T`, `Dot`, `Tile`, `Move`, `Axis`, `Hop`, `Span`, `Arrow`, `Handle`, `Stepper`, `Range`, `Pills`, `Switch`, `Act`, `Live`. Grafik için `interactive/kit/Plot.jsx`.
-- `make.js`: `quiz`, `statements`, `rat`, `until`, `show`, `tex`, `signed`, `coef`, `poly`; değişen sayıya Türkçe ek `ek(9, 'e')` → 9’a. Sorunun içinde grafik gerekiyorsa `figure` ver: `Plot` özellikleri, düz metin `ariaLabel` zorunlu; birden çok eğrinin adını `curveNames` eksenlerden ve öteki eğrilerden uzağa koyar. `deck.js`: tekrar planı.
+- `make.js`: `quiz`, `statements`, `rat`, `until`, `show`, `tex`, `equals` (tam sonuç “= 2,5”, yuvarlanan “≈ 2,67”), `signed`, `coef`, `poly`; değişen sayıya Türkçe ek `ek(9, 'e')` → 9’a. Sorunun içinde grafik gerekiyorsa `figure` ver: `Plot` özellikleri, düz metin `ariaLabel` zorunlu; birden çok eğrinin adını `curveNames` eksenlerden ve öteki eğrilerden uzağa koyar. `deck.js`: tekrar planı.
 - `testler/lib/cozucu/<id>.mjs`: bağımsız çözücüler, `export default { '<durak ya da kalıp kimliği>': (data, q) => değer }`. Ortak araçlar ve ilk üç konunun çözücüleri `testler/lib/matematik-cozucu.mjs`.
 
 ## Soru tipleri: konunun bütün soru biçimleri
@@ -66,7 +66,7 @@ Kod satırı `<kod>:<düzey><biçim>` yazılır. Düzey 1 Isınma, 2 Orta, 3 İl
 
 ## Bitirme
 
-1. `KONU=<id> node --test testler/matematik-studyo.test.mjs`; konuda `figure` varsa `node testler/matematik-studyo-sekil.mjs <id>` (uygulama gerekmez): her üreticinin şeklini çok sayıda sayıyla telefon ve masaüstü genişliğinde çizer, çakışan ya da taşan yazıyı bulur.
+1. `KONU=<id> node --test testler/matematik-studyo.test.mjs testler/matematik-esitlik.test.mjs`; yeni üreteçte bir kez de başına `TOHUM=3000` yazarak (nadiren soru kuramayan üreteç yalnız böyle görünür). `node testler/matematik-studyo-sahne.mjs <id>` sahneleri tarayıcısız ve rastgele kullanır: çöken durumu, bozuk sayıyı ve tutmayan eşitliği bulur. Konuda `figure` varsa `node testler/matematik-studyo-sekil.mjs <id>` (uygulama gerekmez): her üreticinin şeklini çok sayıda sayıyla telefon ve masaüstü genişliğinde çizer, çakışan ya da taşan yazıyı bulur.
 2. `node testler/matematik-studyo-ui.mjs <id>` ve aynısı `--mobil` (birlikte koşabilir). `--ekran=klasör` ile her durağın görüntüsüne bak: sahne fikri tek bakışta anlatıyor mu? Ardından `<id> --cikmis` (bağlı ÖSYM soruları açılıyor mu) ve `<id> --tekrar --mobil` (kancalar tekrar kartına sığıyor mu). Bütün konular için `--parca=1/4` … `4/4` aynı anda koşabilir.
 3. `node --test testler/matematik-soru-tipleri.test.mjs`, ardından `node testler/matematik-studyo-ui.mjs <id> --tipler --metin` (film sözü ile canlı cümle yan yana yazılır, oku), `<id> --tipler --mobil` ve `<id> --kodlar`.
 4. `catalog.js` içinde `stops` sayısını yaz; `docs/urun/matematik-konu-listesi.md` laboratuvar bölümünü güncelle.

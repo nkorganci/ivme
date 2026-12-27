@@ -1,4 +1,4 @@
-import { ek, int, pick, quiz, say, until } from '../make.js';
+import { ek, int, pick, quiz, rat, say, tex, until } from '../make.js';
 
 const near = (a, b) => Math.abs(a - b) < 1e-9;
 const whole = (v) => (Number.isInteger(v) ? v : undefined);
@@ -232,11 +232,11 @@ export default {
       move: 'Kalan madde oranı $\\dfrac{V - d}{V}$. Bütün yine $V$ olduğundan yüzde bu oranla çarpılır.',
       trap: 'Dökülen sıvı saf su değildir; içindeki madde de gider.',
       make: (rng) => {
-        const [V, p, d, twice, r] = until(rng, () => { const [v, a, k, t] = [10 * int(rng, 2, 20), 5 * int(rng, 4, 18), 5 * int(rng, 1, 20), rng() < 0.3]; const f = (v - k) / v; return [v, a, k, t, fix(a * f * (t ? f : 1))]; }, ([v, , k, , x]) => k < v && Number.isInteger(x) && x >= 3); const one = fix((p * (V - d)) / V);
+        const [V, p, d, twice, r] = until(rng, () => { const [v, a, k, t] = [10 * int(rng, 2, 20), 5 * int(rng, 4, 18), 5 * int(rng, 1, 20), rng() < 0.3]; const f = (v - k) / v; return [v, a, k, t, fix(a * f * (t ? f : 1))]; }, ([v, , k, , x]) => k < v && Number.isInteger(x) && x >= 3); const one = fix((p * (V - d)) / V); const left = Number.isInteger(fix((100 * (V - d)) / V)) ? tex(fix((V - d) / V)) : tex(rat(V - d, V));
         return quiz(rng, {
           stem: `%${p} alkollü ${V} litre karışımın ${d} litresi dökülüp yerine aynı miktarda su ekleniyor.${twice ? ' İşlem bir kez daha tekrarlanıyor.' : ''} Son karışımın alkol oranı yüzde kaçtır?`, right: r, valid: (v) => v > 0 && v < 100,
           wrong: [[twice ? whole(one) : whole(fix((p * V) / (V + d))), twice ? 'Bu ilk işlemden sonraki oran.' : 'Bütün büyümedi; dökülen kadar eklendi.'], [p, 'Dökülenle birlikte alkol de gitti.'], [whole(fix(p - (100 * d) / V)), 'Dökülen saf alkol değil.'], [r + 2, null]],
-          solution: [`Bir işlemde alkolün $\\dfrac{${V - d}}{${V}}$ kadarı kalır.`, `$${p} \\cdot ${say(fix((V - d) / V)).replace(',', '{,}')}${twice ? ` \\cdot ${say(fix((V - d) / V)).replace(',', '{,}')}` : ''} = ${r}$: %${r}.`], data: { V, p, d, twice },
+          solution: [`Bir işlemde alkolün $\\dfrac{${V - d}}{${V}}$ kadarı kalır.`, `$${p} \\cdot ${left}${twice ? ` \\cdot ${left}` : ''} = ${r}$: %${r}.`], data: { V, p, d, twice },
         });
       },
     },

@@ -87,9 +87,12 @@ export default {
       rule: '- $(a, b)$ grafiğin üstünde: $f(a) = b$.\n- $f(x) = k$: $y = k$ yatay doğrusunu çek, kesişimlerin $x$’lerini oku.\n- Tanım kümesi $x$ eksenindeki, görüntü kümesi $y$ eksenindeki gölge.',
       hook: { icon: '🧗', cue: 'Grafikte $(3, -2)$ noktası ne söyler?', line: 'Önce yürü, sonra tırman.', means: 'Yatayda 3 adım yürürsün, orada dikey yüksekliği okursun: $f(3) = -2$. Yükseklik verilmişse soru terstir: “bu yükseklikte nerelerdeyim?”' },
       check: (rng) => {
-        const kind = pick(rng, ['deger', 'deger', 'kok', 'goruntu']); const P = zigzag(rng); const xs = whole(P); const f = (x) => valueAt(P, x); const add = (l) => l.reduce((x, y) => x + y, 0);
+        const kind = pick(rng, ['deger', 'deger', 'kok', 'goruntu']); const add = (l) => l.reduce((x, y) => x + y, 0);
+        // Grafik ile sorulan değerler birlikte seçilir: her grafikte uygun x çifti ya da uygun k bulunmaz.
+        const [P, p, q, k] = until(rng, () => { const z = zigzag(rng); const list = whole(z); return [z, pick(rng, list), pick(rng, list), int(rng, -4, 4)]; }, ([z, a, b, v]) => { const [u, w, n] = [valueAt(z, a), valueAt(z, b), cuts(z, v).length]; return kind === 'deger' ? a < b && u && w && u + w !== a + b : kind !== 'kok' || (n > 1 && n !== v); });
+        const xs = whole(P); const f = (x) => valueAt(P, x);
         if (kind === 'deger') {
-          const [p, q] = until(rng, () => [pick(rng, xs), pick(rng, xs)], ([a, b]) => a < b && f(a) && f(b) && f(a) + f(b) !== a + b); const [u, v] = [f(p), f(q)]; const right = u + v;
+          const [u, v] = [f(p), f(q)]; const right = u + v;
           return quiz(rng, {
             stem: `Grafiği verilen $f$ fonksiyonu için $f(${p}) + f(${q})$ kaçtır?`, figure: sketch(P), right,
             wrong: [[p + q, '$x$’leri topladın; istenen o $x$’lerdeki yükseklikler.'], [Math.abs(u) + Math.abs(v), 'Eksenin altındaki yükseklik negatiftir.'], [u - v, 'İki yükseklik toplanacak.'], [right + 1, null], [right - 1, null]],
@@ -97,7 +100,7 @@ export default {
           });
         }
         if (kind === 'kok') {
-          const k = until(rng, () => int(rng, -4, 4), (v) => cuts(P, v).length > 1 && cuts(P, v).length !== v); const hit = cuts(P, k); const right = hit.length;
+          const hit = cuts(P, k); const right = hit.length;
           return quiz(rng, {
             stem: `Grafiği verilen $f$ fonksiyonu için $f(x) = ${k}$ denkleminin kaç farklı kökü vardır?`, figure: sketch(P), right, valid: (v) => v >= 0,
             wrong: [[k, 'Bu, yükseklik. Sorulan kesişim sayısı.'], [right - 1, 'Grafiğin uçlarına kadar bak.'], [right + 1, null]],

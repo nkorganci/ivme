@@ -60,7 +60,7 @@ export default {
       move: 'Malı **100 liralık** say. Her kısmın kârını lira yap, hedefe tamamla.',
       why: 'Yüzdeler farklı büyüklükteki parçaların üstündedir, doğrudan toplanmaz. Liraya çevrilince toplanır.',
       hook: 'Yüzdeyi liraya çevir, topla.',
-      tip: 'Her kısmın katkısı pay · oran: $40 \\cdot 0{,}20 = +8$, $20 \\cdot 0{,}20 = -4$. Kafadan yürür.',
+      tip: 'Her kısmın katkısı pay · oran, zararın oranı eksidir: $40 \\cdot 0{,}20 = 8$, $20 \\cdot (-0{,}20) = -4$. Kafadan yürür.',
       trap: 'Kalan 10 lira kâr %10 demek değildir; 40 liralık malın %25’idir.',
       sample: { code: 'dd-tyt-matematik-45-07', steps: ['100 liralık mal: 40 lirada $+8$, 20 lirada $-4$.', 'Hedef $+14$: kalan 40 liradan $14 - 4 = 10$ lira gelmeli.', '$\\dfrac{10}{40}$.', '%25 kâr.'] },
     },

@@ -1,6 +1,6 @@
 import Plot from '../../kit/Plot.jsx';
 import { Act, Card, Line, Live, Pills, Range, Stage, Stepper, T, Tile, Tools, say, scaleOf, soft, tone, trace, useAnim } from '../kit.jsx';
-import { coef, ek, poly, range, signed, tex } from '../make.js';
+import { coef, ek, equals, poly, range, signed, tex } from '../make.js';
 import { MIX, STEPS, TRAIL, WAVE, box, bumps, climb, far, path, spots, sure, turn, wave, winner } from '../topics/turev-uygulamalari.js';
 import { Kutular } from './limit.jsx';
 
@@ -318,9 +318,9 @@ function Ucgen({ s, set, go }) {
       <T x={at(x / 2, 0)[0]} y={at(0, 0)[1] + 22} size={14} bold color="blue" halo>{one(x)}</T><T x={at(0, 0)[0] - 9} y={at(0, y / 2)[1]} dy=".35em" size={14} bold color="blue" anchor="end" halo>{one(y)}</T>
       <Card x={376} y={24} w={176} h={82} title="dikdörtgen" value={one(A)} color="blue" size={20} /><Card x={376} y={122} w={176} h={82} title="artan üçgenler" value={one(24 - A)} color={color} strong={best} size={20} />
     </Stage>
-    <Range label="köşenin apsisi $x$" value={x} min={2} max={6} step={0.5} onChange={(v) => set({ x: v })} format={(v) => one(v, 1)} color="blue" />
+    <Range label="köşenin apsisi $x$" value={x} min={2} max={6} step={1} onChange={(v) => set({ x: v })} format={(v) => one(v, 1)} color="blue" />
     <Tools><Act main onClick={() => go({ ...s, katla: katla > 0.5 ? 0 : 1 }, 1100)}>{katla > 0.5 ? 'Üçgenleri aç' : 'Üçgenleri içeri katla'}</Act></Tools>
-    <Live color={color}>{best ? `Artan üçgenler de 12${katla > 0.5 ? ', dikdörtgeni **tam** örttüler' : ''}. Dikdörtgen, büyük üçgenin (24) tam yarısı: **en büyük**.` : `Dikdörtgen $${tex(cut(x))} \\cdot ${tex(cut(y))} = ${tex(cut(A))}$, artan üçgenler ${one(24 - A)}. ${katla > 0.5 ? 'Katlanan üçgenlerden biri dışarı taştı: üçgenler fazla, dikdörtgen yarıdan az.' : 'Dikdörtgen yarıdan küçük.'}`}</Live>
+    <Live color={color}>{best ? `Artan üçgenler de 12${katla > 0.5 ? ', dikdörtgeni **tam** örttüler' : ''}. Dikdörtgen, büyük üçgenin (24) tam yarısı: **en büyük**.` : `Dikdörtgen $${tex(cut(x))} \\cdot ${tex(cut(y))} ${equals(A)}$, artan üçgenler ${one(24 - A)}. ${katla > 0.5 ? 'Katlanan üçgenlerden biri dışarı taştı: üçgenler fazla, dikdörtgen yarıdan az.' : 'Dikdörtgen yarıdan küçük.'}`}</Live>
   </>;
 }
 
@@ -354,7 +354,7 @@ function Silindir({ s, set }) {
       <Card x={256} y={12} w={296} h={62} title="yarıçap r" value={one(r)} color="blue" /><Card x={256} y={84} w={296} h={62} title="yükseklik h = 9 − 3r" value={one(h)} color="red" /><Card x={256} y={156} w={296} h={92} title="hacim r · r · h" value={`${one(V, 1)} π`} color={color} strong size={22} />
     </Stage>
     <Range label="silindirin yarıçapı $r$" value={r} min={0.5} max={2.5} step={0.25} onChange={(v) => set({ r: v })} format={(v) => one(v)} color="blue" />
-    <Live color={color}>{best ? 'Yarıçap koninin yarıçapının **üçte ikisi**, yükseklik koninin yüksekliğinin **üçte biri**: hacim en büyük, $12\\pi$.' : `Hacim $${tex(cut(r))}^2 \\cdot ${tex(cut(h))} = ${tex(cut(V))}$ ($\\pi$ ile). ${r < 2 ? 'Silindir ince: genişletince taban alanı, kaybedilen yükseklikten çok kazandırıyor.' : 'Silindir basık: yükseklik çok azaldı.'}`}</Live>
+    <Live color={color}>{best ? 'Yarıçap koninin yarıçapının **üçte ikisi**, yükseklik koninin yüksekliğinin **üçte biri**: hacim en büyük, $12\\pi$.' : `Hacim $${tex(cut(r))}^2 \\cdot ${tex(cut(h))} ${equals(V)}$ ($\\pi$ ile). ${r < 2 ? 'Silindir ince: genişletince taban alanı, kaybedilen yükseklikten çok kazandırıyor.' : 'Silindir basık: yükseklik çok azaldı.'}`}</Live>
   </>;
 }
 
@@ -399,7 +399,7 @@ function Yakin({ s, set }) {
     {k ? <Kutular label={`Teğetin eğimi ${one(2 * x)}, doğrunun eğimi 2, uzaklık ${one(gap)}`} items={[['teğetin eğimi', one(2 * x), color, true], ['doğrunun eğimi', '2', 'blue', false], ['uzaklık', one(gap), 'red', true]]} /> : <Kutular label={`Uzaklığın karesi ${one(D)}, teğetle açı ${one(deg, 0)} derece`} items={[['uzaklığın karesi', one(D), 'red', true], ['teğetle açı', `${one(deg, 0)}°`, color, true]]} />}
     <Range label="$P$’nin apsisi" value={x} min={-1} max={2} step={0.25} onChange={(v) => set({ x: v })} format={(v) => one(v)} color="navy" />
     <Pills label="hedef" value={k} onChange={(v) => set({ k: v })} options={[[0, 'nokta: $A(3, 0)$'], [1, 'doğru: $y = 2x - 3$']]} />
-    <Live color={color}>{k ? (best ? 'Teğet doğruya **paralel**: iki eğim de 2. En yakın nokta $(1, 1)$.' : `Teğetin eğimi ${one(2 * x)}, doğrununki 2: ${x > 1 ? 'sağa' : 'sola'} gidildikçe eğri doğrudan **açılıyor**.`) : best ? 'Kırmızı çizgi teğete **dik**. Uzaklığın karesi 5; daha küçüğü yok.' : `$(${tex(cut(x))} - 3)^2 + ${Number.isInteger(y) ? y : `(${tex(cut(y, 4))})`}^2 = ${tex(cut(D))}$. Çizgi teğete dik değil: ${right ? 'sağa' : 'sola'} yürürsen yaklaşırsın.`}</Live>
+    <Live color={color}>{k ? (best ? 'Teğet doğruya **paralel**: iki eğim de 2. En yakın nokta $(1, 1)$.' : `Teğetin eğimi ${one(2 * x)}, doğrununki 2: ${x > 1 ? 'sağa' : 'sola'} gidildikçe eğri doğrudan **açılıyor**.`) : best ? 'Kırmızı çizgi teğete **dik**. Uzaklığın karesi 5; daha küçüğü yok.' : `$(${tex(cut(x))} - 3)^2 + ${Number.isInteger(y) ? y : `(${tex(cut(y, 4))})`}^2 ${equals(D)}$. Çizgi teğete dik değil: ${right ? 'sağa' : 'sola'} yürürsen yaklaşırsın.`}</Live>
   </>;
 }
 

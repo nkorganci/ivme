@@ -1,6 +1,6 @@
 import Plot from '../../kit/Plot.jsx';
 import { Arrow, Axis, Card, Dot, Line, Live, Pills, Range, Stage, Stepper, Switch, T, Tile, Tools, say, scaleOf, soft, tone, trace, useAnim } from '../kit.jsx';
-import { rat, signed, tex } from '../make.js';
+import { equals, rat, signed, tex } from '../make.js';
 import { Kutular } from './limit.jsx';
 import { DIP, MARKS, PART, RAMP, SHAPE, STEPS, areas, matched, ride, sides, strips, total } from '../topics/belirli-integral.js';
 
@@ -29,19 +29,19 @@ function Serit({ s, set }) {
 
 /** Üstte f ile eksen arası, altta biriken alanı gösteren F; çubuk iki okumanın farkı. */
 function Sayac({ s, set }) {
-  const { a, b } = s; const { f, F } = RAMP; const [A, B] = [F(a), F(b)]; const D = B - A; const [plus, minus] = [F(Math.min(3, b)) - F(Math.min(3, a)), F(Math.max(3, a)) - F(Math.max(3, b))]; const color = D < -0.005 ? 'bad' : 'green';
+  const { a, b } = s; const { f, F } = RAMP; const [A, B] = [F(a), F(b)]; const D = B - A; const [plus, minus] = [F(Math.min(3, b)) - F(Math.min(3, a)), F(Math.max(3, a)) - F(Math.max(3, b))]; const color = D < -0.005 ? 'bad' : 'green'; const read = (v) => one(v, 3);
   return <>
-    <Plot x={[0, 6.4]} y={[-3.6, 4.4]} height={240} xTickStep={1} yTickStep={1} xLabel="x" yLabel="f" ariaLabel={`f(x) = 3 − x; ${one(a, 1)} ile ${one(b, 1)} arasında üstte ${one(plus)}, altta ${one(minus)} birimkare`} items={[
+    <Plot x={[0, 6.4]} y={[-3.6, 4.4]} height={240} xTickStep={1} yTickStep={1} xLabel="x" yLabel="f" ariaLabel={`f(x) = 3 − x; ${one(a, 1)} ile ${one(b, 1)} arasında üstte ${read(plus)}, altta ${read(minus)} birimkare`} items={[
       { type: 'area', f, from: a, to: Math.min(3, b), color: 'green', opacity: 0.4 }, { type: 'area', f, from: Math.max(3, a), to: b, color: 'red', opacity: 0.4 }, { type: 'fn', f, domain: [0, 6], color: 'navy', width: 4 }, { type: 'segment', from: [b, 0], to: [b, f(b)], color: f(b) < 0 ? 'red' : 'green', width: 6 },
     ]} />
-    <Plot x={[0, 6.4]} y={[-0.5, 5.4]} height={230} xTickStep={1} yTickStep={1} xLabel="x" yLabel="F" ariaLabel={`Sayaç F; x = ${one(a, 1)} için ${one(A)}, x = ${one(b, 1)} için ${one(B)}`} items={[
+    <Plot x={[0, 6.4]} y={[-0.5, 5.4]} height={230} xTickStep={1} yTickStep={1} xLabel="x" yLabel="F" ariaLabel={`Sayaç F; x = ${one(a, 1)} için ${read(A)}, x = ${one(b, 1)} için ${read(B)}`} items={[
       { type: 'segment', from: [a, A], to: [6.2, A], color: 'slate', width: 1.8, dashed: true }, { type: 'fn', f: F, domain: [0, 6], color: tone('purple'), width: 4 }, { type: 'segment', from: [b, A], to: [b, B], color, width: 8 }, { type: 'point', x: a, y: A, color: tone('slate'), r: 7.5 }, { type: 'point', x: b, y: B, color: tone('purple'), r: 7.5 },
     ]} />
-    <Stage h={68} label={`İlk okuma ${one(A)}, son okuma ${one(B)}, fark ${one(D)}`}>
-      <Card x={4} y={2} w={178} h={64} title="son okuma: F(b)" value={one(B)} color="purple" size={18} /><Card x={191} y={2} w={178} h={64} title="ilk okuma: F(a)" value={one(A)} color="slate" size={18} /><Card x={378} y={2} w={178} h={64} title="fark: integral" value={one(D)} color={color} strong size={18} />
+    <Stage h={68} label={`İlk okuma ${read(A)}, son okuma ${read(B)}, fark ${read(D)}`}>
+      <Card x={4} y={2} w={178} h={64} title="son okuma: F(b)" value={read(B)} color="purple" size={18} /><Card x={191} y={2} w={178} h={64} title="ilk okuma: F(a)" value={read(A)} color="slate" size={18} /><Card x={378} y={2} w={178} h={64} title="fark: integral" value={read(D)} color={color} strong size={18} />
     </Stage>
     <Range label="$a$" value={a} min={0} max={6} step={0.5} onChange={(v) => set({ a: v, b: Math.max(v, b) })} format={(v) => one(v, 1)} color="slate" /><Range label="$b$" value={b} min={0} max={6} step={0.5} onChange={(v) => set({ b: v, a: Math.min(v, a) })} format={(v) => one(v, 1)} color="purple" />
-    <Live color={color}>{`$\\int_{${tex(cut(a, 1))}}^{${tex(cut(b, 1))}} (3 - x)\\,dx = ${tex(cut(B))} - ${tex(cut(A))} = ${tex(cut(D))}$. Yeşil ${one(plus)}, kırmızı ${one(minus)}; $x = ${tex(cut(b, 1))}$ için sayacın hızı $${tex(cut(f(b)))}$.`}</Live>
+    <Live color={color}>{`$\\int_{${tex(cut(a, 1))}}^{${tex(cut(b, 1))}} (3 - x)\\,dx = ${tex(cut(B, 3))} - ${tex(cut(A, 3))} ${equals(D, 3)}$. Yeşil ${read(plus)}, kırmızı ${read(minus)}; $x = ${tex(cut(b, 1))}$ için sayacın hızı $${tex(cut(f(b)))}$.`}</Live>
   </>;
 }
 
@@ -210,14 +210,14 @@ function EgimFark({ s, set }) {
 /** f·f′: x silinir, f’nin uç değerleri sınır olur; alan u doğrusunun (ya da u² eğrisinin) altındadır. */
 function Trapez({ s, set }) {
   const { k, p, q } = s; const n = k + 2; const g = (u) => u ** (k + 1); const [lo, hi] = [Math.min(p, q), Math.max(p, q)]; const back = q < p; const v = (q ** n - p ** n) / n; const [P, Q] = [cut(p, 1), cut(q, 1)]; const pieces = [[lo, Math.min(hi, 0)], [Math.max(lo, 0), hi]].filter(([a, b]) => b > a);
-  const pow = (t) => (t < 0 ? `(${tex(t)})^${n}` : `${tex(t)}^${n}`);
+  const pow = (t) => (t < 0 ? `(${tex(t)})^${n}` : `${tex(t)}^${n}`); const third = rat(Q ** n - P ** n, n); const exact = Number.isInteger(P) && Number.isInteger(Q) && third.d === 3 ? `= ${tex(third)} ` : '';
   return <>
     <Plot x={[-3.6, 4.6]} y={k ? [-1.6, 17] : [-3.7, 4.7]} height={320} xTickStep={1} yTickStep={k ? 4 : 1} xLabel="u = f(x)" yLabel={k ? 'u²' : 'u'} ariaLabel={`y = u${k ? '²' : ''} çizgisi; ${say(P)} ile ${say(Q)} arası boyalı, integral ${one(v)}`} items={[
       ...pieces.map(([a, b]) => ({ type: 'area', f: g, from: a, to: b, color: (g((a + b) / 2) > 0) !== back ? 'green' : 'red', opacity: 0.4 })), { type: 'fn', f: g, color: 'navy', width: 4.4 }, { type: 'vline', x: p, color: 'blue', width: 2.6 }, { type: 'vline', x: q, color: 'warn', width: 2.6 },
     ]} />
     <Kutular label={`Son değerden ${one(q ** n / n)}, ilk değerden ${one(p ** n / n)}, fark ${one(v)}`} items={[[`f(b)${k ? '³' : '²'} ÷ ${n}`, one(q ** n / n), 'warn', false], [`f(a)${k ? '³' : '²'} ÷ ${n}`, one(p ** n / n), 'blue', false], ['fark: integral', one(v), v < -0.005 ? 'bad' : 'green', true]]} />
     <Pills label="içeride" value={k} onChange={(x) => set({ k: x })} options={[[0, "$f(x) \\cdot f'(x)$"], [1, "$f^2(x) \\cdot f'(x)$"]]} /><Range label="$f(a)$" value={p} min={-3} max={4} step={1} onChange={(x) => set({ p: x })} format={(x) => one(x, 1)} color="blue" /><Range label="$f(b)$" value={q} min={-3} max={4} step={1} onChange={(x) => set({ q: x })} format={(x) => one(x, 1)} color="warn" />
-    <Live color="navy">{`$\\int_a^b ${k ? 'f^2(x)' : 'f(x)'} \\cdot f'(x)\\,dx = \\int_{${tex(P)}}^{${tex(Q)}} ${k ? 'u^2' : 'u'}\\,du = \\dfrac{${pow(Q)} - ${pow(P)}}{${n}} = ${tex(cut(v))}$. $a$ ile $b$’nin kaç olduğu sorulmadı bile.`}</Live>
+    <Live color="navy">{`$\\int_a^b ${k ? 'f^2(x)' : 'f(x)'} \\cdot f'(x)\\,dx = \\int_{${tex(P)}}^{${tex(Q)}} ${k ? 'u^2' : 'u'}\\,du = \\dfrac{${pow(Q)} - ${pow(P)}}{${n}} ${exact}${equals(v)}$. $a$ ile $b$’nin kaç olduğu sorulmadı bile.`}</Live>
   </>;
 }
 

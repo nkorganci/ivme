@@ -133,7 +133,7 @@ export default {
         say: 'Kibritlerle yan yana kareler yapılıyor: 1 kare 4, 2 kare 7 kibrit.',
         ask: '10 kare için kaç kibrit gerekir?',
         options: ['40', '34', '31'], answer: 2,
-        why: 'Yeni kare, öncekiyle bir kibriti paylaşır; 3 kibrit ekler. Baştaki 1 kibrit + $10 \\cdot 3 = 31$.',
+        why: 'Yeni kare, öncekiyle bir kibriti paylaşır; 3 kibrit ekler. Baştaki 1 kibritle birlikte $1 + 10 \\cdot 3 = 31$.',
       },
       mission: {
         say: 'Kırmızı kibrit baştaki tek kibrit. Her adımda eklenenleri say.',

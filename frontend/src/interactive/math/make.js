@@ -66,6 +66,11 @@ export function tex(v, digits = 4) {
   const text = Number.isInteger(v) ? String(v) : String(Number(v.toFixed(digits)));
   return text.replace('.', '{,}');
 }
+/** Sonucun işaretiyle yazımı: tam değer "= 2{,}5", yuvarlanan değer "\approx 2{,}67" (KaTeX için). */
+export function equals(v, digits = 2) {
+  const shown = Number((v + Math.sign(v) * 1e-9).toFixed(digits)) || 0;
+  return `${Math.abs(v - shown) < 1e-6 ? '=' : '\\approx'} ${tex(shown, digits)}`;
+}
 /** Şık metni: tam sayı düz yazılır, kesir KaTeX olur, metin olduğu gibi kalır. */
 export const show = (v) => (isRat(v) && v.d !== 1 ? `$${tex(v)}$` : say(v));
 /** İşaretli terim: signed(3) → "+ 3", signed(-3) → "- 3" (KaTeX için). */

@@ -1,6 +1,6 @@
 import Plot from '../../kit/Plot.jsx';
 import { Arrow, Axis, Card, Dot, Line, Live, Pills, Range, Stage, Switch, T, Tile, Tools, say, scaleOf, soft, tone, trace, useAnim } from '../kit.jsx';
-import { rat, signed, tex } from '../make.js';
+import { equals, rat, signed, tex } from '../make.js';
 import { Kutular } from './limit.jsx';
 import { PAIR, ROOF, box, cover, covered, race, split, under } from '../topics/integral-uygulamalari.js';
 
@@ -9,7 +9,6 @@ const cut = (v, k = 2) => Number((v + Math.sign(v) * 1e-9).toFixed(k));
 const one = (v, k = 2) => say(cut(v, k));
 const less = (v) => (v < 0 ? `(${tex(v)})` : tex(v));
 /** Yuvarlanan sonuç ≈ ile yazılır. */
-const near = (v) => `${Math.abs(v - cut(v)) < 1e-6 ? '=' : '\\approx'} ${tex(cut(v))}`;
 
 /** İki eğri birlikte kayar; mor şeridin boyu ve aradaki alan değişmez. */
 function Ara({ s, set }) {
@@ -23,7 +22,7 @@ function Ara({ s, set }) {
       <Card x={4} y={2} w={178} h={64} title="üst integral" value={one(top)} color="navy" size={18} /><Card x={191} y={2} w={178} h={64} title="alt integral" value={one(low)} color="warn" size={18} /><Card x={378} y={2} w={178} h={64} title="fark: alan" value={one(top - low)} color="green" strong size={18} />
     </Stage>
     <Range label="$x$: şeridin yeri" value={x} min={0} max={3} step={0.5} onChange={(v) => set({ x: v })} format={(v) => one(v, 1)} color="purple" /><Range label="$k$: birlikte kaydır" value={k} min={-5} max={1} onChange={(v) => set({ k: v })} format={(v) => one(v, 1)} color="slate" />
-    <Live color="green">{`Şeridin boyu $${tex(t)} - ${less(l)} = ${tex(long)}$. Alan $${tex(cut(top))} - ${less(cut(low))} ${near(top - low)}$.`}</Live>
+    <Live color="green">{`Şeridin boyu $${tex(t)} - ${less(l)} = ${tex(long)}$. Alan $${tex(cut(top))} - ${less(cut(low))} ${equals(top - low)}$.`}</Live>
   </>;
 }
 
@@ -72,7 +71,7 @@ function Kutu({ s, set }) {
       {Array.from({ length: p + q }, (_, i) => <Tile key={`${n}-${i}`} x={14 + i * w} y={246} w={w - 4} h={50} rx={8} strong color={i < p ? 'green' : 'warn'} size={p + q > 4 ? 13 : 15} label={i < p ? 'alt' : 'üst'} />)}
     </Stage>
     <Pills label="eğri" value={n} onChange={(v) => set({ n: v })} options={[['1/2', '$\\sqrt{x}$'], ['1', '$x$'], ['2', '$x^2$'], ['3', '$x^3$'], ['4', '$x^4$']]} /><Range label="kutunun genişliği $b$" value={b} min={1} max={4} onChange={(v) => set({ b: v })} format={(v) => one(v, 1)} color="slate" />
-    <Live color="green">{`${p + q} eş paydan ${p === 1 ? '1 pay' : `${p} pay`} altta, ${q} pay üstte. Alt parça $\\dfrac{${tex(cut(all))}}{${tex(e + 1)}} ${near(low)}$: kutu bölü üs artı 1.`}</Live>
+    <Live color="green">{`${p + q} eş paydan ${p === 1 ? '1 pay' : `${p} pay`} altta, ${q} pay üstte. Alt parça $\\dfrac{${tex(cut(all))}}{${tex(e + 1)}} ${equals(low)}$: kutu bölü üs artı 1.`}</Live>
   </>;
 }
 
@@ -110,7 +109,7 @@ function Kemer({ s, set }) {
     <Kutular label={`Kutu ${one(all)}, integral ${one(alt ? -area : area)}, alan ${one(area)}`} items={[[`kutu: ${one(g, 1)} · ${one(h, 1)}`, one(all), 'warn', false], ['integral', one(alt ? -area : area), color, false], ['alan: ⅔ kutu', one(area), 'navy', true]]} />
     <Range label="taban: kökler arası" value={g} min={2} max={6} step={0.5} onChange={(v) => set({ g: v })} format={(v) => one(v, 1)} color="slate" /><Range label="tepenin yüksekliği" value={h} min={1} max={6} step={0.5} onChange={(v) => set({ h: v })} format={(v) => one(v, 1)} color="slate" />
     <Tools><Switch label="eksenin altına çevir" checked={alt} onChange={(v) => set({ alt: v })} /></Tools>
-    <Live color={alt ? 'bad' : 'green'}>{`Kutu $${tex(cut(g, 1))} \\cdot ${tex(cut(h, 1))} = ${tex(cut(all))}$, kemer $\\dfrac{2}{3} \\cdot ${tex(cut(all))} ${near(area)}$. ${alt ? 'İntegral eksi çıktı; **alan** yine artı.' : 'Kökler tabanı, tepe yüksekliği verdi.'}`}</Live>
+    <Live color={alt ? 'bad' : 'green'}>{`Kutu $${tex(cut(g, 1))} \\cdot ${tex(cut(h, 1))} = ${tex(cut(all))}$, kemer $\\dfrac{2}{3} \\cdot ${tex(cut(all))} ${equals(area)}$. ${alt ? 'İntegral eksi çıktı; **alan** yine artı.' : 'Kökler tabanı, tepe yüksekliği verdi.'}`}</Live>
   </>;
 }
 
@@ -129,7 +128,7 @@ function IkiYan({ s, set }) {
       <Axis map={at} min={0} max={9} y={76} size={12} color="slate" />{hops.map(([p, q], i) => <Arrow key={i} from={[at(p), 14 + i * 17]} to={[at(q), 14 + i * 17]} color={parts[i].v < 0 ? 'red' : 'green'} width={5.4} head={8} />)}{hops.length > 0 && <><Line from={[at(from), 6]} to={[at(from), 76]} color="navy" width={1.8} dashed /><Dot x={at(from)} y={76} r={8} color="navy" /></>}
     </Stage>
     <Range label="$b$: nereye kadar" value={b} min={0} max={4.5} step={0.5} onChange={(v) => set({ b: v })} format={(v) => one(v, 1)} color="purple" /><Tools><Switch label="kökte böl, alttakini artı yaz" checked={bol} onChange={(v) => set({ bol: v })} /></Tools>
-    <Live color={bol ? 'green' : 'navy'}>{!parts.length ? 'Henüz alan yok.' : `${bol ? 'Alanlar toplamı' : 'İntegral'}: $${list}${parts.length > 1 ? ` ${near(result)}` : ''}$. ${parts.length < 2 ? 'Bu aralıkta eğri ekseni kesmiyor; bölmek gerekmez.' : bol ? 'Her kökte böldün, hiçbir parça silinmedi.' : 'Alttaki parça üsttekinden **düşüldü**.'}`}</Live>
+    <Live color={bol ? 'green' : 'navy'}>{!parts.length ? 'Henüz alan yok.' : `${bol ? 'Alanlar toplamı' : 'İntegral'}: $${list}${parts.length > 1 ? ` ${equals(result)}` : ''}$. ${parts.length < 2 ? 'Bu aralıkta eğri ekseni kesmiyor; bölmek gerekmez.' : bol ? 'Her kökte böldün, hiçbir parça silinmedi.' : 'Alttaki parça üsttekinden **düşüldü**.'}`}</Live>
   </>;
 }
 
@@ -145,7 +144,7 @@ function Indir({ s, set }) {
     ]} />
     <Kutular label={`Genişlik ${one(d, 1)}, en uzun boy ${one((d * d) / 4)}, alan ${one(d ** 3 / 6)}`} items={[['genişlik', one(d, 1), 'slate', false], ['en uzun boy', one((d * d) / 4), 'navy', false], ['alan', one(d ** 3 / 6), 'green', true]]} />
     <Range label="$p$: soldaki buluşma" value={p} min={-2} max={1} step={0.5} onChange={(v) => set({ p: v, q: Math.max(q, v + 1) })} format={(v) => one(v, 1)} color="navy" /><Range label="$q$: sağdaki buluşma" value={q} min={-1} max={3} step={0.5} onChange={(v) => set({ q: v, p: Math.min(p, v - 1) })} format={(v) => one(v, 1)} color="navy" />
-    <Live color="green">{`Aradaki boy $${root(p)}${root(q, true)}$. Şeritler eksene inince bir kemer: genişlik ${one(d, 1)}, alan $\\dfrac{${tex(cut(d, 1))}^3}{6} ${near(d ** 3 / 6)}$.`}</Live>
+    <Live color="green">{`Aradaki boy $${root(p)}${root(q, true)}$. Şeritler eksene inince bir kemer: genişlik ${one(d, 1)}, alan $\\dfrac{${tex(cut(d, 1))}^3}{6} ${equals(d ** 3 / 6)}$.`}</Live>
   </>;
 }
 
@@ -173,7 +172,7 @@ function Yatir({ s, set }) {
     ]} />
     <Kutular label={`Kutu ${one(all)}, solda ${one(all / 3)}, altta ${one((2 * all) / 3)}`} items={[[`kutu: ${one(C)} · ${one(c, 1)}`, one(all), 'slate', false], ['solda: ⅓', one(all / 3), 'blue', Boolean(y)], ['altta: ⅔', one((2 * all) / 3), 'green', !y]]} />
     <Pills label="şerit" value={y} onChange={(v) => set({ y: v })} options={[[0, 'dikey: $\\sqrt{x}$'], [1, 'yatay: $y^2$']]} /><Range label="kutunun yüksekliği" value={c} min={1} max={3} step={0.5} onChange={(v) => set({ c: v })} format={(v) => one(v, 1)} color="slate" />
-    <Live color={color}>{y ? `$y = \\sqrt{x}$ ile $x = y^2$ aynı eğri. Solda $\\int_0^{${tex(cut(c, 1))}} y^2\\,dy = \\dfrac{${tex(cut(c, 1))}^3}{3} ${near(all / 3)}$. Altta kalan: $${tex(cut(all))} - ${tex(cut(all / 3))} ${near((2 * all) / 3)}$.` : `Dikey şeridin boyu $\\sqrt{x}$: $\\int_0^{${tex(cut(C))}} \\sqrt{x}\\,dx ${near((2 * all) / 3)}$. Aynı sayıya kökle uğraşmadan da varılır.`}</Live>
+    <Live color={color}>{y ? `$y = \\sqrt{x}$ ile $x = y^2$ aynı eğri. Solda $\\int_0^{${tex(cut(c, 1))}} y^2\\,dy = \\dfrac{${tex(cut(c, 1))}^3}{3} ${equals(all / 3)}$. Altta kalan: $${tex(cut(all))} - ${tex(cut(all / 3))} ${equals((2 * all) / 3)}$.` : `Dikey şeridin boyu $\\sqrt{x}$: $\\int_0^{${tex(cut(C))}} \\sqrt{x}\\,dx ${equals((2 * all) / 3)}$. Aynı sayıya kökle uğraşmadan da varılır.`}</Live>
   </>;
 }
 
@@ -220,7 +219,7 @@ function Teget({ s, set }) {
     ]} />
     <Kutular label={`En uzun boy ${one(t * t)}, alan ${one(t ** 3 / 3)}`} items={[['değme noktası', one(t, 1), 'warn', false], ['en uzun boy', one(t * t), 'slate', false], ['alan: t³ ÷ 3', one(t ** 3 / 3), 'green', true]]} />
     <Range label="$t$: değme noktası" value={t} min={1} max={3} step={0.5} onChange={(x) => set({ t: x })} format={(x) => one(x, 1)} color="warn" />
-    <Live color="green">{`$x^2 - (${tex(cut(2 * t, 1))}x - ${tex(cut(t * t))}) = (x - ${v})^2$: kök **çift**, çünkü doğru kesmiyor, değiyor. Alan $\\int_0^{${v}} (x - ${v})^2\\,dx ${near(t ** 3 / 3)}$.`}</Live>
+    <Live color="green">{`$x^2 - (${tex(cut(2 * t, 1))}x - ${tex(cut(t * t))}) = (x - ${v})^2$: kök **çift**, çünkü doğru kesmiyor, değiyor. Alan $\\int_0^{${v}} (x - ${v})^2\\,dx ${equals(t ** 3 / 3)}$.`}</Live>
   </>;
 }
 
@@ -237,7 +236,7 @@ function Kup({ s, set }) {
     ]} />
     <Kutular label={`Alan ${one(v)}, istenen ${one(want)}`} items={[['alan: m³ ÷ 6', one(v), color, true], ['istenen alan', one(want), 'warn', false], ['m³ olmalı', one(6 * want), 'slate', false]]} />
     <Pills label="istenen alan" value={i} onChange={(x) => set({ i: x })} options={WANT.map(([, t], j) => [j, `$${t}$`])} /><Range label="$m$: doğrunun eğimi" value={m} min={1} max={4} step={0.5} onChange={(x) => set({ m: x })} format={(x) => one(x, 1)} color={color} />
-    <Live color={ok ? 'green' : 'purple'}>{ok ? `Tuttu: $\\dfrac{m^3}{6} = ${name}$, $m^3 = ${tex(cut(6 * want))}$, $m = ${root}$.` : `$m = ${tex(cut(m, 1))}$ için alan $\\dfrac{${tex(cut(m, 1))}^3}{6} ${near(v)}$; istenen $${name}$. ${v < want ? 'Doğruyu dikleştir.' : 'Fazla dik.'}`}</Live>
+    <Live color={ok ? 'green' : 'purple'}>{ok ? `Tuttu: $\\dfrac{m^3}{6} = ${name}$, $m^3 = ${tex(cut(6 * want))}$, $m = ${root}$.` : `$m = ${tex(cut(m, 1))}$ için alan $\\dfrac{${tex(cut(m, 1))}^3}{6} ${equals(v)}$; istenen $${name}$. ${v < want ? 'Doğruyu dikleştir.' : 'Fazla dik.'}`}</Live>
   </>;
 }
 
@@ -251,7 +250,7 @@ function Bolen({ s, set }) {
     <Stage h={52} label={`Alttaki parça bütünün yüzde ${one((100 * low) / all, 0)} kadarı`}><Tile x={10} y={3} w={540} h={44} rx={9} color="warn" strong /><Tile x={10} y={3} w={w} h={44} rx={9} color="green" strong label={w > 70 ? 'alttaki' : ''} /><T x={10 + (w + 540) / 2} y={25} dy=".35em" size={14} bold color="surface">üstteki</T></Stage>
     <Kutular label={`Alttaki ${one(low)}, bütün ${one(all)}, üstteki alttakinin ${one(up / low)} katı`} items={[['alttaki: k³ ÷ 6', one(low), 'green', false], ['bütün: 4³ ÷ 6', one(all), 'navy', false], ['üst ÷ alt', one(up / low), 'warn', true]]} />
     <Range label="$k$: ayıran doğrunun eğimi" value={k} min={1} max={3.5} step={0.5} onChange={(v) => set({ k: v })} format={(v) => one(v)} color="green" />
-    <Live color="green">{`Bütün, alttakinin $\\dfrac{4^3}{${tex(cut(k))}^3} ${near(64 / k ** 3)}$ katı; üstteki bunun **1 eksiği**. ${Math.abs(k - 2) < 0.05 ? 'Ortadaki eğim bölgeyi **yarıya bölmez**.' : ''}`}</Live>
+    <Live color="green">{`Bütün, alttakinin $\\dfrac{4^3}{${tex(cut(k))}^3} ${equals(64 / k ** 3)}$ katı; üstteki bunun **1 eksiği**. ${Math.abs(k - 2) < 0.05 ? 'Ortadaki eğim bölgeyi **yarıya bölmez**.' : ''}`}</Live>
   </>;
 }
 
@@ -266,7 +265,7 @@ function Denk({ s, set }) {
     ]} />
     <Kutular label={ekle ? `S₂ ile ortak 9, S₁ ile ortak ${one(box)}` : `S₂ ${one(S2)}, S₁ ${one(S1)}`} items={ekle ? [['S₂ + ortak: eğrinin altı', '9', 'blue', true], ['S₁ + ortak: dikdörtgen', one(box), 'warn', true]] : [['S₂', one(S2), 'blue', true], ['S₁', one(S1), 'warn', true]]} />
     <Range label="$a$: dik çizginin yeri" value={a} min={1} max={2.5} step={0.25} onChange={(v) => set({ a: v })} format={(v) => one(v)} color="slate" /><Tools><Switch label="ortak parçayı iki yana da ekle" checked={ekle} onChange={(v) => set({ ekle: v })} /></Tools>
-    <Live color={ok ? 'green' : 'navy'}>{ekle ? `Eğrinin altı hep $\\int_0^3 x^2\\,dx = 9$. Dikdörtgen $9 \\cdot (3 - ${tex(cut(a))}) = ${tex(cut(box))}$. ${ok ? '**Eşit**: $S_1 = S_2$.' : box > 9 ? '$S_1$ daha büyük.' : '$S_2$ daha büyük.'}` : ok ? '$S_1 = S_2$: dik çizgi tam yerinde.' : `$S_2 = \\dfrac{a^3}{3} ${near(S2)}$, $S_1 ${near(S1)}$: eşit değil.`}</Live>
+    <Live color={ok ? 'green' : 'navy'}>{ekle ? `Eğrinin altı hep $\\int_0^3 x^2\\,dx = 9$. Dikdörtgen $9 \\cdot (3 - ${tex(cut(a))}) = ${tex(cut(box))}$. ${ok ? '**Eşit**: $S_1 = S_2$.' : box > 9 ? '$S_1$ daha büyük.' : '$S_2$ daha büyük.'}` : ok ? '$S_1 = S_2$: dik çizgi tam yerinde.' : `$S_2 = \\dfrac{a^3}{3} ${equals(S2)}$, $S_1 ${equals(S1)}$: eşit değil.`}</Live>
   </>;
 }
 

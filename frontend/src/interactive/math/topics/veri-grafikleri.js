@@ -198,7 +198,7 @@ export default {
       rule: '1. Açıklık = en büyük − en küçük\n2. Grup genişliği: $\\dfrac{\\text{açıklık}}{\\text{grup sayısı}}$ bölümünden **büyük** en küçük tam sayı (bölüm tam çıksa da 1 fazlası)\n3. Gruplar en küçük veriden başlar; sütun boyu o gruptaki veri sayısıdır.',
       hook: { icon: '🪣', cue: 'Grup genişliğinde bölüm tam çıkarsa?', line: 'Son damla taşmasın: kovayı bir büyüt.', means: 'İki uç da sayıldığı için arada açıklıktan 1 fazla tam sayı vardır. Genişlik bölüme eşit kalırsa en büyük veri dışarıda kalır.' },
       check: (rng) => {
-        const kind = pick(rng, ['genislik', 'genislik', 'aralik', 'frekans']); const [m, k, w] = [int(rng, 5, 60), int(rng, 4, 8), int(rng, 4, 14)]; const M = m + k * (w - 1) + int(rng, 0, k - 1); const j = int(rng, 2, k); const [lo, hi] = [m + (j - 1) * w, m + j * w - 1];
+        const kind = pick(rng, ['genislik', 'genislik', 'aralik', 'frekans']); const [m, k, w] = [int(rng, 5, 60), int(rng, 4, 8), int(rng, 4, 14)]; const M = m + k * (w - 1) + int(rng, 0, k - 1); const j = until(rng, () => int(rng, 2, k), (t) => kind !== 'frekans' || m + t * w - 1 < M); const [lo, hi] = [m + (j - 1) * w, m + j * w - 1];
         if (kind === 'genislik') { const exact = (M - m) % k === 0; return quiz(rng, {
           stem: `En küçüğü ${m}, en büyüğü ${M} olan tam sayı verileri ${k} gruba ayrılarak histogram çizilecektir. Grup genişliği en az kaç olmalıdır?`, right: w, valid: (v) => v > 0,
           wrong: [[w - 1, exact ? 'Bölüm tam çıksa da bir büyütülür; yoksa en büyük veri açıkta kalır.' : 'Bu genişlikle en büyük veri açıkta kalır.'], [Math.floor(M / k) + 1, 'En küçük veriyi çıkarmadın.'], [M - m, 'Bu açıklık.'], [w + 1, 'Bu da kapsar ama en küçüğü değil.']],

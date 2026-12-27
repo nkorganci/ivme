@@ -81,6 +81,13 @@ export default function Plot({ x: [x0, x1], y: [y0, y1], width = 640, height = 3
   };
   const stop = () => { dragRef.current = null; };
   const piText = (value) => PI_LABELS[String(Number((value / Math.PI).toFixed(3)))] ?? fmt(value, 2);
+  // Dar ekranda eksenlerin kesişimine yakın iki sayı birleşip tek sayı gibi okunur (−1 ile 0 → “−10”); çakışırsa biri yazılmaz.
+  const zero = (v) => Math.abs(v) < 1e-9;
+  const xAll = xs.filter((v) => !zero(v) || axisX === M.left).map((v) => ({ v, text: piTicks ? piText(v) : fmt(v, 2), x: sx(v), y: Math.min(H - 6, axisY + 16) }));
+  const yAll = ys.filter((v) => !zero(v) || axisY === H - M.bottom).map((v) => ({ v, text: fmt(v, 2), x: Math.max(M.left - 4, axisX - 5), y: sy(v) + 4 }));
+  const touch = (a, b) => Math.abs(a.y - b.y) < 9 && a.x + a.text.length * 3.5 > b.x - b.text.length * 7 - 4 && a.x - a.text.length * 3.5 < b.x + 4;
+  const xTexts = xAll.filter((a) => !zero(a.v) || !yAll.some((b) => touch(a, b)));
+  const yTexts = yAll.filter((b) => !xTexts.some((a) => touch(a, b)));
 
   const render = (item, i) => {
     const color = colorOf(item.color);
@@ -210,8 +217,8 @@ export default function Plot({ x: [x0, x1], y: [y0, y1], width = 640, height = 3
     {axes && <>
     <line x1={M.left} x2={width - M.right} y1={axisY} y2={axisY} stroke="var(--ink)" strokeWidth="1.4" />
     <line x1={axisX} x2={axisX} y1={M.top} y2={H - M.bottom} stroke="var(--ink)" strokeWidth="1.4" />
-    {xs.map((v) => (Math.abs(v) < 1e-9 && axisX !== M.left ? null : <text key={`lx${v}`} x={sx(v)} y={Math.min(H - 6, axisY + 16)} textAnchor="middle" className="kit-small">{piTicks ? piText(v) : fmt(v, 2)}</text>))}
-    {ys.map((v) => (Math.abs(v) < 1e-9 && axisY !== H - M.bottom ? null : <text key={`ly${v}`} x={Math.max(M.left - 4, axisX - 5)} y={sy(v) + 4} textAnchor="end" className="kit-small">{fmt(v, 2)}</text>))}
+    {xTexts.map(({ v, text, x, y }) => <text key={`lx${v}`} x={x} y={y} textAnchor="middle" className="kit-small">{text}</text>)}
+    {yTexts.map(({ v, text, x, y }) => <text key={`ly${v}`} x={x} y={y} textAnchor="end" className="kit-small">{text}</text>)}
     {xLabel && <text x={width - M.right - 2} y={axisY - 6} textAnchor="end" className="kit-axis">{xLabel}</text>}
     {yLabel && <text x={axisX + 6} y={M.top + 12} className="kit-axis">{yLabel}</text>}
     </>}

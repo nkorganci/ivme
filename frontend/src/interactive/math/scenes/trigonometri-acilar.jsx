@@ -1,5 +1,5 @@
 import { Act, Arrow, Dot, Line, Live, Pills, Range, Stage, Stepper, Switch, T, Tile, Tools, polar, say, scaleOf, soft, tone, trace, wedge as slice } from '../kit.jsx';
-import { range, tex } from '../make.js';
+import { equals, range, tex } from '../make.js';
 import { REGION, piSay, piTex, region, rest } from '../topics/trigonometri-acilar.js';
 
 const TAU = 2 * Math.PI;
@@ -146,7 +146,7 @@ function Saat({ s, set, go }) {
     </Stage>
     <Range label="dakika" value={M} min={0} max={60} onChange={(v) => set({ m: v })} format={(v) => say(v)} color="red" />
     <Tools><Stepper label="saat" value={h} min={1} max={12} onChange={(v) => set({ h: v })} color="blue" /><Act onClick={() => go({ ...s, m: (60 * H) / 11 }, 1100)}>Üst üste gelsinler</Act></Tools>
-    <Live color="warn">{meet ? `Üst üste. Yelkovan ${30 * H}° geriden geldi, her dakika 5,5° kapattı: $\\dfrac{${30 * H}}{5{,}5} \\approx ${num((60 * H) / 11)}$ dakika.` : `Akrep dakikada 0,5°, yelkovan 6° döner. $|30 \\cdot ${H} - 5{,}5 \\cdot ${num(m)}| = ${num(raw)}$${raw > 180 ? `, küçük açı $360 - ${num(raw)} = ${num(gap)}$` : ''} derece.`}</Live>
+    <Live color="warn">{meet ? `Üst üste. Yelkovan ${30 * H}° geriden geldi, her dakika 5,5° kapattı: $\\dfrac{${30 * H}}{5{,}5} ${equals((60 * H) / 11, 1)}$ dakika.` : `Akrep dakikada 0,5°, yelkovan 6° döner. $|30 \\cdot ${H} - 5{,}5 \\cdot ${num(m)}| ${Math.abs(m - Math.round(m)) < 1e-6 ? '=' : '\\approx'} ${num(raw)}$${raw > 180 ? `, küçük açı $360 - ${num(raw)} = ${num(gap)}$` : ''} derece.`}</Live>
   </>;
 }
 
