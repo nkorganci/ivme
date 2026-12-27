@@ -124,7 +124,7 @@ export default {
       move: 'Bütün değişmediyse iki oranı da **bütünün kesri** yap, farkını al.',
       why: '$3 : 4$ demek bütünün $\\dfrac{3}{7}$’si, $4 : 3$ demek $\\dfrac{4}{7}$’sidir. Aradaki $\\dfrac{1}{7}$, yer değiştirenlerdir.',
       hook: 'Bütün sabitse kesirleri çıkar.',
-      tip: 'Parça toplamları farklıysa bütüne EKOK de: $1 : 5$ (6 parça) ile $1 : 3$ (4 parça) için $12k$.',
+      tip: 'Parça toplamları farklıysa bütüne EKOK de: $1 : 2$ (3 parça) ile $3 : 1$ (4 parça) için $12k$.',
       trap: 'Dışarıdan gelen ya da giden varsa bütün de değişir. O zaman **değişmeyen gruba** tutun.',
       sample: { code: 'mt-tyt-matematik-08-17', steps: ['Doldurulan önce bütünün $\\dfrac{3}{7}$’si.', '18 ev daha olsaydı $\\dfrac{4}{7}$’si olacaktı. Toplam ev aynı.', 'Fark $\\dfrac{1}{7}$, yani 18 ev.', '$18 \\cdot 7 = 126$ ev.'] },
     },

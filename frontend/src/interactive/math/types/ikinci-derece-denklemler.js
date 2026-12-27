@@ -79,8 +79,8 @@ export default {
       tip: '“Öbür kökler eşit” denmişse kökler toplamlarını yaz ve çıkar: eşit kök kaybolur, geriye verilen köklerin farkı kalır.',
       trap: 'Bulduğun ortak kökü denklemlerden birine **yaz**; harfin değeri oradan gelir. Baş katsayılar farklıysa çıkarmadan önce eşitle.',
       sample: { code: 'dd-tyt-matematik-127-55', steps: ['Çıkar: $(6 - a)x + a - 6 = 0$. $a \\neq 6$ olduğundan $x_1 = 1$.', 'Birincide yerine yaz: $1 + 6 + a = 0$, $a = -7$.', 'Çarpımlardan $x_2 = -7$, $x_3 = 6$. $1 - (-7) + 6 = 14$.'] },
-      scene: 'kokler', setup: { r: [2, 5], a: 1 },
-      show: [{ say: 'Birinci denklem $x^2 - 7x + 10 = 0$: kökleri 2 ve 5.', set: { r: [2, 5], a: 1 } }, { say: 'İkinci denklem $x^2 - 5x + 6 = 0$: kökleri 2 ve 3. Ortak kök 2.', set: { r: [2, 3] } }, { say: 'Kökleri bulmadan da görünür: çıkar, $-2x + 4 = 0$, $x = 2$. Kare gitti, ortak kök kaldı.', set: {} }],
+      scene: 'kokler', setup: { r: [2, 7], a: 1 },
+      show: [{ say: 'Birinci denklem $x^2 - 9x + 14 = 0$: kökleri 2 ve 7.', set: { r: [2, 7], a: 1 } }, { say: 'İkinci denklem $x^2 - 5x + 6 = 0$: kökleri 2 ve 3. Ortak kök 2.', set: { r: [2, 3] } }, { say: 'Kökleri bulmadan da görünür: çıkar, $-4x + 8 = 0$, $x = 2$. Kare gitti, ortak kök kaldı.', set: {} }],
     },
     {
       id: 'tek-eleman', title: 'Eşit iki kök', stop: 'delta', pattern: 'tek-eleman', near: ['kok-sayisi'],
