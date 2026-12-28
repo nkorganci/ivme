@@ -43,6 +43,16 @@ def load_image(tag, host):
             raise RuntimeError(f"Could not export {tag}")
 
 
+def prune_local(images, revision):
+    """The server has the new image now. Older versions here only fill the disk and can be rebuilt."""
+    for image in images:
+        tags = subprocess.run(["docker", "image", "ls", "--format", "{{.Tag}}", image],
+                              stdout=subprocess.PIPE, text=True).stdout.split()
+        old = [f"{image}:{tag}" for tag in tags if re.fullmatch("[0-9a-f]{40}", tag) and tag != revision]
+        if old:
+            subprocess.run(["docker", "image", "rm", *old], stdout=subprocess.DEVNULL)
+
+
 def prepare(project, revision, previous):
     repository, images = PROJECTS[project]
     if not re.fullmatch("[0-9a-f]{40}", revision) or revision == "0" * 40:
@@ -71,7 +81,8 @@ def prepare(project, revision, previous):
         if project == "ivme":
             build.extend(["--build-arg", f"IVME_REVISION={revision}"])
         if project in ("ivme", "wrestling"):
-            run(*build, "--target", "release-check", str(source))
+            # Only the result matters; cacheonly leaves no untagged image behind.
+            run(*build, "--target", "release-check", "--output", "type=cacheonly", str(source))
         for image, target in images.items():
             tag = f"{image}:{revision}"
             run(*build, *(["--target", target] if target else []), "-t", tag, str(source))
@@ -87,6 +98,7 @@ def prepare(project, revision, previous):
                                 f"{host}:{folder}/compose.yaml"))
         retried(lambda: ssh(host, f"umask 077; mkdir -p {remote}/tested && touch {remote}/tested/{revision}"))
     # Cleanup is housekeeping: a failure must not block the tested release.
+    prune_local(images, revision)
     pruned = subprocess.run(["ssh", *SSH_OPTIONS, host, f"sh -s -- {project}"],
                             input=(Path(__file__).with_name("prune-server.sh")).read_bytes())
     if pruned.returncode:

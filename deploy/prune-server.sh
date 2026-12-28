@@ -1,6 +1,6 @@
 #!/bin/sh
 # Remove superseded release artifacts of one project as the deploy account.
-# Keeps the running release, the newest images for rollback, waiting candidates and
+# Keeps the running release, the newest image, waiting candidates and
 # every database backup that is recent or among the newest. Images are rebuildable.
 set -eu
 project=$1
@@ -11,7 +11,7 @@ case "$project" in
     prepexpert) images=prepexpert-app; dumps='pre-release-*.dump'; keep_dumps=10 ;;
     *) exit 2 ;;
 esac
-keep_images=4
+keep_images=1
 root=/srv/$project
 [ -d "$root/tested" ] || exit 0
 exec 9>"$root/release.lock"

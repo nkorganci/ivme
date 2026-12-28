@@ -231,8 +231,8 @@ ssh ivme-vps 'sh /opt/ivme-release/vps.sh release "$(cat /srv/ivme/current.sha)"
 |---|---|---|---|
 | Günlük | Her gece: İvme 04.30, diğerleri 05.15 (Türkiye saati) | Sunucu, `/srv/<proje>/backup/daily` | 7, haftanın her günü için bir |
 | Yayın öncesi | Her yayından önce (İvme'de yalnız migration varsa) | Sunucu, `/srv/<proje>/backup/pre-release-*.dump` | Son 30 günün hepsi ve her zaman en yeni 10 (İvme'de 3) |
-| İlk taşıma | Bir kez | Sunucu, `/srv/<proje>/backup` | Silinmez |
-| Bilgisayar kopyası | Altı saatte bir (1.1) | `D:\workspace\ivme\yedekler\contabo-gunluk\<proje>` | İvme 3, diğerleri 14 |
+| İlk taşıma | Bir kez | Sunucu, `/srv/<proje>/backup` | Silinmez (İvme’ninki 27.12.2026’da silindi) |
+| Bilgisayar kopyası | Altı saatte bir (1.1) | `D:\workspace\ivme\yedekler\contabo-gunluk\<proje>` | İvme 1, diğerleri 14 |
 | Wrestling yüklemeleri | Altı saatte bir (1.1) | Aynı klasörde `wrestling\uploads` | Sunucuda silinenler burada kalır |
 
 Her döküm SHA-256 özetiyle ve PostgreSQL arşiv listesiyle doğrulanır. Docker açıksa Wrestling, Arapça ve PrepExpert kopyaları bilgisayarda deneme olarak geri yüklenir. Kopya klasörüne yalnız senin Windows hesabın ve sistem erişir. Dosya adındaki saat, yedeğin alındığı UTC saattir. Kayıtlar `%LOCALAPPDATA%\IvmeProductionMirror\offsite-backup.log` dosyasına yazılır.
@@ -311,7 +311,7 @@ Cloudflare'ın `ivme-contabo` tüneli HTTPS isteklerini sunucudaki bu portlara t
 | `Ivme-OffsiteBackup` | Bilgisayar | Girişten 10 dakika sonra, sonra altı saatte bir |
 | `Ivme-ProductionDataMirror` | Bilgisayar | Girişte, sonra iki saatte bir |
 
-Her push hazırlığının sonunda sunucuda eski imajlar temizlenir. Çalışan sürüm, geri dönüş için en yeni dört imaj, bekleyen adaylar ve `.failed` işaretleri kalır. Yayın öncesi dökümler yalnız 30 günden eskiyse ve en yeni 10 dökümün (İvme'de 3) dışındaysa silinir. Günlük ve ilk taşıma yedekleri bu temizliğe girmez. Silinecekleri önceden görmek için `ssh ivme-vps "DRY_RUN=1 sh -s -- <proje>" < deploy/prune-server.sh` çalıştır.
+Her push hazırlığının sonunda sunucuda eski imajlar temizlenir. Çalışan sürüm, en yeni imaj, bekleyen adaylar ve `.failed` işaretleri kalır. Bilgisayarda her projenin yalnız son imajı kalır. Yayın öncesi dökümler yalnız 30 günden eskiyse ve en yeni 10 dökümün (İvme'de 3) dışındaysa silinir. Günlük ve ilk taşıma yedekleri bu temizliğe girmez. Silinecekleri önceden görmek için `ssh ivme-vps "DRY_RUN=1 sh -s -- <proje>" < deploy/prune-server.sh` çalıştır.
 
 | Dosya (`deploy/`) | Görevi |
 |---|---|
