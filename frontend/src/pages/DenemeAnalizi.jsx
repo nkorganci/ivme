@@ -12,7 +12,7 @@ const number = new Intl.NumberFormat('tr-TR', { maximumFractionDigits: 2 });
 const show = (value) => value == null ? '—' : number.format(value);
 const shortDate = (iso) => iso.split('-').reverse().join('.');
 const VIEWS = [{ value: 'konular', label: 'Konular' }, { value: 'dersler', label: 'Dersler' }, { value: 'denemeler', label: 'Denemeler' }];
-const count = (field, headerName, width = 92) => ({ field, headerName, width, minWidth: width, maxWidth: 120, filter: false, cellDataType: 'number' });
+const count = (field, headerName, width = 104) => ({ field, headerName, width, minWidth: width, maxWidth: 150, cellDataType: 'number' });
 const lesson = { colId: 'lesson', headerName: 'Ders', valueGetter: ({ data }) => `${data.section} · ${data.subject}` };
 const NO_PAGES = { pagination: false };
 
@@ -48,9 +48,9 @@ function Analysis() {
 
   const topicColumns = useMemo(() => {
     const lessonColumn = { ...lesson, width: 160, minWidth: 130, maxWidth: 200, wrapText: true, autoHeight: true };
-    const name = { field: 'name', headerName: 'Konu', width: 420, minWidth: 170, filter: false, wrapText: true, autoHeight: true };
-    const answers = [count('correct', 'Doğru', 80), count('wrong', 'Yanlış', 84), count('blank', 'Boş', 70)];
-    const others = [count('questions', 'Soru', 76), count('exams', 'Deneme'), count('success', 'Başarı %', 100)];
+    const name = { field: 'name', headerName: 'Konu', width: 420, minWidth: 150, wrapText: true, autoHeight: true };
+    const answers = [count('correct', 'Doğru', 100), count('wrong', 'Yanlış', 100), count('blank', 'Boş', 90)];
+    const others = [count('questions', 'Soru', 96), count('exams', 'Deneme', 112), count('success', 'Başarı %', 124)];
     // Dar ekranda konu, doğru ve yanlış kaydırmadan görünür.
     return window.matchMedia('(max-width: 600px)').matches
       ? [name, ...answers, ...others, lessonColumn]
@@ -64,18 +64,20 @@ function Analysis() {
     ...[...(exams || [])].reverse().map((exam) => ({
       headerName: `${shortDate(exam.examDate)} · ${exam.name}`,
       children: [['correct', 'D'], ['wrong', 'Y'], ['blank', 'B'], ['net', 'Net']].map(([field, headerName]) => ({
-        colId: `${exam.id}-${field}`, headerName, cellDataType: 'number', width: 70, filter: false,
+        colId: `${exam.id}-${field}`, headerName, cellDataType: 'number', width: 86,
         valueGetter: ({ data }) => data.byExam[exam.id]?.[field] ?? null,
       })),
     })),
   ], [exams]);
 
   const examColumns = useMemo(() => [
-    { field: 'examDate', headerName: 'Tarih', width: 120, minWidth: 110, filter: false, valueFormatter: ({ value }) => shortDate(value) },
-    { field: 'name', headerName: 'Deneme', width: 280, minWidth: 180, filter: false, wrapText: true, autoHeight: true },
-    { ...count('tyt', 'TYT net', 100), field: undefined, colId: 'tyt', valueGetter: ({ data }) => sectionNet(data, 'TYT') },
-    { ...count('ayt', 'AYT net', 100), field: undefined, colId: 'ayt', valueGetter: ({ data }) => sectionNet(data, 'AYT') },
-    { ...count('topics', 'Konu satırı', 120), field: undefined, colId: 'topics', valueGetter: ({ data }) => data.topics.length },
+    // Öğlen saati eklenir: yalnız tarih, batı saat dilimlerinde bir gün geriye kayar.
+    { colId: 'examDate', headerName: 'Tarih', width: 130, minWidth: 120, filterParams: { selectionType: 'date' },
+      valueGetter: ({ data }) => `${data.examDate}T12:00:00`, valueFormatter: ({ value }) => shortDate(value.slice(0, 10)) },
+    { field: 'name', headerName: 'Deneme', width: 280, minWidth: 180, wrapText: true, autoHeight: true },
+    { ...count('tyt', 'TYT net', 118), field: undefined, colId: 'tyt', valueGetter: ({ data }) => sectionNet(data, 'TYT') },
+    { ...count('ayt', 'AYT net', 118), field: undefined, colId: 'ayt', valueGetter: ({ data }) => sectionNet(data, 'AYT') },
+    { ...count('topics', 'Konu satırı', 144), field: undefined, colId: 'topics', valueGetter: ({ data }) => data.topics.length },
     { colId: 'actions', headerName: 'İşlem', width: 190, minWidth: 190, sortable: false, filter: false,
       cellRenderer: ({ data }) => <>
         <button type="button" className="btn btn-secondary btn-sm" onClick={() => setEditing(data)}>Düzenle</button>
@@ -156,7 +158,7 @@ function Analysis() {
         <DataGrid rowData={topicRows} columnDefs={topicColumns} gridOptions={NO_PAGES} scrollable selectionFilters exportFileName="deneme-konulari" />
       </>}
       {view === 'dersler' && <DataGrid rowData={subjectRows} columnDefs={subjectColumns} gridOptions={NO_PAGES} scrollable selectionFilters fitContent exportFileName="deneme-dersleri" />}
-      {view === 'denemeler' && <DataGrid rowData={exams} columnDefs={examColumns} gridOptions={NO_PAGES} scrollable exportFileName="denemeler" />}
+      {view === 'denemeler' && <DataGrid rowData={exams} columnDefs={examColumns} gridOptions={NO_PAGES} scrollable selectionFilters exportFileName="denemeler" />}
     </>}
   </section>;
 }

@@ -70,7 +70,7 @@ Kanıt: `MathLabProgressTest`, `node --test testler/matematik-lab-kayit.test.mjs
 
 ## Deneme Analizi
 
-`/deneme-analizi`, öğrencinin girdiği kurum denemesi sonuçlarını toplar: deneme başına ders satırları (soru, doğru, yanlış, boş) ve varsa konu dökümü (`mock_exam_results`, V112). Kayıt yalnız sahibine açıktır, hesap dışa aktarımında ve silinmesinde yer alır. Uygulama içi sınav ve soru sayımlarına karışmaz. Net = doğru − yanlış/4; konular kazanım koduna göre değil ada göre birleşir (kodlar yayınevine göre değişir); hiç cevaplanmamış dersler varsayılan olarak gizlidir. Tablo kendi içinde kayar, başlıklar sabit kalır; Ders başlığında çoklu seçim süzgeci vardır.
+`/deneme-analizi`, öğrencinin girdiği kurum denemesi sonuçlarını toplar: deneme başına ders satırları (soru, doğru, yanlış, boş) ve varsa konu dökümü (`mock_exam_results`, V112). Kayıt yalnız sahibine açıktır, hesap dışa aktarımında ve silinmesinde yer alır. Uygulama içi sınav ve soru sayımlarına karışmaz. Net = doğru − yanlış/4; konular kazanım koduna göre değil ada göre birleşir (kodlar yayınevine göre değişir); hiç cevaplanmamış dersler varsayılan olarak gizlidir. Tablo kendi içinde kayar, başlıklar sabit kalır; işlem sütunu dışındaki her başlıkta çoklu seçim süzgeci vardır.
 
 Giriş elle veya JSON dosyasından yapılır. Okulun PDF raporlarından dosya üretmek için `python -I scripts/deneme-raporu-oku.py <klasör> <çıktı.json> [--duzenle]` (PyMuPDF); aynı tarih ve adlı deneme ikinci kez eklenmez. Raporlar ve çıktı kişisel veridir, depoya alınmaz. Uçlar: `GET/POST /api/mock-exams`, `PUT/DELETE /api/mock-exams/{id}`. Denetim: `python scripts/ivme.py test MockExamTest`, `node --test testler/deneme-analizi.test.mjs`.
 
