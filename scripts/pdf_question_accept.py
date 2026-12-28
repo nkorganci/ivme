@@ -16,7 +16,7 @@ import shutil
 import subprocess
 
 from PIL import Image
-from kaynakli_arastirma_db import db_connection,query
+from kaynakli_arastirma_db import KEEP_CURRENT_COPY_SQL,db_connection,query
 from pdf_source_scan import APP,OUT,ROOT,write_json,digest,read_evidence_scan
 from pdf_source_reconcile import text_fingerprint,json_query
 
@@ -266,7 +266,7 @@ DO $check$ BEGIN
  THEN RAISE EXCEPTION 'Incomplete catalog snapshot'; END IF;
 END $check$;
 UPDATE learning_catalog.current_run SET run_key={run} WHERE singleton;
-COMMIT;
+{KEEP_CURRENT_COPY_SQL}COMMIT;
 """)
     sql=(evidence_dir or OUT/'acceptance'/data['sourceSha256'])/'publish.sql'
     sql.parent.mkdir(parents=True,exist_ok=True);sql.write_text(stream.getvalue(),encoding='utf-8')

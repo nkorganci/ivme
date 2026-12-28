@@ -15,7 +15,7 @@ import re
 import subprocess
 import unicodedata
 
-from kaynakli_arastirma_db import db_connection, query
+from kaynakli_arastirma_db import KEEP_CURRENT_COPY_SQL, db_connection, query
 from pdf_source_scan import OUT, ROOT, VERSION, read_scan, read_evidence_scan, write_json,digest
 from pdf_sb_evidence import source_parts, printed_positions, printed_answers, text_coverage
 
@@ -750,6 +750,7 @@ BEGIN
  END IF;
 END $catalog$;
 """)
+        stream.write(KEEP_CURRENT_COPY_SQL)
         stream.write('COMMIT;\n')
     command, env, _ = connection
     with path.open('r', encoding='utf-8') as stream:

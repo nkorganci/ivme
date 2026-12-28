@@ -9,7 +9,7 @@ import hashlib
 import json
 import subprocess
 from pathlib import Path
-from kaynakli_arastirma_db import db_connection, query
+from kaynakli_arastirma_db import KEEP_CURRENT_COPY_SQL, db_connection, query
 
 APP = Path(__file__).resolve().parents[1]
 STATE = APP / "veri/content-labels"
@@ -167,7 +167,7 @@ BEGIN
       AND i.data->>'sourceUpdatedAt'=d.source_stamp;
  END IF;
 END $intake$;
-COMMIT;
+{KEEP_CURRENT_COPY_SQL}COMMIT;
 """)
     command, env, _ = connection
     with sql_path.open("rb") as source:

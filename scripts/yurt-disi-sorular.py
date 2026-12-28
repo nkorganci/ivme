@@ -259,7 +259,7 @@ def classify_ollama():
 
 
 def publish(database):
-    from kaynakli_arastirma_db import db_connection, query
+    from kaynakli_arastirma_db import KEEP_CURRENT_COPY_SQL, db_connection, query
 
     payload = json.loads((OUT / 'sorular.json').read_text(encoding='utf-8'))
     for file in payload['files']:
@@ -384,7 +384,7 @@ INSERT INTO learning_catalog.source_audits(run_key,inventory_audit,curriculum_re
  ON CONFLICT(run_key) DO NOTHING;
 INSERT INTO learning_catalog.current_run(singleton,run_key) SELECT true,run_key FROM yd_run
  ON CONFLICT(singleton) DO UPDATE SET run_key=excluded.run_key;
-UPDATE exam_tracks SET status='ACTIVE',note='Çıkmış sorular seçili sınavda soru bankası ve pratikte kullanılabilir.'
+{KEEP_CURRENT_COPY_SQL}UPDATE exam_tracks SET status='ACTIVE',note='Çıkmış sorular seçili sınavda soru bankası ve pratikte kullanılabilir.'
  WHERE id='YURT_DISI_OGRETMEN';
 SELECT json_build_object('track','YURT_DISI_OGRETMEN','inserted',(SELECT count(*) FROM yd_items),'run',(SELECT run_key FROM yd_run));
 COMMIT;

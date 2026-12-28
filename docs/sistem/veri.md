@@ -7,7 +7,7 @@
 | Bilgi | Kaynak | Sınır |
 |---|---|---|
 | Ders, ünite, konu, soru dağılımı | `Kaynaklar/mufredat/YKS_TYT_AYT_Konu_Soru_Dagilimi_2018-2026.xlsx` ilk `KONULAR` sayfası → `content-taxonomy.json` → `learning_catalog.current_categories.definition` | Başka sayfa veya eski liste seçilebilir başlık üretmez; ikinci çalışma zamanı sözlüğü açılmaz |
-| Etkin etiket sürümü | PostgreSQL `learning_catalog.current_run` (`current_items`, `current_categories`, `current_assignments`) | `veri/content-labels/labels.json` üretilmiş adaydır, elle düzeltilmez |
+| Etkin etiket sürümü | PostgreSQL `learning_catalog.current_run` (`current_items`, `current_categories`, `current_assignments`) | `veri/content-labels/labels.json` üretilmiş adaydır, elle düzeltilmez. Yalnız etkin kopyanın satırları saklanır; yayın betikleri `keep_current_copy()` ile eskileri siler, `runs` ve `source_audits` kayıtları kalır |
 | Zorluk, beceri, tür, ilişki değerleri | `backend/src/main/resources/review-vocabulary.json` | Konu kimliğinden ayrı boyuttur |
 | Öğretmen kararı | `content_reviews`, `content_review_history` | Kaynak/görsel/kategori değişimi onayı eskitebilir; otomatik yayın kararı değiştirmez |
 | Soru, cevap, öğrenci geçmişi | Soru/çalışma/sınav tabloları | Etiket üretimi bunlara yazmaz |

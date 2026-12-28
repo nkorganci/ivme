@@ -29,6 +29,9 @@ ROOT = APP.parent
 STATE = APP / "veri/source-research"
 DDL = APP / "backend/src/main/resources/db/migration/V35__kaynakli_arastirma_arsivi.sql"
 PIPELINE = "source-research-v1"
+# Every label publication copies the whole catalog; run this before COMMIT so only the new copy stays.
+KEEP_CURRENT_COPY_SQL = ("DO $keep$ BEGIN IF to_regprocedure('learning_catalog.keep_current_copy()') IS NOT NULL "
+                         "THEN PERFORM learning_catalog.keep_current_copy(); END IF; END $keep$;\n")
 
 
 def sha(value):
