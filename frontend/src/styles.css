@@ -1226,9 +1226,21 @@ code { background: #eef2f7; padding: 1px 5px; border-radius: 4px; font-size: .93
 .mock-actions { display: flex; flex-wrap: wrap; gap: 8px; margin: 8px 0; }
 .mock-file { cursor: pointer; }
 .mock-file:focus-within { outline: 3px solid var(--focus); outline-offset: 1px; }
-.mock-exams .mock-check { display: flex; flex: 0 1 auto; align-items: center; gap: 8px; min-height: 44px; }
-.mock-exams .statistics-filters .mock-check input { width: auto; }
-.mock-exams .statistics-filters { margin-bottom: 8px; }
+.mock-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin-bottom: 4px; }
+.mock-controls .segmented { margin: 0; }
+.mock-controls select { flex: 0 1 260px; min-height: 44px; padding: 6px 10px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); }
+.mock-check { display: flex; align-items: center; gap: 8px; min-height: 44px; font-size: var(--fs-sm); }
+.mock-exams .stats { margin-bottom: 8px; }
+.mock-exams .stat { padding: 4px 8px; }
+.mock-exams p.small { margin: 0; }
+.mock-exams .app-data-grid-scrollable { display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-rows: auto minmax(0, 1fr); }
+.mock-exams .app-data-grid-toolbar { grid-area: 1 / 2; padding: 4px 0; }
+.mock-exams .app-data-grid-search { grid-area: 1 / 1; padding: 4px 0; }
+.mock-exams .app-data-grid-scrollable > :last-child { grid-area: 2 / 1 / 3 / 3; min-height: 0; }
+@media (min-width: 900px) and (min-height: 560px) {
+  .mock-exams.mock-fit { display: flex; flex-direction: column; height: calc(100dvh - 56px); }
+  .mock-fit > .app-data-grid.app-data-grid-scrollable { flex: 1 1 0; height: auto; min-height: 240px; }
+}
 .mock-head { display: grid; grid-template-columns: minmax(150px, 200px) minmax(0, 1fr); gap: 10px; }
 .mock-rows, .mock-form details { overflow-x: auto; }
 .mock-row { display: grid; grid-template-columns: 90px minmax(130px, 1fr) repeat(3, 72px) 48px 48px; gap: 6px; align-items: center; min-width: 560px; margin-bottom: 6px; text-align: center; }

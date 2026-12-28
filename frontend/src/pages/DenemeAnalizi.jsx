@@ -13,7 +13,7 @@ const show = (value) => value == null ? '—' : number.format(value);
 const shortDate = (iso) => iso.split('-').reverse().join('.');
 const VIEWS = [{ value: 'konular', label: 'Konular' }, { value: 'dersler', label: 'Dersler' }, { value: 'denemeler', label: 'Denemeler' }];
 const count = (field, headerName, width = 92) => ({ field, headerName, width, minWidth: width, maxWidth: 120, filter: false, cellDataType: 'number' });
-const lesson = { colId: 'lesson', headerName: 'Ders', filter: false, valueGetter: ({ data }) => `${data.section} · ${data.subject}` };
+const lesson = { colId: 'lesson', headerName: 'Ders', valueGetter: ({ data }) => `${data.section} · ${data.subject}` };
 const NO_PAGES = { pagination: false };
 
 export default function DenemeAnalizi() {
@@ -64,7 +64,7 @@ function Analysis() {
     ...[...(exams || [])].reverse().map((exam) => ({
       headerName: `${shortDate(exam.examDate)} · ${exam.name}`,
       children: [['correct', 'D'], ['wrong', 'Y'], ['blank', 'B'], ['net', 'Net']].map(([field, headerName]) => ({
-        colId: `${exam.id}-${field}`, headerName, cellDataType: 'number', width: 70,
+        colId: `${exam.id}-${field}`, headerName, cellDataType: 'number', width: 70, filter: false,
         valueGetter: ({ data }) => data.byExam[exam.id]?.[field] ?? null,
       })),
     })),
@@ -119,7 +119,8 @@ function Analysis() {
   const best = Math.max(...exams.map((e) => sectionNet(e, 'TYT')).filter((v) => v != null));
   const withTopics = exams.filter((e) => e.topics.length).length;
 
-  return <section className="mock-exams" aria-label="Deneme Analizi">
+  // Form kapalıyken sayfa ekrana sığar, yalnız tablo kayar.
+  return <section className={`mock-exams${exams.length && !editing ? ' mock-fit' : ''}`} aria-label="Deneme Analizi">
     <div className="page-head">
       <h1>Deneme Analizi</h1>
       <div className="mock-actions">
@@ -140,22 +141,22 @@ function Analysis() {
         <div className="stat"><p className="stat-value">{show(Number.isFinite(best) ? best : null)}</p><p className="stat-label">En yüksek TYT neti</p></div>
         <div className="stat"><p className="stat-value">{show(latest('AYT'))}</p><p className="stat-label">Son AYT neti</p></div>
       </div>
-      <Segmented label="Görünüm" options={VIEWS} value={view} onChange={setView} />
-      {view !== 'denemeler' && <div className="statistics-filters">
-        <label>Ders
-          <select value={selected} onChange={(event) => setFilter(event.target.value)}>
+      <div className="mock-controls">
+        <Segmented label="Görünüm" options={VIEWS} value={view} onChange={setView} />
+        {view !== 'denemeler' && <>
+          <select aria-label="Ders" value={selected} onChange={(event) => setFilter(event.target.value)}>
             <option value="">Bütün dersler</option>
             {options.map((o) => <option key={o.key} value={o.key}>{o.label}</option>)}
           </select>
-        </label>
-        <label className="mock-check"><input type="checkbox" checked={showAll} onChange={(event) => setShowAll(event.target.checked)} /> Hiç cevaplanmayan dersleri de göster</label>
-      </div>}
+          <label className="mock-check"><input type="checkbox" checked={showAll} onChange={(event) => setShowAll(event.target.checked)} /> Hiç cevaplanmayan dersleri de göster</label>
+        </>}
+      </div>
       {view === 'konular' && <>
         <p className="muted small">Konu dökümü {exams.length} denemenin {withTopics} tanesinde var. Her derste en çok yanlış ve boş bırakılan konu üstte.</p>
-        <DataGrid rowData={topicRows} columnDefs={topicColumns} gridOptions={NO_PAGES} exportFileName="deneme-konulari" />
+        <DataGrid rowData={topicRows} columnDefs={topicColumns} gridOptions={NO_PAGES} scrollable selectionFilters exportFileName="deneme-konulari" />
       </>}
-      {view === 'dersler' && <DataGrid rowData={subjectRows} columnDefs={subjectColumns} gridOptions={NO_PAGES} fitContent exportFileName="deneme-dersleri" />}
-      {view === 'denemeler' && <DataGrid rowData={exams} columnDefs={examColumns} gridOptions={NO_PAGES} exportFileName="denemeler" />}
+      {view === 'dersler' && <DataGrid rowData={subjectRows} columnDefs={subjectColumns} gridOptions={NO_PAGES} scrollable selectionFilters fitContent exportFileName="deneme-dersleri" />}
+      {view === 'denemeler' && <DataGrid rowData={exams} columnDefs={examColumns} gridOptions={NO_PAGES} scrollable exportFileName="denemeler" />}
     </>}
   </section>;
 }
