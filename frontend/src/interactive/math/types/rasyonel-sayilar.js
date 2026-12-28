@@ -11,6 +11,8 @@ export default {
       tip: 'Kalanları paydası aynı olanlarla yan yana getir: altıda birler kendi arasında toplanır, çoğu zaman tam sayı çıkar.',
       trap: 'Parantezin önündeki eksi, içerdeki **her** terimin işaretini çevirir.',
       sample: { code: '3d-tyt-07-06', steps: ['İkinci parantezi eksiyle aç: $-\\dfrac{5}{6} + \\dfrac{5}{3} - \\dfrac{2}{5}$.', '$\\dfrac{2}{5}$ ile $-\\dfrac{2}{5}$ gider.', '$\\dfrac{1}{3} + \\dfrac{5}{3} = 2$ ve $-\\dfrac{1}{6} - \\dfrac{5}{6} = -1$.', 'Sonuç 1.'] },
+      scene: 'gotur', setup: { i: 0, m: 0 },
+      show: [{ say: 'Altı kesir, üç ayrı payda. Hepsini 56’da eşitlemek uzun iş; önce parantezin önündeki eksiye bak.', set: { i: 0, m: 0 } }, { say: 'Eksi, içerdeki **üç** işareti de çevirdi. Şimdi aynı kesrin artısı ile eksisi göz göze.', set: { m: 1 } }, { say: 'Yedide ikiler birbirini götürdü. Paydası 7 olan hiçbir şey kalmadı.', set: { m: 2 } }, { say: 'Kalanları paydası aynı olanla yan yana koy: dörtte birler 1 etti, sekizde birler de 1 etti.', set: { m: 3 } }],
     },
     {
       id: 'merdiven', title: 'Merdiven kesir', stop: 'bolme', pattern: 'merdiven',
@@ -21,6 +23,8 @@ export default {
       tip: 'Bu, bölme işleminin merdivenidir: $38 : 7$ kalan 3, $7 : 3$ kalan 1. Bölümler sırayla $a, b, c$.',
       trap: 'Harfler pozitif değilse tek çözüm olmayabilir; “doğal sayı” sözünü oku.',
       sample: { code: 'sb-23747', steps: ['$\\dfrac{38}{7} = 5 + \\dfrac{3}{7}$: $a = 5$.', '$\\dfrac{3}{7} = \\dfrac{1}{7/3}$ ve $\\dfrac{7}{3} = 2 + \\dfrac{1}{3}$: $b = 2$, $c = 3$.', '$5 + 2 + 3 = 10$.'] },
+      scene: 'kareler', setup: { i: 0, n: 0 },
+      show: [{ say: 'Kesri 30 × 13’lük bir şerit gibi düşün. Soru şu: 30’un içinde kaç tam 13 var?', set: { i: 0, n: 0 } }, { say: 'İki kare sığdı, $a = 2$. Artan şerit 4 × 13; şimdi 13’ün içinde 4 ara. **Ters çevirmek** budur.', set: { n: 1 } }, { say: 'Üç tane 4 sığdı, $b = 3$. Artanla hep aynı soruyu sor.', set: { n: 2 } }, { say: 'Artan kalmadı, merdiven bitti. Kare sayıları sırayla $a, b, c$.', set: { n: 3 } }],
     },
     {
       id: 'teleskop', title: 'Uzun toplam, uzun çarpım', stop: 'carpma', pattern: 'teleskop',
@@ -31,6 +35,8 @@ export default {
       tip: '$1 - \\dfrac{1}{n^2} = \\dfrac{(n - 1)(n + 1)}{n^2}$: çarpım iki ayrı dürbüne ayrılır, biri aşağı biri yukarı kapanır.',
       trap: 'Bir uçta tek değil **iki** terim kalabilir; ilk ve son birkaç terimi mutlaka yaz.',
       sample: { code: '3d-tyt-11-06', steps: ['Terimler $n = 8, \\dots, 15$: $\\dfrac{n - 1}{n} \\cdot \\dfrac{n + 1}{n}$.', 'Birinci dürbün: $\\dfrac{7}{8} \\cdot \\dfrac{8}{9} \\cdots \\dfrac{14}{15} = \\dfrac{7}{15}$.', 'İkinci dürbün: $\\dfrac{9}{8} \\cdot \\dfrac{10}{9} \\cdots \\dfrac{16}{15} = 2$.', '$\\dfrac{7}{15} \\cdot 2 = \\dfrac{14}{15}$.'] },
+      scene: 'durbun', setup: { m: 'bir', k: 4, cut: false },
+      show: [{ say: 'Dört çarpan. Birinin paydası, sonrakinin payıyla aynı sayı.', set: { m: 'bir', k: 4, cut: false } }, { say: 'İç içe geçenler gitti. İlk pay ile son payda kaldı: beşte bir.', set: { cut: true } }, { say: 'Atlama iki adımsa uçlarda **ikişer** sayı kalır: üstte 1 ile 2, altta 5 ile 6.', set: { m: 'iki' } }, { say: 'Toplamda da iş aynı: her terimi bir fark olarak yaz, ortadakiler gitsin. Boş kalan beşte bir.', set: { m: 'toplam' } }],
     },
     {
       id: 'siralama', title: 'Kesirleri sırala', stop: 'siralama', pattern: 'uc-kesir',
@@ -41,6 +47,8 @@ export default {
       tip: 'Ondalıklarda ilk farklı basamağa kadar yürü; devirli sayının devamını iki basamak daha aç.',
       trap: 'Kesirler **1’den büyükse** durum tersine döner: fazlası küçük olan küçüktür. Eksi sayılarda sıra da ters döner.',
       sample: { code: '3d-tyt-19-06', steps: ['Hepsinde payda, paydan 5 büyük.', '1’e eksikleri: $\\dfrac{5}{92}$, $\\dfrac{5}{96}$, $\\dfrac{5}{107}$.', 'En küçük eksik $c$’nin: en büyük $c$.', '$c > b > a$.'] },
+      scene: 'fark', setup: { i: 0, over: false },
+      show: [{ say: 'Üç kesrin de payı ile paydası arasında 2 fark var. Hepsi 1’e iki parça uzakta.', set: { i: 0, over: false } }, { say: 'Uzaklıklar eşit görünür ama parçaların boyu farklı: on dokuzda bir, yedide birden çok daha ince.', set: {} }, { say: 'Kesirler 1’i aşınca bakılan yer **fazlalık**. Fazlası en ince olan, bu kez en küçük.', set: { over: true } }],
     },
     {
       id: 'sayi-dogrusu', title: 'Eş parçalara bölünen aralık', stop: 'siralama',
@@ -51,6 +59,8 @@ export default {
       tip: 'Çizgi sayısı ile aralık sayısını karıştırma: 5 çizgi arasında 4 aralık vardır.',
       trap: 'Eksi tarafta sağa gitmek sayıyı **büyütür**: $-5$’ten sağa bir adım $-5 + \\dfrac{1}{3}$.',
       sample: { code: '3a-tyt-matematik-07-12', steps: ['1 ile 2 arası 8 parça: adım $\\dfrac{1}{8}$.', '1’e en yakın nokta bir adım sağda.', '$1 + \\dfrac{1}{8} = \\dfrac{9}{8}$.'] },
+      scene: 'cetvel', setup: { r: 0, n: 4, k: 0 },
+      show: [{ say: '2 ile 5 arası dört eş parça. Beş çizgi görüyorsun ama aralık sayısı **dört**.', set: { r: 0, n: 4, k: 0 } }, { say: 'Boy 3, parça 4: bir adım dörtte üç. Üç adım gidince nokta $\\frac{17}{4}$.', set: { k: 3 } }, { say: 'Eksi tarafta da adım aynı. $-2$’den başla, sağa say; üçüncü adımda sıfırı geçtin.', set: { r: 1 } }],
     },
     {
       id: 'boyali', title: 'Boyalı kısım, pasta, çikolata', stop: 'carpma',
@@ -61,6 +71,8 @@ export default {
       tip: '“Dilimin üçte biri” gibi parçanın parçasında çarp: $\\dfrac{1}{4} \\cdot \\dfrac{1}{3} = \\dfrac{1}{12}$. Bütünü en küçük parçaya bölünmüş çizersen saymak yeter.',
       trap: 'Oranın neye göre olduğuna bak: “kalanın üçte biri”, bütünün üçte biri değildir.',
       sample: { code: 'mt-tyt-matematik-02-01', steps: ['$\\dfrac{3}{7} = \\dfrac{15}{35}$.', 'Boyalı parça: $1 + 4 + 4 = 9$.', '$15 - 9 = 6$ parça daha.'] },
+      scene: 'boya', setup: { p: '3/4', b: 11, t: false },
+      show: [{ say: 'Şekil 24 eş parça, 11’i dağınık boyalı. Hedef dörtte üç. Göz kararı söylemek zor.', set: { p: '3/4', b: 11, t: false } }, { say: 'Hedefi yirmi dörtte **18** diye yaz, boyalıları topla. Kesik çizgili turuncular, yapılacak iş.', set: { t: true } }, { say: 'Hedef sekizde beş olsaydı 15 parça eder, 4 tane yeterdi. Önce kesri parça sayısına çevir.', set: { p: '5/8' } }],
     },
     {
       id: 'turunden', title: 'Uzun toplamı A türünden yaz', stop: 'toplama',
@@ -71,6 +83,8 @@ export default {
       tip: '$\\dfrac{16}{17} = 1 - \\dfrac{1}{17}$ yazınca $n$ terimli toplam “$n$ eksi küçük toplam”a dönüşür.',
       trap: 'Fark $A - B$ mi $B - A$ mı, işaretini sonunda bir terimle denetle.',
       sample: { code: 'sb-23746', steps: ['$\\dfrac{3}{17} = 1 - \\dfrac{14}{17}$.', '$-\\dfrac{2}{15} = -1 + \\dfrac{13}{15}$.', '$\\dfrac{28}{11} = 2 + \\dfrac{6}{11}$.', 'Topla: $A = 2 + B$, yani $B = A - 2$.'] },
+      scene: 'esle', setup: { i: 0, n: 0 },
+      show: [{ say: 'Altı kesir, üç ayrı payda. Hiçbirini toplama; alt alta gelenlerin paydası aynı.', set: { i: 0, n: 0 } }, { say: 'Dokuzda on birin, dokuzda ikiden fazlası tam dokuz parça: yani 1.', set: { n: 1 } }, { say: 'Üç sütunun farkı $1 + 1 - 1$. Demek ki $B = A + 1$; toplamları hiç bulmadın.', set: { n: 3 } }],
     },
     {
       id: 'devirli', title: 'Devirli sayılar', stop: 'devirli', pattern: 'karma-devir',
@@ -81,6 +95,8 @@ export default {
       tip: 'Aynı paydalı devirli sayıları ayrı ayrı sadeleştirme: $\\dfrac{39}{90} - \\dfrac{19}{90} = \\dfrac{20}{90}$ çok daha hızlı.',
       trap: '$0{,}\\overline{9} = 1$. Virgülden önceki tam kısmı paya eklerken bütün rakamları yaz.',
       sample: { code: 'mt-tyt-matematik-02-19', steps: ['$0{,}4\\overline{3} = \\dfrac{43 - 4}{90} = \\dfrac{39}{90}$, $0{,}2\\overline{1} = \\dfrac{19}{90}$. Fark $\\dfrac{20}{90}$.', '$0{,}\\overline{53} - 0{,}\\overline{42} = \\dfrac{53 - 42}{99} = \\dfrac{1}{9}$.', '$\\dfrac{20}{90} : \\dfrac{1}{9} = 2$.'] },
+      scene: 'karma', setup: { i: 0, m: 0 },
+      show: [{ say: 'Turuncu 2 bir kez yazılı, mavi 7 sonsuza gidiyor. Bu kuyruğu silmenin bir yolu lazım.', set: { i: 0, m: 0 } }, { say: 'Bir kez 10, bir kez 100 ile çarp: virgülden sonrası ikisinde de hep 7.', set: { m: 1 } }, { say: 'Çıkarınca kuyruk gitti. 90’daki 9 **devreden** rakamdan, 0 ise devretmeyenden geldi.', set: { m: 2 } }, { say: 'İki rakam devrediyorsa iki 9 yazılır: 990. Kural ezber değil, aynı çıkarma.', set: { i: 1 } }],
     },
     {
       id: 'ondalik', title: 'Ondalık sayılarla işlem', stop: 'bolme', near: ['devirli'],
@@ -91,6 +107,8 @@ export default {
       tip: 'Şunları kesir olarak tanı: $0{,}5 = \\dfrac{1}{2}$, $0{,}25 = \\dfrac{1}{4}$, $0{,}2 = \\dfrac{1}{5}$, $0{,}125 = \\dfrac{1}{8}$.',
       trap: '$0{,}3 \\cdot 0{,}2 = 0{,}06$: çarpımda virgülden sonraki basamaklar toplanır.',
       sample: { code: 'mt-tyt-matematik-02-10', steps: ['$a + b = 0{,}5$: $\\dfrac{1}{0{,}5} = 2$.', '$3a - 4b = 0{,}9 - 0{,}8 = 0{,}1$: $\\dfrac{1}{0{,}1} = 10$.', '$2 + 10 = 12$.'] },
+      scene: 'virgul', setup: { i: 0, k: 0 },
+      show: [{ say: '0,6’nın içinde kaç tane 0,05 var? Şeride bak: soru yalnız “kaç parça” sorusu.', set: { i: 0, k: 0 } }, { say: 'İki sayıyı da 10 ile çarptın: 6 ve 0,5. Şerit aynı, parça sayısı aynı.', set: { k: 1 } }, { say: 'Bir kez daha: 60 bölü 5. Virgül gitti; cevap baştan beri 12 idi.', set: { k: 2 } }],
     },
     {
       id: 'tanimsiz', title: 'Kesri tanımsız yapan değer', stop: 'bolme',
@@ -101,6 +119,8 @@ export default {
       tip: 'Üstteki paydayı 0 yapmak için alttaki kesrin kaç olması gerektiğini düşün; geriye doğru çöz.',
       trap: 'Soruda “tam sayı” deniyorsa kesirli çıkan değeri sayma.',
       sample: { code: 'mt-tyt-matematik-02-08', steps: ['En alt payda: $x - 3 = 0$, $x = 3$.', 'Orta payda: $\\dfrac{4}{x - 3} = 4$, $x = 4$.', 'Üst payda: $4 - \\dfrac{4}{x - 3} = 1$, $x - 3 = \\dfrac{4}{3}$, tam sayı değil.', '2 tam sayı.'] },
+      scene: 'yokla', setup: { x: 4, all: false },
+      show: [{ say: 'İç içe iki payda var. $x = 4$ ile ikisi de 0 değil; ifade bir sayıya eşit.', set: { x: 4, all: false } }, { say: '$x = -1$: daha en altta 0’a bölündü. Üst katın ne dediği artık önemsiz.', set: { x: -1 } }, { say: '$x = 1$: altta sorun yok ama üstteki payda $1 - 1 = 0$. En kolay kaçan yasak budur.', set: { x: 1 } }, { say: 'İki payda, iki yasak değer. Yoklamaya hep en alttan başla.', set: { x: 4, all: true } }],
     },
     {
       id: 'aralik', title: 'İki kesrin arasındaki sayılar', stop: 'siralama', near: ['siralama'],
@@ -111,6 +131,8 @@ export default {
       tip: 'Paydalar farklı ama arada sayı arıyorsan ikisini de genişlet; aralık sıkışık görünüyorsa 10 kat genişletmek yer açar.',
       trap: 'Basit kesirde pay, paydadan **küçüktür**; “en büyük $x$” sınırın kendisi olamaz.',
       sample: { code: 'mt-tyt-matematik-02-18', steps: ['Ters çevir: $\\dfrac{11}{12} < \\dfrac{x}{3} < \\dfrac{9}{4}$.', '3 ile çarp: $2{,}75 < x < 6{,}75$.', '$3 + 4 + 5 + 6 = 18$.'] },
+      scene: 'ters', setup: { x: 5, flip: false },
+      show: [{ say: '$x$ paydada saklı. Beşte iki, çeyrek ile beşte dördün arasında; 5 uygun.', set: { x: 5, flip: false } }, { say: 'Hepsini ters çevir: çizgiler çaprazlandı. Soldaki sağa geçti, işaretler de döndü.', set: { flip: true } }, { say: 'Şimdi $x$ yukarıda, sınırlar 2,5 ile 8. $x = 8$ sınırın kendisi, içeri girmez.', set: { x: 8 } }],
     },
     {
       id: 'birim-kesir', title: '1/a + 1/b + 1/c', stop: 'toplama',
@@ -121,6 +143,8 @@ export default {
       tip: 'Harfler ardışıksa ortadakini $b$ tut: $a + b + c = 3b$. Paydadaki $b$ ile sadeleşir.',
       trap: 'Toplam küçükse harfler büyüktür; kesirlerde büyük payda küçük sayı demektir.',
       sample: { code: 'mt-tyt-matematik-02-12', steps: ['Payda eşitle: $\\dfrac{a + b + c}{abc} = \\dfrac{1}{65}$.', 'Ardışık: $a + b + c = 3b$. Sadeleşir: $\\dfrac{3}{ac} = \\dfrac{1}{65}$.', '$ac = 195 = 13 \\cdot 15$.', '$13 + 14 + 15 = 42$.'] },
+      scene: 'harf', setup: { i: 0, sum: false },
+      show: [{ say: 'Harfler 2, 3, 4. Bütünü 24 parçaya bölersen üç kesir de tam sayıda parça tutar.', set: { i: 0, sum: false } }, { say: '$\\frac{1}{ab}$ dört parça tuttu, yani $c$ kadar. Paydada **eksik olan** harf, parça sayısı oldu.', set: {} }, { say: 'Üçünü birleştir: pay $4 + 2 + 3 = 9$, yani harflerin toplamı.', set: { sum: true } }],
     },
     {
       id: 'tanimli-islem', title: 'Kesirli yeni sembol', stop: 'bolme',
@@ -131,6 +155,8 @@ export default {
       tip: '$\\dfrac{a \\cdot b}{a + b}$ kuralında ters çevir: $\\dfrac{1}{a} + \\dfrac{1}{b}$. Üç böyle eşitliği toplayıp ikiye bölmek hepsini çözer.',
       trap: 'Verilen örneği denemeden başlama; pay ile paydanın yeri örnekte belli olur.',
       sample: { code: '3a-tyt-matematik-10-11', steps: ['$\\dfrac{0{,}5}{0{,}4} = \\dfrac{5}{4}$ ve $\\dfrac{0{,}4}{0{,}3} = \\dfrac{4}{3}$.', '$\\dfrac{5}{4} - \\dfrac{4}{3} = \\dfrac{15 - 16}{12} = -\\dfrac{1}{12}$.'] },
+      scene: 'kural', setup: { m: 'onda', a: 6, b: 8 },
+      show: [{ say: 'Kural: iki sayının da başına “0,” koy, sonra böl. 0,6 altı tane, 0,8 sekiz tane onda bir.', set: { m: 'onda', a: 6, b: 8 } }, { say: 'Parçalar aynı boyda olunca virgülün işi biter: altı bölü sekiz, sadesi dörtte üç.', set: {} }, { say: 'Kural $\\frac{ab}{a + b}$ ise sonucu ters çevir: üçte bir ile altıda bir yan yana, toplam yarım. Sonuç 2.', set: { m: 'ters', a: 3, b: 6 } }],
     },
     {
       id: 'gunluk', title: 'Raf, kemer, nota: günlük ölçüler', stop: 'bolme', near: ['sayi-dogrusu'],
@@ -141,6 +167,8 @@ export default {
       tip: 'Katlardan yararlan: 3,6 cm, 1,8 cm’nin iki katıdır; 5 kalın kitap 10 ince kitap eder.',
       trap: 'Aralık sorusunda delik sayısı değil **aralık** sayısı önemlidir: 6 delikte 5 aralık vardır.',
       sample: { code: 'mt-tyt-matematik-02-15', steps: ['Rafın boyu $12 \\cdot 2{,}4 = 28{,}8$ cm.', 'Dolu kısım $5 \\cdot 3{,}6 = 18$ cm.', 'Boşluk $10{,}8$ cm.', '$10{,}8 : 1{,}8 = 6$ kitap.'] },
+      scene: 'raf', setup: { n: 4, k: 0 },
+      show: [{ say: '20 cm’lik rafta dört kalın kitap var. Önce dolu kısmı bul, sonra boşluğu: 7,2 cm.', set: { n: 4, k: 0 } }, { say: 'İnceleri diz: her biri boşluktan 1,2 cm yiyor. Üç tanesi boşluğu yarıladı.', set: { k: 3 } }, { say: 'Altıncıda boşluk bitti: $7{,}2 : 1{,}2 = 72 : 12$. “Kaç tane sığar” hep bölmedir.', set: { k: 6 } }],
     },
   ],
 };
