@@ -16,6 +16,15 @@ const count = (field, headerName, width = 104) => ({ field, headerName, width, m
 const lesson = { colId: 'lesson', headerName: 'Ders', valueGetter: ({ data }) => `${data.section} · ${data.subject}` };
 const NO_PAGES = { pagination: false };
 
+/** Metin sütununu en uzun içeriği kadar genişletir; üst sınırı aşan metin alt satıra geçer. */
+function textColumn(values, min, max) {
+  const context = document.createElement('canvas').getContext('2d');
+  context.font = `14px ${getComputedStyle(document.body).fontFamily}`;
+  const width = values.reduce((widest, value) => Math.max(widest, Math.ceil(context.measureText(value).width) + 40), min);
+  const fixed = Math.min(width, max);
+  return { width: fixed, minWidth: fixed, maxWidth: fixed, flex: 0, suppressSizeToFit: true, wrapText: true, autoHeight: true, cellClass: 'mock-text' };
+}
+
 export default function DenemeAnalizi() {
   const { user } = useAuth();
   return <Analysis key={user.id} />;
@@ -47,15 +56,18 @@ function Analysis() {
   const subjectRows = useMemo(() => visibleSubjects.filter((s) => !selected || s.key === selected), [visibleSubjects, selected]);
 
   const topicColumns = useMemo(() => {
-    const lessonColumn = { ...lesson, width: 160, minWidth: 130, maxWidth: 200, wrapText: true, autoHeight: true };
-    const name = { field: 'name', headerName: 'Konu', width: 420, minWidth: 150, wrapText: true, autoHeight: true };
-    const answers = [count('correct', 'Doğru', 100), count('wrong', 'Yanlış', 100), count('blank', 'Boş', 90)];
-    const others = [count('questions', 'Soru', 96), count('exams', 'Deneme', 112), count('success', 'Başarı %', 124)];
     // Dar ekranda konu, doğru ve yanlış kaydırmadan görünür.
-    return window.matchMedia('(max-width: 600px)').matches
+    const narrow = window.matchMedia('(max-width: 600px)').matches;
+    const lessonColumn = { ...lesson, ...textColumn(topicRows.map((t) => `${t.section} · ${t.subject}`), 110, 220) };
+    const name = { field: 'name', headerName: 'Konu', ...textColumn(topicRows.map((t) => t.name), 170, narrow ? 180 : 380),
+      cellClass: 'mock-text mock-left', headerClass: 'mock-left' };
+    const number = (field, headerName, width) => ({ ...count(field, headerName, width), maxWidth: undefined, flex: 1 });
+    const answers = [number('correct', 'Doğru', 100), number('wrong', 'Yanlış', 100), number('blank', 'Boş', 90)];
+    const others = [number('questions', 'Soru', 96), number('exams', 'Deneme', 112), number('success', 'Başarı %', 124)];
+    return narrow
       ? [name, ...answers, ...others, lessonColumn]
       : [lessonColumn, name, ...others.slice(0, 2), ...answers, others[2]];
-  }, []);
+  }, [topicRows]);
 
   const subjectColumns = useMemo(() => [
     { ...lesson, pinned: 'left' },

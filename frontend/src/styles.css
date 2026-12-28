@@ -1235,6 +1235,11 @@ code { background: #eef2f7; padding: 1px 5px; border-radius: 4px; font-size: .93
 .mock-exams p.small { margin: 0; }
 .mock-exams .app-data-grid-scrollable { display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-rows: auto minmax(0, 1fr); }
 .mock-exams .ag-header-cell .ag-icon { color: var(--surface); opacity: 1; }
+.mock-exams .app-data-grid .mock-text .ag-cell-value { padding-block: 10px; line-height: 1.4; }
+.mock-exams .app-data-grid .ag-cell.mock-left,
+.mock-exams .app-data-grid .mock-left .ag-cell-wrapper,
+.mock-exams .app-data-grid .mock-left .ag-cell-value,
+.mock-exams .app-data-grid .ag-header-cell.mock-left .ag-header-cell-label { justify-content: flex-start; text-align: left; }
 .mock-exams .app-data-grid-toolbar { grid-area: 1 / 2; padding: 4px 0; }
 .mock-exams .app-data-grid-search { grid-area: 1 / 1; padding: 4px 0; }
 .mock-exams .app-data-grid-scrollable > :last-child { grid-area: 2 / 1 / 3 / 3; min-height: 0; }
