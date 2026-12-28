@@ -85,9 +85,17 @@ export default function Plot({ x: [x0, x1], y: [y0, y1], width = 640, height = 3
   const zero = (v) => Math.abs(v) < 1e-9;
   const xAll = xs.filter((v) => !zero(v) || axisX === M.left).map((v) => ({ v, text: piTicks ? piText(v) : fmt(v, 2), x: sx(v), y: Math.min(H - 6, axisY + 16) }));
   const yAll = ys.filter((v) => !zero(v) || axisY === H - M.bottom).map((v) => ({ v, text: fmt(v, 2), x: Math.max(M.left - 4, axisX - 5), y: sy(v) + 4 }));
-  const touch = (a, b) => Math.abs(a.y - b.y) < 9 && a.x + a.text.length * 3.5 > b.x - b.text.length * 7 - 4 && a.x - a.text.length * 3.5 < b.x + 4;
+  const touch = (a, b) => Math.abs(a.y - b.y) < 11 && a.x + a.text.length * 3.5 > b.x - b.text.length * 7 - 4 && a.x - a.text.length * 3.5 < b.x + 4;
   const xTexts = xAll.filter((a) => !zero(a.v) || !yAll.some((b) => touch(a, b)));
-  const yTexts = yAll.filter((b) => !xTexts.some((a) => touch(a, b)));
+  // Düşey eksenin harfi, üst uçtaki bir yazının altında kalacaksa eksenin soluna geçer; orada değdiği sayı yazılmaz.
+  const nameY = M.top + 12; const nameWide = (yLabel?.length ?? 0) * 8;
+  const nameLeft = !!yLabel && axisX - 6 - nameWide > 0 && items.some((it) => {
+    const point = it.type === 'point'; const text = it.type === 'text' ? it.text : point ? it.label : null;
+    if (text === undefined || text === null || text === '') return false;
+    const at = sx(it.x) + (it.dx ?? (point ? 10 : 0)); const wide = String(text).length * 8; const from = it.anchor === 'end' ? at - wide : it.anchor === 'middle' ? at - wide / 2 : at;
+    return Math.abs(sy(it.y) + (it.dy ?? (point ? -10 : 0)) - nameY) < 14 && from < axisX + 8 + nameWide && from + wide > axisX + 4;
+  });
+  const yTexts = yAll.filter((b) => !xTexts.some((a) => touch(a, b)) && !(nameLeft && Math.abs(b.y - nameY) < 13));
 
   const render = (item, i) => {
     const color = colorOf(item.color);
@@ -220,7 +228,7 @@ export default function Plot({ x: [x0, x1], y: [y0, y1], width = 640, height = 3
     {xTexts.map(({ v, text, x, y }) => <text key={`lx${v}`} x={x} y={y} textAnchor="middle" className="kit-small">{text}</text>)}
     {yTexts.map(({ v, text, x, y }) => <text key={`ly${v}`} x={x} y={y} textAnchor="end" className="kit-small">{text}</text>)}
     {xLabel && <text x={width - M.right - 2} y={axisY - 6} textAnchor="end" className="kit-axis">{xLabel}</text>}
-    {yLabel && <text x={axisX + 6} y={M.top + 12} className="kit-axis">{yLabel}</text>}
+    {yLabel && <text x={axisX + (nameLeft ? -6 : 6)} y={nameY} textAnchor={nameLeft ? 'end' : 'start'} className="kit-axis">{yLabel}</text>}
     </>}
     <g clipPath={`url(#${uid}-clip)`}>{items.filter((it) => !['point', 'text'].includes(it.type) && !it.noClip).map(render)}</g>
     {items.filter((it) => it.noClip && !['point', 'text'].includes(it.type)).map(render)}

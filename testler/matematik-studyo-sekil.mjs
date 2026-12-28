@@ -35,6 +35,7 @@ import { createRoot } from 'react-dom/client';
 import Plot from '/src/interactive/kit/Plot.jsx';
 import { rngFrom } from '/src/interactive/math/make.js';
 import '/src/theme.css';
+import '/src/styles.css';
 import '/src/interactive/interactive.css';
 import '/src/interactive/math/math.css';
 const files = import.meta.glob('/src/interactive/math/topics/*.js');
