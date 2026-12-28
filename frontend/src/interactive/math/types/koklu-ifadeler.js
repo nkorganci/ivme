@@ -11,6 +11,8 @@ export default {
       tip: 'İç içe köklerde en içtekinden başla. Sayılar her adımda tam kare çıksın diye seçilmiştir; çıkmıyorsa bir işaret atladın.',
       trap: '$\\sqrt{9 + 16} = 5$; $3 + 4 = 7$ değil.',
       sample: { code: 'dd-tyt-matematik-35-13', steps: ['$1 - \\dfrac{16}{25} = \\dfrac{9}{25}$, kökü $\\dfrac{3}{5}$.', '$1 - \\dfrac{9}{25} = \\dfrac{16}{25}$, kökü $\\dfrac{4}{5}$.', 'Çarpım $\\dfrac{12}{25}$.', 'Dıştaki kök: $\\dfrac{\\sqrt{12}}{5} = \\dfrac{2\\sqrt{3}}{5}$.'] },
+      scene: 'sogan', setup: { i: 0, k: 0 },
+      show: [{ say: 'Üç kök iç içe. Dıştan başlarsan takılırsın: ortadaki kökün içi daha belli değil.', set: { i: 0, k: 0 } }, { say: 'En içteki alan 49, kenarı 7. Artık ortadaki kökün içi **tek sayı** olabiliyor.', set: { k: 1 } }, { say: 'Sırayla soyuldu: 9, sonra 16. Her adımda tam kare çıkması tesadüf değil, soru öyle kurulur.', set: { k: 3 } }, { say: 'Kökün içinde çıkarma varsa önce onu bitir; 1’in ve kesrin köklerini ayrı ayrı alma.', set: { i: 1, k: 1 } }],
     },
     {
       id: 'disari', title: 'Dışarı çıkar, aynıları topla', stop: 'kok-disi',
@@ -21,6 +23,8 @@ export default {
       tip: 'Ondalık kökleri böl ve virgülü kaydır: $\\dfrac{\\sqrt{14{,}4}}{\\sqrt{2{,}7}} = \\sqrt{\\dfrac{144}{27}}$.',
       trap: '$\\sqrt{8} + \\sqrt{2} \\ne \\sqrt{10}$: kökler toplanırken içleri toplanmaz.',
       sample: { code: 'dd-tyt-matematik-34-11', steps: ['$5\\sqrt{20} = 5 \\cdot 2\\sqrt{5} = 10\\sqrt{5}$.', '$2\\sqrt{45} = 2 \\cdot 3\\sqrt{5} = 6\\sqrt{5}$.', '$\\sqrt{80} = 4\\sqrt{5}$.', '$(10 - 6 + 4)\\sqrt{5} = 8\\sqrt{5}$.'] },
+      scene: 'cubuk', setup: { m: 0 },
+      show: [{ say: 'Üç ayrı uzunluk gibi duruyorlar. İçlerini toplayıp çıkarmak serbest değil.', set: { m: 0 } }, { say: 'Her birinden tam kareyi çıkar: 4, 25 ve 9. Hepsi aynı $\\sqrt{3}$ çubuğundan yapılmış.', set: { m: 1 } }, { say: 'Artık iş çubuk saymak: 2 ile 5’i yan yana koy, 3 tanesini geri al.', set: { m: 2 } }],
     },
     {
       id: 'carp-bol', title: 'Çarpım, bölüm ve ortak kök', stop: 'kok-disi', near: ['disari'],
@@ -31,6 +35,8 @@ export default {
       tip: 'Pay ile paydanın terimleri aynı düzende diziliyorsa parantezlerin içi neredeyse hep aynı çıkar ve gider.',
       trap: 'Terimleri tek tek sadeleştirme; yalnız **çarpan** olan parantez sadeleşir.',
       sample: { code: '3a-tyt-matematik-29-03', steps: ['Pay: $\\sqrt{2}\\,(\\sqrt{5} - 2 + \\sqrt{3})$.', 'Payda: $\\sqrt{3}\\,(\\sqrt{5} - 2 + \\sqrt{3})$.', 'Parantezler gider: $\\dfrac{\\sqrt{2}}{\\sqrt{3}} = \\dfrac{\\sqrt{6}}{3}$.'] },
+      scene: 'tekkok', setup: { i: 0, m: 0 },
+      show: [{ say: 'Üç kökün hiçbiri tam çıkmıyor. Tek tek yaklaşık değer aramak boşuna yorar.', set: { i: 0, m: 0 } }, { say: 'Çarpma ve bölmede köklerin hepsi **tek kökün** altına girer. Sayıları asallarına ayır.', set: { m: 1 } }, { say: '2 ile 5 sadeleşti, iki tane 3 kaldı. Kökün altında eşini bulan dışarı çıkar.', set: { m: 2 } }],
     },
     {
       id: 'eslenik', title: 'Paydada kök: eşleniğini çağır', stop: 'eslenik', pattern: 'teleskop',
@@ -41,6 +47,8 @@ export default {
       tip: 'Ardışık köklerde payda 1 çıkar: $\\dfrac{1}{\\sqrt{3} + \\sqrt{2}} = \\sqrt{3} - \\sqrt{2}$. $(3 - 2\\sqrt{2})(3 + 2\\sqrt{2}) = 1$ olduğundan bu iki sayı birbirinin tersidir.',
       trap: 'Eşlenik payı da çarpar; yalnız paydayı değiştirme.',
       sample: { code: 'dd-tyt-matematik-35-15', steps: ['Eşlenik $3 - \\sqrt{5}$: payda $9 - 5 = 4$.', '$\\dfrac{16(3 - \\sqrt{5})}{4} = 12 - 4\\sqrt{5}$.', '$a = 12$, $b = -4$.', '$a - b = 16$.'] },
+      scene: 'ikiz', setup: { i: 0, m: 0 },
+      show: [{ say: 'Paydada $4 + \\sqrt{7}$ var. Böyle bölmek zor; paydayı köksüz yapmak istiyorsun.', set: { i: 0, m: 0 } }, { say: 'Aradaki işareti ters olan ikizini yanına koy. Dört çarpımın ikisi aynı büyüklükte, biri artı biri eksi.', set: { m: 1 } }, { say: 'Ortadakiler birbirini sildi, yalnız kareler kaldı. Payı da aynı ikizle çarpmayı unutma.', set: { m: 2 } }],
     },
     {
       id: 'ic-ice', title: 'Kökün içinde gizli tam kare', stop: 'ic-ice',
@@ -51,6 +59,8 @@ export default {
       tip: '2 görünmüyorsa içeriden çıkar: $\\sqrt{120} = 2\\sqrt{30}$. 5 ile 6’nın toplamı 11, çarpımı 30.',
       trap: 'Eksi varsa **büyük** kök önce yazılır; karekök eksi çıkmaz.',
       sample: { code: 'mt-tyt-matematik-07-17', steps: ['Toplamı 10, çarpımı 21: 7 ve 3.', '$\\sqrt{10 - 2\\sqrt{21}} = \\sqrt{7} - \\sqrt{3}$, öbürü $\\sqrt{7} + \\sqrt{3}$.', 'Eşlenikle: $\\dfrac{4}{\\sqrt{7} - \\sqrt{3}} = \\sqrt{7} + \\sqrt{3}$, öbürü $\\sqrt{7} - \\sqrt{3}$.', 'Toplam $2\\sqrt{7}$.'] },
+      scene: 'ikili', setup: { i: 0, x: 1, eksi: false },
+      show: [{ say: 'Dıştaki 12 toplamı, içteki 35 çarpımı söylüyor. 12’yi nereden bölmeli?', set: { i: 0, x: 1, eksi: false } }, { say: '9 ile 3 olsa çarpım 27: az geldi. Payları birbirine yaklaştır.', set: { x: 3 } }, { say: '7 ile 5 tuttu. Dıştaki kök kalktı, geriye iki sade kök kaldı.', set: { x: 5 } }, { say: 'İçeride eksi varsa sayılar aynı kalır, yalnız **büyük kök öne** geçer.', set: { eksi: true } }],
     },
     {
       id: 'kesirli-us', title: 'Kökü kesirli üs yap', stop: 'kok-disi', pattern: 'kesirli-us',
@@ -61,6 +71,8 @@ export default {
       tip: 'İç içe köklerde en içten başla; her kökten çıkarken elindeki üssü o kökün derecesine böl.',
       trap: 'Kökün içindeki çarpanın üssü bölünür, dışındaki çarpanınki bölünmez.',
       sample: { code: '3a-tyt-matematik-28-14', steps: ['$x^2 \\cdot x^{1/2} = x^{5/2}$.', '$\\sqrt[6]{32} = 2^{5/6}$.', 'İki tarafın $\\dfrac{2}{5}$. kuvveti: $x = 2^{\\frac{5}{6} \\cdot \\frac{2}{5}} = 2^{1/3}$.', '$x = \\sqrt[3]{2}$.'] },
+      scene: 'usbol', setup: { m: 6, n: 2 },
+      show: [{ say: 'Altı tane 2, iki eş sıra. Karekök bir sıradır: üç tane 2.', set: { m: 6, n: 2 } }, { say: 'Küpkökte üç sıra kurulur, her sırada iki tane 2 kalır. Kök, üssü sıra sayısına **böler**.', set: { n: 3 } }, { say: 'Dört sıraya birer tane dağıttın, iki tane arttı. Onları da bölünce her sıraya **yarım** düşer: üs bir buçuk.', set: { n: 4 } }],
     },
     {
       id: 'sirala', title: 'Köklü sayıları sırala', stop: 'alan-kenar', pattern: 'kok-sirala',
@@ -71,6 +83,8 @@ export default {
       tip: 'Karekökle küpkök karışıksa 6. kuvvetleri al: $2\\sqrt{2}$ için $2^6 \\cdot 2^3 = 512$.',
       trap: 'Katsayı karekökün içine karesi, küpkökün içine küpü olarak girer.',
       sample: { code: '3a-tyt-matematik-28-05', steps: ['6. kuvvetler: $a^6 = 2^6 \\cdot 2^3 = 512$.', '$b^6 = 2^6 \\cdot 3^2 = 576$.', '$c^6 = 525$.', '$a < c < b$.'] },
+      scene: 'esitle', setup: { m: 'kare', on: false },
+      show: [{ say: 'Üç şerit neredeyse eşit boyda. Gözle ya da tahminle sıralamak güvenli değil.', set: { m: 'kare', on: false } }, { say: 'Üçünün de karesini al: kökler gitti, sıra göründü. Katsayı da **karesiyle** girdi.', set: { on: true } }, { say: 'Dereceler farklıysa hepsine uyan kuvveti seç: 2, 3 ve 6 için altıncı kuvvet yeter.', set: { m: 'alti' } }],
     },
     {
       id: 'arasinda', title: 'Hangi iki tam sayının arasında?', stop: 'alan-kenar', near: ['yaklasik', 'sirala'],
@@ -81,6 +95,8 @@ export default {
       tip: 'Hangi uca yakın olduğunu da görürsün: 45, 49’a daha yakın; $\\sqrt{45} \\approx 6{,}7$.',
       trap: 'Kökün önünde eksi varsa uçlar yer değiştirir: $8 - 7 < 8 - \\sqrt{45} < 8 - 6$.',
       sample: { code: '3a-tyt-matematik-31-06', steps: ['$36 < 45 < 49$: $6 < \\sqrt{45} < 7$.', 'A solda: $x = 8 - \\sqrt{45}$.', '$8 - 7 < x < 8 - 6$.', '$x$, 1 ile 2 arasında.'] },
+      scene: 'sikistir', setup: { N: 30, ters: false },
+      show: [{ say: 'Üst çizgide alanlar, altta kenarlar. 30 tam kare değil; 25 ile 36’nın arasında duruyor.', set: { N: 30, ters: false } }, { say: '35’e kaydır: kök 6’ya yaklaştı ama geçmedi. Alan iki karenin arasındaysa kenar da iki sayının arasında.', set: { N: 35 } }, { say: '9’dan çıkarırsan alttaki sayılar tersine okunur. Büyük kök, küçük fark bırakır.', set: { N: 30, ters: true } }],
     },
     {
       id: 'yaklasik', title: 'Yaklaşık değer', stop: 'kok-disi', near: ['arasinda'],
@@ -91,6 +107,8 @@ export default {
       tip: 'Üç sayı çoğu soruya yeter: $\\sqrt{2} \\approx 1{,}41$, $\\sqrt{3} \\approx 1{,}73$, $\\sqrt{5} \\approx 2{,}24$.',
       trap: 'Soru bir yaklaşım kuralı verdiyse kendi bildiğin değeri değil, **o kuralı** kullan.',
       sample: { code: 'dd-tyt-matematik-34-08', steps: ['$96 = 16 \\cdot 6$.', '$\\sqrt{96} = 4\\sqrt{6}$.', 'Bilinmesi gereken $\\sqrt{6}$.'] },
+      scene: 'dilim', setup: { N: 150, open: false },
+      show: [{ say: '$\\sqrt{150}$ kimsenin ezberinde yok. İçinden en büyük tam kareyi ara.', set: { N: 150, open: false } }, { say: '25 çıkınca beş eş parça kaldı. Bilmen gereken tek değer $\\sqrt{6}$.', set: { open: true } }, { say: '“Hangisinin yaklaşık değeri yeter?” sorusunda cevap, hep içeride kalan köktür: burada $\\sqrt{7}$.', set: { N: 63, open: true } }],
     },
     {
       id: 'tanim', title: 'Kökün içi eksi olamaz', stop: 'alan-kenar', pattern: 'tanim-araligi',
@@ -101,6 +119,8 @@ export default {
       tip: '$\\sqrt{a - b}$ ile $\\sqrt{b - a}$ yan yanaysa hesap yapma: $a = b$ olur, iki kök de 0’dır. Toplamı 0 olan köklerin her biri de 0’dır.',
       trap: 'Küpkök eksiyi kabul eder: $\\sqrt[3]{-8} = -2$. Koşulu yalnız çift dereceli köke yaz.',
       sample: { code: '3a-tyt-matematik-29-12', steps: ['$\\sqrt[6]{6 - x}$: $x \\le 6$.', '$\\sqrt[4]{x + 4}$: $x \\ge -4$.', '$-4 \\le x \\le 6$.', '$6 - (-4) + 1 = 11$ tam sayı.'] },
+      scene: 'izin', setup: { a: 2, b: 7, x: 4 },
+      show: [{ say: 'İki kök, iki izin. Biri $x$ en az 2 olsun, öbürü en çok 7 olsun istiyor.', set: { a: 2, b: 7, x: 4 } }, { say: '$x = 9$: ilk kök razı, ikincinin içi eksiye düştü. Biri bile bozulsa ifade gerçek sayı değil.', set: { x: 9 } }, { say: 'Sınırlar üst üste gelirse geriye **tek** sayı kalır; o zaman iki kök de 0 olur.', set: { a: 5, b: 5, x: 5 } }],
     },
     {
       id: 'isaret', title: 'Kare ile kök buluşunca', stop: 'alan-kenar',
@@ -111,6 +131,8 @@ export default {
       tip: 'Sıraya uyan üç sayı seç ($a = -1$, $b = 2$, $c = 5$) ve şıklarda dene; bulduğun sonucu on saniyede doğrularsın.',
       trap: '$\\sqrt{x^2} = x$ yazmak: $x$ eksiyse cevap $-x$’tir.',
       sample: { code: '3a-tyt-matematik-31-07', steps: ['Tek derece aynen: $\\sqrt[3]{a^3} = a$, $\\sqrt[3]{(b - c)^3} = b - c$.', '$b$ artı: $\\sqrt{b^2} = b$.', '$\\sqrt[4]{(a - c)^4} = |a - c| = c - a$.', '$a - b + b - c + c - a = 0$.'] },
+      scene: 'uzak', setup: { x: -3, y: 2, n: 2 },
+      show: [{ say: '$x$ solda, $y$ sağda: fark eksi. Karesi alınınca eksi silindi ve bir daha geri gelmedi.', set: { x: -3, y: 2, n: 2 } }, { say: 'Yerleri değişse de sonuç aynı 5. Karekök, iki nokta arasındaki **uzaklığı** verir.', set: { x: 2, y: -3 } }, { say: 'Küpte iş başka: eksi silinmez, küpkök farkı aynen geri verir.', set: { x: -3, y: 2, n: 3 } }],
     },
     {
       id: 'denklem', title: 'Köklü denklem', stop: 'alan-kenar', pattern: 'sahte-kok',
@@ -121,6 +143,8 @@ export default {
       tip: 'Kareye gerek kalmayan sorular da var: $\\sqrt{x} = u$ de. $\\sqrt{a}$ ve $\\sqrt{b}$’li sistemde önce $u$ ile $v$’yi bul.',
       trap: 'Karekökün karşısı eksi olamaz: $\\sqrt{1} = -1$ yazılmaz.',
       sample: { code: 'sb-27002', steps: ['Karesini al: $2x + 1 = x^2 - 2x + 1$.', '$x^2 = 4x$: $x = 0$ ya da $x = 4$.', '$x = 0$: $\\sqrt{1} = -1$ olmaz.', '$x = 4$: $\\sqrt{9} = 3$ olur. Cevap 4.'] },
+      scene: 'sahte', setup: { x: 0 },
+      show: [{ say: '$\\sqrt{x + 6} = x$ denkleminin iki yanını ok gibi düşün. $x = 0$ iken sağdaki ok yok; eşit olsunlar istiyorsun.', set: { x: 0 } }, { say: '3’te oklar aynı boyda ve aynı yönde. Bu gerçek bir çözüm.', set: { x: 3 } }, { say: '$-2$’de kareler yine eşit ama sağdaki ok ters yönde. Kare almak bu farkı **gizler**; bulduğunu ilk denkleme geri koy.', set: { x: -2 } }],
     },
     {
       id: 'kutu', title: 'Kutulara yerleştir, sonuç tam sayı olsun', stop: 'kok-disi',
@@ -131,6 +155,8 @@ export default {
       tip: 'Aileleri tanı: $\\sqrt{2}, \\sqrt{8}, \\sqrt{18}, \\sqrt{50}$ · $\\sqrt{3}, \\sqrt{12}, \\sqrt{27}$ · $\\sqrt{5}, \\sqrt{20}, \\sqrt{45}$.',
       trap: '“En az” isteniyorsa aynı ailede birden çok eşleşme olabilir; hepsini karşılaştır.',
       sample: { code: '3a-tyt-matematik-33-07', steps: ['2 ailesi: $\\sqrt{2} \\cdot \\sqrt{50} = 10$.', '3 ailesi: $\\sqrt{3} \\cdot \\sqrt{12} = 6$.', '5 ailesi: $\\sqrt{5} \\cdot \\sqrt{45} = 15$.', 'Toplam 31.'] },
+      scene: 'aile', setup: { m: 0 },
+      show: [{ say: 'Altı kart, üç kutu. Her kutuda çarpım tam sayı olacak; kartlar bu hâliyle ipucu vermiyor.', set: { m: 0 } }, { say: 'Tam kareleri dışarı çıkar. Renkler belirdi: sade kökü aynı olanlar bir aile.', set: { m: 1 } }, { say: 'Her kart kendi ailesinden biriyle eşleşti, köklerin hepsi yok oldu.', set: { m: 2 } }],
     },
     {
       id: 'tam-sayi', title: 'Kökün sonucu tam sayı olsun', stop: 'alan-kenar', near: ['kutu'],
@@ -141,6 +167,8 @@ export default {
       tip: 'Çarpım sorularında asal çarpanları alt alta yaz. Tek kalan asalların çarpımı, aranan en küçük sayıdır.',
       trap: '0 da tam karedir; $\\sqrt{19 - \\sqrt{n}} = 0$ durumunu atlama.',
       sample: { code: '3a-tyt-matematik-31-05', steps: ['$19 - \\sqrt{n}$ tam kare olmalı: 0, 1, 4, 9, 16.', '$\\sqrt{n}$ sırayla 19, 18, 15, 10, 3.', 'Her biri bir $n$ verir: 5 tane.'] },
+      scene: 'tamkare', setup: { a: 3, all: false },
+      show: [{ say: '$\\sqrt{23 - a}$ tam sayı olacak. $a = 3$ iken içerisi 20; mavi kutulardan birine denk gelmedi.', set: { a: 3, all: false } }, { say: '$a = 7$ yapınca 16’ya indin. Kökün içi yalnız **mavilerde** durabilir.', set: { a: 7 } }, { say: 'Her mavi ayrı bir $a$ verir. 0’ı atlama: içerisi 0 olunca da kök tam sayıdır.', set: { all: true } }],
     },
     {
       id: 'uzunluk', title: 'Şekilde köklü uzunluk', stop: 'toplama',
@@ -151,6 +179,8 @@ export default {
       tip: 'Toplam $28\\sqrt{2}$ verilmişse bilinmeyen kenar da $\\sqrt{2}$’nin katıdır; şıkları bununla eleyebilirsin.',
       trap: 'Kareler yan yana diziliyken çıkış ile inişi ayrı say; ikisi de en büyük karenin kenarı kadardır.',
       sample: { code: 'mt-tyt-matematik-07-12', steps: ['Kenarlar $\\sqrt{x}$, $4\\sqrt{2}$, $7\\sqrt{2}$.', 'Yatay yol: $\\sqrt{x} + 11\\sqrt{2}$.', 'Çıkışların toplamı $7\\sqrt{2}$, iniş $7\\sqrt{2}$.', '$\\sqrt{x} + 25\\sqrt{2} = 28\\sqrt{2}$: $\\sqrt{x} = 3\\sqrt{2}$, $x = 18$.'] },
+      scene: 'yuru', setup: { m: 0 },
+      show: [{ say: 'Alanlar verilmiş ama yürünen yol uzunluktur. Önce alandan kenara in.', set: { m: 0 } }, { say: 'Üç kenar da $\\sqrt{2}$’nin katı: 2, 4 ve 3 tane. Artık çubuk sayar gibi topla.', set: { m: 1 } }, { say: 'Yolu yatay ve dikey diye ikiye ayır. Ne kadar **çıktıysan** o kadar inersin.', set: { m: 2 } }],
     },
     {
       id: 'tanimli-islem', title: 'Köklü yeni sembol', stop: 'alan-kenar', near: ['arasinda'],
@@ -161,6 +191,8 @@ export default {
       tip: '“En yakın tam sayı 5” demek $4{,}5 < \\sqrt{x} < 5{,}5$ demektir: $x$, 20,25 ile 30,25 arasındadır.',
       trap: '“Tam kısmı” ile “en yakın tam sayı” farklıdır: $\\sqrt{8} \\approx 2{,}8$ için biri 2, öbürü 3.',
       sample: { code: '3a-tyt-matematik-32-07', steps: ['$\\sqrt{9} = 3$.', '$\\sqrt{32} \\approx 5{,}7$: 6. $\\sqrt{50} \\approx 7{,}1$: 7. $\\sqrt{13} \\approx 3{,}6$: 4.', '$\\dfrac{3 + 6}{7 - 4} = 3$.'] },
+      scene: 'makine', setup: { a: 60, m: 'yakin', k: 0 },
+      show: [{ say: '60 içteki makineye girdi. Kural “en yakın doğal sayı” dediği için 7,75 değil 8 çıktı.', set: { a: 60, m: 'yakin', k: 0 } }, { say: 'Çıkan sayı 3 ile toplanıp ikinci makineye girdi. **İçten dışa** yürü, sırayı bozma.', set: { k: 1 } }, { say: 'Kural “tam kısmı” olsaydı içteki 7 verirdi. Yuvarlamak ile kesmek aynı şey değil.', set: { m: 'tam' } }],
     },
     {
       id: 'turunden', title: 'Köklü kesri A türünden yaz', stop: 'eslenik', near: ['eslenik'],
@@ -171,6 +203,8 @@ export default {
       tip: 'Şıklar $2A$, $3A$, $6A$ gibiyse yaklaşık değer de yeter: iki kesri hesapla, birbirine böl.',
       trap: 'Paydadaki parça, çevrilince paya geçer; yerlerini karıştırma.',
       sample: { code: '3a-tyt-matematik-29-01', steps: ['$\\dfrac{1}{\\sqrt{2} - 1} = \\sqrt{2} + 1$.', '$3 + \\sqrt{3} = \\dfrac{6}{3 - \\sqrt{3}}$.', 'Çarp: $\\dfrac{6(\\sqrt{2} + 1)}{3 - \\sqrt{3}} = 6A$.'] },
+      scene: 'kat', setup: { m: 0 },
+      show: [{ say: 'İki kesrin parçaları birbirine benziyor, yalnız işaretleri ters ve yerleri değişik.', set: { m: 0 } }, { say: '$\\sqrt{5} - 2$ ile $\\sqrt{5} + 2$ çarpılınca 1 eder. Paydadaki parça paya **ikizi** olarak çıktı.', set: { m: 1 } }, { say: 'Öbür parça da ikizine dönünce dışarıda yalnız 4 kaldı. Aradaki fark tek bir kat.', set: { m: 2 } }],
     },
   ],
 };
