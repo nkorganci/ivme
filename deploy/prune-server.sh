@@ -1,7 +1,7 @@
 #!/bin/sh
 # Remove superseded release artifacts of one project as the deploy account.
 # Keeps the running release, the newest image and waiting candidates. Images are
-# rebuildable. Database backups follow keep-one-backup.sh: one per project.
+# rebuildable. Database backups follow prune-backups.sh.
 set -eu
 project=$1
 case "$project" in
@@ -64,5 +64,5 @@ for release in "$root"/releases/*; do
 done
 [ "$project" != ivme ] || act git --git-dir="$root/repo.git" worktree prune
 
-[ ! -f "$HOME/bin/keep-one-backup.sh" ] || sh "$HOME/bin/keep-one-backup.sh"
+[ ! -f "$HOME/bin/prune-backups.sh" ] || sh "$HOME/bin/prune-backups.sh"
 printf '%s: kept %s, removed %s image tags\n' "$project" "$(printf '%s\n' "$keep" | sort -u | grep -c .)" "$removed"

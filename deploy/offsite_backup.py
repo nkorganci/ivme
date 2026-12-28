@@ -2,8 +2,8 @@
 
 The VPS writes one verified dump per project and weekday. This script downloads the
 newest one when it is not already here, checks its SHA-256 and archive listing,
-test-restores the small databases into the local fixture cluster, and keeps the
-newest copies per project. The destination is `offsite_backup_dir` in local.json.
+test-restores it into the local fixture cluster, and keeps the newest copy per
+project. The destination is `offsite_backup_dir` in local.json.
 `--inspect PROJECT [--file NAME]` loads one copy into inceleme_PROJECT in the same
 cluster so old or deleted records can be read; production is never touched.
 """
@@ -24,14 +24,15 @@ from datetime import datetime, timezone
 from release import DEPLOY, SSH_OPTIONS, host_alias
 
 # Local copies kept per project: only the newest one.
-KEEP = {"ivme": 1, "wrestling": 1, "arapca": 1, "prepexpert": 1}
-RESTORE_CHECK = {"wrestling", "arapca", "prepexpert"}
+KEEP = {"ivme": 1, "wrestling": 1, "arapca": 1, "prepexpert": 1, "kuranarapcasi": 1}
+# Relative to the SSH account's home folder; the others live in /srv.
+REMOTE = {"kuranarapcasi": "kuranarapcasi/backup/daily"}
 # Files users upload in production exist only on the server, outside the database dumps.
 UPLOADS = {"wrestling": "/srv/wrestling/data/uploads"}
 FIXTURE = "ivme-development-postgres"
 PG_RESTORE = Path("C:/Program Files/PostgreSQL/18/bin/pg_restore.exe")
 NEWEST = """set -eu
-cd "/srv/$1/backup/daily"
+cd "$1"
 name=$(ls -t -- *.dump | head -n 1)
 printf '%s %s %s %s\\n' "$(stat -c %Y -- "$name")" "$(stat -c %s -- "$name")" \\
     "$(cut -d' ' -f1 "$name.sha256")" "$name"
@@ -54,6 +55,10 @@ def destination():
     return root
 
 
+def remote_folder(project):
+    return REMOTE.get(project, f"/srv/{project}/backup/daily")
+
+
 def known_hashes(folder):
     return {path.read_text(encoding="ascii").split()[0] for path in folder.glob("*.dump.sha256")}
 
@@ -65,7 +70,7 @@ def download(host, project, name, size, expected, target):
     digest = hashlib.sha256()
     try:
         with partial.open("wb") as out, subprocess.Popen(
-                ["ssh", *SSH_OPTIONS, host, f"cat /srv/{project}/backup/daily/{name}"],
+                ["ssh", *SSH_OPTIONS, host, f"cat {remote_folder(project)}/{name}"],
                 stdout=subprocess.PIPE) as source:
             while chunk := source.stdout.read(1 << 20):
                 digest.update(chunk)
@@ -145,10 +150,10 @@ def inspect(project, name):
 
 def sync(host, root, project):
     # Bytes keep LF line endings; text mode on Windows would send CRLF to sh.
-    output = subprocess.run(["ssh", *SSH_OPTIONS, host, f"sh -s -- {project}"], input=NEWEST.encode(),
+    output = subprocess.run(["ssh", *SSH_OPTIONS, host, f"sh -s -- {remote_folder(project)}"], input=NEWEST.encode(),
                             check=True, stdout=subprocess.PIPE).stdout.decode().split()
     mtime, size, expected, name = int(output[0]), int(output[1]), output[2], output[3]
-    if not (re.fullmatch(rf"{project}-[1-7]\.dump", name) and re.fullmatch("[0-9a-f]{64}", expected)):
+    if not (re.fullmatch(rf"{project}-([1-7]|before-deploy)\.dump", name) and re.fullmatch("[0-9a-f]{64}", expected)):
         raise ValueError(f"Unexpected backup listing for {project}")
     folder = root / project
     folder.mkdir(exist_ok=True)
@@ -158,8 +163,12 @@ def sync(host, root, project):
     target = folder / f"{project}-{stamp}.dump"
     download(host, project, name, size, expected, target)
     (folder / f"{target.name}.sha256").write_text(f"{expected}  {target.name}\n", encoding="ascii")
-    note = restore_check(project, target) if project in RESTORE_CHECK else "archive listing verified"
-    for old in sorted(folder.glob(f"{project}-*.dump"), reverse=True)[KEEP[project]:]:
+    note = restore_check(project, target)
+    older = sorted(folder.glob(f"{project}-*.dump"), reverse=True)[KEEP[project]:]
+    # A much smaller dump can mean lost data. Keep the earlier copy until a person has looked.
+    if any(size * 2 < old.stat().st_size for old in older):
+        raise RuntimeError(f"{target.name} is less than half of the earlier copy; both were kept")
+    for old in older:
         old.unlink()
         old.with_name(old.name + ".sha256").unlink(missing_ok=True)
     return f"{project}: copied {target.name} ({size / 2**20:.1f} MiB), {note}"

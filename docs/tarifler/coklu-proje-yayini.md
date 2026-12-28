@@ -22,7 +22,7 @@ Her şeyin durumunu tek komutla görürsün: `D:\workspace\ivme\uygulama\Yayin D
 3. `powershell -ExecutionPolicy Bypass -File deploy/offsite-backup.ps1 -Install` çalıştır.
 4. `Yayin Durumu.bat` aç. "Ivme-OffsiteBackup kurulu değil" satırı artık görünmemeli.
 
-**Neden:** Sunucu her gece veritabanlarını yedekler, ama yedekler aynı sunucuda durur. Sunucu bozulursa veya silinirse yedekler de gider. Bu görev Windows'a girişten 10 dakika sonra ve sonra altı saatte bir çalışır. En yeni yedeği bilgisayarına indirir ve bozuk olmadığını kontrol eder. Küçük veritabanlarını deneme olarak geri yükler. Wrestling'e yüklenen dosyaları da kopyalar.
+**Neden:** Sunucu her gece veritabanlarını yedekler, ama yedekler aynı sunucuda durur. Sunucu bozulursa veya silinirse yedekler de gider. Bu görev Windows'a girişten 10 dakika sonra ve sonra altı saatte bir çalışır. En yeni yedeği bilgisayarına indirir ve bozuk olmadığını kontrol eder. Docker açıksa kopyayı deneme olarak geri yükler. Wrestling'e yüklenen dosyaları da kopyalar.
 
 ### 1.2. Commit edilmemiş işlerine karar ver
 
@@ -90,7 +90,7 @@ Dört kural her şeyi açıklar:
 ## 3. Her değişiklikte izlenecek adımlar (dört projede aynı)
 
 1. **Docker Desktop'ı aç** ve tamamen açılmasını bekle. Yerel veritabanı ve push kontrolü Docker içinde çalışır.
-2. **Gerçek veriyi tazele (isteğe bağlı).** Önce projenin yerel uygulamasını kapat (4. bölümde "Kapat" satırı). Sonra proje klasöründe `Refresh local test data.bat` dosyasına çift tıkla. Yerel kopya, yenilediğin andaki canlı veridir ve kendiliğinden güncellenmez. Uygulama açıksa betik hemen durur ve hiçbir şeyi değiştirmez. Başarılı yenilemede önceki kopya `saved_<proje>_<zaman>` adıyla saklanır. Bu eski kopyalar zamanla disk kaplar.
+2. **Gerçek veriyi tazele (isteğe bağlı).** Önce projenin yerel uygulamasını kapat (4. bölümde "Kapat" satırı). Sonra proje klasöründe `Refresh local test data.bat` dosyasına çift tıkla. Yerel kopya, yenilediğin andaki canlı veridir ve kendiliğinden güncellenmez. Uygulama açıksa betik hemen durur ve hiçbir şeyi değiştirmez. Başarılı yenilemede önceki kopya `saved_<proje>_<zaman>` adıyla saklanır. Yalnız son önceki kopya kalır.
 3. **Uygulamayı başlat** (4. bölümde "Başlat" satırı).
 4. **Kodu değiştir ve tarayıcıda dene.** Üstteki hesap düğmeleri ayrı yerel test hesaplarıyla farklı rolleri açar.
 5. **Commit et.** VS Code'da Source Control bölümünde dosyaları stage et, mesaj yaz, Commit'e bas. Sol alt köşede dal adı `test` olmalı.
@@ -201,7 +201,7 @@ Commit GitHub'da var, ama sunucuda bu commit'in test edilmiş imajı yok. Bu gen
 
 ### 5.4. Durum ekranı "HATA" diyor
 
-Sunucu yeni sürümü başlattı, ama sürüm sağlık kontrolünden geçmedi. Önceki sürüm geri getirildi ve site çalışıyor. Yayından önce alınan yedek `/srv/<proje>/backup/pre-release-*.dump` dosyasındadır ve bir sonraki gece yedeğine kadar durur; gerekiyorsa aynı gün kopyala. Sunucu aynı commit'i kendiliğinden bir daha denemez. Hata bir migration'dan geliyorsa tekrar denemek veriyi daha da bozabilir. Önce bir insanın bakması gerekir.
+Sunucu yeni sürümü başlattı, ama sürüm sağlık kontrolünden geçmedi. Önceki sürüm geri getirildi ve site çalışıyor. Yayından önce alınan yedek `/srv/<proje>/backup/pre-release-*.dump` dosyasındadır ve yaklaşık üç gece durur. Sunucu aynı commit'i kendiliğinden bir daha denemez. Hata bir migration'dan geliyorsa tekrar denemek veriyi daha da bozabilir. Önce bir insanın bakması gerekir.
 
 1. Sunucunun ne yaptığını oku: `ssh ivme-vps journalctl -u tested-release@<proje> -n 80 --no-pager`.
 2. Hatayı yerelde tekrar üret. Gerçek veriyi tazele (3. bölüm, 2. adım) ve uygulamayı aç. Migration hataları genelde burada da görünür.
@@ -229,14 +229,14 @@ ssh ivme-vps 'sh /opt/ivme-release/vps.sh release "$(cat /srv/ivme/current.sha)"
 
 | Yedek | Ne zaman | Nerede | Kaç tane |
 |---|---|---|---|
-| Günlük | Her gece: İvme 04.30, diğerleri 05.15 (Türkiye saati) | Sunucu, `/srv/<proje>/backup/daily` | Yalnız en yenisi |
-| Yayın öncesi | Her yayından önce (İvme'de yalnız migration varsa) | Sunucu, `/srv/<proje>/backup` | Daha yeni bir günlük döküm oluşana kadar |
+| Günlük | Her gece: İvme 04.30, diğerleri 05.15 (Türkiye saati) | Sunucu, `/srv/<proje>/backup/daily` | Son üçü |
+| Yayın öncesi | Her yayından önce (İvme'de yalnız migration varsa) | Sunucu, `/srv/<proje>/backup` | Saklanan üç günlük dökümden eski olana kadar |
 | Bilgisayar kopyası | Altı saatte bir (1.1) | `D:\workspace\ivme\yedekler\contabo-gunluk\<proje>` | Yalnız en yenisi |
 | Wrestling yüklemeleri | Altı saatte bir (1.1) | Aynı klasörde `wrestling\uploads` | Sunucuda silinenler burada kalır |
 
-Kural (27.12.2026): her projenin tek yedeği tutulur. Sunucudaki `~/bin/keep-one-backup.sh` her gece 07.00'de (Türkiye saati) en yeni dökümün özetini doğrular ve eskilerini siler. Özet tutmazsa veya yeni döküm öncekinin yarısından küçükse hiçbir şey silmez ve `~/bin/keep-one-backup.log` dosyasına yazar. Bu yüzden bozuk veri fark edilmeden bir gece geçerse geri dönülecek eski yedek kalmaz. KuranArapcasi de aynı kurala uyar.
+Kural (27.12.2026): sunucuda her projenin son üç gecesi, bilgisayarda yalnız en yeni kopya tutulur. Üç gece, fark edilmeden bozulan veriyi geri almak için süre verir. Sunucudaki `~/bin/prune-backups.sh` her gece 07.00'de (Türkiye saati) eskileri siler. En yeni dökümün özeti tutmazsa veya döküm öncekilerin yarısından küçükse hiçbir şey silmez ve `~/bin/prune-backups.log` dosyasına yazar. KuranArapcasi de aynı kurala uyar; yedekleri sunucuda `~/kuranarapcasi/backup/daily` klasöründedir.
 
-Her döküm SHA-256 özetiyle ve PostgreSQL arşiv listesiyle doğrulanır. Docker açıksa Wrestling, Arapça ve PrepExpert kopyaları bilgisayarda deneme olarak geri yüklenir. Kopya klasörüne yalnız senin Windows hesabın ve sistem erişir. Dosya adındaki saat, yedeğin alındığı UTC saattir. Kayıtlar `%LOCALAPPDATA%\IvmeProductionMirror\offsite-backup.log` dosyasına yazılır.
+Her döküm SHA-256 özetiyle ve PostgreSQL arşiv listesiyle doğrulanır. Docker açıksa her yeni kopya bilgisayarda deneme olarak geri yüklenir. Kopya klasörüne yalnız senin Windows hesabın ve sistem erişir. Dosya adındaki saat, yedeğin alındığı UTC saattir. Kayıtlar `%LOCALAPPDATA%\IvmeProductionMirror\offsite-backup.log` dosyasına yazılır.
 
 ### 6.1. Silinen bir kaydı geri bulmak
 
@@ -312,7 +312,7 @@ Cloudflare'ın `ivme-contabo` tüneli HTTPS isteklerini sunucudaki bu portlara t
 | `Ivme-OffsiteBackup` | Bilgisayar | Girişten 10 dakika sonra, sonra altı saatte bir |
 | `Ivme-ProductionDataMirror` | Bilgisayar | Girişte, sonra iki saatte bir |
 
-Her push hazırlığının sonunda sunucuda eski imajlar temizlenir. Çalışan sürüm, en yeni imaj, bekleyen adaylar ve `.failed` işaretleri kalır. Bilgisayarda her projenin yalnız son imajı kalır. Yedekler aynı hazırlıkta sunucuya yenilenen `keep-one-backup.sh` kuralıyla (6. bölüm) temizlenir. Silinecekleri önceden görmek için `ssh ivme-vps "DRY_RUN=1 sh -s -- <proje>" < deploy/prune-server.sh` çalıştır.
+Her push hazırlığının sonunda sunucuda eski imajlar temizlenir. Çalışan sürüm, en yeni imaj, bekleyen adaylar ve `.failed` işaretleri kalır. Bilgisayarda her projenin yalnız son imajı kalır. Yedekler aynı hazırlıkta sunucuya yenilenen `prune-backups.sh` kuralıyla (6. bölüm) temizlenir. Silinecekleri önceden görmek için `ssh ivme-vps "DRY_RUN=1 sh -s -- <proje>" < deploy/prune-server.sh` çalıştır.
 
 | Dosya (`deploy/`) | Görevi |
 |---|---|

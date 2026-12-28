@@ -1,4 +1,4 @@
-"""Create a writable local fixture. Re-runs preserve the preceding local database."""
+"""Create a writable local fixture. Re-runs preserve the one preceding local database."""
 import argparse
 from datetime import datetime, timezone
 import os
@@ -98,6 +98,10 @@ def refresh(project):
     except BaseException:
         sql(f"DROP DATABASE {stage};")
         raise
+    # Only the copy that was just replaced stays; older ones only fill the disk.
+    for old in sql(f"select datname from pg_database where datname ~ '^saved_{project}_[0-9]+$' "
+                   "order by datname desc offset 1;").split():
+        sql(f"DROP DATABASE {old};")
     (directory / (project + ".ready")).write_text(stamp, encoding="ascii")
     print(f"{project}: ready on localhost:55432/{database}", flush=True)
 

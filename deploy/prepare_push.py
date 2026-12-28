@@ -100,8 +100,8 @@ def prepare(project, revision, previous):
     # Cleanup is housekeeping: a failure must not block the tested release.
     prune_local(images, revision)
     # The nightly crontab runs the installed copy, so each release refreshes it.
-    installed = subprocess.run(["ssh", *SSH_OPTIONS, host, "mkdir -p ~/bin && cat > ~/bin/keep-one-backup.sh"],
-                               input=(Path(__file__).with_name("keep-one-backup.sh")).read_bytes())
+    installed = subprocess.run(["ssh", *SSH_OPTIONS, host, "mkdir -p ~/bin && cat > ~/bin/prune-backups.sh"],
+                               input=(Path(__file__).with_name("prune-backups.sh")).read_bytes())
     if installed.returncode:
         print("Warning: the backup retention script was not updated on the server.", file=sys.stderr)
     pruned = subprocess.run(["ssh", *SSH_OPTIONS, host, f"sh -s -- {project}"],
