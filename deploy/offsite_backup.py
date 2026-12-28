@@ -23,8 +23,8 @@ from datetime import datetime, timezone
 
 from release import DEPLOY, SSH_OPTIONS, host_alias
 
-# Local copies kept per project. Ivme dumps are about 2 GB each, so only the newest one stays.
-KEEP = {"ivme": 1, "wrestling": 14, "arapca": 14, "prepexpert": 14}
+# Local copies kept per project: only the newest one.
+KEEP = {"ivme": 1, "wrestling": 1, "arapca": 1, "prepexpert": 1}
 RESTORE_CHECK = {"wrestling", "arapca", "prepexpert"}
 # Files users upload in production exist only on the server, outside the database dumps.
 UPLOADS = {"wrestling": "/srv/wrestling/data/uploads"}

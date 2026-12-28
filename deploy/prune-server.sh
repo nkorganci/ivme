@@ -1,14 +1,14 @@
 #!/bin/sh
 # Remove superseded release artifacts of one project as the deploy account.
-# Keeps the running release, the newest image, waiting candidates and
-# every database backup that is recent or among the newest. Images are rebuildable.
+# Keeps the running release, the newest image and waiting candidates. Images are
+# rebuildable. Database backups follow keep-one-backup.sh: one per project.
 set -eu
 project=$1
 case "$project" in
-    ivme) images=ivme-app; dumps='ivme-20*.dump'; keep_dumps=3 ;;
-    wrestling) images='wrestling-app wrestling-backend'; dumps='pre-release-*.dump'; keep_dumps=10 ;;
-    arapca) images=arapca-app; dumps='pre-release-*.dump'; keep_dumps=10 ;;
-    prepexpert) images=prepexpert-app; dumps='pre-release-*.dump'; keep_dumps=10 ;;
+    ivme) images=ivme-app ;;
+    wrestling) images='wrestling-app wrestling-backend' ;;
+    arapca) images=arapca-app ;;
+    prepexpert) images=prepexpert-app ;;
     *) exit 2 ;;
 esac
 keep_images=1
@@ -64,9 +64,5 @@ for release in "$root"/releases/*; do
 done
 [ "$project" != ivme ] || act git --git-dir="$root/repo.git" worktree prune
 
-# Pre-release dumps leave only when they are old and outside the newest few.
-cd "$root/backup"
-ls -t -- $dumps 2>/dev/null | tail -n +$((keep_dumps + 1)) | while read -r dump; do
-    [ -z "$(find "$dump" -mtime +30)" ] || act rm -f -- "$dump" "$dump.sha256"
-done
+[ ! -f "$HOME/bin/keep-one-backup.sh" ] || sh "$HOME/bin/keep-one-backup.sh"
 printf '%s: kept %s, removed %s image tags\n' "$project" "$(printf '%s\n' "$keep" | sort -u | grep -c .)" "$removed"

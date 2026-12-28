@@ -201,7 +201,7 @@ Commit GitHub'da var, ama sunucuda bu commit'in test edilmiş imajı yok. Bu gen
 
 ### 5.4. Durum ekranı "HATA" diyor
 
-Sunucu yeni sürümü başlattı, ama sürüm sağlık kontrolünden geçmedi. Önceki sürüm geri getirildi ve site çalışıyor. Yayından önce alınan yedek `/srv/<proje>/backup/pre-release-*.dump` dosyasındadır. Sunucu aynı commit'i kendiliğinden bir daha denemez. Hata bir migration'dan geliyorsa tekrar denemek veriyi daha da bozabilir. Önce bir insanın bakması gerekir.
+Sunucu yeni sürümü başlattı, ama sürüm sağlık kontrolünden geçmedi. Önceki sürüm geri getirildi ve site çalışıyor. Yayından önce alınan yedek `/srv/<proje>/backup/pre-release-*.dump` dosyasındadır ve bir sonraki gece yedeğine kadar durur; gerekiyorsa aynı gün kopyala. Sunucu aynı commit'i kendiliğinden bir daha denemez. Hata bir migration'dan geliyorsa tekrar denemek veriyi daha da bozabilir. Önce bir insanın bakması gerekir.
 
 1. Sunucunun ne yaptığını oku: `ssh ivme-vps journalctl -u tested-release@<proje> -n 80 --no-pager`.
 2. Hatayı yerelde tekrar üret. Gerçek veriyi tazele (3. bölüm, 2. adım) ve uygulamayı aç. Migration hataları genelde burada da görünür.
@@ -229,11 +229,12 @@ ssh ivme-vps 'sh /opt/ivme-release/vps.sh release "$(cat /srv/ivme/current.sha)"
 
 | Yedek | Ne zaman | Nerede | Kaç tane |
 |---|---|---|---|
-| Günlük | Her gece: İvme 04.30, diğerleri 05.15 (Türkiye saati) | Sunucu, `/srv/<proje>/backup/daily` | 7, haftanın her günü için bir |
-| Yayın öncesi | Her yayından önce (İvme'de yalnız migration varsa) | Sunucu, `/srv/<proje>/backup/pre-release-*.dump` | Son 30 günün hepsi ve her zaman en yeni 10 (İvme'de 3) |
-| İlk taşıma | Bir kez | Sunucu, `/srv/<proje>/backup` | Silinmez (İvme’ninki 27.12.2026’da silindi) |
-| Bilgisayar kopyası | Altı saatte bir (1.1) | `D:\workspace\ivme\yedekler\contabo-gunluk\<proje>` | İvme 1, diğerleri 14 |
+| Günlük | Her gece: İvme 04.30, diğerleri 05.15 (Türkiye saati) | Sunucu, `/srv/<proje>/backup/daily` | Yalnız en yenisi |
+| Yayın öncesi | Her yayından önce (İvme'de yalnız migration varsa) | Sunucu, `/srv/<proje>/backup` | Daha yeni bir günlük döküm oluşana kadar |
+| Bilgisayar kopyası | Altı saatte bir (1.1) | `D:\workspace\ivme\yedekler\contabo-gunluk\<proje>` | Yalnız en yenisi |
 | Wrestling yüklemeleri | Altı saatte bir (1.1) | Aynı klasörde `wrestling\uploads` | Sunucuda silinenler burada kalır |
+
+Kural (27.12.2026): her projenin tek yedeği tutulur. Sunucudaki `~/bin/keep-one-backup.sh` her gece 07.00'de (Türkiye saati) en yeni dökümün özetini doğrular ve eskilerini siler. Özet tutmazsa veya yeni döküm öncekinin yarısından küçükse hiçbir şey silmez ve `~/bin/keep-one-backup.log` dosyasına yazar. Bu yüzden bozuk veri fark edilmeden bir gece geçerse geri dönülecek eski yedek kalmaz. KuranArapcasi de aynı kurala uyar.
 
 Her döküm SHA-256 özetiyle ve PostgreSQL arşiv listesiyle doğrulanır. Docker açıksa Wrestling, Arapça ve PrepExpert kopyaları bilgisayarda deneme olarak geri yüklenir. Kopya klasörüne yalnız senin Windows hesabın ve sistem erişir. Dosya adındaki saat, yedeğin alındığı UTC saattir. Kayıtlar `%LOCALAPPDATA%\IvmeProductionMirror\offsite-backup.log` dosyasına yazılır.
 
@@ -311,7 +312,7 @@ Cloudflare'ın `ivme-contabo` tüneli HTTPS isteklerini sunucudaki bu portlara t
 | `Ivme-OffsiteBackup` | Bilgisayar | Girişten 10 dakika sonra, sonra altı saatte bir |
 | `Ivme-ProductionDataMirror` | Bilgisayar | Girişte, sonra iki saatte bir |
 
-Her push hazırlığının sonunda sunucuda eski imajlar temizlenir. Çalışan sürüm, en yeni imaj, bekleyen adaylar ve `.failed` işaretleri kalır. Bilgisayarda her projenin yalnız son imajı kalır. Yayın öncesi dökümler yalnız 30 günden eskiyse ve en yeni 10 dökümün (İvme'de 3) dışındaysa silinir. Günlük ve ilk taşıma yedekleri bu temizliğe girmez. Silinecekleri önceden görmek için `ssh ivme-vps "DRY_RUN=1 sh -s -- <proje>" < deploy/prune-server.sh` çalıştır.
+Her push hazırlığının sonunda sunucuda eski imajlar temizlenir. Çalışan sürüm, en yeni imaj, bekleyen adaylar ve `.failed` işaretleri kalır. Bilgisayarda her projenin yalnız son imajı kalır. Yedekler aynı hazırlıkta sunucuya yenilenen `keep-one-backup.sh` kuralıyla (6. bölüm) temizlenir. Silinecekleri önceden görmek için `ssh ivme-vps "DRY_RUN=1 sh -s -- <proje>" < deploy/prune-server.sh` çalıştır.
 
 | Dosya (`deploy/`) | Görevi |
 |---|---|
