@@ -11,6 +11,8 @@ export default {
       tip: 'Eksi üs sayıyı eksi yapmaz, **ters çevirir**: $2^{-3} = \\dfrac{1}{8}$. İşareti yalnız taban belirler.',
       trap: '$-4^2 = -16$: parantez yoksa eksi, kuvvetin dışındadır.',
       sample: { code: 'sb-27076', steps: ['$(-3)^3 = -27$: üç eksi, biri açıkta.', '$(-7)^0 = 1$: hiç çarpmadın.', '$-4^2 = -16$: eksi parantezde değil.', '$(-5)^2 = 25$.', '$-27 + 1 - 16 + 25 = -17$.'] },
+      scene: 'esler', setup: { n: 4, m: 'ic' },
+      show: [{ say: 'Dört eksi var. İkişer el ele verince her çift bir artı eder; hepsi eşleşti, sonuç artı.', set: { n: 4, m: 'ic' } }, { say: 'Bir eksi daha ekle: eşi yok, açıkta kaldı. Sonucun işaretini işte o veriyor.', set: { n: 5 } }, { say: 'Parantez kalkınca üs yalnız 3’e bakar. Dışarıdaki tek eksi, üs çift olsa da yerinde durur.', set: { m: 'dis', n: 4 } }, { say: 'Eksi **üste** ise işaretle ilgisi yok: çarpanlar paydaya iner, sonuç yine artı.', set: { m: 'alt', n: 2 } }],
     },
     {
       id: 'kural', title: 'Çarp, böl, kuvvetini al', stop: 'kurallar',
@@ -21,6 +23,8 @@ export default {
       tip: '$4^{18}$, $8^{12}$, $16^9$ görünce hiçbir şeyi hesaplama: $2 \\cdot 18$, $3 \\cdot 12$, $4 \\cdot 9$. Hepsi $2^{36}$.',
       trap: '$(2^3)^2 = 2^6$ ama $2^{3^2} = 2^9$: parantezsiz kule yukarıdan aşağı okunur.',
       sample: { code: 'dd-tyt-matematik-36-06', steps: ['Hepsini 2’nin kuvveti yap.', '$4^{18} = 2^{36}$, $8^{12} = 2^{36}$, $16^9 = 2^{36}$.', '$32^8 = 2^{40}$, $64^6 = 2^{36}$.', 'Farklı olan $32^8$: Duru dışarıda.'] },
+      scene: 'dil', setup: { i: 0, m: 0 },
+      show: [{ say: '9, 3 ve 27 ayrı diller gibi duruyor. Bu hâliyle ne toplanacak ne çıkarılacak üs var.', set: { i: 0, m: 0 } }, { say: 'Hepsini 3’e çevir: 9’un içinde iki, 27’nin içinde üç tane 3. Üstte 7, altta 6 oldu.', set: { m: 1 } }, { say: 'Alttaki her 3, üstten birini götürür. Geriye tek 3 kaldı; büyük sayıları hiç hesaplamadın.', set: { m: 2 } }],
     },
     {
       id: 'toplam', title: 'Aynı kuvvetlerin toplamı', stop: 'toplama',
@@ -31,6 +35,8 @@ export default {
       tip: 'Kesirde üstteki ve alttaki parantez çoğu zaman **aynı sayıdır** ve sadeleşir. Geriye iki kutunun oranı kalır.',
       trap: '$2^{10} + 2^{11} \\ne 2^{21}$. Dört tane $4^{11}$ ise $4 \\cdot 4^{11} = 4^{12}$ eder.',
       sample: { code: '3a-tyt-matematik-28-01', steps: ['Üstte kutu $2^{x+2}$: $4 + 2 + 1 = 7$ kutu.', 'Altta kutu $2^{x-4}$: $4 + 2 + 1 = 7$ kutu.', '7’ler sadeleşir: $\\dfrac{2^{x+2}}{2^{x-4}} = 2^6 = 64$.'] },
+      scene: 'kasa', setup: { m: 0 },
+      show: [{ say: 'Üstte iki, altta iki farklı kuvvet. Üsleri toplama isteğine diren: burada çarpma yok.', set: { m: 0 } }, { say: 'Her yanda **en küçük** kuvveti kutu yap. Üstte dört artı bir, altta da dört artı bir kutu.', set: { m: 1 } }, { say: 'Adetler aynı, sadeleşir. Geriye yalnız iki kutunun boy oranı kalır.', set: { m: 2 } }],
     },
     {
       id: 'taban-esitle', title: 'Üslü denklem', stop: 'kurallar', pattern: 'taban-esitle',
@@ -41,6 +47,8 @@ export default {
       tip: 'Kesir tabanı eksi üsle çevir: $\\left(\\dfrac{1}{16}\\right)^{x} = 2^{-4x}$. Bir terim eksiyle duruyorsa önce karşıya at.',
       trap: '$4^{x+1} = 2^{2x+2}$: 2, üssün tamamını çarpar.',
       sample: { code: '3a-tyt-matematik-28-10', steps: ['Karşıya at: $2^{2x-4} = 16^{\\frac{2-x}{3}}$.', '$16 = 2^4$: sağdaki üs $\\dfrac{4(2 - x)}{3}$.', '$3(2x - 4) = 4(2 - x)$, yani $10x = 20$.', '$x = 2$.'] },
+      scene: 'denkle', setup: { x: 2 },
+      show: [{ say: '9’un her çarpanı iki, 27’nin her çarpanı üç tane 3 taşır. $x = 2$ iken solda çok, sağda az.', set: { x: 2 } }, { say: '$x$ bir artınca sol 2, sağ 3 büyür. Sağ taraf yetişiyor, arada bir tane kaldı.', set: { x: 4 } }, { say: '$x = 5$: iki yanda on ikişer tane 3. Taban aynıysa eşitlik, **sayaçların** eşitliğidir.', set: { x: 5 } }],
     },
     {
       id: 'parcala', title: 'Tabanı parçala, ortağı sil', stop: 'kurallar', near: ['taban-esitle'],
@@ -51,6 +59,8 @@ export default {
       tip: 'Soru $x$’i istemiyorsa $x$ tam sayı çıkmayabilir. $x$’i arama, istenen kuvveti kur.',
       trap: '$6^{x+1} = 6^{x-2} \\cdot 6^3$: artan üç çarpanı unutma.',
       sample: { code: '3a-tyt-matematik-28-02', steps: ['$12^{x-2} = 6^{x-2} \\cdot 2^{x-2}$.', '$6^{x+1} = 6^{x-2} \\cdot 6^3$.', 'Ortak $6^{x-2}$ gider: $2^{x-2} = 216$.', '$2^{x-4} = \\dfrac{216}{4} = 54$.'] },
+      scene: 'ortak', setup: { m: 0 },
+      show: [{ say: '10 ile 5 birbirinin kuvveti değil. Ama her 10’un içinde bir 5 saklı.', set: { m: 0 } }, { say: '10’ları 5 ile 2’ye ayır. Şimdi iki yanda aynı sayıda 5 duruyor; sağda iki tane fazla var.', set: { m: 1 } }, { say: 'Ortak 5’ler gitti: solda yalnız 2’ler, sağda $5 \\cdot 5$. $x$ kaç diye hiç sormadın.', set: { m: 2 } }],
     },
     {
       id: 'asal-ayir', title: 'Ortak asalı olmayan tabanlar', stop: 'sifir-eksi-us',
@@ -61,6 +71,8 @@ export default {
       tip: 'Tek eşitlikten iki denklem çıkar. “İki bilinmeyen var, denklem eksik” deme; eksik denklem asalların içinde.',
       trap: 'Bu kural harfler **tam sayı** iken geçerlidir.',
       sample: { code: 'dd-tyt-matematik-33-04', steps: ['3 ile 4’ün ortak asalı yok: iki üs de 0.', '$x + y = 3$ ve $2x - y = 12$.', 'Topla: $3x = 15$, $x = 5$, $y = -2$.', '$y^x = (-2)^5 = -32$.'] },
+      scene: 'bulus', setup: { p: 1, q: 2 },
+      show: [{ say: '5’in kuvvetleri üstte, 2’nin kuvvetleri altta. 5 ile 4 yakın ama aynı yerde değil.', set: { p: 1, q: 2 } }, { say: 'Daha ileri git: 125 ile 128. Ne kadar yaklaşsalar da üst üste gelmezler.', set: { p: 3, q: 7 } }, { say: 'Tek ortak nokta 1, yani iki üssün de **0** olduğu yer. Tek eşitlikten iki denklem çıktı.', set: { p: 0, q: 0 } }],
     },
     {
       id: 'bire-esit', title: 'Kuvvet 1’e eşit', stop: 'sifir-eksi-us', pattern: 'bire-esit',
@@ -71,6 +83,8 @@ export default {
       tip: 'Her kapıda bulduğun $x$’i **öbür yerde** dene: üs 0 ise taban 0 olmasın, taban $-1$ ise üs çift olsun.',
       trap: '$0^0$ tanımsızdır: $x = 3$ üssü 0 yapar ama tabanı da 0 yapar.',
       sample: { code: 'dd-tyt-matematik-33-17', steps: ['Üs 0: $x^2 = 9$. $x = -3$ olur; $x = 3$ tabanı da 0 yapar, olmaz.', 'Taban 1: $x = 4$ olur.', 'Taban $-1$: $x = 2$, üs $4 - 9 = -5$ tek, olmaz.', 'Toplam $-3 + 4 = 1$.'] },
+      scene: 'kapi', setup: { e: 0, x: -1 },
+      show: [{ say: 'Birinci kapı: üssü 0 yap. $x = -1$ bunu yapıyor ve taban 0 değil; kapı açık.', set: { e: 0, x: -1 } }, { say: 'İkinci kapı: taban 1. $x = 5$ iken üs ne olursa olsun 1’i çarpıp durursun.', set: { x: 5 } }, { say: 'Üçüncü kapı: taban $-1$. Bu kapının bir şartı var: üs **çift** olmalı. $x = 3$ iken üs 4.', set: { x: 3 } }, { say: 'Her kapıda öbür yeri de dene. Burada üssü 0 yapan 2, tabanı da 0 yaptı; sayılmaz.', set: { e: 1, x: 2 } }],
     },
     {
       id: 'us-esit', title: 'Üsler aynı, taban bilinmiyor', stop: 'isaret',
@@ -81,6 +95,8 @@ export default {
       tip: 'Sağ tarafı da aynı üsse getir: $100^y = 10^{2y}$, $16 = 2^4$. İki tarafta aynı çift üs görününce soru biter.',
       trap: '“Toplamı” ya da “kaç farklı” deniyorsa eksi kökü de istiyor.',
       sample: { code: 'sb-27082', steps: ['$100^y = (10^2)^y = 10^{2y}$.', 'Üs $2y$ çift: $x + 2 = 10$ ya da $x + 2 = -10$.', '$x = 8$ ya da $x = -12$.', 'Toplam $-4$.'] },
+      scene: 'ayna', setup: { even: true, d: 3, go: false },
+      show: [{ say: 'Karesi 9 olan iki sayı var: 3 ve $-3$. Parantezin içi ikisi de olabilir.', set: { even: true, d: 3, go: false } }, { say: '1’den üç adım sağa, üç adım sola. İki cevap 1’e göre **ayna** gibi durur.', set: { go: true } }, { say: 'Üs tek olunca eksi silinmez: $-3$’ün küpü eksi çıkar. Ayna bozuldu, tek cevap kaldı.', set: { even: false } }],
     },
     {
       id: 'turunden', title: 'Verilen kuvvet türünden yaz', stop: 'kurallar', pattern: 'ortak-us',
@@ -91,6 +107,8 @@ export default {
       tip: '$5^x$ ile $5^{-x}$ birbirinin tersidir, çarpımları 1’dir. Biri $a - 1$ ise öbürü $\\dfrac{1}{a - 1}$.',
       trap: 'Üsse eklenen sayı **kat** olur ($3^{x+1} = 3 \\cdot 3^x$), üssü çarpan sayı **kuvvet** olur ($3^{2x} = (3^x)^2$).',
       sample: { code: 'dd-tyt-matematik-33-05', steps: ['$a = 1 + 5^x$: $5^x = a - 1$.', '$5^{-x}$ onun tersi: $\\dfrac{1}{a - 1}$.', '$b = 2 + \\dfrac{1}{a - 1}$.', '$b = \\dfrac{2a - 1}{a - 1}$.'] },
+      scene: 'parca', setup: { m: 'art' },
+      show: [{ say: '$2^x$ bir bütün parça, adı $a$. Üsse 3 eklemek, yanına üç tane 2 koymaktır.', set: { m: 'art' } }, { say: 'Üssü ikiye katlamak ise parçanın kendisini iki kez yazmaktır. Eklemek ile katlamayı karıştırma.', set: { m: 'iki' } }, { say: '4’ü 2’ye indir: üs hem katlandı hem büyüdü. İki parça ve iki tane 2.', set: { m: 'dort' } }, { say: 'Eksi üste parça paydaya iner. $x$’in kaç olduğunu hiçbir yerde sormadın.', set: { m: 'ters' } }],
     },
     {
       id: 'us-tasi', title: 'Zincir: sonuç öbürünün tabanı', stop: 'kurallar', near: ['turunden'],
@@ -101,6 +119,8 @@ export default {
       tip: '$x$, $y$, $z$’yi tek tek arama; soru yalnız çarpımı ya da oranı ister. $5^x = 11^y$ ise $5^{x/y} = 11$.',
       trap: 'Kuvveti iki tarafa birden uygula; yalnız bir tarafı büyütürsen eşitlik bozulur.',
       sample: { code: '3a-tyt-matematik-28-03', steps: ['$3^y = 25$ içinde 3 yerine $2^x$: $2^{xy} = 5^2$.', '$z$. kuvvetini al: $2^{xyz} = (5^z)^2$.', '$(5^z)^2 = 64^2 = 2^{12}$.', '$x \\cdot y \\cdot z = 12$.'] },
+      scene: 'halka', setup: { m: 0 },
+      show: [{ say: 'İki eşitlik aynı 5’te buluşuyor: birinde sonuç, öbüründe taban.', set: { m: 0 } }, { say: 'Her 5’in yerine $x$ tane 2 yaz. $y$ satır, $x$ sütun: çarpım kendiliğinden belirdi.', set: { m: 1 } }, { say: 'Bütün 2’leri yan yana koyunca 8 ediyor. 8’de üç tane 2 var; aranan çarpım bu.', set: { m: 2 } }],
     },
     {
       id: 'sistem', title: 'İki üslü eşitlik birlikte', stop: 'toplama', near: ['turunden', 'us-tasi'],
@@ -111,6 +131,8 @@ export default {
       tip: 'Bulduğun $9^x = 36$’yı $3^x = 6$ diye küçült. Soru çoğu zaman küçük parçayı ister: $3^{x+y} = 3^x \\cdot 3^y$.',
       trap: '$3^x = -6$ olmaz: pozitif tabanın her kuvveti artıdır.',
       sample: { code: '3a-tyt-matematik-31-12', steps: ['$9^x = u$, $9^y = v$: $u + v = 61$, $u - v = 11$.', '$u = 36$, $v = 25$.', '$3^x = 6$, $3^y = 5$.', '$3^{x+y} = 6 \\cdot 5 = 30$.'] },
+      scene: 'adlar', setup: { m: 0 },
+      show: [{ say: '$4^x$ bir sayı, adı $u$ olsun. Karşında toplamı 80, farkı 48 olan iki sayı var; gerisi tanıdık.', set: { m: 0 } }, { say: 'Farkı kesip at: geriye birbirine eş iki $v$ kalır. Yarısını al.', set: { m: 1 } }, { say: 'Adları geri koy, sonra tabanı küçült: $4^x$ yerine $2^x$. Soru çoğu zaman bu küçük parçayı ister.', set: { m: 2 } }],
     },
     {
       id: 'esitsizlik', title: 'Üslü eşitsizlik', stop: 'buyume',
@@ -121,6 +143,8 @@ export default {
       tip: 'Küçük tabanı ters çevirip büyüt: $\\left(\\dfrac{1}{3}\\right)^{x-8} = 3^{8-x}$. Artık yön değiştirme derdi kalmaz.',
       trap: 'Karşı tarafta 1 varsa boş bırakma, $1 = a^0$ yaz.',
       sample: { code: 'dd-tyt-matematik-33-16', steps: ['$0{,}8 = \\dfrac{4}{5}$ ve $\\dfrac{125}{64} = \\left(\\dfrac{4}{5}\\right)^{-3}$.', '$\\left(\\dfrac{4}{5}\\right)^{x-2} > \\left(\\dfrac{4}{5}\\right)^{-3x+6}$.', 'Taban 1’den küçük, yön döner: $x - 2 < -3x + 6$, $x < 2$.', 'Doğal sayılar 0 ve 1: 2 tane.'] },
+      scene: 'yon', setup: { small: false, p: 2, q: 4 },
+      show: [{ say: 'Taban 2: her adımda sütun yükselir. Üssü büyük olan sayı da büyük.', set: { small: false, p: 2, q: 4 } }, { say: 'Taban yarım: her adımda sütun yarıya iner. Üsler aynı, sıra tersine döndü.', set: { small: true } }, { say: 'Başka iki üste de aynı şey olur. Yönü unutursan 1 ile 3’ü seçip sütunlara bakman yeter.', set: { p: 1, q: 3 } }],
     },
     {
       id: 'karsilastir', title: 'Hangi iki kuvvetin arasında?', stop: 'buyume', pattern: 'siralama',
@@ -131,6 +155,8 @@ export default {
       tip: 'Üç satırlık liste yeter: 32, 64, 128 · 27, 81, 243 · 25, 125, 625. Sorular bu satırlardan seçilir.',
       trap: 'Sonucu büyük olanın üssü büyük olmak zorunda değil: $5^c = 180$ en büyük sayı ama $c$ en küçük üs.',
       sample: { code: 'dd-tyt-matematik-33-27', steps: ['$32 < 50 < 64$: $5 < a < 6$.', '$81 < 130 < 243$: $4 < b < 5$.', '$125 < 180 < 625$: $3 < c < 4$.', 'Birinci Alp, ikinci Yiğit, üçüncü Halit. Kürsüde soldan sağa: Yiğit, Alp, Halit.'] },
+      scene: 'merdivenler', setup: { N: 100, k: 1 },
+      show: [{ say: '100, 2’nin merdiveninde hiçbir basamağa denk gelmiyor: 64 ile 128’in arasına düştü. Üs 6 ile 7 arasında.', set: { N: 100, k: 1 } }, { say: 'Aynı 100’ü 3’ün ve 5’in merdivenine de koy. Tam değer gerekmez, her birinde **iki basamak** yeter.', set: { k: 3 } }, { say: 'Sayı 300 olsa da sıra bozulmaz: tabanı küçük olan en çok adımı atar, üssü en büyük olur.', set: { N: 300 } }],
     },
     {
       id: 'basamak', title: 'Kaç basamaklı?', stop: 'kurallar', pattern: 'basamak-sayisi',
@@ -141,6 +167,8 @@ export default {
       tip: 'Artan çarpan küçükse doğrudan hesapla: $2^4 \\cdot 10^{26}$ için 16 yaz, yanına 26 sıfır koy.',
       trap: 'Basamak sayısı yalnız sıfırlar değildir; baştaki sayının basamaklarını da ekle.',
       sample: { code: 'dd-tyt-matematik-34-01', steps: ['$8^{10} = 2^{30}$, $25^{13} = 5^{26}$.', '26 çift: $10^{26}$. Geriye $2^4 = 16$ kalır.', '16’nın yanına 26 sıfır: $2 + 26 = 28$ basamak.'] },
+      scene: 'elele', setup: { a: 6, b: 4, pair: false },
+      show: [{ say: '$4^3 \\cdot 25^2$ asala inince altı tane 2, dört tane 5 oldu.', set: { a: 6, b: 4, pair: false } }, { say: 'Bir 2 ile bir 5 el ele: 10. Dört çift sona dört sıfır koydu, açıkta kalan iki tane 2 başa 4 yazdı.', set: { pair: true } }, { say: 'Bu kez 5’ler arttı: açıkta iki tane 5, başa 25 yazar. Onun rakamlarını da saymayı unutma.', set: { a: 3, b: 5 } }],
     },
     {
       id: 'ondalik', title: 'Çok küçük, çok büyük sayılar', stop: 'kurallar',
@@ -151,6 +179,8 @@ export default {
       tip: 'En küçük kuvveti seç: $0{,}72 \\cdot 10^{-7} = 720 \\cdot 10^{-10}$. Katsayılar tam sayı olur, hesap kısalır.',
       trap: 'Kuvvet küçülürken katsayı büyür: üs 3 azaldıysa sayıyı 1000 ile çarp.',
       sample: { code: 'dd-tyt-matematik-35-01', steps: ['En küçük kuvvet $10^{-10}$: $720 - 100 + 1 = 621$.', '$\\dfrac{621 \\cdot 10^{-10}}{30} = 20{,}7 \\cdot 10^{-10}$.', '$= 2{,}07 \\cdot 10^{-9}$.'] },
+      scene: 'hizala', setup: { i: 0, on: false },
+      show: [{ say: '3,2 ile 4,5’i hemen toplama. Arkalarındaki 10 kuvvetleri farklı, virgülleri aynı yeri göstermiyor.', set: { i: 0, on: false } }, { say: 'Üsttekinin üssünü 1 azalt, sayısını 10 ile çarp: rakamlar bir adım sola kaydı, virgüller hizalandı.', set: { on: true } }, { say: 'Eksi kuvvetlerde de iş aynı: $10^{-8}$, $10^{-9}$ sayısının on katıdır. Küçük olana indir, sonra topla.', set: { i: 1 } }],
     },
     {
       id: 'buyume', title: 'Her adımda katlanıyor', stop: 'buyume',
@@ -161,6 +191,8 @@ export default {
       tip: 'Azalmada gidene değil **kalana** bak: beşte biri gidiyorsa çarpan $\\dfrac{4}{5}$. Başlangıçta 10’un kuvveti varsa 5’ler sadeleşir.',
       trap: 'Adım sayısını tahmin etme; ilk iki adımı yaz, üssü ondan çıkar.',
       sample: { code: '3a-tyt-matematik-32-08', steps: ['Her gün $\\dfrac{4}{5}$’i kalır, 7 gün: $\\left(\\dfrac{4}{5}\\right)^7$.', '$20\\,000\\,000 = 2 \\cdot 10^7 = 2^8 \\cdot 5^7$.', '$2^8 \\cdot 5^7 \\cdot \\dfrac{2^{14}}{5^7} = 2^{22}$.'] },
+      scene: 'katlan', setup: { up: false, d: 0 },
+      show: [{ say: 'Depoda 625 litre var, her gün beşte biri gidiyor. Her gün gideni bulup çıkarmak yorar.', set: { up: false, d: 0 } }, { say: '**Kalana** bak: her gün beşte dördü kalıyor. Dört gün demek, aynı çarpan dört kez demek.', set: { d: 4 } }, { say: 'Artışta da iş aynı: adımın çarpanı 3, dört adımda $3^4$. Başlangıç sayısı önde bekler.', set: { up: true, d: 4 } }],
     },
     {
       id: 'gunluk', title: 'Hikâyedeki sayıları üslü yaz', stop: 'kurallar', near: ['buyume'],
@@ -171,6 +203,8 @@ export default {
       tip: 'Şıklar üslüyse büyük sayıyı hiç hesaplama. 64, 128, 256, 81, 243 görünce hemen $2^6$, $2^7$, $2^8$, $3^4$, $3^5$ yaz.',
       trap: '“Müdür ve 35 öğretmen” 36 kişidir; hikâyede eklenen kişiyi unutma.',
       sample: { code: '3a-tyt-matematik-28-12', steps: ['Toplam alan $16^4 = 2^{16}$.', '32 eş parça: $\\dfrac{2^{16}}{2^5} = 2^{11}$.', 'Kısa kenar $4^2 = 2^4$.', 'Uzun kenar $\\dfrac{2^{11}}{2^4} = 2^7$.'] },
+      scene: 'zemin', setup: { k: 1 },
+      show: [{ say: '32 × 16’lık zemin, 2 × 2’lik karolar. Saymak da büyük alanı bölmek de yorar; her sayıyı 2’nin kuvveti yaz.', set: { k: 1 } }, { say: 'Karo 4 × 4 olsun: zeminde dokuz, karoda dört tane 2 var. Bölünce geriye beş tane 2 kalır.', set: { k: 2 } }, { say: 'Karonun kenarı yine iki katına çıktı, alanı dört katına: karo sayısı her seferinde dörtte bire iniyor.', set: { k: 3 } }],
     },
     {
       id: 'tanimli-islem', title: 'Yeni sembol, eski kural', stop: 'kurallar',
@@ -181,6 +215,8 @@ export default {
       tip: 'Kuralı önce verilen örnekte dene. Örneğin sonucu çıkıyorsa doğru okumuşsun demektir.',
       trap: 'Kenar sayısı ile üs aynı olmayabilir: $a^{n-1}$ gibi bir eksik, sorunun asıl tuzağıdır.',
       sample: { code: '3a-tyt-matematik-28-08', steps: ['Kural: üstteki sayı üs, alttakilerin farkı taban.', 'Sol: $(5 - 3)^x = 2^x$.', 'Sağ: $(12 - 4)^8 = 8^8 = 2^{24}$.', '$x = 24$.'] },
+      scene: 'kenar', setup: { n: 4, a: 3 },
+      show: [{ say: 'Verilen örnek: karenin içinde 3, sonuç 27. Üs 4 olsa 81 çıkardı; demek ki bir kenar sayılmıyor.', set: { n: 4, a: 3 } }, { say: 'Kuralı kaptın: beşgenin içindeki 2, beş değil dört kez çarpılır.', set: { n: 5, a: 2 } }, { say: 'Üçgende 5: yalnız iki çarpan. Kenarı sayıp olduğu gibi üs yazan burada yanılır.', set: { n: 3, a: 5 } }],
     },
     {
       id: 'hata-bul', title: 'Yanlış hesaplayan öğrenci', stop: 'kurallar',
@@ -191,6 +227,8 @@ export default {
       tip: 'Oran soruluyorsa sayıları hesaplama, üslü bırak: bölerken üsler çıkar, cevap tek kuvvet olarak kalır.',
       trap: '“Yanlışın doğruya oranı” ile “doğrunun yanlışa oranı” birbirinin tersidir.',
       sample: { code: '3a-tyt-matematik-28-11', steps: ['Doğru: $\\dfrac{2^6 \\cdot 2^7}{2^9} = 2^4$.', 'Ecem: $\\dfrac{2^6}{2^7} \\cdot 2^9 = 2^8$.', 'Oran $\\dfrac{2^8}{2^4} = 2^4$.'] },
+      scene: 'yanlis', setup: { q: 2, cmp: false },
+      show: [{ say: 'Doğrusu iki tane 3 götürmekti. Öğrenci çarptı, iki tane 3 getirdi. İki sonucu ayrı ayrı yaz.', set: { q: 2, cmp: false } }, { say: 'Üst üste koy: yanlışta dört tane 3 fazladan var. Oran, bu fazlalığın kendisi.', set: { cmp: true } }, { say: 'Bölenin üssü 3 olsaydı fazlalık altı olurdu: her zaman üssün **iki katı**.', set: { q: 3 } }],
     },
     {
       id: 'tam-sayi-ara', title: 'Üssü dene, sayıyı parçala', stop: 'buyume',
@@ -201,6 +239,8 @@ export default {
       tip: 'Bir sayının birkaç üslü yazılışı olabilir: $64 = 2^6 = 4^3 = 8^2$. “Tabanı ya da üssü 3 olsun” dendiğinde hepsini yaz.',
       trap: '$2^0 = 1$ de bir kuvvettir; tek sayılarda mutlaka bulunur.',
       sample: { code: 'mt-tyt-matematik-07-08', steps: ['$53 = 32 + 16 + 4 + 1$: eksikler $2^4$ ve $2^0$.', '$98 = 64 + 32 + 2$: eksikler $2^6$ ve $2^1$.', '$4 + 0 + 6 + 1 = 11$.'] },
+      scene: 'tart', setup: { N: 45, k: 0 },
+      show: [{ say: '45’i 2’nin kuvvetleriyle tartacaksın. Her ağırlıktan yalnız bir tane var.', set: { N: 45, k: 0 } }, { say: '32’yi koydun, 13 kaldı. 16 fazla geldi; onu atla, sıradakine geç.', set: { k: 2 } }, { say: 'Kalan 13 için 8, 4 ve 1 yetti. Büyükten küçüğe gidince başka yol kalmaz; ayrılış **tektir**.', set: { k: 6 } }, { say: '52 çift olduğu için 1’lik ağırlığa hiç gerek kalmadı.', set: { N: 52 } }],
     },
   ],
 };
