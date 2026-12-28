@@ -68,6 +68,12 @@ Kanıt: `QuestionPreferenceTest`, `YurtDisiContentTest`, `node testler/kisisel-t
 
 Kanıt: `MathLabProgressTest`, `node --test testler/matematik-lab-kayit.test.mjs`, `node testler/matematik-studyo-ui.mjs turev --kayit`.
 
+## Deneme Analizi
+
+`/deneme-analizi`, öğrencinin girdiği kurum denemesi sonuçlarını toplar: deneme başına ders satırları (soru, doğru, yanlış, boş) ve varsa konu dökümü (`mock_exam_results`, V112). Kayıt yalnız sahibine açıktır, hesap dışa aktarımında ve silinmesinde yer alır. Uygulama içi sınav ve soru sayımlarına karışmaz. Net = doğru − yanlış/4; konular kazanım koduna göre değil ada göre birleşir (kodlar yayınevine göre değişir); hiç cevaplanmamış dersler varsayılan olarak gizlidir.
+
+Giriş elle veya JSON dosyasından yapılır. Okulun PDF raporlarından dosya üretmek için `python -I scripts/deneme-raporu-oku.py <klasör> <çıktı.json> [--duzenle]` (PyMuPDF); aynı tarih ve adlı deneme ikinci kez eklenmez. Raporlar ve çıktı kişisel veridir, depoya alınmaz. Uçlar: `GET/POST /api/mock-exams`, `PUT/DELETE /api/mock-exams/{id}`. Denetim: `python scripts/ivme.py test MockExamTest`, `node --test testler/deneme-analizi.test.mjs`.
+
 ## Geçmiş ve istatistik ekranı
 
 - `/gecmis` "Çalışma İstatistiklerim": deneme/pratik filtreleri tüm geçmişe uygulanır; başarı toplam doğru / toplam soru (oturum yüzdelerinin ortalaması değil). Pratik sekmesinde üst filtre kartı ve Durum/Boş sütunu yok; Konu sütunu `study_sessions.catalog_filter.categoryIds`'i görünen adlara çevirir (eski `filter_topic` de gösterilir); yalnız Pratik/Tarih/Ders başlıkları filtrelenir ve sıralanır; tarih gün/ay görünür, filtre tam tarihle çalışır. Tamamlanan pratikte son tur sonucu kullanılır (ilk tur API'de korunur); açık pratikte sonuç gösterilmez; süre sınırı, aktif çözme süresi ve oturum süresi ayrı etiketlenir; "Bitirme süresi" yalnız `COMPLETED` oturumda `endedAt − startedAt`'tır.

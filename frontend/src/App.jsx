@@ -44,6 +44,7 @@ const TutorReview = lazy(() => import('./pages/TutorReview.jsx'));
 const InteractiveLearning = lazy(() => import('./pages/InteractiveLearning.jsx'));
 const InteractiveUnit = lazy(() => import('./pages/InteractiveUnit.jsx'));
 const LearnSection = lazy(() => import('./learn/LearnSection.jsx'));
+const DenemeAnalizi = lazy(() => import('./pages/DenemeAnalizi.jsx'));
 
 function ResourceLibraryRedirect() {
   const location=useLocation();
@@ -148,6 +149,7 @@ export default function App() {
             <Route path="/interaktif-ogrenme/:subjectId/:unitId" element={<Suspense fallback={<Loading text="Laboratuvar yükleniyor…" />}><InteractiveUnit /></Suspense>} />
             {/* Konuyu Öğrenelim: TYT–AYT Matematik öğrenme motoru; sınav seçiminden bağımsızdır. */}
             <Route path="/konuyu-ogrenelim/*" element={<Suspense fallback={<Loading text="Konuyu Öğrenelim yükleniyor…" />}><LearnSection /></Suspense>} />
+            <Route path="/deneme-analizi" element={<DenemeAnalizi />} />
             <Route path="/geri-bildirim" element={<Feedback />} />
           </Route>
           <Route path="/hesap" element={<Account />} />

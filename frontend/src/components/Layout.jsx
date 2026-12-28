@@ -20,6 +20,7 @@ const ITEMS = [
   ['/ogrenci-takip', 'Öğrenci Takip Portalı', 'clock'],
   ['/calisma/yeni', STUDY_LABEL, 'play'],
   ['/gecmis', STATISTICS_LABEL, 'clock'],
+  ['/deneme-analizi', 'Deneme Analizi', 'layers'],
   ['/geri-bildirim', 'Geri Bildirim', 'message'],
 ];
 const TRACKING_PATH = '/ogrenci-takip';

@@ -295,6 +295,10 @@ Bu uçlar yalnız `USER` rolüne açıktır. Yanıtlarda yerel dosya yolu ve che
 
 İç not v1 biçimi [kayıtlı şemada](../semalar/ic-not-v1.schema.json) tanımlıdır: kaynak katalog kimliği, PDF SHA-256, fiziksel sayfa, başlık zinciri, doğrulama durumu ve sürüm taşır. Kaynak aralığı, etiket ve adlandırma için [ortak kaynak şeması](../semalar/learning-resource-v2.schema.json) ve [kanıt kuralları](../sistem/icerik-hatti.md) kullanılır. Eski OCR/iç arama pilotları öğrenci PDF API'sine yeni metin eklemez; öğrenciye özgün PDF gösterilir.
 
+## Deneme Analizi
+
+`GET /api/mock-exams` öğrencinin kendi denemelerini tarih sırasıyla döndürür (`{exams:[{id,revision,examDate,name,subjects,topics}]}`). `POST` yeni deneme ekler (201; aynı tarih ve ad 409), `PUT /{id}` sürüm koşulludur (eski sürüm 409), `DELETE /{id}` siler. Ders satırı `{section: TYT|AYT|DİĞER, name, questions, correct, wrong, blank}` ve toplam soru sayısına eşittir; konu satırı `{section, subject, code, name, correct, wrong, blank}` denemedeki bir derse bağlıdır. Ayrıntı [ilerleme belgesindedir](../sistem/ilerleme.md#deneme-analizi).
+
 ## Operatör ve yönetici uçları
 
 `GET /api/admin/accounts/registration-notifications` yalnız `SITE_MANAGER` için
